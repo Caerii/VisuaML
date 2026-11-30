@@ -51,12 +51,40 @@ function WorldGrid({ fixture }: { fixture: Fixture }) {
 }
 
 function Timeline({ label, values }: { label: string; values: number[] }) {
+  const [tick, setTick] = useState(0);
+  const [playing, setPlaying] = useState(false);
+
+  useEffect(() => {
+    if (!playing || tick >= values.length - 1) return;
+    const timer = window.setTimeout(() => setTick(tick + 1), 450);
+    return () => window.clearTimeout(timer);
+  }, [playing, tick, values.length]);
+
+  const active = playing && tick < values.length - 1;
+  function togglePlayback() {
+    if (active) {
+      setPlaying(false);
+      return;
+    }
+    if (tick === values.length - 1) setTick(0);
+    setPlaying(true);
+  }
+
   return (
     <div className="vm-timeline">
       <strong>{label}</strong>
-      {values.length ? <ol aria-label={label}>{values.map((value, index) => (
-        <li key={index} data-reached={Boolean(value)} aria-label={`Tick ${index + 1}, ${value ? 'reached' : 'pending'}`}>{index + 1}</li>
-      ))}</ol> : <span> No frames recorded</span>}
+      {values.length ? <>
+        <ol aria-label={label}>{values.map((value, index) => (
+          <li key={index} data-reached={Boolean(value)} aria-current={tick === index ? 'step' : undefined}
+            aria-label={`Tick ${index + 1}, ${value ? 'reached' : 'pending'}`}>{index + 1}</li>
+        ))}</ol>
+        <div className="vm-tick-controls">
+          <button type="button" aria-label={`${active ? 'Pause' : 'Play'} ${label}`} disabled={values.length < 2} onClick={togglePlayback}>{active ? 'Pause' : 'Play'}</button>
+          <input type="range" aria-label={`Inspect ${label} tick`} min={1} max={values.length} value={tick + 1}
+            onChange={(event) => { setPlaying(false); setTick(Number(event.target.value) - 1); }} />
+          <output>{values[tick] ? 'Reached' : 'Pending'}</output>
+        </div>
+      </> : <span> No frames recorded</span>}
     </div>
   );
 }
@@ -106,8 +134,8 @@ export function Forecast() {
             <div><dt>Shown arrival</dt><dd>{shown < 0 ? '—' : shown === 0 ? 'No arrival' : shown}</dd></div>
             <div><dt>Decision</dt><dd aria-live="polite">{outcome === 1 ? 'Rejected coverage' : outcome === 2 ? 'Rejected request' : horizon < 0 ? 'Stop' : `Open · ${horizon} ticks`}</dd></div>
           </dl>
-          <Timeline label="Wait target timeline" values={row.target_timeline} />
-          <Timeline label="Open target timeline" values={row.followup_timeline} />
+          <Timeline key={`${id}/${mode}/wait`} label="Wait target timeline" values={row.target_timeline} />
+          <Timeline key={`${id}/${mode}/open`} label="Open target timeline" values={row.followup_timeline} />
         </div>
       </div>
       <details><summary>Events and provenance</summary>
