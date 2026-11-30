@@ -50,6 +50,16 @@ The second command emits a `visuaml.optical-linear.v1` request with the source m
 
 ## Branch audit
 
-[Machine-readable branch ledger](unified-platform-branch-audit.json) records the original v104 source commit, all remote branch tips, and patch-equivalence and divergent-path evidence. At capture there were 177 branches, including 163 ancestral refs, one patch-equivalent ref, and 13 divergent refs preserved in the pre-consolidation Git bundle.
+[Machine-readable branch ledger](unified-platform-branch-audit.json) records the original v104 source commit, all remote branch tips, and patch-equivalence and divergent-path evidence. At capture there were 177 branches, including 163 ancestral refs, one patch-equivalent ref, and 13 divergent refs preserved in the pre-consolidation Git bundle and under local archive/visuaml/ tags.
 
 The v29–v36 alternatives contain native code generation, prefill and attention work, and evidence/replay lines. The four v58 alternatives contain native batching, in-process LLVM, tier-selection and specialization experiments. The ledger lists the remaining commits and paths for each ref. The divergent refs are preserved pending capability-level integration decisions. A unique Git patch does not establish a missing scientific capability.
+
+| Refs | Review outcome |
+| --- | --- |
+| v29 RoPE cache and v30 batched prefill | Several benchmark scripts and tests already match the spine. Native CPU implementation differences remain, so the original variants stay in the archive pending comparative verification. |
+| v31 online attention | All ten changed implementation, test and observation paths match the spine. The four remaining differences are workflow or documentation paths. |
+| v32 semantic native code generation | Ten changed paths already match. The native lowering implementation still differs and remains an archived alternative. |
+| v33 export evidence, v34 evidence library, v35 knowledge graph | The research pages and evidence models are present. The archived branches retain the earlier presentation and test revisions. |
+| v36 full-tree source audit and pretrained replay witness | The archive preserves the original commit identities. The branch ledger records the remaining historical workflow, metadata and client differences. |
+| v40 typed WASM transitions | The sole branch-side patch and its resulting file match the spine. |
+| v58 native batching, native specialization, LLVM tiers and in-process LLVM | All four have different backend and benchmark record paths. Their results remain associated with their original pinned revisions. |

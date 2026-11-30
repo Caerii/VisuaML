@@ -1,5 +1,5 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import { Examples, PlatformFrame, PlatformHome, Replay, Tour } from './platform/Platform';
+import { Examples, Library, PlatformFrame, PlatformHome, Replay, Tour } from './platform/Platform';
 import { MainApp } from './MainApp';
 import { DocsPage } from './ui/DocsPage';
 import { CompilerLabPage } from './ui/CompilerLab/CompilerLabPage';
@@ -21,7 +21,7 @@ function App() {
         <Route path="/interpretability" element={<PlatformFrame><Tour fixed="mechanism" /></PlatformFrame>} />
         <Route path="/photonics" element={<PlatformFrame><Tour fixed="photonics" /></PlatformFrame>} />
         <Route path="/studio" element={<MainApp />} />
-        <Route path="/library" element={<PlatformFrame><ResearchLibraryPage /></PlatformFrame>} />
+        <Route path="/library" element={<PlatformFrame><Library /></PlatformFrame>} />
         <Route path="/app" element={<MainApp />} />
         <Route path="/docs" element={<PlatformFrame><DocsPage /></PlatformFrame>} />
         <Route path="/compiler" element={<PlatformFrame><CompilerLabPage /></PlatformFrame>} />

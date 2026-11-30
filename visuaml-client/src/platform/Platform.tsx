@@ -182,3 +182,26 @@ export function Replay() {
     {active ? <iframe key={active[0]} className="vm-iframe" title={active[1]} src={`/replay-lab/${active[0]}`} /> : <Forecast />}
   </main>;
 }
+export function Library() {
+  return <main className="vm-main">
+    <h1>Python library</h1>
+    <p className="vm-lede">Use VisuaML Replay to capture a source-bound checkpoint, compare executions, and inspect their first divergence.</p>
+    <div className="vm-cards">
+      <section className="vm-card">
+        <h2>Install from the checkout</h2>
+        <pre>{'python -m pip install -e .\nvisuaml-replay --help'}</pre>
+        <Link to="/docs">Open VisuaML documentation →</Link>
+      </section>
+      <section className="vm-card">
+        <h2>Replay an experiment</h2>
+        <p>The Pocket forecast handoff bundles its frozen graph, inlined IR, and the records needed to compare paired results.</p>
+        <Link to="/replay">Open Pocket forecast handoff →</Link>
+      </section>
+      <section className="vm-card">
+        <h2>Explore the research evidence</h2>
+        <p>Find compiler observations, numerical checks and source-linked research artifacts.</p>
+        <Link to="/research/library">Open the research library →</Link>
+      </section>
+    </div>
+  </main>;
+}
