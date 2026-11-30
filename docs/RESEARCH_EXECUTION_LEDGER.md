@@ -417,3 +417,17 @@ compact v53 entry eliminate frame token constructions without changing
 the fixed contractions. Paired terrain, full BFS, and Sudoku runs retain
 exact replay and show limited median savings at this boundary.
 [Staged profiles, preparation footprint, and exact replay](../visuaml-client/voxel-replay/evidence/prepared-frame-inputs/README.md)
+
+## v58 direct native specialization and LLVM tiers
+
+The opt-in C++ and LLVM paths specialize admitted straight-line i32
+WASM. The research record includes source-step comparison for the C++
+engine, independent scalar translation validation, and batch checks
+against the original bytes in Wasmtime. The original evidence measures
+cold setup, warm copied and resident execution, and held-out schedules
+separately. Tier selection remains explicit.
+
+[Native specialization](V58_NATIVE_SPECIALIZATION.md) ·
+[Native batching](V58_NATIVE_BATCHING.md) ·
+[In-process LLVM](V58_LLVM_SPECIALIZATION.md) ·
+[LLVM tier replay](V58_LLVM_TIERS.md)

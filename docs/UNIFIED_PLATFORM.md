@@ -48,18 +48,49 @@ The first script executes the archived TorchScript graph, independently checks r
 
 The second command emits a `visuaml.optical-linear.v1` request with the source matrix, the right unitary, real amplitude scales, and the left unitary in execution order. The v1 scope is real, square matrices of 1–64 modes. Verification compares the reconstruction on every port basis vector and checks each unitary. The diagonal step may require attenuation or gain. An optional backend can consume the v1 request and run each unitary in execution order. This is nominal numerical evidence for a bounded example. Hardware calibration, noise, and mesh synthesis need their own evidence.
 
-## Branch audit
+## Divergent-branch review
 
-[Machine-readable branch ledger](unified-platform-branch-audit.json) records the original v104 source commit, all remote branch tips, and patch-equivalence and divergent-path evidence. At capture there were 177 branches, including 163 ancestral refs, one patch-equivalent ref, and 13 divergent refs preserved in the pre-consolidation Git bundle and under local archive/visuaml/ tags.
+[Branch inventory](unified-platform-branch-audit.json) records the v104
+baseline, all 177 branch tips, the patch comparisons, and the files
+that differ at each tip. At capture, 163 refs were ancestral and
+`research/v40-typed-wasm-transitions` contained one patch-equivalent
+change. The pre-consolidation bundle and the local `archive/visuaml/`
+tags preserve the 13 other refs at their original commits.
 
-The v29–v36 alternatives contain native code generation, prefill and attention work, and evidence/replay lines. The four v58 alternatives contain native batching, in-process LLVM, tier-selection and specialization experiments. The ledger lists the remaining commits and paths for each ref. The divergent refs are preserved pending capability-level integration decisions. A unique Git patch does not establish a missing scientific capability.
-
-| Refs | Review outcome |
+| Branch | Disposition on the integration branch |
 | --- | --- |
-| v29 RoPE cache and v30 batched prefill | Several benchmark scripts and tests already match the spine. Native CPU implementation differences remain, so the original variants stay in the archive pending comparative verification. |
-| v31 online attention | All ten changed implementation, test and observation paths match the spine. The four remaining differences are workflow or documentation paths. |
-| v32 semantic native code generation | Ten changed paths already match. The native lowering implementation still differs and remains an archived alternative. |
-| v33 export evidence, v34 evidence library, v35 knowledge graph | The research pages and evidence models are present. The archived branches retain the earlier presentation and test revisions. |
-| v36 full-tree source audit and pretrained replay witness | The archive preserves the original commit identities. The branch ledger records the remaining historical workflow, metadata and client differences. |
-| v40 typed WASM transitions | The sole branch-side patch and its resulting file match the spine. |
-| v58 native batching, native specialization, LLVM tiers and in-process LLVM | All four have different backend and benchmark record paths. Their results remain associated with their original pinned revisions. |
+| `v29-native-rope-cache` | Existing native CPU implementation includes the RoPE/cache work and newer kernel selection. Keep the archived revision for reproducing its specific timings. |
+| `v30-batched-prefill` | Existing compiler exposes batched prefill and retains the benchmark and scoped evidence. The current probe also measures online attention. |
+| `v31-online-attention` | All ten implementation, test, and observation paths already match the v104 baseline. Earlier workflow and documentation revisions remain archived. |
+| `v32-semantic-native-codegen` | Current lowering covers the original operations plus v38 reshape, broadcast add, max pool, and explicit convolution geometry. The original evidence stays tied to its producer. |
+| `v33-export-evidence-spine` | Export frontend, optimization checks, evidence records, and the research view are already present. Earlier UI and workflow revisions remain archived. |
+| `v34-compounding-evidence-library` | The current library retains the catalog and its validation. Earlier navigation and workflow revisions remain archived. |
+| `v35-replayable-knowledge-graph` | The current parser accepts the v35 graph and validates the v36 replay extension and its provenance. |
+| `v36-full-tree-source-audit` | The full-tree scan and its evidence already match. The original workflow and documentation remain archived. |
+| `v36-pretrained-replay-witness` | Preserve the archived numerical witness and use the current v36.1 full-tree discovery. The earlier proof script intersected file-change commits, which missed matching trees. |
+| `v58-native-specialization` | Integrated the straight-line C++ specializer, source-step trace, scalar translation checks, and original evidence via the cumulative tier branch. |
+| `v58-native-batching` | Integrated the native cache and batch execution, the Wasmtime comparison harness, and original evidence via the cumulative tier branch. |
+| `v58-inprocess-llvm` | Integrated the optional LLVM engine, numerical and SMT checks, and original evidence via the cumulative tier branch. |
+| `v58-llvm-tiers` | Imported the final cumulative tip `10d03a4` additions, including explicit O0/O1/O2, the calibration and held-out replay tools, and the four original manifests. |
+
+## Optional v58 specializers
+
+Both engines operate on the admitted straight-line i32 WASM subset.
+The C++ engine needs a supported POSIX host and C++17 compiler. Install
+the LLVM extra to use the in-process engine. The application and the
+normal replay CLI retain their existing runner selection.
+
+```bash
+python -m pip install -e '.[llvm]'
+export PYTHONPATH=visuaml-client/backend
+python -m pytest -q \
+  visuaml-client/backend/tests/test_native_specialization_v58.py \
+  visuaml-client/backend/tests/test_llvm_specialization_v58.py
+```
+
+The [native specialization](V58_NATIVE_SPECIALIZATION.md),
+[batch execution](V58_NATIVE_BATCHING.md),
+[in-process LLVM](V58_LLVM_SPECIALIZATION.md), and
+[LLVM tiers](V58_LLVM_TIERS.md) reports contain the proof and replay
+commands. The archived manifests retain the original producer commits
+and evidence hashes. Tier evaluation remains an explicit experiment.
