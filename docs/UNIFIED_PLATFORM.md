@@ -2,6 +2,8 @@
 
 The integration candidate uses the v104 Pocket Forecast Handoff research lineage. The existing Studio, architecture atlas, compiler lab, documentation and research pages remain available alongside the guided tour and presentation playlists.
 
+[Compositional release candidate](COMPOSITIONAL_PLATFORM.md) · [Executable example registry](EXECUTABLE_EXAMPLES.md)
+
 ## Run locally
 
 ```powershell

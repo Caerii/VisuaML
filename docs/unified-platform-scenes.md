@@ -16,4 +16,5 @@ Generated from the web scene registry. Run `pnpm --filter visuaml-client run doc
 | [Agency and control](http://127.0.0.1:4173/tour/agency) | When does a learned controller issue a second simulator request? | Recorded decision and coverage controls across 24 matched pairs. |
 | [Optimization](http://127.0.0.1:4173/tour/optimization) | How can evidence guide a choice between implementations? | Compare recorded optimization histories, timings, and tradeoffs. |
 | [Photonics](http://127.0.0.1:4173/tour/photonics) | How does relative phase redistribute power between two output ports? | Live ideal lossless two-port calculation with normalized input power. |
+| [One layer, two executions](http://127.0.0.1:4173/tour/affine) | How does a PyTorch projection become an optical simulation? | Recorded Torch reference, stage values and nominal gain perturbation. |
 | [Research frontier](http://127.0.0.1:4173/tour/frontier) | Which claims have evidence and where do the experiments stop? | Open the research knowledge graph. |

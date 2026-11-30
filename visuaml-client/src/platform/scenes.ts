@@ -10,7 +10,7 @@ export interface SceneDefinition {
   id: string;
   title: string;
   question: string;
-  kind: 'neuron' | 'representation' | 'verify' | 'forecast' | 'optical' | 'compiler' | 'workspace';
+  kind: 'neuron' | 'representation' | 'verify' | 'forecast' | 'optical' | 'affine' | 'compiler' | 'workspace';
   scope: string;
   path?: string;
 }
@@ -28,12 +28,13 @@ export const scenes = [
   { id: 'agency', title: 'Agency and control', question: 'When does a learned controller issue a second simulator request?', kind: 'forecast', scope: 'Recorded decision and coverage controls across 24 matched pairs.' },
   { id: 'optimization', title: 'Optimization', question: 'How can evidence guide a choice between implementations?', kind: 'workspace', path: '/replay?lab=dependency-fusion.html', scope: 'Compare recorded optimization histories, timings, and tradeoffs.' },
   { id: 'photonics', title: 'Photonics', question: 'How does relative phase redistribute power between two output ports?', kind: 'optical', scope: 'Live ideal lossless two-port calculation with normalized input power.' },
+  { id: 'affine', title: 'One layer, two executions', question: 'How does a PyTorch projection become an optical simulation?', kind: 'affine', scope: 'Recorded Torch reference, stage values and nominal gain perturbation.' },
   { id: 'frontier', title: 'Research frontier', question: 'Which claims have evidence and where do the experiments stop?', kind: 'workspace', path: '/research/knowledge', scope: 'Open the research knowledge graph.' },
 ] satisfies SceneDefinition[];
 
 export const playlists = {
-  general: ['computation', 'representation', 'architecture', 'mechanism', 'compilation', 'verification', 'replay', 'frontier'],
-  photonics: ['representation', 'compilation', 'verification', 'photonics', 'replay', 'frontier'],
+  general: ['computation', 'representation', 'architecture', 'mechanism', 'compilation', 'verification', 'affine', 'replay', 'frontier'],
+  photonics: ['representation', 'compilation', 'verification', 'photonics', 'affine', 'replay', 'frontier'],
   research: ['mechanism', 'neural-machines', 'memory', 'replay', 'agency', 'optimization', 'frontier'],
 };
 
@@ -50,5 +51,6 @@ export const speakerNotes: Record<string, string> = {
   agency: 'Compare natural, later and insufficient-coverage conditions. The dispatch changes with the feedback presented and stops before forecast execution when coverage is insufficient.',
   optimization: 'Open Dependency fusion and compare one saved instruction-count improvement with its separate timing evidence.',
   photonics: 'Set relative phase to 0, 90 and 180 degrees. Relate the outputs to constructive interference, equal splitting and destructive interference in port 1.',
+  affine: 'Show the recorded Torch reference and nominal agreement. Apply the gain perturbation and check its error against the displayed bound.',
   frontier: 'Choose one supported research claim and trace it to its evidence. Identify the workload and verification boundary.',
 };

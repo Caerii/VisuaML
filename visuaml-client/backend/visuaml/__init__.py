@@ -4,6 +4,8 @@ from importlib import import_module
 __version__ = "0.1.0"
 
 _EXPORTS = {
+    "import_linear": ("computation", "import_linear"),
+    "LinearComputation": ("computation", "LinearComputation"),
     "FilterConfig": ("filters", "FilterConfig"),
     "ModelLoadError": ("model_loader", "ModelLoadError"),
     "NodeVisualProperties": ("visualization", "NodeVisualProperties"),

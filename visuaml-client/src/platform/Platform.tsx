@@ -1,8 +1,10 @@
 import { useEffect, useId, useState, type ReactNode } from 'react';
 import { Link, NavLink, useParams, useSearchParams } from 'react-router-dom';
+import { AffineScene } from './Computation';
 import { CompilerTrace } from './CompilerTrace';
 import { Forecast } from './Forecast';
 import { playlists, scenes, speakerNotes, type SceneDefinition } from './scenes';
+import capabilityRegistry from '../../backend/visuaml/capabilities.v1.json';
 import './platform.css';
 
 const nav = [['Tour', '/tour'], ['Studio', '/studio'], ['Architectures', '/architectures'], ['Compiler', '/compiler'], ['Replay', '/replay'], ['Photonics', '/photonics'], ['Research', '/research'], ['Present', '/present']];
@@ -42,6 +44,7 @@ export function PlatformHome() {
     </section>
     <section><h2>Research workspaces</h2>
       <div className="vm-cards">{[
+        ['One layer, two executions', '/computations/affine', 'Compare a PyTorch projection with optical simulation.'],
         ['Studio', '/studio', 'Build and inspect model graphs.'],
         ['Architecture atlas', '/architectures', 'Explore the operators inside neural architectures.'],
         ['Compiler lab', '/compiler', 'Follow typed transformations and target lowering.'],
@@ -99,6 +102,7 @@ function NumericScene({ kind }: { kind: 'neuron' | 'representation' | 'verify' |
 }
 
 function Scene({ scene }: { scene: SceneDefinition }) {
+  if (scene.kind === 'affine') return <AffineScene />;
   if (scene.kind === 'compiler') return <><CompilerTrace /><p><Link to='/compiler'>Open the live compiler lab →</Link></p></>;
   if (scene.kind === 'forecast') return <Forecast />;
   if (scene.kind === 'workspace') return <div className="vm-card"><Link className="vm-button" to={scene.path ?? '/examples'}>Open {scene.title.toLowerCase()} workspace</Link></div>;
@@ -163,7 +167,15 @@ export function Tour({ present = false, fixed }: { present?: boolean; fixed?: st
 }
 
 export function Examples() {
-  return <main className="vm-main"><h1>Example library</h1><div className="vm-cards">
+  return <main className="vm-main"><h1>Example library</h1>
+    <h2>Executable recipes</h2>
+    <div className="vm-cards">{capabilityRegistry.examples.map((example) => <section className="vm-card" key={example.id}>
+      <h3>{example.title}</h3><p>{example.question}</p><small>{example.scope}</small>
+      <details><summary>Python recipe</summary><pre>{example.recipe}</pre></details>
+      {example.route && <p><Link to={example.route}>Open example →</Link></p>}
+    </section>)}</div>
+    <h2>Tour scenes</h2>
+    <div className="vm-cards">
     {scenes.map((scene) => <Link className="vm-card" to={`/tour/${scene.id}`} key={scene.id}>
       <h2>{scene.title}</h2><p>{scene.question}</p><small>{scene.scope}</small>
     </Link>)}
@@ -187,6 +199,11 @@ export function Library() {
     <h1>Python library</h1>
     <p className="vm-lede">Use VisuaML Replay to capture a source-bound checkpoint, compare executions, and inspect their first divergence.</p>
     <div className="vm-cards">
+      <section className="vm-card">
+        <h2>Reproduce the affine computation</h2>
+        <pre>python -m visuaml.computation --output projection.json</pre>
+        <Link to="/computations/affine">Inspect the same layer in the browser →</Link>
+      </section>
       <section className="vm-card">
         <h2>Install from the checkout</h2>
         <pre>{'python -m pip install -e .\nvisuaml-replay --help'}</pre>

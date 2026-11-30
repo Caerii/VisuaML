@@ -90,3 +90,29 @@ body:has(.vm-main) { height: auto; min-height: 100%; overflow-y: visible; }
 .vm-tick-controls { display: flex; align-items: center; gap: .5rem; }
 .vm-tick-controls input { min-width: 0; width: min(100%, 10rem); accent-color: var(--accent); }
 .vm-tick-controls button { font-size: .82rem; padding: .2rem .45rem; }
+
+.vm-affine-layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(15rem, 1fr); gap: 1rem; align-items: start; }
+.vm-affine-primary { display: grid; gap: 1rem; min-width: 0; }
+.vm-affine-evidence dl { margin: 0; }
+.vm-affine-evidence dl > div { padding: .9rem 0; border-top: 1px solid var(--edge); }
+.vm-affine-evidence dt { color: var(--accent); font-size: .83rem; font-weight: 650; }
+.vm-affine-evidence dd { margin: .32rem 0 0; }
+.vm-affine-evidence dd p { margin: .25rem 0 0; color: var(--muted); }
+.vm-affine-steps { display: flex; flex-wrap: wrap; gap: .35rem; list-style: none; padding: 0; }
+.vm-affine-steps button { font-size: .82rem; }
+.vm-affine-steps button[aria-current] { color: #0a221b; background: var(--accent); border-color: var(--accent); }
+.vm-affine-values ol { margin: .6rem 0; list-style: none; padding: 0; }
+.vm-affine-values li { display: grid; align-items: center; grid-template-columns: 4.4rem minmax(0, 1fr) 5rem; gap: .75rem; padding: .25rem 0; }
+.vm-affine-scrub input { width: 100%; accent-color: var(--accent); }
+.vm-affine-values output { font-variant-numeric: tabular-nums; text-align: right; }
+.vm-affine-scrub { display: block; color: var(--muted); font-size: .88rem; }
+.vm-affine-scrub input { display: block; margin: .45rem 0 0; }
+.vm-affine-source table { width: 100%; margin-block: .55rem; border-collapse: collapse; }
+.vm-affine-source td { text-align: right; padding: .3rem .4rem; border: 1px solid var(--edge); }
+@media (max-width: 800px) { .vm-affine-layout { grid-template-columns: 1fr; } }
+@media print { .vm-affine-timeline button, .vm-affine-scrub { display: none; } }
+.vm-affine-axis { display: flex; justify-content: space-between; margin: .5rem 5.75rem .15rem 5.15rem; color: var(--muted); font-size: .75rem; }
+.vm-affine-bar { position: relative; height: .7rem; border-radius: .18rem; background: #243942; }
+.vm-affine-bar::after { content: ""; position: absolute; left: 50%; height: 100%; width: 1px; background: #e3f2ef; }
+.vm-affine-bar > span { position: absolute; height: 100%; left: 50%; background: var(--accent); }
+.vm-affine-bar > span[data-negative="true"] { left: auto; right: 50%; background: #ffb293; }

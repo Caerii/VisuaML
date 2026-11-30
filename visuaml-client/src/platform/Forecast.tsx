@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useTimeline } from './useTimeline';
 import { forecastEvidence, forecastRecipe } from './scenes';
 
 interface World {
@@ -51,25 +52,7 @@ function WorldGrid({ fixture }: { fixture: Fixture }) {
 }
 
 function Timeline({ label, values }: { label: string; values: number[] }) {
-  const [tick, setTick] = useState(0);
-  const [playing, setPlaying] = useState(false);
-
-  useEffect(() => {
-    if (!playing || tick >= values.length - 1) return;
-    const timer = window.setTimeout(() => setTick(tick + 1), 450);
-    return () => window.clearTimeout(timer);
-  }, [playing, tick, values.length]);
-
-  const active = playing && tick < values.length - 1;
-  function togglePlayback() {
-    if (active) {
-      setPlaying(false);
-      return;
-    }
-    if (tick === values.length - 1) setTick(0);
-    setPlaying(true);
-  }
-
+  const { index: tick, playing: active, toggle: togglePlayback, seek } = useTimeline(values.length, 450);
   return (
     <div className="vm-timeline">
       <strong>{label}</strong>
@@ -81,7 +64,7 @@ function Timeline({ label, values }: { label: string; values: number[] }) {
         <div className="vm-tick-controls">
           <button type="button" aria-label={`${active ? 'Pause' : 'Play'} ${label}`} disabled={values.length < 2} onClick={togglePlayback}>{active ? 'Pause' : 'Play'}</button>
           <input type="range" aria-label={`Inspect ${label} tick`} min={1} max={values.length} value={tick + 1}
-            onChange={(event) => { setPlaying(false); setTick(Number(event.target.value) - 1); }} />
+            onChange={(event) => seek(Number(event.target.value) - 1)} />
           <output>{values[tick] ? 'Reached' : 'Pending'}</output>
         </div>
       </> : <span> No frames recorded</span>}

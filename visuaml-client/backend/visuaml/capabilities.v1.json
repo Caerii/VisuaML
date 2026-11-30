@@ -1,0 +1,45 @@
+{
+  "schema": "visuaml.capabilities.v1",
+  "examples": [
+    {
+      "id": "affine",
+      "title": "PyTorch projection to optical simulation",
+      "concept": "Compositional optical lowering",
+      "question": "How does one rectangular linear layer become unitary, gain, crop and bias stages?",
+      "route": "/computations/affine",
+      "recipe": "python -m visuaml.computation --output projection.json",
+      "source": "visuaml-client/backend/visuaml/computation.py",
+      "scope": "Torch float64 basis comparison and nominal common-gain perturbation."
+    },
+    {
+      "id": "pocket",
+      "title": "Pocket forecast handoff",
+      "concept": "Neural execution and replay",
+      "question": "How does changing a forecast alter a learned dispatch?",
+      "route": "/replay",
+      "recipe": "cd visuaml-client/voxel-replay && PYTHONPATH=.:../backend python tools/replay_pocket_forecast_handoff.py --example",
+      "source": "visuaml-client/voxel-replay/release/chapters/pocket-forecast-handoff.md",
+      "scope": "Archived TorchScript replay over 48 worlds and 192 conditions."
+    },
+    {
+      "id": "continuation",
+      "title": "WASM checkpoint continuation",
+      "concept": "Execution and machine state",
+      "question": "Can reference and compiled execution continue from the same checkpoint?",
+      "route": "/replay?lab=voxel-call-checkpoint.html",
+      "recipe": "visuaml-replay demo",
+      "source": "visuaml-client/voxel-replay/release/README.md",
+      "scope": "Bounded direct-call WASM profile. Native compiled demo uses a POSIX C++17 toolchain."
+    },
+    {
+      "id": "llvm",
+      "title": "v58 native and LLVM tiers",
+      "concept": "Compiler translation validation",
+      "question": "When do setup and throughput favor different execution tiers?",
+      "route": null,
+      "recipe": "PYTHONPATH=visuaml-client/backend python visuaml-client/backend/scripts/verify_llvm_specialization_v58.py --output /tmp/visuaml-llvm-proof.json",
+      "source": "docs/V58_LLVM_TIERS.md",
+      "scope": "Opt-in LLVM and Z3. Scalar pre-optimization IR proof on the admitted subset."
+    }
+  ]
+}
