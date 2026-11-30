@@ -21,39 +21,11 @@ const labs = [
 export function PlatformFrame({ children }: { children: ReactNode }) {
   return <div className="vm-shell">
     <header className="vm-header">
-      <Link to="/" className="vm-brand"><span aria-hidden="true">◈</span> VisuaML</Link>
+      <Link to="/" className="vm-brand"><img src="/visuaml_logo.png" alt="VisuaML" /></Link>
       <nav aria-label="VisuaML workspaces">{nav.map(([title, path]) => <NavLink key={path} to={path}>{title}</NavLink>)}</nav>
     </header>
     {children}
   </div>;
-}
-
-export function PlatformHome() {
-  return <main className="vm-main">
-    <section className="vm-hero">
-      <div><p className="vm-kicker">Open research environment</p>
-        <h1>Make neural computation inspectable.</h1>
-        <p className="vm-lede">Follow a computation from graph to execution. Change its inputs, inspect what the compiler preserves, and replay the evidence behind a learned decision.</p>
-        <div className="vm-actions"><Link className="vm-button" to="/tour">Start the tour</Link><Link className="vm-button vm-secondary" to="/replay">Explore an experiment</Link><Link to="/library">Build with the library →</Link></div>
-      </div>
-      <div className="vm-card vm-pipeline" aria-label="A workflow from representation to evidence">
-        {['Represent', 'Transform', 'Verify', 'Replay'].map((step, index) => (
-          <div key={step}><span aria-hidden="true">{['◇', '⇄', '✓', '↺'][index]}</span>{step}</div>
-        ))}
-      </div>
-    </section>
-    <section><h2>Research workspaces</h2>
-      <div className="vm-cards">{[
-        ['One layer, two executions', '/computations/affine', 'Compare a PyTorch projection with optical simulation.'],
-        ['Studio', '/studio', 'Build and inspect model graphs.'],
-        ['Architecture atlas', '/architectures', 'Explore the operators inside neural architectures.'],
-        ['Compiler lab', '/compiler', 'Follow typed transformations and target lowering.'],
-        ['Interpretability', '/interpretability', 'Intervene on the feedback a frozen controller sees.'],
-        ['Photonic lab', '/photonics', 'Explore phase and interference in a two-port circuit.'],
-        ['Example library', '/examples', 'Find a computation or experiment to explore.'],
-      ].map(([title, path, description]) => <Link className="vm-card" key={path} to={path}><h3>{title} →</h3><p>{description}</p></Link>)}</div>
-    </section>
-  </main>;
 }
 
 function Parameter({ label, value, min, max, step = 1, onChange }: { label: string; value: number; min: number; max: number; step?: number; onChange: (value: number) => void }) {

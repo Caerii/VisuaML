@@ -1,5 +1,5 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import { Examples, Library, PlatformFrame, PlatformHome, Replay, Tour } from './platform/Platform';
+import { Examples, Library, PlatformFrame, Replay, Tour } from './platform/Platform';
 import { ComputationPage } from './platform/Computation';
 import { MainApp } from './MainApp';
 import { DocsPage } from './ui/DocsPage';
@@ -10,11 +10,13 @@ import { ResearchEvidencePage } from './ui/ResearchEvidence/ResearchEvidencePage
 import { ResearchLibraryPage } from './ui/ResearchEvidence/ResearchLibraryPage';
 import { ResearchKnowledgePage } from './ui/ResearchEvidence/ResearchKnowledgePage';
 
+import { LandingPage } from './pages/LandingPage';
+
 function App() {
   return (
     <Router>
       <Routes>
-        <Route path="/" element={<PlatformFrame><PlatformHome /></PlatformFrame>} />
+        <Route path="/" element={<LandingPage />} />
         <Route path="/tour/:chapter?" element={<PlatformFrame><Tour /></PlatformFrame>} />
         <Route path="/computations/affine" element={<PlatformFrame><ComputationPage /></PlatformFrame>} />
         <Route path="/examples" element={<PlatformFrame><Examples /></PlatformFrame>} />
