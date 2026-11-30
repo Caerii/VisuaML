@@ -4,8 +4,10 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite --host --open",
-    "build": "tsc -b && vite build",
+    "dev": "pnpm run build:replay-lab && vite --host --open",
+    "build": "tsc -b && pnpm run build:replay-lab && vite build",
+    "build:replay-lab": "node scripts/build-replay-lab.mjs",
+    "docs:scenes": "node scripts/generate-scene-docs.mjs",
     "lint": "eslint src/**/*.ts src/**/*.tsx",
     "test": "vitest",
     "preview": "vite preview",

@@ -1,5 +1,5 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import { LandingPage } from './pages/LandingPage';
+import { Examples, PlatformFrame, PlatformHome, Replay, Tour } from './platform/Platform';
 import { MainApp } from './MainApp';
 import { DocsPage } from './ui/DocsPage';
 import { CompilerLabPage } from './ui/CompilerLab/CompilerLabPage';
@@ -13,15 +13,23 @@ function App() {
   return (
     <Router>
       <Routes>
-        <Route path="/" element={<LandingPage />} />
+        <Route path="/" element={<PlatformFrame><PlatformHome /></PlatformFrame>} />
+        <Route path="/tour/:chapter?" element={<PlatformFrame><Tour /></PlatformFrame>} />
+        <Route path="/examples" element={<PlatformFrame><Examples /></PlatformFrame>} />
+        <Route path="/replay" element={<PlatformFrame><Replay /></PlatformFrame>} />
+        <Route path="/present" element={<PlatformFrame><Tour present /></PlatformFrame>} />
+        <Route path="/interpretability" element={<PlatformFrame><Tour fixed="mechanism" /></PlatformFrame>} />
+        <Route path="/photonics" element={<PlatformFrame><Tour fixed="photonics" /></PlatformFrame>} />
+        <Route path="/studio" element={<MainApp />} />
+        <Route path="/library" element={<PlatformFrame><ResearchLibraryPage /></PlatformFrame>} />
         <Route path="/app" element={<MainApp />} />
-        <Route path="/docs" element={<DocsPage />} />
-        <Route path="/compiler" element={<CompilerLabPage />} />
-        <Route path="/architectures" element={<ArchitectureAtlasPage />} />
-        <Route path="/roadmap" element={<RoadmapPage />} />
-        <Route path="/research" element={<ResearchEvidencePage />} />
-        <Route path="/research/library" element={<ResearchLibraryPage />} />
-        <Route path="/research/knowledge" element={<ResearchKnowledgePage />} />
+        <Route path="/docs" element={<PlatformFrame><DocsPage /></PlatformFrame>} />
+        <Route path="/compiler" element={<PlatformFrame><CompilerLabPage /></PlatformFrame>} />
+        <Route path="/architectures" element={<PlatformFrame><ArchitectureAtlasPage /></PlatformFrame>} />
+        <Route path="/roadmap" element={<PlatformFrame><RoadmapPage /></PlatformFrame>} />
+        <Route path="/research" element={<PlatformFrame><ResearchEvidencePage /></PlatformFrame>} />
+        <Route path="/research/library" element={<PlatformFrame><ResearchLibraryPage /></PlatformFrame>} />
+        <Route path="/research/knowledge" element={<PlatformFrame><ResearchKnowledgePage /></PlatformFrame>} />
       </Routes>
     </Router>
   );

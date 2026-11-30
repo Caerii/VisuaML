@@ -1,0 +1,87 @@
+.vm-shell, .vm-main {
+  --paper: #111b23;
+  --edge: #293c46;
+  --accent: #92efd1;
+  --muted: #b1c2c9;
+  color: #edf7f6;
+  background: #0b131a;
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+.vm-shell { min-height: 100vh; }
+.vm-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem 2rem; padding: 1rem clamp(1rem, 5vw, 4rem); border-bottom: 1px solid var(--edge); }
+.vm-header nav, .vm-actions, .vm-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.2rem; }
+.vm-header nav a { text-decoration: none; color: var(--muted); font-size: .92rem; }
+.vm-header nav a:hover, .vm-header nav a[aria-current] { color: var(--accent); }
+.vm-brand { color: #edf7f6; text-decoration: none; font-size: 1.25rem; font-weight: 700; }
+.vm-brand span { color: var(--accent); }
+.vm-main { width: min(100%, 76rem); margin: 0 auto; padding: clamp(1.5rem, 5vw, 4rem); }
+.vm-main h1 { font-weight: 630; line-height: 1.02; font-size: clamp(2.5rem, 6vw, 5rem); letter-spacing: -.05em; margin: 0 0 1rem; }
+.vm-main h2 { margin: 0 0 .8rem; font-size: 1.4rem; }
+.vm-main h3 { margin: 0; font-size: 1.05rem; }
+.vm-main p { line-height: 1.55; }
+.vm-kicker { color: var(--accent); font: .76rem ui-monospace, monospace; text-transform: uppercase; letter-spacing: .1em; }
+.vm-lede { max-width: 58ch; font-size: clamp(1rem, 2.3vw, 1.26rem); color: var(--muted); }
+.vm-scope, .vm-main figcaption, .vm-main small { color: var(--muted); font-size: .86rem; }
+.vm-hero, .vm-two, .vm-workspace { display: grid; align-items: start; gap: clamp(1rem, 4vw, 3rem); }
+.vm-hero { grid-template-columns: minmax(0, 1.65fr) minmax(13rem, 1fr); padding: clamp(1rem, 4vw, 3rem) 0 clamp(2rem, 7vw, 5rem); align-items: center; }
+.vm-pipeline { display: grid; gap: .55rem; }
+.vm-pipeline div { display: flex; gap: 1rem; align-items: center; min-height: 3.3rem; padding: 0 1rem; background: #172832; border: 1px solid var(--edge); border-radius: .35rem; }
+.vm-pipeline span { color: var(--accent); font-size: 1.3rem; width: 1.5rem; text-align: center; }
+.vm-main a { color: var(--accent); text-underline-offset: .2em; }
+.vm-main button, .vm-main select, .vm-main .vm-button { font: inherit; color: #edf7f6; background: #1a2c35; border: 1px solid #49626d; border-radius: .35rem; padding: .45rem .7rem; }
+.vm-main button, .vm-main select, .vm-main summary { cursor: pointer; }
+.vm-main .vm-button { background: var(--accent); border-color: var(--accent); color: #0a221b; font-weight: 650; text-decoration: none; }
+.vm-main .vm-secondary { background: transparent; color: var(--accent); }
+.vm-actions, .vm-controls { margin: 1rem 0; }
+.vm-present { margin-top: 0; }
+.vm-card { background: var(--paper); border: 1px solid var(--edge); padding: clamp(.9rem, 2.2vw, 1.4rem); border-radius: .65rem; min-width: 0; }
+.vm-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: .8rem; }
+.vm-main .vm-cards a { text-decoration: none; color: #edf7f6; }
+.vm-cards a:hover { border-color: var(--accent); }
+.vm-card p:last-child { margin-bottom: 0; }
+.vm-workspace { grid-template-columns: 11rem minmax(0, 1fr); }
+.vm-chapters { display: grid; gap: .2rem; border-right: 1px solid var(--edge); padding-right: .7rem; }
+.vm-main .vm-chapters a { color: var(--muted); text-decoration: none; padding: .3rem .45rem; }
+.vm-main .vm-chapters a[aria-current] { background: #1a2c35; border-radius: .25rem; color: var(--accent); }
+.vm-main .vm-chapters a:hover { color: var(--accent); }
+.vm-full { position: fixed; z-index: 1600; inset: 0; width: 100%; max-width: none; overflow: auto; }
+.vm-full .vm-workspace { display: block; max-width: 72rem; margin: auto; }
+.vm-two { grid-template-columns: minmax(10rem, .85fr) minmax(0, 1fr); }
+.vm-two figure { margin: 0; }
+.vm-grid { display: grid; width: min(100%, 24rem); aspect-ratio: 1; gap: 1px; padding: .25rem; background: #0b131a; }
+.vm-grid span { min-width: 0; background: #253b46; }
+.vm-grid [data-tile="wall"] { background: #121d25; }
+.vm-grid [data-tile="gate"] { background: #ffb66d; }
+.vm-grid [data-tile="target"] { background: #c7a7ff; }
+.vm-grid [data-tile="signal"] { background: #92efd1; }
+.vm-metrics { display: flex; flex-wrap: wrap; gap: .6rem; margin: .5rem 0 1rem; }
+.vm-metrics div { background: #172832; border-radius: .35rem; padding: .55rem .75rem; min-width: 6rem; }
+.vm-metrics dt { color: var(--muted); font-size: .8rem; }
+.vm-metrics dd { margin: 0; color: var(--accent); font-weight: 650; }
+.vm-timeline { margin: .8rem 0; font-size: .86rem; }
+.vm-timeline ol { display: flex; flex-wrap: wrap; gap: .24rem; padding: 0; list-style: none; }
+.vm-timeline li { padding: .25rem .45rem; background: #243740; border-radius: .2rem; }
+.vm-timeline li[data-reached="true"] { color: #0a221b; background: var(--accent); }
+.vm-hash { overflow-wrap: anywhere; }
+.vm-main details { margin-top: .9rem; }
+.vm-main pre { overflow: auto; padding: .7rem; background: #0b131a; border-radius: .25rem; }
+.vm-range { display: block; width: min(12rem, 100%); }
+.vm-range input { display: block; width: 100%; accent-color: var(--accent); }
+.vm-range output, .vm-result { color: var(--accent); font-weight: 650; }
+.vm-ports { display: grid; gap: .6rem; margin-top: 1.4rem; }
+.vm-ports label { display: grid; grid-template-columns: 4rem minmax(0, 20rem) 4rem; align-items: center; gap: .8rem; }
+.vm-ports meter { width: 100%; }
+.vm-iframe { border: 1px solid var(--edge); background: var(--paper); width: 100%; min-height: 75vh; border-radius: .4rem; }
+@media (max-width: 720px) {
+  .vm-hero, .vm-workspace, .vm-two { grid-template-columns: 1fr; }
+  .vm-chapters { display: flex; flex-wrap: wrap; border-right: 0; border-bottom: 1px solid var(--edge); padding-bottom: .7rem; }
+  .vm-chapters p { width: 100%; margin: 0; }
+}
+
+.vm-lane { padding: .35rem .55rem; border: 1px solid var(--edge); border-radius: .25rem; }
+@media print {
+  .vm-header, .vm-chapters, .vm-actions, .vm-present { display: none; }
+  .vm-main, .vm-full { position: static; width: 100%; padding: 0; }
+  .vm-workspace { display: block; }
+  .vm-card, .vm-timeline li { print-color-adjust: exact; }
+}
