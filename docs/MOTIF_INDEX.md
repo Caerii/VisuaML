@@ -127,6 +127,10 @@ Query `QUERY_PARAPHRASE_SUPPORT_SIGNATURE` and operation `template-subspace-proj
 
 Query `QUERY_RELATIVE_ABLATION_SIGNATURE` and operation `matched-suffix-audit` for the complete projection and background comparison and the quoted prompt pairs. [Relative-support ablation](LOCAL_QUERY_RELATIVE_ABLATION.md)
 
+Query `FACTOR_CONTINUAL_SIGNATURE` and operation `prospective-generation-audit` for the separate learned action and policy checks, including transfer of the frozen action detector to the second policy. [Confirmation study](LOCAL_OUTPUT_AWARE_CONTINUAL.md)
+
+Query `OUTPUT_AWARE_CONTINUAL_SIGNATURE` and operation `forced-generation-audit` for the stronger final-state response-code edit. Its evidence contains forced generation, learned routing, and retention results on both local checkpoints. [Output-aware enrollment study](LOCAL_OUTPUT_AWARE_CONTINUAL.md)
+
 Query `MOTIF_CONTINUAL_SIGNATURE` and operation `native-greedy-generation` for the held-out task enrollment and retention audit in GPT-2 and Qwen. The records include the topic-only control and the oracle edit check. [Continual learning study](LOCAL_MOTIF_CONTINUAL_LEARNING.md)
 
 Query `QUERY_INSTRUCTION_PROBE_SIGNATURE` and operation `held-out-task-family` for the paired operation probe and lexical control in GPT-2 and Qwen. [Instruction probe](LOCAL_QUERY_INSTRUCTION_PROBE.md)

@@ -35,6 +35,8 @@ from motif_index import (
     QUERY_PARAPHRASE_SUPPORT_SIGNATURE,
     QUERY_RELATIVE_ABLATION_SIGNATURE,
     MOTIF_CONTINUAL_SIGNATURE,
+    OUTPUT_AWARE_CONTINUAL_SIGNATURE,
+    FACTOR_CONTINUAL_SIGNATURE,
     QUERY_INSTRUCTION_PROBE_SIGNATURE,
     QUERY_INSTRUCTION_DEPTH_SIGNATURE,
     QUERY_INSTRUCTION_POSITION_SIGNATURE,
@@ -483,6 +485,16 @@ def main():
         assert len(relative_ablation) == 2
         real_queries["local-query-relative-ablation"] = {
             "signature": QUERY_RELATIVE_ABLATION_SIGNATURE, "operation": "matched-suffix-audit"}
+    factor_continual = index.find(signature=FACTOR_CONTINUAL_SIGNATURE)
+    if factor_continual:
+        assert len(factor_continual) == 2
+        real_queries["local-factorized-continual"] = {
+            "signature": FACTOR_CONTINUAL_SIGNATURE, "operation": "prospective-generation-audit"}
+    output_aware_continual = index.find(signature=OUTPUT_AWARE_CONTINUAL_SIGNATURE)
+    if output_aware_continual:
+        assert len(output_aware_continual) == 2
+        real_queries["local-output-aware-continual"] = {
+            "signature": OUTPUT_AWARE_CONTINUAL_SIGNATURE, "operation": "forced-generation-audit"}
     motif_continual = index.find(signature=MOTIF_CONTINUAL_SIGNATURE)
     if motif_continual:
         assert len(motif_continual) == 2

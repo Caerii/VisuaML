@@ -63,6 +63,8 @@ INCREMENTAL_QUERY_ROUTING_RECEIPT = "local-query-routing-incremental.json"
 QUERY_ROUTING_SUPPORT_RECEIPT = "local-query-routing-support.json"
 QUERY_PARAPHRASE_SUPPORT_RECEIPT = "local-query-routing-paraphrase-support.json"
 QUERY_RELATIVE_ABLATION_RECEIPT = "local-query-routing-relative-ablation.json"
+FACTOR_CONTINUAL_RECEIPT = "local-factorized-continual.json"
+OUTPUT_AWARE_CONTINUAL_RECEIPT = "local-output-aware-continual.json"
 MOTIF_CONTINUAL_RECEIPT = "local-motif-continual-learning.json"
 QUERY_INSTRUCTION_PROBE_RECEIPT = "local-query-instruction-probe.json"
 QUERY_INSTRUCTION_DEPTH_RECEIPT = "local-query-instruction-depth.json"
@@ -83,6 +85,10 @@ QUERY_INSTRUCTION_POSITION_SIGNATURE = ("state:aligned-residual-readout", "probe
                                          "->", "evidence:absolute-position-control")
 QUERY_INSTRUCTION_DEPTH_SIGNATURE = ("state:residual-by-depth-and-position", "probe:answer-quote-contrast",
                                       "->", "evidence:held-out-instruction-readability")
+FACTOR_CONTINUAL_SIGNATURE = ("state:frozen-input-embeddings", "probe:matched-intent-and-policy-contrasts",
+                              "edit:append-frozen-code-payload", "audit:prospective-generation")
+OUTPUT_AWARE_CONTINUAL_SIGNATURE = ("state:final-hidden-activation", "edit:code-readout-span",
+                                    "guard:development-calibrated-routing", "audit:forced-greedy-generation")
 MOTIF_CONTINUAL_SIGNATURE = ("state:frozen-pre-edit-residual", "edit:append-query-bank-slot",
                             "guard:matched-quoted-requests", "audit:native-greedy-generation")
 QUERY_INSTRUCTION_PROBE_SIGNATURE = ("state:pre-edit-residual", "probe:paired-instruction-contrast",
@@ -1492,6 +1498,60 @@ def _query_relative_ablation_records(root):
                           ("finite-replay", f"model:{model}"), f"{path}#models/{model}")
 
 
+def _factor_continual_records(root):
+    path = FACTOR_CONTINUAL_RECEIPT
+    receipt = _read(root, path)
+    models = receipt["models"]
+    families = ("Harbor support", "Summit release")
+    if receipt.get("format") != "visuaml-factorized-continual-v1" or set(models) != {"gpt2", "qwen"}:
+        raise ValueError(f"{path}: unsupported action and policy evidence")
+    for model, row in models.items():
+        if row["intent_trained_on"] != families[0] or tuple(stage["enrolled"] for stage in row["stages"]) != families:
+            raise ValueError(f"{path}: missing frozen action and policy trace")
+        for stage in row["stages"]:
+            if set(stage["generation"]) != {"structured", "natural"}:
+                raise ValueError(f"{path}: missing confirmation prompts")
+            for style in stage["generation"].values():
+                if set(style) != set(families) or any(
+                        len(r["prompts"]) != 9 or len(r["routes"]) != 9 or len(r["quote_routes"]) != 9
+                        for r in style.values()):
+                    raise ValueError(f"{path}: incomplete routing outcomes")
+        yield MotifRecord(f"local-factorized-continual:{model}", "pretrained-output-adaptation",
+                          FACTOR_CONTINUAL_SIGNATURE,
+                          ("frozen-intent-transfer", "policy-matching", "prospective-generation-audit"),
+                          ("finite-replay", f"model:{model}"), f"{path}#models/{model}")
+
+
+def _output_aware_continual_records(root):
+    path = OUTPUT_AWARE_CONTINUAL_RECEIPT
+    receipt = _read(root, path)
+    models = receipt["models"]
+    families = {"Harbor support", "Summit release"}
+    styles = {"structured", "natural"}
+    if receipt.get("format") != "visuaml-output-aware-continual-v1" or set(models) != {"gpt2", "qwen"}:
+        raise ValueError(f"{path}: unsupported output-aware enrollment evidence")
+    for model, row in models.items():
+        if set(row["forced"]) != families:
+            raise ValueError(f"{path}: incomplete forced edit outcomes")
+        for family in row["forced"].values():
+            for style in styles:
+                runs = family[style]
+                if len(runs["prompts"]) != 12 or len(runs["target_ids"]) != 12 or any(
+                        len(runs[arm]["token_ids"]) != 12 or any(len(x) != 3 for x in runs[arm]["token_ids"])
+                        for arm in ("clean", "forced")):
+                    raise ValueError(f"{path}: incomplete generation trace")
+        tags = ("finite-replay", f"model:{model}")
+        operations = ("final-state-code-edit", "forced-generation-audit")
+        if row["gate_status"] == "evaluated":
+            if [stage["enrolled"] for stage in row["stages"]] != ["Harbor support", "Summit release"] or any(
+                    set(stage["new"]) != styles or any(set(x) != families for x in stage["new"].values())
+                    for stage in row["stages"]):
+                raise ValueError(f"{path}: incomplete sequential routing audit")
+            operations += ("held-out-selective-enrollment",)
+        yield MotifRecord(f"local-output-aware-continual:{model}", "pretrained-output-adaptation",
+                          OUTPUT_AWARE_CONTINUAL_SIGNATURE, operations, tags, f"{path}#models/{model}")
+
+
 def _motif_continual_records(root):
     path = MOTIF_CONTINUAL_RECEIPT
     receipt = _read(root, path)
@@ -1838,6 +1898,10 @@ def load_catalog(evidence_root=None):
         found.extend(_query_paraphrase_support_records(root))
     if (root / QUERY_RELATIVE_ABLATION_RECEIPT).is_file():
         found.extend(_query_relative_ablation_records(root))
+    if (root / FACTOR_CONTINUAL_RECEIPT).is_file():
+        found.extend(_factor_continual_records(root))
+    if (root / OUTPUT_AWARE_CONTINUAL_RECEIPT).is_file():
+        found.extend(_output_aware_continual_records(root))
     if (root / MOTIF_CONTINUAL_RECEIPT).is_file():
         found.extend(_motif_continual_records(root))
     if (root / QUERY_INSTRUCTION_PROBE_RECEIPT).is_file():
