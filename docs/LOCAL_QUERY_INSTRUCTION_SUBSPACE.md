@@ -42,3 +42,5 @@ python visuaml-client/voxel-replay/tools/evaluate_local_query_instruction_subspa
 ```
 
 [Activation energy, native output and finite interaction results](../visuaml-client/voxel-replay/evidence/local-query-instruction-subspace.json)
+
+The [output-aware follow-up](LOCAL_QUERY_OUTPUT_SUBSPACE.md) chooses four directions by their predicted effect on next-token probabilities and compares them at matched perturbation size.

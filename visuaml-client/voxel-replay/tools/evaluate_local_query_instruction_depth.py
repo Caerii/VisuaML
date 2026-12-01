@@ -95,7 +95,7 @@ def states(probe, texts, layers, *, paired=True, alignment=None, interchange=Non
                     )
                     replacement = selected[donor]
                     if subspace:
-                        (basis,) = subspace
+                        basis = subspace[0]
                         delta = replacement.double() - selected.double()
                         component = (delta @ basis) @ basis.T
                         if kind == "remainder":
@@ -111,6 +111,13 @@ def states(probe, texts, layers, *, paired=True, alignment=None, interchange=Non
                                 dim=-1,
                             )
                             component = noise * component.norm(dim=-1, keepdim=True)
+                        if kind == "subspace-match":
+                            size = (delta @ subspace[1]).norm(dim=-1, keepdim=True)
+                            component = (
+                                component
+                                * size
+                                / component.norm(dim=-1, keepdim=True).clamp_min(1e-12)
+                            )
                         replacement = (selected.double() + component).to(selected.dtype)
                     elif kind == "random":
                         generator = torch.Generator().manual_seed(321 + start)

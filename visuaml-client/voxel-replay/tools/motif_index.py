@@ -69,6 +69,9 @@ QUERY_INSTRUCTION_POSITION_RECEIPT = "local-query-instruction-position.json"
 QUERY_INSTRUCTION_INTERCHANGE_RECEIPT = "local-query-instruction-interchange.json"
 QUERY_INSTRUCTION_OUTPUT_RECEIPT = "local-query-instruction-output.json"
 QUERY_INSTRUCTION_SUBSPACE_RECEIPT = "local-query-instruction-subspace.json"
+QUERY_OUTPUT_SUBSPACE_RECEIPT = "local-query-instruction-output-subspace.json"
+QUERY_OUTPUT_SUBSPACE_SIGNATURE = ("state:late-fragment-residual", "edit:output-aware-rank-four-projector",
+                                   "->", "evidence:held-out-native-output-transfer")
 QUERY_INSTRUCTION_SUBSPACE_SIGNATURE = ("state:late-fragment-residual", "edit:low-rank-donor-contrast",
                                          "->", "evidence:finite-native-output-components")
 QUERY_INSTRUCTION_OUTPUT_SIGNATURE = ("state:aligned-fragment-residual", "edit:paired-activation-swap",
@@ -1615,6 +1618,27 @@ def _query_instruction_subspace_records(root):
                           ("finite-replay", f"model:{model}"), f"{path}#models/{model}")
 
 
+def _query_output_subspace_records(root):
+    path = QUERY_OUTPUT_SUBSPACE_RECEIPT
+    receipt = _read(root, path)
+    if (receipt.get("format") != "visuaml-local-query-output-aware-subspace-v1"
+            or set(receipt["models"]) != {"gpt2", "qwen"}):
+        raise ValueError(f"{path}: unsupported output-aware subspace evidence")
+    for model, row in receipt["models"].items():
+        if set(row["tasks"]) != {"names", "capitals", "opposites"}:
+            raise ValueError(f"{path}: incomplete held-out families")
+        for task in row["tasks"].values():
+            if (set(task["arms"]) != {"activation", "output", "output-matched"}
+                    or set(task["held_out_first_order"]) != {"activation", "output"}
+                    or task["training_optimal_predicted_decrease"] + 1e-10
+                       < task["training_activation_predicted_decrease"]):
+                raise ValueError(f"{path}: incomplete comparison or invalid training objective")
+        yield MotifRecord(f"local-query-output-subspace:{model}", "pretrained-attention-sensitivity",
+                          QUERY_OUTPUT_SUBSPACE_SIGNATURE,
+                          ("output-gradient-projector", "matched-norm-control", "held-out-native-output-transfer"),
+                          ("finite-replay", f"model:{model}"), f"{path}#models/{model}")
+
+
 def load_catalog(evidence_root=None):
     """Harvest checked records with a pointer to the underlying evidence.
 
@@ -1796,6 +1820,8 @@ def load_catalog(evidence_root=None):
         found.extend(_query_instruction_output_records(root))
     if (root / QUERY_INSTRUCTION_SUBSPACE_RECEIPT).is_file():
         found.extend(_query_instruction_subspace_records(root))
+    if (root / QUERY_OUTPUT_SUBSPACE_RECEIPT).is_file():
+        found.extend(_query_output_subspace_records(root))
     if (root / GPT2_QUERY_CORRECTION_RECEIPT).is_file():
         found.extend(_gpt2_query_correction_records(root))
     if (root / GPT2_QUERY_COVERAGE_RECEIPT).is_file():
