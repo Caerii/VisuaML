@@ -2,18 +2,9 @@ import { useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import neural from './neuralMachineEvidence.json';
+import { machinePrograms, nativeMachine, programLabels } from './neuralMachine';
 import affine from './affine-demo.json';
 import { useTimeline } from './useTimeline';
-
-const programNames: Record<string, string> = {
-  identity: 'Return the input',
-  affine: 'Add a constant',
-  quadratic: 'Square and subtract 3',
-  locals_tee: 'Store and reuse a value',
-  eqz: 'Test whether the input is zero',
-  less_than: 'Check a lower threshold',
-  greater_than_drop: 'Check an upper threshold',
-};
 
 const instructionNames: Record<string, string> = {
   'local.get': 'Copy a stored value onto the stack',
@@ -35,7 +26,7 @@ export function NeuralMachineReplay() {
   const [input, setInput] = useState(-1);
   const [native, setNative] = useState<number>();
   const [error, setError] = useState('');
-  const program = neural.programs[programIndex];
+  const program = machinePrograms[programIndex];
   const trace = program.traces.find((item) => item.input === input) ?? program.traces[0];
   const { index, playing, seek, toggle } = useTimeline(trace.steps.length, 720);
   const reduced = useReducedMotion();
@@ -45,9 +36,7 @@ export function NeuralMachineReplay() {
 
   useEffect(() => {
     let cancelled = false;
-    const bytes = Uint8Array.from(program.wasm.match(/../g) ?? [], (value) => Number.parseInt(value, 16));
-    WebAssembly.instantiate(bytes).then(({ instance }) => {
-      const run = instance.exports.run as (argument: number) => number;
+    nativeMachine(program).then((run) => {
       if (!cancelled) setNative(run(input));
     }).catch(() => { if (!cancelled) setError('The original WASM program could not run.'); });
     return () => { cancelled = true; };
@@ -69,7 +58,7 @@ export function NeuralMachineReplay() {
     </header>
     <div className="rn-tools rn-demo-controls">
       <label>Program <select aria-label="Program" value={programIndex} onChange={(event) => change(Number(event.target.value), input)}>
-        {neural.programs.map((item, position) => <option key={item.id} value={position}>{programNames[item.id]}</option>)}
+        {machinePrograms.map((item, position) => <option key={item.id} value={position}>{programLabels[item.id]}</option>)}
       </select></label>
       <label>Input <select aria-label="Input" value={input} onChange={(event) => change(programIndex, Number(event.target.value))}>
         {program.traces.map((item) => <option key={item.input}>{item.input}</option>)}
@@ -100,6 +89,7 @@ export function NeuralMachineReplay() {
       <p>These are bounded straight-line programs. The constructed network routes instructions with fixed matrices and uses gated arithmetic.</p>
       <p>Fixed weights SHA-256 <code>{neural.weights}</code></p>
     </details>
+    <p><Link to="/research/neural-machine">Run the live machine and measure both paths ↗</Link></p>
   </>;
 }
 

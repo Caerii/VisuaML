@@ -14,6 +14,7 @@ import { ResearchKnowledgePage } from './ui/ResearchEvidence/ResearchKnowledgePa
 import { LandingPage } from './pages/LandingPage';
 
 const ReplayNotebook = lazy(() => import('./platform/ReplayNotebook'));
+const NeuralMachineStory = lazy(() => import('./platform/NeuralMachineStory'));
 
 function App() {
   return (
@@ -24,6 +25,7 @@ function App() {
         <Route path="/computations/affine" element={<PlatformFrame><ComputationPage /></PlatformFrame>} />
         <Route path="/examples" element={<PlatformFrame><Examples /></PlatformFrame>} />
         <Route path="/replay" element={<PlatformFrame><Suspense fallback={<p className="vm-main" role="status">Opening replay notebooks…</p>}><ReplayNotebook /></Suspense></PlatformFrame>} />
+        <Route path="/research/neural-machine" element={<PlatformFrame><Suspense fallback={<p className="vm-main" role="status">Loading the neural machine…</p>}><NeuralMachineStory /></Suspense></PlatformFrame>} />
         <Route path="/present" element={<PlatformFrame><Tour present /></PlatformFrame>} />
         <Route path="/interpretability" element={<PlatformFrame><Tour fixed="mechanism" /></PlatformFrame>} />
         <Route path="/photonics" element={<PlatformFrame><Tour fixed="photonics" /></PlatformFrame>} />
