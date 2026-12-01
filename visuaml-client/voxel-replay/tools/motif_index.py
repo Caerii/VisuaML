@@ -45,6 +45,9 @@ BINDING_INTERACTION_SIGNATURE = ("prompt:matched-name-quartet", "intervention:la
 BINDING_GRADIENT_RECEIPT = "local-binding-gradients.json"
 BINDING_GRADIENT_SIGNATURE = ("prompt:matched-name-quartet", "probe:fixed-prefix-score-gradient",
                               "->", "evidence:context-dependent-intervention")
+QWEN_CURVATURE_RECEIPT = "local-qwen-curvature-transport.json"
+QWEN_CURVATURE_SIGNATURE = ("state:qwen-opposed-residual-trajectories", "probe:transported-midpoint",
+                            "->", "evidence:downstream-curvature-by-stage")
 QWEN_GATE_TRANSPORT_RECEIPT = "local-qwen-gate-transport.json"
 QWEN_GATE_TRANSPORT_SIGNATURE = ("state:qwen-gated-mlp", "probe:opposing-and-reciprocal-scales",
                                   "->", "evidence:local-product-and-score-transport")
@@ -888,6 +891,31 @@ def _qwen_gate_transport_records(root):
                           f"{path}#layers:{row['layer']}")
 
 
+def _qwen_curvature_records(root):
+    path = QWEN_CURVATURE_RECEIPT
+    receipt = _read(root, path)
+    if receipt.get("format") != "visuaml-local-qwen-curvature-transport-v1":
+        raise ValueError(f"{path}: unsupported receipt format")
+    for row in receipt["layers"]:
+        count = row["prompts"]
+        stages = row["stages"]
+        selected = row["selected_stage"]
+        if selected not in stages or len(row["training_stage_rms"]) != len(stages):
+            raise ValueError(f"{path}: invalid stage selection")
+        for trial in row["test"]:
+            if (len(trial["score_midpoints"]) != count or len(trial["innovations"]) != count
+                    or any(len(terms) != len(stages) for terms in trial["innovations"])):
+                raise ValueError(f"{path}: incomplete midpoint replay")
+        finite = row["test"][-1]["finite_replay"]
+        if len(finite["scores"]) != count or not 0 <= finite["same_sign_count"] <= count:
+            raise ValueError(f"{path}: inconsistent finite replay")
+        yield MotifRecord(f"local-qwen-curvature:{row['origin']}", "qwen-curvature-transport",
+                          QWEN_CURVATURE_SIGNATURE,
+                          ("score-cotangent", "stage-midpoint-innovation", "finite-midpoint-replay"),
+                          ("finite-replay", f"source-block:{row['origin']}", f"selected-stage:{selected}"),
+                          f"{path}#layers:{row['origin']}")
+
+
 def load_catalog(evidence_root=None):
     """Harvest checked records with a pointer to the underlying evidence.
 
@@ -1028,6 +1056,9 @@ def load_catalog(evidence_root=None):
 
     if (root / CONTEXT_EDIT_RECEIPT).is_file():
         found.extend(_context_edit_records(root))
+
+    if (root / QWEN_CURVATURE_RECEIPT).is_file():
+        found.extend(_qwen_curvature_records(root))
 
     if (root / QWEN_GATE_TRANSPORT_RECEIPT).is_file():
         found.extend(_qwen_gate_transport_records(root))

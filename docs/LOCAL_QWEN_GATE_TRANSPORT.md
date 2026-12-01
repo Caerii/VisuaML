@@ -49,3 +49,5 @@ lean +leanprover/lean4:v4.35.0 visuaml-client/voxel-replay/proofs/TransformerGat
 ```
 
 [Raw channel selections, intervention scores, and full-model checks](../visuaml-client/voxel-replay/evidence/local-qwen-gate-transport.json)
+
+[The curvature trace](LOCAL_QWEN_CURVATURE_TRANSPORT.md) follows the interaction discrepancy through the downstream model and checks the largest source with finite replay.
