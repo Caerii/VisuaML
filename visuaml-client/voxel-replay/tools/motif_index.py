@@ -45,6 +45,9 @@ BINDING_INTERACTION_SIGNATURE = ("prompt:matched-name-quartet", "intervention:la
 BINDING_GRADIENT_RECEIPT = "local-binding-gradients.json"
 BINDING_GRADIENT_SIGNATURE = ("prompt:matched-name-quartet", "probe:fixed-prefix-score-gradient",
                               "->", "evidence:context-dependent-intervention")
+QWEN_THREE_GATE_RECEIPT = "local-qwen-three-gate.json"
+QWEN_THREE_GATE_SIGNATURE = ("state:qwen-three-gate-edits", "probe:third-order-conditional-contrast",
+                             "->", "evidence:local-jacobian-hessian-correction")
 QWEN_EDIT_COMPOSITION_RECEIPT = "local-qwen-edit-composition.json"
 QWEN_EDIT_COMPOSITION_SIGNATURE = ("state:qwen-staged-gate-edits", "probe:frozen-and-recomputed-edit",
                                     "->", "evidence:cross-layer-edit-composition")
@@ -991,6 +994,27 @@ def _qwen_edit_composition_records(root):
                       ("finite-replay", "model:qwen", f"blocks:{a},{b}"), f"{path}#scales")
 
 
+def _qwen_three_gate_records(root):
+    path = QWEN_THREE_GATE_RECEIPT
+    receipt = _read(root, path)
+    if receipt.get("format") != "visuaml-local-qwen-three-gate-v1" or not receipt["full_hook_match"]:
+        raise ValueError(f"{path}: unsupported or unverified receipt")
+    for run in receipt["scales"]:
+        count = run["rows"]
+        data = run["data"]
+        if (any(len(values) != count for values in data.values())
+                or any(len(est["scores"]) != count for est in run["estimates"].values())):
+            raise ValueError(f"{path}: incomplete score cube")
+        for triple, tail, gate in zip(data["triple"], data["tail"], data["gate_context"], strict=True):
+            if abs(triple-tail-gate) > 1e-12:
+                raise ValueError(f"{path}: inconsistent third-order decomposition")
+    blocks = ",".join(map(str, receipt["blocks"]))
+    yield MotifRecord("local-qwen-three-gate", "pretrained-gate-edit-composition",
+                      QWEN_THREE_GATE_SIGNATURE,
+                      ("third-finite-difference", "mixed-product-hessian", "local-three-edit-prediction"),
+                      ("finite-replay", "model:qwen", f"blocks:{blocks}"), f"{path}#scales")
+
+
 def load_catalog(evidence_root=None):
     """Harvest checked records with a pointer to the underlying evidence.
 
@@ -1131,6 +1155,9 @@ def load_catalog(evidence_root=None):
 
     if (root / CONTEXT_EDIT_RECEIPT).is_file():
         found.extend(_context_edit_records(root))
+
+    if (root / QWEN_THREE_GATE_RECEIPT).is_file():
+        found.extend(_qwen_three_gate_records(root))
 
     if (root / QWEN_EDIT_COMPOSITION_RECEIPT).is_file():
         found.extend(_qwen_edit_composition_records(root))

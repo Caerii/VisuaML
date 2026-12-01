@@ -39,3 +39,5 @@ lean +leanprover/lean4:v4.35.0 visuaml-client/voxel-replay/proofs/GateEditCompos
 ```
 
 [Raw joint, frozen, predicted, and compensated scores](../visuaml-client/voxel-replay/evidence/local-qwen-edit-composition.json)
+
+[The three-gate experiment](LOCAL_QWEN_THREE_GATE.md) tests where pairwise extrapolation breaks and uses both a local Jacobian and a mixed Hessian to predict the missing response.
