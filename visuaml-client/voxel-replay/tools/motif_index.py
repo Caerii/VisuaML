@@ -10,6 +10,9 @@ from types import MappingProxyType
 EVIDENCE = Path(__file__).resolve().parents[1] / "evidence"
 PERIODIC_RECEIPT = "motif-index-periodic-evidence.json"
 PLANAR_RECEIPT = "planar-tensor-price.json"
+SPECTRAL_RECEIPT = "spectral-composition.json"
+JACOBIAN_SIGNATURE = ("point:residual-state", "derivative:ordered-low-rank-factors",
+                      "->", "spectrum:jacobian-singular-values")
 PLANAR_SIGNATURE = ("placed:binary-wire-product", "target:planar-shared-label", "->", "proof:restriction-obstruction")
 SWITCH_SIGNATURE = ("phase:bits4", "state:vector[mod17]", "->", "phase:bits4", "state:vector[mod17]")
 
@@ -269,6 +272,18 @@ def _planar_rejections(root):
                           f"{PLANAR_RECEIPT}#fixtures:{name}:example_rejection")
 
 
+def _jacobian_fingerprints(root):
+    receipt = _read(root, SPECTRAL_RECEIPT)
+    if receipt.get("format") != "visuaml-pointwise-jacobian-sv-v1":
+        raise ValueError(f"{SPECTRAL_RECEIPT}: unsupported receipt format")
+    for case in receipt["cases"]:
+        key = case["key"]
+        yield MotifRecord(f"local-jacobian:{key}", "pointwise-jacobian", JACOBIAN_SIGNATURE,
+                          ("residual-composition", "subspace-alignment", "singular-values"),
+                          ("float64-measurement", "point:origin", f"width:{case['width']}", case["family"]),
+                          f"{SPECTRAL_RECEIPT}#cases:{key}")
+
+
 def load_catalog(evidence_root=None):
     """Harvest checked records with a pointer to the underlying evidence.
 
@@ -359,6 +374,9 @@ def load_catalog(evidence_root=None):
 
     if (root / PLANAR_RECEIPT).is_file():
         found.extend(_planar_rejections(root))
+
+    if (root / SPECTRAL_RECEIPT).is_file():
+        found.extend(_jacobian_fingerprints(root))
 
     architecture = root / "motif-architecture-search.json"
     if architecture.is_file():

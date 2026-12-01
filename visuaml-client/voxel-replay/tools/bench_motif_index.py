@@ -11,7 +11,7 @@ from statistics import median
 from time import perf_counter_ns
 
 from motif_index import (
-    EVIDENCE, PERIODIC_RECEIPT, PLANAR_SIGNATURE, SWITCH_SIGNATURE, MotifIndex, MotifRecord, load_catalog,
+    EVIDENCE, JACOBIAN_SIGNATURE, PERIODIC_RECEIPT, PLANAR_SIGNATURE, SWITCH_SIGNATURE, MotifIndex, MotifRecord, load_catalog,
 )
 
 
@@ -216,6 +216,12 @@ def main():
         assert all(row.family == "tensor-resource-geometry" and row.transfer is None for row in geometry)
         real_queries["planar-price-obstructions"] = {
             "signature": PLANAR_SIGNATURE, "tags": ("necessary-obstruction",),
+        }
+    jacobians = index.find(signature=JACOBIAN_SIGNATURE, tags=("width:96", "spread"))
+    if jacobians:
+        assert len(jacobians) == 6 and all(row.transfer is None for row in jacobians)
+        real_queries["local-jacobian-fingerprints"] = {
+            "signature": JACOBIAN_SIGNATURE, "tags": ("width:96", "spread"),
         }
     # Starting from a witnessed row makes the typed multi-selector query a hit.
     rows = fixture(args.size)
