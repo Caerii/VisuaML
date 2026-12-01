@@ -18,6 +18,14 @@ class ResidualSuffix:
         return self._score(edit)
 
     def _score(self, edit):
+        return (self._terminal(edit).to(torch.float64)*self.readout).sum(dim=-1)
+
+    @torch.no_grad()
+    def final_activations(self, edit=None):
+        """Return the original final normalized activations for selected positions."""
+        return self._terminal(edit)
+
+    def _terminal(self, edit):
         states = self.hidden
         batch = torch.arange(len(states), device=states.device)
         if edit is not None:
@@ -26,8 +34,7 @@ class ResidualSuffix:
         for block, args, kwargs in self.records:
             output = block(states, *args, **kwargs)
             states = output[0] if isinstance(output, tuple) else output
-        final = self.norm(states)[batch, self.final]
-        return (final.to(torch.float64)*self.readout).sum(dim=-1)
+        return self.norm(states)[batch, self.final]
 
     def gradient(self, edit):
         variable = edit.detach().to(self.hidden.dtype).requires_grad_(True)

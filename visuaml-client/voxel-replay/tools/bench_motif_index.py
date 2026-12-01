@@ -11,7 +11,8 @@ from statistics import median
 from time import perf_counter_ns
 
 from motif_index import (
-    BINDING_GRADIENT_SIGNATURE, BINDING_INTERACTION_SIGNATURE, CONTEXT_EDIT_SIGNATURE, DEMONSTRATION_ROUTING_SIGNATURE, EVIDENCE,
+    BINDING_ADJOINT_SIGNATURE, BINDING_GRADIENT_SIGNATURE, BINDING_INTERACTION_SIGNATURE,
+    CONTEXT_EDIT_SIGNATURE, DEMONSTRATION_ROUTING_SIGNATURE, EVIDENCE,
     FACTOR_LEARNING_SIGNATURE,
     JACOBIAN_SIGNATURE,
     INTERACTION_SIGNATURE, LATENT_GEOMETRY_SIGNATURE, LEARNING_SIGNATURE, OBSERVABLE_SIGNATURE,
@@ -304,6 +305,11 @@ def main():
         assert len(binding_gradients) == 2
         real_queries["local-binding-gradient"] = {
             "signature": BINDING_GRADIENT_SIGNATURE, "operation": "cached-suffix"}
+    binding_adjoint = index.find(signature=BINDING_ADJOINT_SIGNATURE)
+    if binding_adjoint:
+        assert len(binding_adjoint) == 2
+        real_queries["donor-free-binding-edit"] = {
+            "signature": BINDING_ADJOINT_SIGNATURE, "operation": "low-rank-correction"}
     # Starting from a witnessed row makes the typed multi-selector query a hit.
     rows = fixture(args.size)
     anchor = rows[len(rows)//2]

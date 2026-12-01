@@ -46,6 +46,8 @@ The path projection used an average edit norm of 24.10 in GPT-2 and 6.89 in Qwen
 
 The tangent predicted the full donor score change with mean absolute errors of 1.334 and 1.027 logit units. Five samples along the path reduced those errors to 0.0339 and 0.0229. This measures fidelity to the finite activation intervention, with the actual full donor scores as the reference.
 
+The [donor-free edit study](LOCAL_BINDING_ADJOINT.md) tests which parts of the direction can be estimated from training prompts and from the normalization formula, with no held-out donor state.
+
 All 96 cached clean scores and all 96 cached path-projection scores matched their full-model counterparts exactly. The saved forward-only timings were 297.0 ms for a full GPT-2 batch and 42.5 ms for its cached suffix, and 704.8 ms versus 507.8 ms for Qwen. The rerun gave 372.4 ms versus 47.4 ms for GPT-2 and 645.1 ms versus 70.8 ms for Qwen. The Qwen timing was particularly variable. These small samples measure warm replay of a fixed batch on this CPU. End-to-end edit time also includes prefix capture and the five gradient evaluations.
 
 ## Reproduction

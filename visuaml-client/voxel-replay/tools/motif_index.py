@@ -45,6 +45,9 @@ BINDING_INTERACTION_SIGNATURE = ("prompt:matched-name-quartet", "intervention:la
 BINDING_GRADIENT_RECEIPT = "local-binding-gradients.json"
 BINDING_GRADIENT_SIGNATURE = ("prompt:matched-name-quartet", "probe:fixed-prefix-score-gradient",
                               "->", "evidence:context-dependent-intervention")
+BINDING_ADJOINT_RECEIPT = "local-binding-adjoint.json"
+BINDING_ADJOINT_SIGNATURE = ("prompt:matched-name-quartet", "features:normalization-gradient",
+                             "->", "evidence:donor-free-score-edit")
 CONTEXT_EDIT_RECEIPT = "local-context-gated-edits.json"
 CONTEXT_EDIT_SIGNATURE = ("prompt:registered-entity", "scope:frozen-latent-classifier",
                           "->", "edit:optional-residual")
@@ -646,6 +649,26 @@ def _binding_gradient_records(root):
                           f"{path}#models:{alias}")
 
 
+def _binding_adjoint_records(root):
+    path = BINDING_ADJOINT_RECEIPT
+    receipt = _read(root, path)
+    if receipt.get("format") != "visuaml-local-binding-adjoint-v1":
+        raise ValueError(f"{path}: unsupported receipt format")
+    for alias, row in sorted(receipt["models"].items()):
+        count = row["held_out_rows"]
+        if (len(row["clean_scores"]) != count or row["exact_full_hook_gap"]
+                or not row["clean_replay_restored_bitwise"]):
+            raise ValueError(f"{path}: inconsistent full-hook replay")
+        for scope in ("effects", "half_budget_effects"):
+            for arm in row[scope].values():
+                if len(arm["scores"]) != count or len(arm["anchor_rms"]) != count:
+                    raise ValueError(f"{path}: incomplete intervention evidence")
+        yield MotifRecord(f"local-binding-adjoint:{alias}", "donor-free-binding-edit", BINDING_ADJOINT_SIGNATURE,
+                          ("normalization-gradient", "low-rank-correction", "anchor-score-audit"),
+                          ("finite-replay", f"model:{alias}", f"correction-rank:{receipt['rank']}"),
+                          f"{path}#models:{alias}")
+
+
 def load_catalog(evidence_root=None):
     """Harvest checked records with a pointer to the underlying evidence.
 
@@ -778,6 +801,9 @@ def load_catalog(evidence_root=None):
 
     if (root / BINDING_GRADIENT_RECEIPT).is_file():
         found.extend(_binding_gradient_records(root))
+
+    if (root / BINDING_ADJOINT_RECEIPT).is_file():
+        found.extend(_binding_adjoint_records(root))
 
     if (root / CONTEXT_EDIT_RECEIPT).is_file():
         found.extend(_context_edit_records(root))
