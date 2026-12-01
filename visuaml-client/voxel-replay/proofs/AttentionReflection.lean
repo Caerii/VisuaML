@@ -23,4 +23,23 @@ theorem reflection_error_floor (prediction target reflectedTarget : Int) :
   simp only [Int.pow_succ, Int.pow_zero, Int.one_mul] at nonneg
   omega
 
+/-- Each sector contributes an independent squared error on a reflection pair. -/
+def componentPairLoss (evenError oddError : Int) : Int :=
+  (evenError + oddError) * (evenError + oddError) +
+  (evenError - oddError) * (evenError - oddError)
+
+theorem component_pair_loss (evenError oddError : Int) :
+    componentPairLoss evenError oddError =
+      2 * (evenError * evenError + oddError * oddError) :=
+  (paired_squared_error evenError oddError).symm
+
+/-- Changing one sector's error leaves finite differences in the other
+    sector independent. This is the denominator-free scalar identity behind
+    zero cross-derivatives for separate differentiable parameter sets. -/
+theorem component_update_isolation (evenBefore evenAfter oddBefore oddAfter : Int) :
+    componentPairLoss evenAfter oddBefore - componentPairLoss evenBefore oddBefore =
+      componentPairLoss evenAfter oddAfter - componentPairLoss evenBefore oddAfter := by
+  simp only [component_pair_loss]
+  omega
+
 end VisuaML

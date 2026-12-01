@@ -16,6 +16,9 @@ PLANAR_RECEIPT = "planar-tensor-price.json"
 SPECTRAL_RECEIPT = "spectral-composition.json"
 LEARNING_RECEIPT = "learning-motif-transport.json"
 OPTIMIZER_RECEIPT = "optimizer-basis-transport.json"
+RING_LEARNING_RECEIPT = "ring-learning-components.json"
+RING_LEARNING_SIGNATURE = ("f64[examples,ring-tokens,channels]", "weights:reflection-equivariant",
+                           "->", "prediction:reflection-even-plus-odd")
 CONTEXT_EDIT_RECEIPT = "local-context-gated-edits.json"
 CONTEXT_EDIT_SIGNATURE = ("prompt:registered-entity", "scope:frozen-latent-classifier",
                           "->", "edit:optional-residual")
@@ -373,6 +376,30 @@ def _trained_observable_forms(root):
                           f"{path}#groups:{digest}")
 
 
+def _ring_learning_records(root):
+    path = RING_LEARNING_RECEIPT
+    receipt = _read(root, path)
+    if receipt.get("format") != "visuaml-ring-learning-components-v1":
+        raise ValueError(f"{path}: unsupported receipt format")
+    protected = defaultdict(list)
+    for row in receipt["continual"]:
+        if row["mode"] == "protected":
+            protected[row["family"], row["rule"]].append(row)
+    expected = {(family, rule) for family in ("gated-difference", "signed-routing")
+                for rule in ("signed", "softmax")}
+    if protected.keys() != expected:
+        raise ValueError(f"{path}: missing protected adaptation groups")
+    for (family, rule), rows in sorted(protected.items()):
+        if len({row["seed"] for row in rows}) != 4 or len(rows) != 4 or any(
+            row["source_even_drift"] != 0 for row in rows
+        ):
+            raise ValueError(f"{path}: inconsistent protected adaptation receipt")
+        yield MotifRecord(f"ring-learning:{family}:{rule}", "reflection-separated-learning",
+                          RING_LEARNING_SIGNATURE, ("ring-components", "frozen-even-stream", "odd-stream-sgd"),
+                          ("finite-replay", f"task:{family}", f"weights:{rule}"),
+                          f"{path}#continual:{family}:{rule}:protected")
+
+
 def load_catalog(evidence_root=None):
     """Harvest checked records with a pointer to the underlying evidence.
 
@@ -475,6 +502,9 @@ def load_catalog(evidence_root=None):
 
     if (root / OPTIMIZER_RECEIPT).is_file():
         found.extend(_optimizer_transport_records(root))
+
+    if (root / RING_LEARNING_RECEIPT).is_file():
+        found.extend(_ring_learning_records(root))
 
     if (root / CONTEXT_EDIT_RECEIPT).is_file():
         found.extend(_context_edit_records(root))

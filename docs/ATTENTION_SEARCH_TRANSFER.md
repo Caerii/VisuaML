@@ -39,6 +39,8 @@ Warm single-threaded ranking alone took a median of 3.31 ms for motif retrieval 
 
 On the reflection-paired ring-difference tasks, the reflection-sensitive target component imposed a median floor of 0.950 on the symmetric cell. The direction sign reduced that component's median error from 0.950 to 0.921, but raised the median error in the component that is unchanged by reflection from 0.127 to 0.174. Nine of 18 paired fits improved overall and the median total paired error stayed near 1.075. Direction matters to the task, and this specific sign change made a trade-off between the two parts of the error.
 
+The [separate-stream experiment](RING_LEARNING_COMPONENTS.md) gives the two parts of the prediction independent parameters and tests whether they can learn and adapt independently.
+
 ## Reproduction
 
 ```powershell
