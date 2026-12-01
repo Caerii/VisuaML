@@ -166,20 +166,21 @@ function BenchmarkFigure() {
 }
 
 const chapters = [
-  ['sudoku', 'Watch the solver run'],
-  ['program', 'Change the program'],
-  ['routing', 'Remove redundant work'],
+  ['program', 'Run two programs on one network'],
+  ['sudoku', 'See how much work Sudoku takes'],
+  ['routing', 'Compare two ways to look up a value'],
 ] as const;
 
 export default function NeuralMachineStory() {
   return <MotionConfig reducedMotion="user"><main className="nms-page">
     <header className="nms-hero">
       <p className="nms-kicker">VisuaML Research</p>
-      <h1>How a Sudoku solver works</h1>
-      <p className="nms-deck">Run a Sudoku solver in your browser. Watch it try digits, undo guesses, and count the instructions it runs. Then try running different programs on the same neural network.</p>
+      <h1>Could a language model run its own code?</h1>
+      <p className="nms-deck">When a language model needs an exact answer, it can write Python code and send it to a tool to run. Could the model carry out each instruction itself and keep track of the results as it goes?</p>
+      <p className="nms-deck">Percepta built a transformer, the type of network behind many language models, to run compiled programs. Here you can step through a smaller example of how a neural network follows instructions, then watch a separate Sudoku solver to see how much work a real program can take. <a href="https://www.percepta.ai/blog/can-llms-be-computers">Read Percepta’s research ↗</a></p>
       <div className="nms-hero-links">
-        <a href="#sudoku" className="nms-jump">Run the Sudoku demo <span aria-hidden="true">↓</span></a>
-        <a href="#program">Try the neural network demo</a>
+        <a href="#program" className="nms-jump">Step through a program <span aria-hidden="true">↓</span></a>
+        <a href="#sudoku">Watch the Sudoku solver</a>
       </div>
     </header>
 
@@ -188,20 +189,11 @@ export default function NeuralMachineStory() {
         {chapters.map(([id, title]) => <a key={id} href={`#${id}`}>{title}</a>)}
       </nav>
       <article>
-        <section id="sudoku" aria-labelledby="nms-sudoku-title">
-          <div className="nms-prose">
-            <h2 id="nms-sudoku-title">Why the solver undoes guesses</h2>
-            <p>Even when the board looks nearly finished, a blank square can run out of digits that fit. When that happens, the solver goes back to an earlier guess and tries a different digit. The board and instruction count update as it runs.</p>
-          </div>
-          <SudokuLiveTrace />
-          <div className="nms-prose">
-            <p>Compare AI Escargot with Classic. The solver executes the same program on both boards. What changes is how often it has to try a digit and take it back. The live figure runs instrumented WebAssembly, and the archived VisuaML run supplies the result and memory check. <Link to="/replay?lab=sudoku">Open the original WASM demo ↗</Link></p>
-          </div>
-        </section>
         <section id="program" aria-labelledby="nms-program-title">
           <div className="nms-prose">
-            <h2 id="nms-program-title">Swap the program. Watch what moves.</h2>
-            <p>Start with 3. The program copies it twice, multiplies the two copies, then subtracts 3. Change the program to <em>Test for zero</em> and run it again. The input stays the same, but the instruction sequence and the result change.</p>
+            <h2 id="nms-program-title">Run two programs on one network</h2>
+            <p>Think of the network as a tiny processor. The program tells it which operation to do next, and the network carries the result forward to the next instruction. Its settings, called weights, are fixed. To make it do something different, give it a different program.</p>
+            <p>Click <strong>Next instruction</strong> to see how the first program calculates 3 × 3 − 3. Then keep the input at 3 and choose <em>Test for zero</em> from the Program menu. The first program returns 6. The second returns 0, which means false.</p>
           </div>
           <MachineFigure />
           <div className="nms-prose">
@@ -210,15 +202,27 @@ export default function NeuralMachineStory() {
           </div>
         </section>
 
+        <section id="sudoku" aria-labelledby="nms-sudoku-title">
+          <div className="nms-prose">
+            <h2 id="nms-sudoku-title">See how much work Sudoku takes</h2>
+            <p>A Sudoku solver has to remember the board, choose a digit, and decide what to do next. When a blank square runs out of digits that fit, the solver has to undo a guess and try again. On a hard puzzle, that search can take millions of instructions.</p>
+            <p>Run the solver below and watch the board and instruction count update together. Your browser runs this solver directly as WebAssembly, a format for compiled programs. This separate demo shows the kind of workload an executor inside a model would need to handle.</p>
+          </div>
+          <SudokuLiveTrace />
+          <div className="nms-prose">
+            <p>Try Classic and then AI Escargot. Both boards use the same solver. Compare how many instructions and undone guesses each puzzle takes. <Link to="/replay?lab=sudoku">Open the original WASM demo ↗</Link></p>
+          </div>
+        </section>
+
         <section id="routing" aria-labelledby="nms-routing-title">
           <div className="nms-prose">
-            <h2 id="nms-routing-title">If only one route is open, go straight to it.</h2>
+            <h2 id="nms-routing-title">Compare two ways to look up a value</h2>
             <p>Imagine selecting line 5 by multiplying every line by zero except line 5, which you multiply by one. Reading line 5 directly gives exactly the same value. In this machine, the program counter, stack position, and instruction selectors all have this structure.</p>
             <p>We implemented both paths. The dense path performs the matrix operations. The indexed path reads only the selected entries and writes only the selected slots. Use the benchmark to see what that change buys on your machine.</p>
           </div>
           <BenchmarkFigure />
           <div className="nms-prose">
-            <p>Percepta’s article explores a different bottleneck: looking through a growing transformer history. Its system uses two-dimensional attention heads and geometric search. Here we test exact indexing inside a bounded fixed machine. A head-to-head result would require running both systems on the same workload and hardware. <a href="https://www.percepta.ai/blog/can-llms-be-computers">Read Percepta’s article ↗</a></p>
+            <p>These timings compare two ways to look up values in our small machine. Percepta measured a different operation in its transformer, which looks up information from earlier steps as the program runs.</p>
           </div>
         </section>
 
