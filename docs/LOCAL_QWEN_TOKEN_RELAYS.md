@@ -39,3 +39,5 @@ lean +leanprover/lean4:v4.35.0 visuaml-client/voxel-replay/proofs/TokenRelayCuts
 ```
 
 [Raw token relay measurements](../visuaml-client/voxel-replay/evidence/local-qwen-token-relays.json)
+
+[The head relay study](LOCAL_QWEN_HEAD_RELAY.md) separates the block 22 relay into attention probability changes and value changes and tests which head subsets reproduce its score response.

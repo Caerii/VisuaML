@@ -45,6 +45,9 @@ BINDING_INTERACTION_SIGNATURE = ("prompt:matched-name-quartet", "intervention:la
 BINDING_GRADIENT_RECEIPT = "local-binding-gradients.json"
 BINDING_GRADIENT_SIGNATURE = ("prompt:matched-name-quartet", "probe:fixed-prefix-score-gradient",
                               "->", "evidence:context-dependent-intervention")
+QWEN_HEAD_RELAY_RECEIPT = "local-qwen-head-relay.json"
+QWEN_HEAD_RELAY_SIGNATURE = ("state:qwen-readout-attention-heads", "probe:independent-keys-and-values",
+                             "->", "evidence:causal-relay-and-head-replay")
 QWEN_TOKEN_RELAYS_RECEIPT = "local-qwen-token-relays.json"
 QWEN_TOKEN_RELAYS_SIGNATURE = ("state:qwen-token-local-gate-edits", "probe:conditional-attention-cut",
                                "->", "evidence:cross-token-score-relay")
@@ -1056,6 +1059,23 @@ def _qwen_token_relays_records(root):
                       ("finite-replay", "model:qwen", "readout-local-clamp"), f"{path}#arms")
 
 
+def _qwen_head_relay_records(root):
+    path = QWEN_HEAD_RELAY_RECEIPT
+    receipt = _read(root, path)
+    if (receipt.get("format") != "visuaml-local-qwen-head-relay-v1"
+            or not receipt["all_heads_match_prior"] or not receipt["independent_key_value_hooks"]):
+        raise ValueError(f"{path}: unsupported or unverified head relay")
+    count = receipt["test_rows"]
+    if (any(len(row["triple_scores"]) != count or len(row["single_scores"]) != count
+            for row in receipt["methods"].values())
+            or any(len(set(heads)) != 3 for heads in receipt["selected"].values())):
+        raise ValueError(f"{path}: incomplete head relay scores")
+    yield MotifRecord("local-qwen-head-relay", "pretrained-gate-edit-composition",
+                      QWEN_HEAD_RELAY_SIGNATURE,
+                      ("attention-weight-value-split", "source-port-restore", "held-out-head-subset"),
+                      ("finite-replay", "model:qwen", f"block:{receipt['target_block']}"), f"{path}#methods")
+
+
 def load_catalog(evidence_root=None):
     """Harvest checked records with a pointer to the underlying evidence.
 
@@ -1196,6 +1216,9 @@ def load_catalog(evidence_root=None):
 
     if (root / CONTEXT_EDIT_RECEIPT).is_file():
         found.extend(_context_edit_records(root))
+
+    if (root / QWEN_HEAD_RELAY_RECEIPT).is_file():
+        found.extend(_qwen_head_relay_records(root))
 
     if (root / QWEN_TOKEN_RELAYS_RECEIPT).is_file():
         found.extend(_qwen_token_relays_records(root))
