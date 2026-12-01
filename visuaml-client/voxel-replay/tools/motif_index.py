@@ -58,6 +58,9 @@ GPT2_QUERY_LEARNING_RECEIPT = "local-gpt2-query-learning.json"
 GPT2_QUERY_PROTECTION_RECEIPT = "local-gpt2-query-protection.json"
 GPT2_QUERY_SEQUENCE_RECEIPT = "local-gpt2-query-sequence.json"
 GPT2_QUERY_CORRECTION_RECEIPT = "local-gpt2-query-correction.json"
+GPT2_QUERY_COVERAGE_RECEIPT = "local-gpt2-query-coverage.json"
+QUERY_COVERAGE_SIGNATURE = ("state:cumulative-query-edits", "guard:equal-rank-calibration-subsets",
+                            "->", "evidence:held-out-margin-coverage")
 QUERY_CORRECTION_SIGNATURE = ("state:cumulative-query-edits", "guard:previous-task-margin-residuals",
                               "->", "evidence:finite-sequential-correction")
 QUERY_SEQUENCE_SIGNATURE = ("state:cumulative-query-edits", "guard:previous-task-margin-jacobians",
@@ -1272,6 +1275,35 @@ def _gpt2_query_correction_records(root):
                       ("finite-replay", "model:gpt2", "block:11"), f"{path}#orders")
 
 
+def _gpt2_query_coverage_records(root):
+    path = GPT2_QUERY_COVERAGE_RECEIPT
+    receipt = _read(root, path)
+    orders = receipt["orders"]
+    if (receipt.get("format") != "visuaml-local-gpt2-query-coverage-v1"
+            or set(orders) != {"names/capitals/opposites", "opposites/capitals/names"}
+            or receipt["selected_per_previous_task"] <= 0):
+        raise ValueError(f"{path}: unsupported query coverage experiment")
+    count = receipt["selected_per_previous_task"]
+    for order, arms in orders.items():
+        tasks = order.split("/")
+        if set(arms) != {"original", "random-23", "random-47", "diverse"}:
+            raise ValueError(f"{path}: missing coverage comparison")
+        for stages in arms.values():
+            if [stage["trained"] for stage in stages] != tasks:
+                raise ValueError(f"{path}: incomplete coverage stages")
+            for i, stage in enumerate(stages):
+                prior = set(tasks[:i])
+                if (stage["protected_rank"] != receipt["generic_rank"] + count * i
+                        or any(set(stage[key]) != prior for key in (
+                            "selected_rows", "held_out_slope_energy_covered", "held_out_margin_movement_rms"))
+                        or any(len(set(rows)) != count for rows in stage["selected_rows"].values())):
+                    raise ValueError(f"{path}: incomplete equal-rank coverage measurements")
+    yield MotifRecord("local-gpt2-query-coverage", "pretrained-attention-sensitivity",
+                      QUERY_COVERAGE_SIGNATURE,
+                      ("equal-rank-protection", "calibration-prompt-selection", "held-out-gradient-coverage"),
+                      ("finite-replay", "model:gpt2", "block:11"), f"{path}#orders")
+
+
 def load_catalog(evidence_root=None):
     """Harvest checked records with a pointer to the underlying evidence.
 
@@ -1431,6 +1463,8 @@ def load_catalog(evidence_root=None):
         found.extend(_gpt2_query_sequence_records(root))
     if (root / GPT2_QUERY_CORRECTION_RECEIPT).is_file():
         found.extend(_gpt2_query_correction_records(root))
+    if (root / GPT2_QUERY_COVERAGE_RECEIPT).is_file():
+        found.extend(_gpt2_query_coverage_records(root))
 
     if (root / QWEN_TOKEN_RELAYS_RECEIPT).is_file():
         found.extend(_qwen_token_relays_records(root))

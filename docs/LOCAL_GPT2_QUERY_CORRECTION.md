@@ -40,3 +40,5 @@ python visuaml-client/voxel-replay/tools/evaluate_local_gpt2_query_correction.py
 ```
 
 [Detailed scores and correction traces](../visuaml-client/voxel-replay/evidence/local-gpt2-query-correction.json)
+
+The [coverage study](LOCAL_GPT2_QUERY_COVERAGE.md) holds the number of protected directions constant and compares how the calibration examples are chosen.
