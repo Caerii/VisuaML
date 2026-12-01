@@ -43,3 +43,5 @@ python visuaml-client/voxel-replay/tools/evaluate_local_gpt2_query_learning.py -
 ```
 
 [Raw learning traces and results](../visuaml-client/voxel-replay/evidence/local-gpt2-query-learning.json)
+
+The [query protection experiment](LOCAL_GPT2_QUERY_PROTECTION.md) tests whether fitting the same query update can preserve the full prediction distribution on separate unrelated prompts.

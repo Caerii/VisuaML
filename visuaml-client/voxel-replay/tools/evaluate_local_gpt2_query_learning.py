@@ -58,6 +58,11 @@ def margins(probe, sample, shift):
 @torch.no_grad()
 def prepare(probe, split, anchors):
     rows, tokens = quartets(split, probe.tokenizer)
+    return prepare_rows(probe, rows, tokens, LABEL.repeat(len(tokens) // 4), anchors)
+
+
+@torch.no_grad()
+def prepare_rows(probe, rows, tokens, labels, anchors):
     tape, clean = capture_suffix(probe, rows, tokens, len(probe.blocks) - 2)
     projected, _, weights = capture_attention(tape, tape.hidden)
     width = tape.hidden.shape[-1]
@@ -80,7 +85,7 @@ def prepare(probe, split, anchors):
         key / dim**0.5,
         value,
         tape.readout,
-        LABEL.repeat(len(tokens) // 4),
+        labels,
         clean,
         audit,
         rows,
