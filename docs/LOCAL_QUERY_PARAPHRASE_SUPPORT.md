@@ -38,3 +38,5 @@ python visuaml-client/voxel-replay/tools/evaluate_local_query_paraphrase_support
 ```
 
 [All splits, routes, and native model outcomes](../visuaml-client/voxel-replay/evidence/local-query-routing-paraphrase-support.json)
+
+The [relative-support ablation](LOCAL_QUERY_RELATIVE_ABLATION.md) adds the raw-relative control and tests paired task prompts and quoted copies of the same text.

@@ -62,6 +62,9 @@ QUERY_ROUTING_RECEIPT = "local-query-routing.json"
 INCREMENTAL_QUERY_ROUTING_RECEIPT = "local-query-routing-incremental.json"
 QUERY_ROUTING_SUPPORT_RECEIPT = "local-query-routing-support.json"
 QUERY_PARAPHRASE_SUPPORT_RECEIPT = "local-query-routing-paraphrase-support.json"
+QUERY_RELATIVE_ABLATION_RECEIPT = "local-query-routing-relative-ablation.json"
+QUERY_RELATIVE_ABLATION_SIGNATURE = ("state:pre-edit-residual", "guard:relative-task-evidence",
+                                     "->", "evidence:matched-suffix-routing")
 QUERY_PARAPHRASE_SUPPORT_SIGNATURE = ("state:pre-edit-residual", "guard:paraphrase-aware-class-support",
                                       "->", "evidence:template-transfer-and-open-set-routing")
 QUERY_ROUTING_SUPPORT_SIGNATURE = ("state:pre-edit-residual", "guard:class-conditional-reference-support",
@@ -1440,6 +1443,31 @@ def _query_paraphrase_support_records(root):
                           ("finite-replay", f"model:{model}"), f"{path}#models/{model}")
 
 
+def _query_relative_ablation_records(root):
+    path = QUERY_RELATIVE_ABLATION_RECEIPT
+    receipt = _read(root, path)
+    models = receipt["models"]
+    if (receipt.get("format") != "visuaml-local-query-relative-ablation-v1"
+            or set(models) != {"gpt2", "qwen"}):
+        raise ValueError(f"{path}: unsupported matched-suffix evidence")
+    for model, row in models.items():
+        if (len(row["quoted_prompts"]) != 12
+                or set(row["paired_rows"]) != {"names", "capitals", "opposites"}
+                or any(len(set(y)) != 4 for y in row["paired_rows"].values())
+                or set(row["orders"]) != {"names/capitals/opposites", "opposites/capitals/names"}):
+            raise ValueError(f"{path}: incomplete matched-suffix audit")
+        for stages in row["orders"].values():
+            final = stages[-1]
+            if (len(stages) != 3 or len(final["arms"]) != 13
+                    or set(final["paired_correct"]) != set(final["arms"])
+                    or any(not 0 <= n <= 12 for n in final["paired_correct"].values())):
+                raise ValueError(f"{path}: incomplete pairwise ablation")
+        yield MotifRecord(f"local-query-relative-ablation:{model}", "pretrained-attention-sensitivity",
+                          QUERY_RELATIVE_ABLATION_SIGNATURE,
+                          ("background-relative-support", "template-projection-ablation", "matched-suffix-audit"),
+                          ("finite-replay", f"model:{model}"), f"{path}#models/{model}")
+
+
 def load_catalog(evidence_root=None):
     """Harvest checked records with a pointer to the underlying evidence.
 
@@ -1607,6 +1635,8 @@ def load_catalog(evidence_root=None):
         found.extend(_query_routing_support_records(root))
     if (root / QUERY_PARAPHRASE_SUPPORT_RECEIPT).is_file():
         found.extend(_query_paraphrase_support_records(root))
+    if (root / QUERY_RELATIVE_ABLATION_RECEIPT).is_file():
+        found.extend(_query_relative_ablation_records(root))
     if (root / GPT2_QUERY_CORRECTION_RECEIPT).is_file():
         found.extend(_gpt2_query_correction_records(root))
     if (root / GPT2_QUERY_COVERAGE_RECEIPT).is_file():
