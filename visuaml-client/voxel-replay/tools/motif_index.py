@@ -28,6 +28,9 @@ RING_SCOPE_SIGNATURE = ("intervention:single-ring-token", "observation:reflectio
 INTERACTION_RECEIPT = "interaction-motif-discovery.json"
 INTERACTION_SIGNATURE = ("intervention:anchored-subsets", "noise:pointwise-bounded",
                          "->", "evidence:mixed-input-interaction")
+TENSOR_FACTOR_RECEIPT = "tensor-factor-transfer.json"
+TENSOR_FACTOR_SIGNATURE = ("f64:left-port[-1,1]", "f64:right-port[-1,1]",
+                           "->", "features:separable-factor-spaces")
 CONTEXT_EDIT_RECEIPT = "local-context-gated-edits.json"
 CONTEXT_EDIT_SIGNATURE = ("prompt:registered-entity", "scope:frozen-latent-classifier",
                           "->", "edit:optional-residual")
@@ -493,6 +496,31 @@ def _interaction_records(root):
                           f"{path}#{origin}:{family}")
 
 
+def _tensor_factor_records(root):
+    from tensor_cross_factors import CrossFactors
+
+    path = TENSOR_FACTOR_RECEIPT
+    receipt = _read(root, path)
+    if receipt.get("format") != "visuaml-tensor-factor-transfer-v1":
+        raise ValueError(f"{path}: unsupported receipt format")
+    threshold = receipt["configuration"]["acceptance_mse"]
+    for row in receipt["runs"]:
+        factors = CrossFactors.from_record(row)
+        rank = len(factors.pivots)
+        transfer = row["transfer"]["harvested"]
+        novel = row["novel"]["harvested"]
+        if rank != factors.certified_rank_floor or transfer["parameters"] != 1 + 2 * rank**2:
+            raise ValueError(f"{path}: invalid factor bank rank")
+        if (transfer["accepted"] != (transfer["validation_mse"] < threshold)
+                or novel["accepted"] != (novel["validation_mse"] < threshold)):
+            raise ValueError(f"{path}: transfer validation decision mismatch")
+        if transfer["accepted"]:
+            yield MotifRecord(f"tensor-factors:{rank}:{row['seed']}", "sampled-separable-factors",
+                              TENSOR_FACTOR_SIGNATURE, ("matrix-cross", "chebyshev-port-functions", "fit-new-core"),
+                              (f"rank:{rank}", "finite-replay", "held-out-gated-transfer"),
+                              f"{path}#runs:{row['family']}:{row['seed']}")
+
+
 def load_catalog(evidence_root=None):
     """Harvest checked records with a pointer to the underlying evidence.
 
@@ -607,6 +635,9 @@ def load_catalog(evidence_root=None):
 
     if (root / INTERACTION_RECEIPT).is_file():
         found.extend(_interaction_records(root))
+
+    if (root / TENSOR_FACTOR_RECEIPT).is_file():
+        found.extend(_tensor_factor_records(root))
 
     if (root / CONTEXT_EDIT_RECEIPT).is_file():
         found.extend(_context_edit_records(root))

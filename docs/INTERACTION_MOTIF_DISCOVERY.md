@@ -25,6 +25,8 @@ Each witnessed edge names ports that can act jointly. A readout gets tensor-prod
 
 The six analytic families each ran with six probe seeds. All 36 runs recovered the planted anchored edge sets. The first five target rules are in the declared dictionary, which makes their near-zero held-out errors an expressibility and wiring check. The oscillatory pair has the correct graph and remains hard to fit because the needed univariate functions are outside that dictionary. High validation error prompted an arity-four probe in every pure four-way run and every oscillatory run. Only the pure four-way case yielded a new edge. The design uses extra oracle responses for discovery, so equal fitting budgets do not establish an end-to-end sample-efficiency advantage.
 
+The [factor transfer experiment](TENSOR_FACTOR_TRANSFER.md) follows up by learning oscillatory functions from measurements and reusing them in a different composition.
+
 ## What independently trained networks actually learned
 
 We trained 18 generic two-hidden-layer neural networks, three per family, on random examples from the same six target rules. The probes access their outputs and use no model gradients or weights. They recovered 34 of 36 planted edge instances and found 47 additional witnessed edge instances. The pure three-way networks had a median target error of 0.00089 on ordinary samples and still exposed 14 additional edges across three seeds on the clamped inputs. The four-way target was harder to learn. Its planted edge was witnessed in one of three trained networks, with median target error of 0.062. These are interventions on the learned functions. A witness on an extra edge does not imply that training should have produced the teacher's exact factorization.

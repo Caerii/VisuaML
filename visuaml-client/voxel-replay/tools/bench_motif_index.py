@@ -14,6 +14,7 @@ from motif_index import (
     CONTEXT_EDIT_SIGNATURE, DEMONSTRATION_ROUTING_SIGNATURE, EVIDENCE, JACOBIAN_SIGNATURE,
     INTERACTION_SIGNATURE, LEARNING_SIGNATURE, OBSERVABLE_SIGNATURE,
     OPTIMIZER_SIGNATURE, PERIODIC_RECEIPT, PLANAR_SIGNATURE, RING_LEARNING_SIGNATURE, RING_SCOPE_SIGNATURE,
+    TENSOR_FACTOR_SIGNATURE,
     SWITCH_SIGNATURE, MotifIndex, MotifRecord, load_catalog,
 )
 
@@ -268,6 +269,11 @@ def main():
         real_queries["mixed-input-interaction"] = {
             "signature": INTERACTION_SIGNATURE, "operation": "mixed-contrast",
             "tags": ("source:analytic", "order:3")}
+    factors = index.find(signature=TENSOR_FACTOR_SIGNATURE, operation="fit-new-core")
+    if factors:
+        assert len(factors) == 12
+        real_queries["sampled-separable-factors"] = {
+            "signature": TENSOR_FACTOR_SIGNATURE, "operation": "fit-new-core", "tags": ("rank:2",)}
     # Starting from a witnessed row makes the typed multi-selector query a hit.
     rows = fixture(args.size)
     anchor = rows[len(rows)//2]
