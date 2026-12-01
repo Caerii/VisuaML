@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { memo, useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { evidence } from './sudokuWasm';
 import type { SudokuSample, SudokuTraceMessage, SudokuTraceRequest } from './sudokuTrace.worker';
@@ -14,7 +14,9 @@ const instructionActions: Record<string, string> = {
   'i32.sub': 'Subtract the top number from the one below it.', 'i32.mul': 'Multiply two numbers.',
 };
 
-function LiveBoard({ grid, givens, previous }: { grid: string; givens: string; previous: string }) {
+const LiveBoard = memo(function LiveBoard({ grid, givens, previous, move, reduced }: {
+  grid: string; givens: string; previous: string; move?: SudokuSample['move']; reduced: boolean | null;
+}) {
   return <div className="nms-live-board" role="table" aria-label="Current Sudoku board">
     {Array.from({ length: 9 }, (_, row) => <div key={row} className="nms-live-row" role="row">
       {Array.from({ length: 9 }, (_, column) => {
@@ -22,12 +24,31 @@ function LiveBoard({ grid, givens, previous }: { grid: string; givens: string; p
         const digit = grid[index];
         const given = givens[index] !== '0';
         const changed = previous[index] !== digit;
-        return <span key={column} role="cell" data-given={given} data-change={changed ? digit === '0' ? 'undo' : 'write' : undefined}
+        return <span key={column} role="cell" data-given={given} data-active={move?.cell === index}
+          data-change={changed ? digit === '0' ? 'undo' : 'write' : undefined}
           aria-label={`Row ${row + 1}, column ${column + 1}: ${digit === '0' ? 'empty' : digit}`}>
           {digit !== '0' ? digit : ''}
         </span>;
       })}
     </div>)}
+    {move && !reduced && <motion.div key={move.at} className="nms-board-pulse" data-undo={move.undo} aria-hidden="true"
+      style={{ left: `${(move.cell % 9) * 100 / 9}%`, top: `${Math.floor(move.cell / 9) * 100 / 9}%` }}
+      initial={{ scale: move.undo ? 1.18 : .73, opacity: .92 }}
+      animate={{ scale: move.undo ? .78 : 1.12, opacity: 0 }} transition={{ duration: .38, ease: 'easeOut' }} />}
+  </div>;
+});
+
+type SearchSample = { at: number; depth: number; undone: number };
+
+function SearchHistory({ history, blanks }: { history: SearchSample[]; blanks: number }) {
+  const latest = history.at(-1);
+  return <div className="nms-search-history">
+    <div><h4>Search depth</h4><span>{latest ? `${Math.max(0, latest.depth)} of ${blanks} empty cells` : 'Waiting to run'}</span></div>
+    <div className="nms-search-bars" aria-hidden="true">
+      {history.map((sample) => <i key={sample.at} data-undo={sample.undone > 0}
+        style={{ height: `${Math.max(4, Math.max(0, sample.depth) / Math.max(1, blanks) * 100)}%` }} />)}
+    </div>
+    <p className="nms-live-note">Amber marks a moment when the solver took a digit back.</p>
   </div>;
 }
 
@@ -38,7 +59,7 @@ export function SudokuLiveTrace() {
   const [pace, setPace] = useState<'follow' | 'full'>('follow');
   const [phase, setPhase] = useState<Phase>('ready');
   const [view, setView] = useState<'board' | 'instructions'>('board');
-  const [frames, setFrames] = useState<{ previous: string; sample: SudokuSample }>();
+  const [frames, setFrames] = useState<{ previous: string; sample: SudokuSample; history: SearchSample[] }>();
   const [solved, setSolved] = useState(false);
   const [error, setError] = useState('');
   const thread = useRef<Worker | null>(null);
@@ -80,7 +101,11 @@ export function SudokuLiveTrace() {
         fail(data.message);
       } else {
         const update = data.sample;
-        setFrames((before) => ({ previous: before?.sample.grid ?? puzzle.givens, sample: update }));
+        setFrames((before) => {
+          if (before?.sample.visits === update.visits) return { ...before, sample: update };
+          const point = { at: update.visits, depth: update.locals[1], undone: update.reversals - (before?.sample.reversals ?? 0) };
+          return { previous: before?.sample.grid ?? puzzle.givens, sample: update, history: [...(before?.history ?? []).slice(-31), point] };
+        });
         if (data.kind === 'done') {
           setSolved(data.solved);
           setPhase('done');
@@ -144,12 +169,13 @@ export function SudokuLiveTrace() {
     <div className="nms-live-panels" data-view={view}>
       <div className="nms-live-board-panel">
         <h3>Solver’s board</h3>
-        <LiveBoard grid={sample?.grid ?? puzzle.givens} givens={puzzle.givens} previous={frames?.previous ?? puzzle.givens} />
+        <LiveBoard grid={sample?.grid ?? puzzle.givens} givens={puzzle.givens} previous={frames?.previous ?? puzzle.givens}
+          move={sample?.move} reduced={reduced} />
         <p className="nms-live-move" data-undo={sample?.move?.undo}>
           {sample?.move ? `${sample.move.undo ? 'Took back' : 'Placed'} ${sample.move.digit} · row ${Math.floor(sample.move.cell / 9) + 1}, column ${sample.move.cell % 9 + 1}`
             : 'The starting clues are on the board.'}
         </p>
-        <p className="nms-live-note">Since the previous sample, a blue cell gained a digit and an amber cell lost one.</p>
+        <SearchHistory history={frames?.history ?? []} blanks={sample?.locals[0] ?? 0} />
       </div>
       <div className="nms-sudoku-memory">
         <h3>What it remembers</h3>
@@ -158,7 +184,19 @@ export function SudokuLiveTrace() {
           <div><dt>Saved slots <small>(0–4)</small></dt><dd data-sudoku-locals>{sample?.locals.join(' · ') ?? '—'}</dd></div>
           <div><dt>Last memory access</dt><dd data-sudoku-memory>{sample?.memory ? `${sample.memory.kind === 'read' ? 'Read' : 'Wrote'} ${sample.memory.value} at byte ${integers.format(sample.memory.address)}` : '—'}</dd></div>
         </dl>
-        <p className="nms-live-note">Saved slots hold values the solver reuses, including its search depth and the address of the cell it’s checking.</p>
+        <div className="nms-memory-route" data-kind={sample?.memory?.kind}>
+          <div><span>Memory address</span><strong>{sample?.memory ? integers.format(sample.memory.address) : '—'}</strong></div>
+          <span className="nms-memory-wire" aria-hidden="true">
+            {sample?.memory && !reduced && <motion.i key={`${sample.memory.address}/${sample.memory.commit}/${sample.memory.kind}`}
+              initial={{ insetInlineStart: '0%', opacity: .8 }} animate={{ insetInlineStart: '100%', opacity: [0, 1, 0] }}
+              transition={{ duration: .24, ease: 'easeOut' }} />}
+          </span>
+          <div><span>{sample?.memory?.kind === 'write' ? 'New write' : 'Latest write'}</span><strong data-memory-commit={sample?.memory?.commit}>
+            {sample?.memory ? sample.memory.commit ? `#${integers.format(sample.memory.commit)}` : 'Starting page' : '—'}
+          </strong></div>
+          <div><span>Value</span><strong>{sample?.memory?.value ?? '—'}</strong></div>
+        </div>
+        <p className="nms-live-note">The machine has recorded {integers.format(sample?.memoryCommits ?? 0)} writes to this page. A read selects the most recent write to its address.</p>
       </div>
       <div className="nms-live-language">
         <h3>WebAssembly instructions</h3>

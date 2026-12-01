@@ -1,3 +1,4 @@
+import { CausalWords, type HistoryIndex } from './causalWords';
 import { nonzero, positive, relu } from './fixedMachineGates';
 import { decodeSudoku } from './sudokuTraceWasm';
 
@@ -56,12 +57,14 @@ export interface SudokuMemoryAccess {
   kind: 'read' | 'write';
   address: number;
   value: number;
+  commit: number;
 }
 
 export class SudokuNeuralMachine {
-  readonly locals: Int32Array;
-  private readonly stack = new Int32Array(32);
-  private readonly depths: Int32Array;
+  private readonly saved: CausalWords;
+  private readonly stack: CausalWords;
+  private readonly depths: CausalWords;
+  private readonly page: CausalWords;
   private readonly history = new Uint16Array(8);
   private readonly counts: Uint32Array;
   private depth = 0;
@@ -70,25 +73,42 @@ export class SudokuNeuralMachine {
   writes = 0;
   reversals = 0;
   result: number | undefined;
-  move?: { cell: number; digit: number; undo: boolean };
+  move?: { cell: number; digit: number; undo: boolean; at: number };
   private memoryKind: SudokuMemoryAccess['kind'] = 'read';
   private memoryAddress = -1;
   private memoryValue = 0;
+  private memoryCommit = 0;
 
   constructor(
     private readonly program: SudokuMachineProgram,
-    private readonly memory: DataView<ArrayBuffer>,
+    memory: DataView<ArrayBuffer>,
     blanks: number,
+    index: HistoryIndex = 'direct',
+    private readonly visitSite?: (pc: number) => void,
   ) {
-    this.locals = new Int32Array(program.locals);
-    this.locals[0] = blanks;
-    this.depths = new Int32Array(program.routes.length);
+    if (memory.byteLength !== 65536) throw new Error('Expected one Sudoku memory page.');
+    const words = Int32Array.from({ length: memory.byteLength / 4 }, (_, word) => memory.getInt32(word * 4, true));
+    this.page = new CausalWords(words.length, index, words);
+    this.saved = new CausalWords(program.locals, index, Int32Array.of(blanks));
+    this.stack = new CausalWords(32, index);
+    this.depths = new CausalWords(program.routes.length, index);
     this.counts = new Uint32Array(program.routes.length);
   }
 
-  get workingStack() { return Array.from(this.stack.subarray(0, this.depth)); }
+  get workingStack() { return this.stack.snapshot(this.depth); }
+  get locals() { return this.saved.snapshot(); }
+  get grid() { return this.page.snapshot(81).join(''); }
+  get memoryCommits() { return this.page.commits; }
+
+  copyPageTo(memory: DataView<ArrayBuffer>) {
+    if (memory.byteLength !== this.page.size * 4) throw new RangeError('Sudoku page size mismatch.');
+    for (let word = 0; word < this.page.size; word++) memory.setInt32(word * 4, this.page.read(word), true);
+  }
+
   get memoryAccess(): SudokuMemoryAccess | undefined {
-    if (this.memoryAddress >= 0) return { kind: this.memoryKind, address: this.memoryAddress, value: this.memoryValue };
+    if (this.memoryAddress >= 0) return {
+      kind: this.memoryKind, address: this.memoryAddress, value: this.memoryValue, commit: this.memoryCommit,
+    };
   }
   get recent() {
     const start = Math.max(0, this.visits - this.history.length);
@@ -105,7 +125,7 @@ export class SudokuNeuralMachine {
 
   advance(limit: number) {
     const { routes } = this.program;
-    const { stack, locals, depths, memory, counts, history } = this;
+    const { stack, saved, depths, page, counts, history } = this;
     let { pc, depth, visits } = this;
     const until = visits + limit;
     while (this.result === undefined && visits < until) {
@@ -118,74 +138,80 @@ export class SudokuNeuralMachine {
         history[visits & 7] = pc;
         counts[pc]++;
         visits++;
+        this.visitSite?.(pc);
       }
       switch (route.code) {
         case 0x02: case 0x03:
-          depths[pc] = depth;
+          depths.commit(pc, depth);
           break;
         case 0x04: {
-          const on = nonzero(stack[--depth]);
-          depths[pc] = depth;
+          const on = nonzero(stack.read(--depth));
+          depths.commit(pc, depth);
           pc = on * next + (1 - on) * route.target;
           continue;
         }
         case 0x0c:
-          depth = depths[route.frame];
+          depth = depths.read(route.frame);
           pc = route.target;
           continue;
         case 0x0d: {
-          const on = nonzero(stack[--depth]);
-          depth += on * (depths[route.frame] - depth);
+          const on = nonzero(stack.read(--depth));
+          depth += on * (depths.read(route.frame) - depth);
           pc = next + on * (route.target - next);
           continue;
         }
         case 0x0b:
           // The final code delimiter also permits a normal function return.
-          if (next === routes.length) this.result = stack[--depth];
+          if (next === routes.length) this.result = stack.read(--depth);
           break;
         case 0x0f:
-          this.result = stack[--depth];
+          this.result = stack.read(--depth);
           break;
-        case 0x20: stack[depth++] = locals[operand]; break;
-        case 0x21: locals[operand] = stack[--depth]; break;
+        case 0x20: stack.commit(depth++, saved.read(operand)); break;
+        case 0x21: saved.commit(operand, stack.read(--depth)); break;
         case 0x28: {
-          const address = (stack[depth - 1] >>> 0) + operand;
-          const value = memory.getInt32(address, true);
-          stack[depth - 1] = value;
+          const address = (stack.read(depth - 1) >>> 0) + operand;
+          if (address >= 65536 || address % 4) throw new RangeError('Expected an aligned Sudoku load.');
+          const word = address / 4;
+          const value = page.read(word);
+          stack.commit(depth - 1, value);
+          this.memoryCommit = page.winner(word);
           this.memoryKind = 'read';
           this.memoryAddress = address;
           this.memoryValue = value;
           break;
         }
         case 0x36: {
-          const value = stack[--depth];
-          const address = (stack[--depth] >>> 0) + operand;
-          if (address < 324 && address % 4 === 0) {
+          const value = stack.read(--depth);
+          const address = (stack.read(--depth) >>> 0) + operand;
+          if (address >= 65536 || address % 4) throw new RangeError('Expected an aligned Sudoku store.');
+          const word = address / 4;
+          if (address < 324) {
             const undo = value === 0;
-            this.move = { cell: address / 4, digit: undo ? memory.getInt32(address, true) : value, undo };
+            this.move = { cell: word, digit: undo ? page.read(word) : value, undo, at: visits };
             if (undo) this.reversals++;
             else this.writes++;
           }
-          memory.setInt32(address, value, true);
+          this.memoryCommit = page.commit(word, value);
           this.memoryKind = 'write';
           this.memoryAddress = address;
           this.memoryValue = value;
           break;
         }
-        case 0x41: stack[depth++] = operand; break;
-        case 0x45: stack[depth - 1] = 1 - nonzero(stack[depth - 1]); break;
-        case 0x48: stack[depth - 2] = positive(stack[depth - 1] - stack[depth - 2]); depth--; break;
-        case 0x4a: stack[depth - 2] = positive(stack[depth - 2] - stack[depth - 1]); depth--; break;
-        case 0x6a: stack[depth - 2] += stack[depth - 1]; depth--; break;
-        case 0x6b: stack[depth - 2] -= stack[depth - 1]; depth--; break;
+        case 0x41: stack.commit(depth++, operand); break;
+        case 0x45: stack.commit(depth - 1, 1 - nonzero(stack.read(depth - 1))); break;
+        case 0x48: stack.commit(depth - 2, positive(stack.read(depth - 1) - stack.read(depth - 2))); depth--; break;
+        case 0x4a: stack.commit(depth - 2, positive(stack.read(depth - 2) - stack.read(depth - 1))); depth--; break;
+        case 0x6a: stack.commit(depth - 2, stack.read(depth - 2) + stack.read(depth - 1)); depth--; break;
+        case 0x6b: stack.commit(depth - 2, stack.read(depth - 2) - stack.read(depth - 1)); depth--; break;
         case 0x6c: {
-          const top = stack[--depth];
-          const left = stack[depth - 1];
-          stack[depth - 1] = Math.imul(relu(top), left) - Math.imul(relu(-top), left);
+          const top = stack.read(--depth);
+          const left = stack.read(depth - 1);
+          stack.commit(depth - 1, Math.imul(relu(top), left) - Math.imul(relu(-top), left));
           break;
         }
       }
-      if (depth < 0 || depth > stack.length) throw new Error('Sudoku exceeded the machine stack bounds.');
+      if (depth < 0 || depth > stack.size) throw new Error('Sudoku exceeded the machine stack bounds.');
       pc = next;
     }
     this.pc = pc;

@@ -282,7 +282,7 @@ export default function NeuralMachineStory() {
           <div className="nms-prose">
             <h2 id="nms-sudoku-title">See how much work Sudoku takes</h2>
             <p>A Sudoku solver has to remember the board, choose a digit, and decide what to do next. When a blank square runs out of digits that fit, the solver has to undo a guess and try again. On a hard puzzle, that search can take millions of instructions.</p>
-            <p>The worker reads the original WebAssembly program and runs it through the fixed-gate machine. Each instruction selects what to compute, which part of memory to read or write, and where to go next. Watch the board, saved values, and instruction count update together.</p>
+            <p>The machine reads the original WebAssembly program and adds each memory write to its history. A read finds the latest write for that address. Watch the board, the instructions, and the selected write update together.</p>
           </div>
           <SudokuLiveTrace />
           <div className="nms-prose">

@@ -14,24 +14,22 @@ it('matches native WASM instructions, board writes, result, and all guest memory
   const program = prepareSudokuMachine(Uint8Array.from(bytes));
   const siteNumbers = new Map(program.routes.filter(({ opcode }) => opcode !== 'else' && opcode !== 'end')
     .map((route, index) => [route, index]));
-  const batch = 257;
   const expected: Record<string, number> = { classic: 79433, escargot: 2071368, classic_unsatisfiable: 12754 };
 
   for (const puzzle of evidence.puzzles) {
     let visits = 0;
     let placed = 0;
     let undone = 0;
-    const history: number[] = [];
-    const checkpoints: number[][] = [];
+    const ordered = new Uint16Array(expected[puzzle.id]);
     const nativeCounts = new Map<string, number>();
     const instance = await WebAssembly.instantiate(module, { trace: { visit(site: number) {
       if (site >= 0) {
         if (!trace[site]) throw new Error('Probe has no instruction.');
         const opcode = trace[site].opcode;
         nativeCounts.set(opcode, (nativeCounts.get(opcode) ?? 0) + 1);
-        history[visits % 8] = site;
+        if (visits >= ordered.length) throw new Error('Native run exceeded the expected trace length.');
+        ordered[visits] = site;
         visits++;
-        if (visits % batch === 0) checkpoints.push(Array.from({ length: 8 }, (_, i) => history[(visits + i) % 8]));
         return;
       }
       const undo = site > -325;
@@ -49,12 +47,16 @@ it('matches native WASM instructions, board writes, result, and all guest memory
     if (puzzle.id === 'escargot') expect({ placed, undone }).toEqual({ placed: 778, undone: 720 });
 
     const fixedMemory = new WebAssembly.Memory({ initial: 1, maximum: 1 });
-    const fixed = new SudokuNeuralMachine(program, new DataView(fixedMemory.buffer), await loadSudokuPage(fixedMemory, puzzle));
-    for (const checkpoint of checkpoints) {
-      fixed.advance(batch);
-      expect(fixed.recent.map((route) => siteNumbers.get(route))).toEqual(checkpoint);
-    }
-    fixed.advance(batch);
+    const view = new DataView(fixedMemory.buffer);
+    const argument = await loadSudokuPage(fixedMemory, puzzle);
+    let compared = 0;
+    const fixed = new SudokuNeuralMachine(program, view, argument, 'direct', (pc) => {
+      if (siteNumbers.get(program.routes[pc]) !== ordered[compared]) throw new Error(`Different opcode site at visit ${compared + 1}.`);
+      compared++;
+    });
+    fixed.advance(visits + 1);
+    fixed.copyPageTo(view);
+    expect(compared).toBe(visits);
     expect(fixed.result).toBe(returned);
     expect(fixed.visits).toBe(visits);
     expect(fixed.writes).toBe(placed);

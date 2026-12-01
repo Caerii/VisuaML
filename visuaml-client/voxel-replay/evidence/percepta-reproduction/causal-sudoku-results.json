@@ -1,0 +1,191 @@
+{
+  "host": "Windows, Intel Core i7-10700KF. Sequential processes pinned to logical CPU 2 at above-normal priority.",
+  "ref_model": "Percepta f13a48f90aa8655f1bcc18c0dcc584f5665702d1 with the projection/head optimization from ec412da",
+  "ref_weights_sha256": "dcb8b431f1aeec35673b38d42c37c687a55d86c2b281efe2552cf62edab4a590",
+  "timing": "Compiled decoder: install the parsed prefix and emit the full token trace, excluding reference comparison. Percepta: prefill and token generation, excluding weight loading and reference comparison.",
+  "puzzles": {
+    "classic": {
+      "node": "v24.16.0",
+      "prefixSha256": "5e32542c24be4666cc0df72b91edcd0a53d52f5613b9b0f19223f79cd26de1e1",
+      "referenceSha256": "0a957c0efe46d3c128c076318c3b2e46ea9dfa3611921671a82bb5cbbaefd842",
+      "fullReferenceTokens": 1055417,
+      "generatedTokens": 1017862,
+      "instructions": 213752,
+      "memoryCommits": 22561,
+      "samples": [
+        {
+          "direct": 94.47690000000011,
+          "map": 122.11989999999992
+        },
+        {
+          "direct": 84.8128999999999,
+          "map": 37.79410000000007
+        },
+        {
+          "direct": 40.12010000000009,
+          "map": 114.16629999999986
+        },
+        {
+          "direct": 35.16409999999996,
+          "map": 35.9685999999997
+        },
+        {
+          "direct": 39.273099999999886,
+          "map": 122.16660000000002
+        },
+        {
+          "direct": 27.566299999999956,
+          "map": 34.03470000000016
+        },
+        {
+          "direct": 43.940900000000056,
+          "map": 103.27700000000004
+        },
+        {
+          "direct": 28.66090000000031,
+          "map": 33.08879999999999
+        },
+        {
+          "direct": 42.67450000000008,
+          "map": 123.36180000000013
+        },
+        {
+          "direct": 26.893800000000283,
+          "map": 40.18340000000035
+        },
+        {
+          "direct": 43.76229999999987,
+          "map": 120.19200000000001
+        },
+        {
+          "direct": 27.486899999999878,
+          "map": 33.06489999999985
+        },
+        {
+          "direct": 47.64870000000019,
+          "map": 108.72510000000011
+        },
+        {
+          "direct": 29.923699999999826,
+          "map": 37.07979999999998
+        },
+        {
+          "direct": 44.096500000000106,
+          "map": 115.24670000000015
+        }
+      ],
+      "paired_history": {
+        "median_direct_ms": 40.12010000000009,
+        "median_map_ms": 103.27700000000004,
+        "median_paired_speedup": 1.4941510682759567,
+        "direct_faster_pairs": 14,
+        "pairs": 15
+      },
+      "percepta": {
+        "seconds": 47.61,
+        "tokens_per_second_including_prefix": 22168
+      }
+    },
+    "escargot": {
+      "node": "v24.16.0",
+      "prefixSha256": "2db5bff35ab6d9fc881eb170681a6abed658dd24ffd4fb2197b14341e9296c97",
+      "referenceSha256": "4d318432dd68edde09846d886ca90bf2493f4ed1b623a4e3bd5889d32548809b",
+      "fullReferenceTokens": 5781181,
+      "generatedTokens": 5743626,
+      "instructions": 1197766,
+      "memoryCommits": 75311,
+      "samples": [
+        {
+          "direct": 141.58410000000003,
+          "map": 255.3733000000002
+        },
+        {
+          "direct": 249.1896000000006,
+          "map": 212.5662000000002
+        },
+        {
+          "direct": 219.22539999999935,
+          "map": 204.00890000000072
+        },
+        {
+          "direct": 155.91150000000016,
+          "map": 179.94860000000062
+        },
+        {
+          "direct": 198.21259999999984,
+          "map": 325.41170000000056
+        },
+        {
+          "direct": 155.6880000000001,
+          "map": 287.51940000000013
+        },
+        {
+          "direct": 248.28460000000086,
+          "map": 203.84539999999924
+        },
+        {
+          "direct": 263.1959999999999,
+          "map": 196.26699999999983
+        },
+        {
+          "direct": 249.77059999999983,
+          "map": 208.5635000000002
+        },
+        {
+          "direct": 151.90689999999995,
+          "map": 199.77119999999923
+        },
+        {
+          "direct": 192.91690000000017,
+          "map": 284.3686000000016
+        },
+        {
+          "direct": 179.4461999999985,
+          "map": 343.8222000000005
+        },
+        {
+          "direct": 134.38770000000113,
+          "map": 221.6203999999998
+        },
+        {
+          "direct": 254.0505000000012,
+          "map": 238.0005000000001
+        },
+        {
+          "direct": 249.34029999999984,
+          "map": 197.07949999999983
+        }
+      ],
+      "paired_history": {
+        "median_direct_ms": 198.21259999999984,
+        "median_map_ms": 212.5662000000002,
+        "median_paired_speedup": 1.154171437001122,
+        "direct_faster_pairs": 8,
+        "pairs": 15
+      },
+      "percepta": {
+        "seconds": 364.8,
+        "tokens_per_second_including_prefix": 15848
+      }
+    }
+  },
+  "recursive_memory": {
+    "full_reference_tokens": 849,
+    "generated_tokens": 637,
+    "native_wasm_output_bytes": [
+      230,
+      249,
+      1,
+      253
+    ]
+  },
+  "extended_frozen_transformer": {
+    "arithmetic_pairs": 292,
+    "exact_generated_tokens_per_case": [
+      120,
+      84,
+      120
+    ],
+    "cached_and_full_attention_agreed": true
+  }
+}

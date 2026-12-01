@@ -1,4 +1,4 @@
-import { loadSudokuBytes, loadSudokuPage, readSudokuGrid, verifySudokuPage, type SudokuPuzzle } from './sudokuWasm';
+import { loadSudokuBytes, loadSudokuPage, verifySudokuPage, type SudokuPuzzle } from './sudokuWasm';
 import type { SudokuInstruction } from './sudokuTraceWasm';
 import { prepareSudokuMachine, SudokuNeuralMachine, type SudokuMemoryAccess } from './sudokuNeuralMachine';
 
@@ -18,7 +18,8 @@ export interface SudokuSample {
   locals: number[];
   stack: number[];
   memory?: SudokuMemoryAccess;
-  move?: { cell: number; digit: number; undo: boolean };
+  memoryCommits: number;
+  move?: { cell: number; digit: number; undo: boolean; at: number };
 }
 
 export type SudokuTraceMessage =
@@ -49,8 +50,9 @@ async function tracePuzzle(puzzle: SudokuPuzzle, pace: 'follow' | 'full') {
     return {
       visits: machine.visits, activeMs,
       writes: machine.writes, reversals: machine.reversals,
-      grid: readSudokuGrid(view), recent: machine.recent, counts: machine.frequencies,
-      locals: Array.from(machine.locals), stack: machine.workingStack, memory: machine.memoryAccess, move: machine.move,
+      grid: machine.grid, recent: machine.recent, counts: machine.frequencies,
+      locals: machine.locals, stack: machine.workingStack, memory: machine.memoryAccess,
+      memoryCommits: machine.memoryCommits, move: machine.move,
     };
   }
 
@@ -77,6 +79,7 @@ async function tracePuzzle(puzzle: SudokuPuzzle, pace: 'follow' | 'full') {
     }
   }
   const sample = snapshot();
+  machine.copyPageTo(view);
   const { solved } = await verifySudokuPage(memory, machine.result, puzzle);
   send({ kind: 'done', sample, solved });
 }

@@ -47,4 +47,30 @@ On the same workstation, the final optimized transformer solved AI Escargot and 
 
 [Measurements and token checks](sudoku-results.json) · [Schedule](sudoku-plan.yaml) · [Engine patch](../../tools/percepta_sparse_projections.patch) · [Benchmark runner](../../tools/benchmark_percepta_transformer.py)
 
-The separate [VisuaML causal WASM bridge](../causal-wasm-bridge) replay still matches archived source boundaries and full Wasmtime pages for its admitted small programs, including checkpoint and resume across a 7,704-token countdown. Extending that independently constructed decoder to the full Sudoku program remains a separate research milestone.
+## VisuaML causal decoder
+
+The browser runs the original VisuaML Sudoku WASM binary using an append-only execution history. Stack values, saved slots, control-frame depths, and page words come from earlier commits. Address equality selects the eligible commits and recency selects the winner. The next step follows fixed instruction gates. The default backend indexes the winning commit directly and allocates address pages on demand. The index holds commit positions. Values remain in immutable history, and queries at earlier cutoffs can follow the links between versions.
+
+The native WASM differential test compares every ordered opcode site, the total and per-opcode counts, placements, reversals, return value, and the complete 64 KiB page. It checks Classic, AI Escargot, and a puzzle with no solution. The browser demonstration samples this live run and identifies the previous write used by a read.
+
+The benchmark adapter consumes the same lowered program and prompt as Percepta, then generates the same byte, carry, branch, call, return, output, and halt tokens. The comparison checks every token after timing, including the prompt. This compares compiled causal hard attention against the optimized Percepta tensor-inference engine. The compiled decoder specializes the instruction gates and emits each instruction's deterministic token block together. Percepta evaluates its transformer for each token. The runtime ratio measures the implementations on this protocol and machine.
+
+| Puzzle | Matching tokens | VisuaML direct index | Optimized Percepta |
+| --- | ---: | ---: | ---: |
+| Classic | 1,055,417 | 40.12 ms | 47.61 s |
+| AI Escargot | 5,781,181 | 198.21 ms | 364.80 s |
+
+Both implementations ran on logical CPU 2 on the same Windows workstation at above-normal priority. VisuaML timings are medians of 15 alternating direct-index and map-index pairs. Each Percepta figure is one fully verified native run. Timings exclude reference checking. The direct index was faster in 14 of 15 Classic pairs and 8 of 15 Escargot pairs. The median paired speedups were 1.49× and 1.15× respectively. The Escargot index result varied substantially across pairs. [Raw samples and hashes](causal-sudoku-results.json)
+
+```sh
+node --experimental-transform-types /path/to/VisuaML/visuaml-client/voxel-replay/tools/benchmark_causal_sudoku.mts \
+  /path/to/escargot.txt /path/to/escargot_ref.txt --rounds=15
+```
+
+The native [recursive memory fixture](recursive-memory.wat) exercises nested calls, local restoration, unaligned byte and half-word access, and sign extension. VisuaML and Percepta emit the same 849-token reference trace. Native WASM returns output bytes `[230, 249, 1, 253]`. The compiled decoder also matches the earlier loop and all five non-Sudoku programs from the upstream manifest, including 178,226 tokens for minimum-cost matching.
+
+The independently synthesized TorchScript word transformer now has an opt-in extended vocabulary for wrapping subtraction, signed comparison, and wrapping multiplication. A frozen model generates every token of three new branch and arithmetic cases, with identical results using cached and full attention. Its bit gates also match 292 scalar arithmetic pairs. This tensor model remains a bounded experiment. The full Sudoku result uses the compiled causal decoder.
+
+```sh
+python /path/to/VisuaML/visuaml-client/voxel-replay/tools/replay_extended_word_decoder.py
+```
