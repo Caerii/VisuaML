@@ -22,6 +22,9 @@ RING_LEARNING_SIGNATURE = ("f64[examples,ring-tokens,channels]", "weights:reflec
 DEMONSTRATION_ROUTING_RECEIPT = "ring-context-routing.json"
 DEMONSTRATION_ROUTING_SIGNATURE = ("observations:aligned-reflection-difference", "noise:pointwise-bounded",
                                    "->", "route:directional-or-unresolved")
+RING_SCOPE_RECEIPT = "ring-scope-discovery.json"
+RING_SCOPE_SIGNATURE = ("intervention:single-ring-token", "observation:reflection-odd",
+                        "->", "evidence:nonlocal-dependency")
 CONTEXT_EDIT_RECEIPT = "local-context-gated-edits.json"
 CONTEXT_EDIT_SIGNATURE = ("prompt:registered-entity", "scope:frozen-latent-classifier",
                           "->", "edit:optional-residual")
@@ -429,6 +432,32 @@ def _demonstration_routing_records(root):
                           f"{path}#summary:shared-only/{policy}/4")
 
 
+def _ring_scope_records(root):
+    path = RING_SCOPE_RECEIPT
+    receipt = _read(root, path)
+    if receipt.get("format") != "visuaml-ring-scope-discovery-v1":
+        raise ValueError(f"{path}: unsupported receipt format")
+    limit = 2 * receipt["protocol"]["noise_per_aligned_response"]
+    groups = defaultdict(list)
+    for row in receipt["runs"]:
+        if "new_routes" not in row:
+            continue
+        observed = tuple(probe["distance"] for probe in row["witnesses"]
+                         if max(map(abs, probe["contrasts"])) > limit)
+        if observed != tuple(row["scope"]) or not row["legacy_outputs_preserved"]:
+            raise ValueError(f"{path}: inconsistent intervention witness")
+        if any(probe["legacy_max_abs_contrast"] != 0 for probe in row["witnesses"] if probe["distance"] > 1):
+            raise ValueError(f"{path}: legacy locality countercheck failed")
+        if any(distance > 1 for distance in observed):
+            groups[row["family"], observed].append(row)
+    for (family, distances), rows in sorted(groups.items()):
+        offsets = ",".join(map(str, distances))
+        yield MotifRecord(f"ring-scope:{family}:{offsets}", "ring-scope-discovery", RING_SCOPE_SIGNATURE,
+                          ("single-token-contrast", "receptive-field-exclusion", "train-residual-stream"),
+                          ("finite-replay", f"distances:{offsets}", f"runs:{len(rows)}"),
+                          f"{path}#runs:{family}")
+
+
 def load_catalog(evidence_root=None):
     """Harvest checked records with a pointer to the underlying evidence.
 
@@ -537,6 +566,9 @@ def load_catalog(evidence_root=None):
 
     if (root / DEMONSTRATION_ROUTING_RECEIPT).is_file():
         found.extend(_demonstration_routing_records(root))
+
+    if (root / RING_SCOPE_RECEIPT).is_file():
+        found.extend(_ring_scope_records(root))
 
     if (root / CONTEXT_EDIT_RECEIPT).is_file():
         found.extend(_context_edit_records(root))

@@ -11,7 +11,7 @@ import torch
 from torch import nn
 
 from evaluate_motif_architecture_search import normalized, pair_geometry
-from ring_attention import align_reflection, ring_components
+from ring_attention import align_reflection, ring_components, ring_distance_difference
 
 OUT = Path(__file__).resolve().parents[1] / "evidence" / "ring-learning-components.json"
 FAMILIES = ("gated-difference", "signed-routing", "two-scales", "shared-only")
@@ -63,11 +63,14 @@ def examples(family, seed, count, length):
 
 
 class Stream(nn.Module):
-    def __init__(self, mode, rule, radius, seed, *, bias):
+    def __init__(self, mode, rule, radius, seed, *, bias, exact_distance=False):
         super().__init__()
         self.mode = mode
         self.rule = rule
         self.radius = radius
+        self.exact_distance = exact_distance
+        if exact_distance and mode != "odd":
+            raise ValueError("exact distance is implemented for directional streams")
         self.encoder = nn.Linear(CHANNELS, 4, dtype=torch.float64)
         self.head = nn.Linear(12, 1, bias=bias, dtype=torch.float64)
         rng = torch.Generator().manual_seed(seed)
@@ -79,14 +82,17 @@ class Stream(nn.Module):
 
     def forward(self, x):
         latent = self.encoder(x).tanh()
-        length = x.shape[1]
-        token = torch.arange(length, device=x.device)
-        distance = (token[:, None] - token).abs()
-        support = (distance <= self.radius) | (distance >= length - self.radius)
-        # No bias from the self slot. The pointwise input has its own features.
-        support = support & (distance != 0)
-        weights = normalized(self.rule, pair_geometry("dot", latent), support)
-        even, odd = ring_components(weights, latent)
+        if self.exact_distance:
+            odd = ring_distance_difference(latent, self.radius,
+                                           lambda scores, support: normalized(self.rule, scores, support))
+        else:
+            length = x.shape[1]
+            token = torch.arange(length, device=x.device)
+            distance = (token[:, None] - token).abs()
+            # The pointwise input already has its own features.
+            support = ((distance <= self.radius) | (distance >= length - self.radius)) & (distance != 0)
+            weights = normalized(self.rule, pair_geometry("dot", latent), support)
+            even, odd = ring_components(weights, latent)
         if self.mode == "odd":
             features = (odd, latent * odd, latent.square() * odd)
         else:

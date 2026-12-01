@@ -30,6 +30,8 @@ The learned residual thresholds alone wrongly activated directional streams on o
 
 Disagreement-based probes helped at four examples by a modest amount. They found fewer correct guarded routes than random probes at one and two examples. For the held-out two-distance task, the witness correctly detected direction on all 80 four-probe episodes, and 28 passed the empirical identity test for a represented route after disagreement-based probing. A certificate that a computation is needed can survive missing knowledge about its identity. The current learned identity fit can still confidently select a circuit from an incomplete bank.
 
+The [dependency discovery experiment](RING_SCOPE_DISCOVERY.md) uses single-token interventions to rule out that bank's shared locality assumption and train a correction with the witnessed inputs.
+
 ## Reproduction
 
 ```powershell

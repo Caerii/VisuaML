@@ -13,7 +13,7 @@ from time import perf_counter_ns
 from motif_index import (
     CONTEXT_EDIT_SIGNATURE, DEMONSTRATION_ROUTING_SIGNATURE, EVIDENCE, JACOBIAN_SIGNATURE,
     LEARNING_SIGNATURE, OBSERVABLE_SIGNATURE,
-    OPTIMIZER_SIGNATURE, PERIODIC_RECEIPT, PLANAR_SIGNATURE, RING_LEARNING_SIGNATURE,
+    OPTIMIZER_SIGNATURE, PERIODIC_RECEIPT, PLANAR_SIGNATURE, RING_LEARNING_SIGNATURE, RING_SCOPE_SIGNATURE,
     SWITCH_SIGNATURE, MotifIndex, MotifRecord, load_catalog,
 )
 
@@ -256,6 +256,12 @@ def main():
         real_queries["demonstration-routing"] = {
             "signature": DEMONSTRATION_ROUTING_SIGNATURE, "operation": "pointwise-direction-witness",
             "tags": ("finite-replay",)}
+    scopes = index.find(signature=RING_SCOPE_SIGNATURE, operation="receptive-field-exclusion")
+    if scopes:
+        assert len(scopes) == 3
+        real_queries["ring-scope-discovery"] = {
+            "signature": RING_SCOPE_SIGNATURE, "operation": "receptive-field-exclusion",
+            "tags": ("distances:2,4",)}
     # Starting from a witnessed row makes the typed multi-selector query a hit.
     rows = fixture(args.size)
     anchor = rows[len(rows)//2]
