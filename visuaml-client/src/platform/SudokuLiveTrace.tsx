@@ -4,6 +4,15 @@ import { evidence } from './sudokuWasm';
 import type { SudokuSample, SudokuTraceMessage, SudokuTraceRequest } from './sudokuTrace.worker';
 
 const integers = new Intl.NumberFormat('en-US');
+const instructionActions: Record<string, string> = {
+  block: 'Enter a group of instructions.', loop: 'Enter a loop.', if: 'Choose a path using the top value on the stack.',
+  br: 'Jump to another part of the program.', br_if: 'Check whether to jump or keep going.', return: 'Finish and return the result.',
+  'local.get': 'Copy a saved value onto the stack.', 'local.set': 'Save the top value in a slot.',
+  'i32.load': 'Read a number from memory.', 'i32.store': 'Write a number to memory.', 'i32.const': 'Put a number on the stack.',
+  'i32.eqz': 'Check whether a number is zero.', 'i32.lt_s': 'Check whether the first number is smaller.',
+  'i32.gt_s': 'Check whether the first number is larger.', 'i32.add': 'Add two numbers.',
+  'i32.sub': 'Subtract the top number from the one below it.', 'i32.mul': 'Multiply two numbers.',
+};
 
 function LiveBoard({ grid, givens, previous }: { grid: string; givens: string; previous: string }) {
   return <div className="nms-live-board" role="table" aria-label="Current Sudoku board">
@@ -29,7 +38,6 @@ export function SudokuLiveTrace() {
   const [pace, setPace] = useState<'follow' | 'full'>('follow');
   const [phase, setPhase] = useState<Phase>('ready');
   const [view, setView] = useState<'board' | 'instructions'>('board');
-  const [paced, setPaced] = useState(false);
   const [frames, setFrames] = useState<{ previous: string; sample: SudokuSample }>();
   const [solved, setSolved] = useState(false);
   const [error, setError] = useState('');
@@ -39,6 +47,8 @@ export function SudokuLiveTrace() {
   const busy = phase === 'loading' || phase === 'running' || phase === 'pausing' || phase === 'paused';
   const sample = frames?.sample;
   const mostFrequent = sample?.counts.slice(0, 4) ?? [];
+  const lastInstruction = sample?.recent.at(-1);
+  const rate = sample && sample.activeMs > 0 ? Math.round(sample.visits * 1000 / sample.activeMs) : undefined;
 
   useEffect(() => () => thread.current?.terminate(), []);
 
@@ -51,7 +61,6 @@ export function SudokuLiveTrace() {
     if (thread.current) return;
     setFrames(undefined);
     setError('');
-    setPaced(false);
     setPhase('loading');
     const worker = new Worker(new URL('./sudokuTrace.worker.ts', import.meta.url), { type: 'module' });
     thread.current = worker;
@@ -64,7 +73,6 @@ export function SudokuLiveTrace() {
     worker.onmessage = ({ data }: MessageEvent<SudokuTraceMessage>) => {
       if (thread.current !== worker) return;
       if (data.kind === 'ready') {
-        setPaced(data.paced);
         setPhase('running');
       } else if (data.kind === 'paused') {
         setPhase('paused');
@@ -91,7 +99,7 @@ export function SudokuLiveTrace() {
   }
 
   const status = {
-    ready: 'Ready', loading: 'Preparing WASM', running: paced ? 'Executing live' : 'Executing unpaced',
+    ready: 'Ready', loading: 'Loading the solver', running: pace === 'follow' ? 'Executing live' : 'Executing at full speed',
     pausing: 'Waiting for the next checkpoint', paused: 'Paused between batches',
     done: solved ? 'Solved · memory verified' : 'No solution · memory verified',
     stopped: 'Stopped', error: 'Trace failed',
@@ -99,7 +107,7 @@ export function SudokuLiveTrace() {
 
   return <figure className="nms-figure nms-live" aria-labelledby="nms-live-title">
     <div className="nms-figure-header">
-      <figcaption id="nms-live-title">The search inside the solver</figcaption>
+      <figcaption id="nms-live-title">Sudoku on the neural machine</figcaption>
       <span className="nms-live-status" data-busy={phase === 'running'} role="status">{status}</span>
     </div>
     <div className="nms-controls nms-live-controls">
@@ -114,7 +122,7 @@ export function SudokuLiveTrace() {
       </select></label>
       <div className="nms-playback">
         <button type="button" className="nms-primary" onClick={run} disabled={busy}>{phase === 'done' ? 'Run again' : 'Run Sudoku live'}</button>
-        {busy && paced && <button type="button" disabled={phase === 'pausing'} onClick={pauseOrResume}>{phase === 'paused' ? 'Resume Sudoku' : 'Pause Sudoku'}</button>}
+        {busy && pace === 'follow' && phase !== 'loading' && <button type="button" disabled={phase === 'pausing'} onClick={pauseOrResume}>{phase === 'paused' ? 'Resume Sudoku' : 'Pause Sudoku'}</button>}
         {busy && <button type="button" onClick={() => { closeWorker(); setPhase('stopped'); }}>Stop</button>}
       </div>
     </div>
@@ -124,13 +132,14 @@ export function SudokuLiveTrace() {
         <strong data-visit-count={sample?.visits ?? 0}>{integers.format(sample?.visits ?? 0)}</strong>
       </div>
       <dl>
+        <div><dt>Instructions / second</dt><dd data-instructions-per-second={rate}>{rate === undefined ? '—' : integers.format(rate)}</dd><small>While executing</small></div>
         <div><dt>Digits placed</dt><dd data-writes={sample?.writes ?? 0}>{integers.format(sample?.writes ?? 0)}</dd></div>
         <div><dt>Digits taken back</dt><dd data-reversals={sample?.reversals ?? 0}>{integers.format(sample?.reversals ?? 0)}</dd></div>
       </dl>
     </div>
     <div className="nms-live-view" aria-label="Trace view">
       <button type="button" aria-pressed={view === 'board'} onClick={() => setView('board')}>Board</button>
-      <button type="button" aria-pressed={view === 'instructions'} onClick={() => setView('instructions')}>Instructions</button>
+      <button type="button" aria-pressed={view === 'instructions'} onClick={() => setView('instructions')}>Instructions &amp; memory</button>
     </div>
     <div className="nms-live-panels" data-view={view}>
       <div className="nms-live-board-panel">
@@ -141,6 +150,15 @@ export function SudokuLiveTrace() {
             : 'The starting clues are on the board.'}
         </p>
         <p className="nms-live-note">Since the previous sample, a blue cell gained a digit and an amber cell lost one.</p>
+      </div>
+      <div className="nms-sudoku-memory">
+        <h3>What it remembers</h3>
+        <dl>
+          <div><dt>Stack <small>(top at right)</small></dt><dd data-sudoku-stack>{sample?.stack.length ? sample.stack.join(' · ') : 'Empty'}</dd></div>
+          <div><dt>Saved slots <small>(0–4)</small></dt><dd data-sudoku-locals>{sample?.locals.join(' · ') ?? '—'}</dd></div>
+          <div><dt>Last memory access</dt><dd data-sudoku-memory>{sample?.memory ? `${sample.memory.kind === 'read' ? 'Read' : 'Wrote'} ${sample.memory.value} at byte ${integers.format(sample.memory.address)}` : '—'}</dd></div>
+        </dl>
+        <p className="nms-live-note">Saved slots hold values the solver reuses, including its search depth and the address of the cell it’s checking.</p>
       </div>
       <div className="nms-live-language">
         <h3>WebAssembly instructions</h3>
@@ -154,6 +172,7 @@ export function SudokuLiveTrace() {
             </li>)}
           </motion.ol> : <p>The last eight instructions will appear here as the solver runs.</p>}
         </div>
+        <p className="nms-live-note nms-sudoku-action">{lastInstruction ? instructionActions[lastInstruction.opcode] : 'The highlighted line is the latest instruction in each sample.'}</p>
         {mostFrequent.length > 0 && <dl className="nms-live-frequency" aria-label="Most frequent instructions so far">
           {mostFrequent.map((entry) => <div key={entry.opcode}>
             <dt><code>{entry.opcode}</code></dt><dd>{integers.format(entry.visits)}</dd>
@@ -166,7 +185,7 @@ export function SudokuLiveTrace() {
       {error && <p role="alert">{error}</p>}
       {phase === 'done' && <p>The result and all 64 KiB of final guest memory match the archived run.</p>}
       <details><summary>How the counts are measured</summary>
-        <p>Probes in the original solver’s WebAssembly count each executed opcode and watch the two instructions that write digits to the board. The display samples the actual run. The count excludes the <code>else</code> and <code>end</code> delimiters and the probes themselves. Follow mode yields between batches where the browser supports it. The instrumented run measures search activity.</p>
+        <p>The executor counts each instruction it runs, excluding the <code>else</code> and <code>end</code> delimiters. The rate divides that count by time spent executing batches. It excludes startup, pauses between batches, display updates, and the final memory check. Follow mode gives you time to read each sample. Full speed skips those pauses.</p>
       </details>
     </div>
   </figure>;

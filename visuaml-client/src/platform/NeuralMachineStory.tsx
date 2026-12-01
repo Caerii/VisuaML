@@ -252,7 +252,7 @@ export default function NeuralMachineStory() {
       <p className="nms-kicker">VisuaML Research</p>
       <h1>Could a language model run its own code?</h1>
       <p className="nms-deck">When a language model needs an exact answer, it can write Python code and send it to a tool to run. Could the model carry out each instruction itself and keep track of the results as it goes?</p>
-      <p className="nms-deck">Percepta built a transformer, the type of network behind many language models, to run compiled programs. Here you can step through a smaller example of how a neural network follows instructions, then watch a separate Sudoku solver to see how much work a real program can take. <a href="https://www.percepta.ai/blog/can-llms-be-computers">Read Percepta’s research ↗</a></p>
+      <p className="nms-deck">Percepta built a transformer, the type of network behind many language models, to run compiled programs. Here you can step through a small fixed-gate machine, then see how the same approach runs the full Sudoku solver, including its branches and memory writes. <a href="https://www.percepta.ai/blog/can-llms-be-computers">Read Percepta’s research ↗</a></p>
       <div className="nms-hero-links">
         <a href="#program" className="nms-jump">Step through a program <span aria-hidden="true">↓</span></a>
         <a href="#sudoku">Watch the Sudoku solver</a>
@@ -282,7 +282,7 @@ export default function NeuralMachineStory() {
           <div className="nms-prose">
             <h2 id="nms-sudoku-title">See how much work Sudoku takes</h2>
             <p>A Sudoku solver has to remember the board, choose a digit, and decide what to do next. When a blank square runs out of digits that fit, the solver has to undo a guess and try again. On a hard puzzle, that search can take millions of instructions.</p>
-            <p>Run the solver below and watch the board and instruction count update together. Your browser runs this solver directly as WebAssembly, a format for compiled programs. This separate demo shows the kind of workload an executor inside a model would need to handle.</p>
+            <p>The worker reads the original WebAssembly program and runs it through the fixed-gate machine. Each instruction selects what to compute, which part of memory to read or write, and where to go next. Watch the board, saved values, and instruction count update together.</p>
           </div>
           <SudokuLiveTrace />
           <div className="nms-prose">
@@ -303,7 +303,7 @@ export default function NeuralMachineStory() {
         </section>
 
         <div className="nms-prose nms-next">
-          <p>The fixed neural machine covers seven straight-line programs over a finite integer domain. The Sudoku evidence comes from a larger executor that supports branching and memory.</p>
+          <p>The first demo isolates seven short programs. The Sudoku executor extends the same fixed-gate approach with loops, branches, and a page of addressable memory for this solver.</p>
           <p><Link to="/replay?lab=model-decomposition">Take apart an actual layer output ↗</Link> <Link to="/replay">Explore the replay notebooks ↗</Link></p>
         </div>
       </article>

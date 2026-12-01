@@ -111,9 +111,18 @@ body:has(.nms-page) { height: auto; min-height: 100%; overflow: visible; backgro
 .nms-live-total strong { color: #e8f1ff; font-size: clamp(2.1rem, 6vw, 4.4rem); font-weight: 615; letter-spacing: -.06em; line-height: 1; font-variant-numeric: tabular-nums; }
 .nms-live-meters dl { display: flex; gap: .65rem 1.25rem; flex-wrap: wrap; margin: 0; }
 .nms-live-meters dd { margin: .22rem 0 0; color: #e7efff; font: 600 1rem ui-monospace, monospace; }
+.nms-live-meters small { color: var(--muted); font-size: .66rem; }
 .nms-live-view { display: none; }
 .nms-live-panels { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1fr); gap: clamp(.9rem, 3vw, 1.7rem); padding: 1.05rem; }
 .nms-live-panels h3 { margin: 0 0 .65rem; font-size: .89rem; }
+.nms-live-board-panel { grid-column: 1; grid-row: 1 / span 2; }
+.nms-live-language { grid-column: 2; grid-row: 1; }
+.nms-sudoku-memory { grid-column: 2; grid-row: 2; min-width: 0; padding-top: .85rem; border-top: 1px solid var(--line); }
+.nms-sudoku-memory dl { display: grid; gap: .55rem; margin: 0; }
+.nms-sudoku-memory dl > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem .7rem; align-items: baseline; }
+.nms-sudoku-memory dt { color: var(--muted); font-size: .76rem; }
+.nms-sudoku-memory dd { margin: 0; min-width: 0; overflow-wrap: anywhere; color: var(--mint); font: .76rem/1.45 ui-monospace, monospace; }
+.nms-sudoku-action { min-height: 2em; }
 .nms-live-board { display: grid; max-width: 22rem; overflow: hidden; border: 1px solid #55739d; border-radius: .45rem; background: #101d30; }
 .nms-live-row { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); }
 .nms-live-row:nth-child(3n):not(:last-child) { border-bottom: 1px solid #55739d; }
@@ -148,6 +157,8 @@ body:has(.nms-page) { height: auto; min-height: 100%; overflow: visible; backgro
   .nms-live-view { display: flex; gap: .4rem; padding: .7rem 1rem 0; }
   .nms-live-view button[aria-pressed="true"] { border-color: #a3bde6; background: #2b4569; }
   .nms-live-panels { grid-template-columns: minmax(0, 1fr); }
+  .nms-live-board-panel, .nms-live-language, .nms-sudoku-memory { grid-column: auto; grid-row: auto; }
+  .nms-live-language { order: -1; }
   .nms-live-panels[data-view="board"] .nms-live-language,
   .nms-live-panels[data-view="instructions"] .nms-live-board-panel { display: none; }
   .nms-circuit { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .45rem; padding: .65rem; }

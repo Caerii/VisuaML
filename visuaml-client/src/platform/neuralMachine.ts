@@ -1,4 +1,5 @@
 import archive from './neuralMachineEvidence.json';
+import { positive, relu } from './fixedMachineGates';
 
 export const programLabels: Record<string, string> = {
   identity: 'Return the input',
@@ -55,8 +56,6 @@ function mix(vector: Vector, rows: Vector[]): Vector {
   return result;
 }
 
-const relu = (value: number) => Math.max(0, value);
-const positive = (value: number) => relu(value) - relu(value - 1);
 function candidates(immediate: number, local: number, top: number, second: number) {
   return Float64Array.of(immediate, local, 0, 0, second + top, second - top,
     relu(top) * second - relu(-top) * second, relu(1 - relu(top) - relu(-top)),

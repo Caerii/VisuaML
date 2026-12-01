@@ -63,6 +63,59 @@ export interface SudokuInstruction {
   operand?: number;
 }
 
+function readInstruction(reader: Reader) {
+  const code = reader.byte();
+  const opcode = instructions[code];
+  if (!opcode) throw new Error(`Unexpected Sudoku opcode ${code.toString(16)}.`);
+  let operand: number | undefined;
+  if (code >= 2 && code <= 4) {
+    if (reader.byte() !== 0x40) throw new Error('Expected an empty Sudoku block type.');
+  } else if (code === 0x28 || code === 0x36) {
+    reader.int(); // Alignment does not affect the effective address.
+    operand = reader.int();
+  } else if (code === 0x41 || code === 0x20 || code === 0x21 || code === 0x0c || code === 0x0d) {
+    operand = reader.int(code === 0x41);
+  }
+  return { code, opcode, operand };
+}
+
+function readLocals(reader: Reader) {
+  const groups = reader.int();
+  let count = 1; // The first local is the argument to run.
+  for (let i = 0; i < groups; i++) {
+    count += reader.int();
+    if (reader.byte() !== 0x7f) throw new Error('Expected i32 Sudoku locals.');
+  }
+  return count;
+}
+
+function readBody(section: Uint8Array) {
+  const reader = new Reader(section);
+  if (reader.int() !== 1) throw new Error('Expected exactly one Sudoku function.');
+  const body = reader.take(reader.int());
+  if (reader.offset !== section.length) throw new Error('Unexpected bytes after Sudoku function.');
+  return body;
+}
+
+export function decodeSudoku(source: Uint8Array<ArrayBuffer>) {
+  if (!WebAssembly.validate(source)) throw new Error('Invalid Sudoku WebAssembly.');
+  const module = new Reader(source);
+  module.take(8);
+  for (const kind of [1, 3, 5, 7]) {
+    if (module.byte() !== kind) throw new Error('Unexpected Sudoku WASM layout.');
+    module.take(module.int());
+  }
+  if (module.byte() !== 10) throw new Error('Expected the Sudoku code section.');
+  const body = readBody(module.take(module.int()));
+  if (module.offset !== source.length) throw new Error('Unexpected bytes in Sudoku module.');
+  const reader = new Reader(body);
+  const locals = readLocals(reader);
+  if (locals !== 5) throw new Error('Unexpected Sudoku local slots.');
+  const program = [];
+  while (reader.offset < body.length) program.push(readInstruction(reader));
+  return { program, locals };
+}
+
 function probe(id: number) {
   return [0x41, ...signed(id), 0x10, 0];
 }
@@ -75,29 +128,14 @@ function boardProbe(placement: boolean) {
 
 function instrumentBody(data: Uint8Array) {
   const reader = new Reader(data);
-  const groups = reader.int();
-  for (let i = 0; i < groups; i++) {
-    reader.int();
-    if (reader.byte() !== 0x7f) throw new Error('Expected i32 Sudoku locals.');
-  }
+  readLocals(reader);
   const body = [...data.subarray(0, reader.offset)];
   const trace: SudokuInstruction[] = [];
   const original: SudokuInstruction[] = [];
   let boardSites = 0;
   while (reader.offset < data.length) {
     const start = reader.offset;
-    const code = reader.byte();
-    const opcode = instructions[code];
-    if (!opcode) throw new Error(`Unexpected Sudoku opcode ${code.toString(16)}.`);
-    let operand: number | undefined;
-    if (code >= 2 && code <= 4) {
-      if (reader.byte() !== 0x40) throw new Error('Expected an empty Sudoku block type.');
-    } else if (code === 0x28 || code === 0x36) {
-      reader.int(); // Alignment.
-      operand = reader.int();
-    } else if (code === 0x41 || code === 0x20 || code === 0x21 || code === 0x0c || code === 0x0d) {
-      operand = reader.int(code === 0x41);
-    }
+    const { code, opcode, operand } = readInstruction(reader);
     const instruction = { opcode, operand };
     // else and end delimit control blocks. Count the executable opcode visits.
     if (code !== 0x05 && code !== 0x0b) {
@@ -144,10 +182,7 @@ export function instrumentSudoku(source: Uint8Array) {
       }
       output.push(...section(kind, [2, ...name('run'), 0, 1, ...name('memory'), 2, 0]));
     } else if (kind === 10) {
-      const reader = new Reader(bytes);
-      if (reader.byte() !== 1) throw new Error('Expected exactly one Sudoku function.');
-      const instrumented = instrumentBody(reader.take(reader.int()));
-      if (reader.offset !== bytes.length) throw new Error('Unexpected bytes after Sudoku function.');
+      const instrumented = instrumentBody(readBody(bytes));
       trace = instrumented.trace;
       output.push(...section(kind, [1, ...unsigned(instrumented.body.length), ...instrumented.body]));
     } else {
