@@ -45,6 +45,9 @@ BINDING_INTERACTION_SIGNATURE = ("prompt:matched-name-quartet", "intervention:la
 BINDING_GRADIENT_RECEIPT = "local-binding-gradients.json"
 BINDING_GRADIENT_SIGNATURE = ("prompt:matched-name-quartet", "probe:fixed-prefix-score-gradient",
                               "->", "evidence:context-dependent-intervention")
+QWEN_MLP_MIDPOINT_RECEIPT = "local-qwen-mlp-midpoint.json"
+QWEN_MLP_MIDPOINT_SIGNATURE = ("state:qwen-gated-mlp-midpoint", "probe:remove-product-component",
+                                "->", "evidence:score-and-channel-transport")
 QWEN_CURVATURE_RECEIPT = "local-qwen-curvature-transport.json"
 QWEN_CURVATURE_SIGNATURE = ("state:qwen-opposed-residual-trajectories", "probe:transported-midpoint",
                             "->", "evidence:downstream-curvature-by-stage")
@@ -916,6 +919,28 @@ def _qwen_curvature_records(root):
                           f"{path}#layers:{row['origin']}")
 
 
+def _qwen_mlp_midpoint_records(root):
+    path = QWEN_MLP_MIDPOINT_RECEIPT
+    receipt = _read(root, path)
+    if receipt.get("format") != "visuaml-local-qwen-mlp-midpoint-v1":
+        raise ValueError(f"{path}: unsupported receipt format")
+    count = receipt["held_out_rows"]
+    parts = receipt["parts"]
+    if (receipt["selected_part"] not in parts or len(receipt["stage_scores"]) != count
+            or len(receipt["finite_component_scores"]) != count
+            or any(len(row) != len(parts) for row in receipt["finite_component_scores"])
+            or receipt["max_finite_closure_error"] >= 2e-5):
+        raise ValueError(f"{path}: incomplete MLP midpoint replay")
+    for trials in ("unmatched", "norm_matched", "train_calibrated"):
+        if any(len(row["score_effects"]) != count for row in receipt[trials].values()):
+            raise ValueError(f"{path}: incomplete component removal")
+    yield MotifRecord(f"qwen-mlp-midpoint:{receipt['destination']}", "qwen-gate-midpoint",
+                      QWEN_MLP_MIDPOINT_SIGNATURE,
+                      ("product-midpoint-split", "finite-component-removal", "matched-residual-norm"),
+                      ("finite-replay", f"selected:{receipt['selected_part']}",
+                       f"destination-block:{receipt['destination']}"), f"{path}#finite_component_rms")
+
+
 def load_catalog(evidence_root=None):
     """Harvest checked records with a pointer to the underlying evidence.
 
@@ -1056,6 +1081,9 @@ def load_catalog(evidence_root=None):
 
     if (root / CONTEXT_EDIT_RECEIPT).is_file():
         found.extend(_context_edit_records(root))
+
+    if (root / QWEN_MLP_MIDPOINT_RECEIPT).is_file():
+        found.extend(_qwen_mlp_midpoint_records(root))
 
     if (root / QWEN_CURVATURE_RECEIPT).is_file():
         found.extend(_qwen_curvature_records(root))

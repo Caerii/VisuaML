@@ -22,7 +22,7 @@ from motif_index import (
     JACOBIAN_SIGNATURE,
     INTERACTION_SIGNATURE, LATENT_GEOMETRY_SIGNATURE, LEARNING_SIGNATURE, OBSERVABLE_SIGNATURE,
     MOTIF_PROBE_SIGNATURE, OPTIMIZER_SIGNATURE, PERIODIC_RECEIPT, PLANAR_SIGNATURE, RECURRENT_POLAR_SIGNATURE,
-    QWEN_CURVATURE_SIGNATURE, QWEN_GATE_TRANSPORT_SIGNATURE,
+    QWEN_CURVATURE_SIGNATURE, QWEN_GATE_TRANSPORT_SIGNATURE, QWEN_MLP_MIDPOINT_SIGNATURE,
     RING_LEARNING_SIGNATURE, RING_SCOPE_SIGNATURE,
     TENSOR_FACTOR_SIGNATURE,
     SWITCH_SIGNATURE, MotifIndex, MotifRecord, load_catalog,
@@ -358,6 +358,11 @@ def main():
         assert len(curvature) == 2
         real_queries["local-qwen-curvature"] = {
             "signature": QWEN_CURVATURE_SIGNATURE, "operation": "finite-midpoint-replay"}
+    mlp_midpoint = index.find(signature=QWEN_MLP_MIDPOINT_SIGNATURE)
+    if mlp_midpoint:
+        assert len(mlp_midpoint) == 1
+        real_queries["local-qwen-mlp-midpoint"] = {
+            "signature": QWEN_MLP_MIDPOINT_SIGNATURE, "operation": "finite-component-removal"}
     # Starting from a witnessed row makes the typed multi-selector query a hit.
     rows = fixture(args.size)
     anchor = rows[len(rows)//2]

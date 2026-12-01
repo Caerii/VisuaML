@@ -43,3 +43,5 @@ lean +leanprover/lean4:v4.35.0 visuaml-client/voxel-replay/proofs/ScoreInnovatio
 ```
 
 [Per-prompt midpoint and stage contributions](../visuaml-client/voxel-replay/evidence/local-qwen-curvature-transport.json)
+
+[The block 22 midpoint study](LOCAL_QWEN_MLP_MIDPOINT.md) resolves its feed-forward response into normalization, activation, and path co-movement and checks the terms by intervention.
