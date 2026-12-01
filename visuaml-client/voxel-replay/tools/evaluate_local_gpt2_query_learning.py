@@ -8,10 +8,13 @@ from pathlib import Path
 
 import torch
 import torch.nn.functional as F
+from transformers.models.qwen2.modeling_qwen2 import rotate_half
 
 from evaluate_local_binding_adjoint import ANCHORS, token_ids
 from evaluate_local_binding_interactions import LABEL, Probe, quartets
 from evaluate_local_gpt2_attention_composition import capture_attention
+from evaluate_local_qwen_head_relay import heads as qwen_heads
+from evaluate_local_qwen_token_relays import RelayTape
 from residual_suffix import capture_suffix
 
 OUT = (
@@ -38,6 +41,11 @@ class Sample:
 
 def terminal(probe, sample, heads):
     block = probe.blocks[-1]
+    if hasattr(block, "self_attn"):
+        residual = sample.residual + block.self_attn.o_proj(heads.flatten(1).float())
+        return probe.model.norm(
+            residual + block.mlp(block.post_attention_layernorm(residual))
+        ).double()
     residual = sample.residual + block.attn.c_proj(heads.flatten(1).float())
     return probe.model.ln_f(residual + block.mlp(block.ln_2(residual))).double()
 
@@ -62,13 +70,34 @@ def prepare(probe, split, anchors):
 
 
 @torch.no_grad()
-def prepare_rows(probe, rows, tokens, labels, anchors):
-    tape, clean = capture_suffix(probe, rows, tokens, len(probe.blocks) - 2)
+def query_tensors(tape, loc):
+    block = tape.records[0][0]
+    if hasattr(block, "self_attn"):
+        attn = block.self_attn
+        trace = qwen_heads(RelayTape(tape, loc), tape.hidden)
+        key, value = (
+            t.unflatten(-1, (-1, attn.head_dim)).transpose(1, 2).double()
+            for t in (trace.keys, trace.values)
+        )
+        cos, sin = (
+            t.expand(len(tape.hidden), -1, -1).double()
+            for t in tape.records[0][2]["position_embeddings"]
+        )
+        rotated = key * cos[:, None] + rotate_half(key) * sin[:, None]
+        # Pull the key into the coordinates of the raw query at the readout.
+        key = (
+            rotated * cos[loc][:, None, None]
+            - rotate_half(rotated) * sin[loc][:, None, None]
+        )
+        return (
+            key.repeat_interleave(attn.num_key_value_groups, dim=1) * attn.scaling,
+            value.repeat_interleave(attn.num_key_value_groups, dim=1),
+            trace.weights.double(),
+        )
+
     projected, _, weights = capture_attention(tape, tape.hidden)
     width = tape.hidden.shape[-1]
-    block = tape.records[0][0]
     dim = block.attn.head_dim
-    loc = torch.arange(len(tokens)), tape.final
     assert (
         block.attn.scale_attn_weights and not block.attn.scale_attn_by_inverse_layer_idx
     )
@@ -76,13 +105,20 @@ def prepare_rows(probe, rows, tokens, labels, anchors):
     key, value = [
         t.unflatten(-1, (-1, dim)).transpose(1, 2).double() for t in (key, value)
     ]
-    probability = weights[loc[0], :, loc[1]].double()
+    return key / dim**0.5, value, weights[loc[0], :, loc[1]].double()
+
+
+@torch.no_grad()
+def prepare_rows(probe, rows, tokens, labels, anchors):
+    tape, clean = capture_suffix(probe, rows, tokens, len(probe.blocks) - 2)
+    loc = torch.arange(len(tokens)), tape.final
+    key, value, probability = query_tensors(tape, loc)
     probability /= probability.sum(-1, keepdim=True)
     audit = tape.final_activations().double() @ anchors.T
     sample = Sample(
         tape.hidden[loc],
         probability,
-        key / dim**0.5,
+        key,
         value,
         tape.readout,
         labels,
@@ -150,16 +186,22 @@ def fit(probe, sample, directions, radius, mode, jac):
 
 @torch.no_grad()
 def live_hidden(probe, sample, shift):
-    attn = probe.blocks[-1].attn
+    block = probe.blocks[-1]
+    if hasattr(block, "self_attn"):
+        port = block.self_attn.q_proj
+        width = port.out_features
+    else:
+        port = block.attn.c_attn
+        width = block.attn.split_size
     loc = torch.arange(len(sample.final)), sample.final
 
     def edit(_, _args, output):
         next_value = output.clone()
-        next_value[loc[0], loc[1], : attn.split_size] += shift.flatten().float()
+        next_value[loc[0], loc[1], :width] += shift.flatten().float()
         return next_value
 
     with ExitStack() as scope:
-        hook = attn.c_attn.register_forward_hook(edit)
+        hook = port.register_forward_hook(edit)
         scope.callback(hook.remove)
         states = probe.model(**sample.rows, use_cache=False).last_hidden_state
     return states[loc].double()

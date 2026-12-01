@@ -57,6 +57,7 @@ GPT2_QUERY_MOMENTS_RECEIPT = "local-gpt2-query-moments.json"
 GPT2_QUERY_LEARNING_RECEIPT = "local-gpt2-query-learning.json"
 GPT2_QUERY_PROTECTION_RECEIPT = "local-gpt2-query-protection.json"
 GPT2_QUERY_SEQUENCE_RECEIPT = "local-gpt2-query-sequence.json"
+QWEN_QUERY_SEQUENCE_RECEIPT = "local-qwen-query-sequence.json"
 GPT2_QUERY_CORRECTION_RECEIPT = "local-gpt2-query-correction.json"
 GPT2_QUERY_COVERAGE_RECEIPT = "local-gpt2-query-coverage.json"
 GPT2_QUERY_ALIGNMENT_RECEIPT = "local-gpt2-query-alignment.json"
@@ -1229,17 +1230,19 @@ def _gpt2_query_protection_records(root):
                       ("finite-replay", "model:gpt2", "block:11"), f"{path}#budgets")
 
 
-def _gpt2_query_sequence_records(root):
-    path = GPT2_QUERY_SEQUENCE_RECEIPT
+def _query_sequence_records(root, path, model, block):
     receipt = _read(root, path)
     orders = receipt["orders"]
     tasks = set(receipt["rows"])
-    if (receipt.get("format") != "visuaml-local-gpt2-query-sequence-v1"
+    if (receipt.get("format") != f"visuaml-local-{model}-query-sequence-v1"
             or set(orders) != {"names/capitals/opposites", "opposites/capitals/names"}
             or tasks != {"names", "capitals", "opposites"}):
         raise ValueError(f"{path}: incomplete sequential query experiment")
+    expected_arms = {"free", "generic", "refreshed"}
+    if model == "gpt2":
+        expected_arms.add("frozen")
     for order, arms in orders.items():
-        if set(arms) != {"free", "generic", "frozen", "refreshed"}:
+        if set(arms) != expected_arms:
             raise ValueError(f"{path}: missing sequential fit comparison")
         for stages in arms.values():
             if ([stage["trained"] for stage in stages] != order.split("/")
@@ -1247,10 +1250,10 @@ def _gpt2_query_sequence_records(root):
                            or len(stage["unrelated"]["per_prompt_full_vocab_kl"]) != len(receipt["unrelated_prompts"])
                            for stage in stages)):
                 raise ValueError(f"{path}: incomplete sequential measurements")
-    yield MotifRecord("local-gpt2-query-sequence", "pretrained-attention-sensitivity",
+    yield MotifRecord(f"local-{model}-query-sequence", "pretrained-attention-sensitivity",
                       QUERY_SEQUENCE_SIGNATURE,
                       ("sequential-query-fitting", "refreshed-margin-protection", "held-out-task-retention"),
-                      ("finite-replay", "model:gpt2", "block:11"), f"{path}#orders")
+                      ("finite-replay", f"model:{model}", f"block:{block}"), f"{path}#orders")
 
 
 def _gpt2_query_correction_records(root):
@@ -1490,7 +1493,9 @@ def load_catalog(evidence_root=None):
     if (root / GPT2_QUERY_PROTECTION_RECEIPT).is_file():
         found.extend(_gpt2_query_protection_records(root))
     if (root / GPT2_QUERY_SEQUENCE_RECEIPT).is_file():
-        found.extend(_gpt2_query_sequence_records(root))
+        found.extend(_query_sequence_records(root, GPT2_QUERY_SEQUENCE_RECEIPT, "gpt2", 11))
+    if (root / QWEN_QUERY_SEQUENCE_RECEIPT).is_file():
+        found.extend(_query_sequence_records(root, QWEN_QUERY_SEQUENCE_RECEIPT, "qwen", 23))
     if (root / GPT2_QUERY_CORRECTION_RECEIPT).is_file():
         found.extend(_gpt2_query_correction_records(root))
     if (root / GPT2_QUERY_COVERAGE_RECEIPT).is_file():

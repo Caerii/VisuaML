@@ -115,7 +115,7 @@ Query `QUERY_LEARNING_SIGNATURE` and operation `held-out-query-transfer` for the
 
 Query `QUERY_PROTECTION_SIGNATURE` and operation `full-vocabulary-preservation` for the comparison of projected query steps and KL penalties. The evidence includes per-prompt drift on calibration and held-out prompts. [Query protection study](LOCAL_GPT2_QUERY_PROTECTION.md)
 
-Query `QUERY_SEQUENCE_SIGNATURE` and operation `held-out-task-retention` for sequential updates in GPT-2. The record includes live results in both task orders and comparisons with frozen and refreshed task protection. [Sequential query learning](LOCAL_GPT2_QUERY_SEQUENCE.md)
+Query `QUERY_SEQUENCE_SIGNATURE` and operation `held-out-task-retention` for sequential updates in GPT-2 and Qwen. The records include both task orders with unrestricted, generic, and refreshed protection. Filter with `model:gpt2` or `model:qwen`. [GPT-2 study](LOCAL_GPT2_QUERY_SEQUENCE.md) · [Qwen replication](LOCAL_QWEN_QUERY_SEQUENCE.md)
 
 Query `QUERY_CORRECTION_SIGNATURE` and operation `finite-margin-repair` for the within-task correction and refresh comparison. The evidence includes the error before and after each repair and the held-out results. [Margin correction study](LOCAL_GPT2_QUERY_CORRECTION.md)
 

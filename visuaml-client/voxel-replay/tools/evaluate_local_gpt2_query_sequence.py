@@ -160,8 +160,8 @@ def task_score(probe, sample, step):
     }
 
 
-def evaluate():
-    probe = Probe("gpt2")
+def evaluate(model="gpt2", arms=ARMS):
+    probe = Probe(model)
     probe.model.requires_grad_(False)
     vocab = probe.head.double()
     anchors = vocab[token_ids(probe, ANCHORS)]
@@ -180,11 +180,15 @@ def evaluate():
         sample.keys.shape[1:2] + sample.keys.shape[-1:], dtype=torch.float64
     )
     baseline = {t: task_score(probe, s, zero) for t, s in test.items()}
-    initial = {t: task_slopes(probe, s, zero) for t, s in train.items()}
+    initial = (
+        {t: task_slopes(probe, s, zero) for t, s in train.items()}
+        if "frozen" in arms
+        else {}
+    )
     runs = {}
     for order in ORDERS:
         policies = {}
-        for arm in ARMS:
+        for arm in arms:
             point = zero.clone()
             stages = []
             for i, task in enumerate(order):
@@ -229,7 +233,7 @@ def evaluate():
         runs["/".join(order)] = policies
         print("Completed task order", order, flush=True)
     return {
-        "format": "visuaml-local-gpt2-query-sequence-v1",
+        "format": f"visuaml-local-{model}-query-sequence-v1",
         "revision": probe.revision,
         "step_radius": RADIUS,
         "optimizer_steps": STEPS,

@@ -438,11 +438,13 @@ def main():
         assert len(query_protection) == 1
         real_queries["local-gpt2-query-protection"] = {
             "signature": QUERY_PROTECTION_SIGNATURE, "operation": "full-vocabulary-preservation"}
-    query_sequence = index.find(signature=QUERY_SEQUENCE_SIGNATURE)
-    if query_sequence:
-        assert len(query_sequence) == 1
-        real_queries["local-gpt2-query-sequence"] = {
-            "signature": QUERY_SEQUENCE_SIGNATURE, "operation": "held-out-task-retention"}
+    for model in ("gpt2", "qwen"):
+        sequence_query = {
+            "signature": QUERY_SEQUENCE_SIGNATURE, "operation": "held-out-task-retention", "tags": (f"model:{model}",)}
+        query_sequence = index.find(**sequence_query)
+        if query_sequence:
+            assert len(query_sequence) == 1
+            real_queries[f"local-{model}-query-sequence"] = sequence_query
     query_correction = index.find(signature=QUERY_CORRECTION_SIGNATURE)
     if query_correction:
         assert len(query_correction) == 1
