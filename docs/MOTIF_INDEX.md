@@ -137,6 +137,8 @@ Query `QUERY_INSTRUCTION_INTERCHANGE_SIGNATURE` and operation `activation-interc
 
 Query `QUERY_INSTRUCTION_OUTPUT_SIGNATURE` and operation `native-output-interchange` for the full-vocabulary and greedy next-token audit of the early and late swaps. [Native-output audit](LOCAL_QUERY_INSTRUCTION_OUTPUT.md)
 
+Query `QUERY_INSTRUCTION_SUBSPACE_SIGNATURE` and operation `held-out-donor-subspace` for one- and four-direction activation swaps and the orthogonal remainder control. [Instruction subspace experiment](LOCAL_QUERY_INSTRUCTION_SUBSPACE.md)
+
 Query `QUERY_CORRECTION_SIGNATURE` and operation `finite-margin-repair` for the within-task correction and refresh comparison. The evidence includes the error before and after each repair and the held-out results. [Margin correction study](LOCAL_GPT2_QUERY_CORRECTION.md)
 
 Query `QUERY_COVERAGE_SIGNATURE` and operation `held-out-gradient-coverage` for the comparison of original calibration prompts, random paraphrases, and prompts selected for gradient diversity. [Calibration coverage study](LOCAL_GPT2_QUERY_COVERAGE.md)

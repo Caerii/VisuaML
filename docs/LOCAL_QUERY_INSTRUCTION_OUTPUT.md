@@ -38,3 +38,5 @@ python visuaml-client/voxel-replay/tools/evaluate_local_query_instruction_output
 ```
 
 [Native output, margin, and greedy token measurements](../visuaml-client/voxel-replay/evidence/local-query-instruction-output.json)
+
+The [subspace experiment](LOCAL_QUERY_INSTRUCTION_SUBSPACE.md) measures how much native output transfer survives after restricting the activation swap to one or four learned directions.

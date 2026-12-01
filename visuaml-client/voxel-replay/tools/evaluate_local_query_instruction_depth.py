@@ -82,7 +82,7 @@ def states(probe, texts, layers, *, paired=True, alignment=None, interchange=Non
 
         with ExitStack() as scope:
             if interchange is not None:
-                layer, kind = interchange
+                layer, kind, *subspace = interchange
                 assert paired and alignment in READOUTS and len(group) % 2 == 0
                 donor = batch ^ 1
 
@@ -94,7 +94,25 @@ def states(probe, texts, layers, *, paired=True, alignment=None, interchange=Non
                         rows["input_ids"][donor, target[donor]],
                     )
                     replacement = selected[donor]
-                    if kind == "random":
+                    if subspace:
+                        (basis,) = subspace
+                        delta = replacement.double() - selected.double()
+                        component = (delta @ basis) @ basis.T
+                        if kind == "remainder":
+                            component = delta - component
+                        if kind == "subspace-random":
+                            generator = torch.Generator().manual_seed(321 + start)
+                            noise = F.normalize(
+                                torch.randn(
+                                    selected.shape,
+                                    generator=generator,
+                                    dtype=torch.float64,
+                                ),
+                                dim=-1,
+                            )
+                            component = noise * component.norm(dim=-1, keepdim=True)
+                        replacement = (selected.double() + component).to(selected.dtype)
+                    elif kind == "random":
                         generator = torch.Generator().manual_seed(321 + start)
                         noise = F.normalize(
                             torch.randn(selected.shape, generator=generator), dim=-1

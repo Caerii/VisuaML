@@ -68,6 +68,9 @@ QUERY_INSTRUCTION_DEPTH_RECEIPT = "local-query-instruction-depth.json"
 QUERY_INSTRUCTION_POSITION_RECEIPT = "local-query-instruction-position.json"
 QUERY_INSTRUCTION_INTERCHANGE_RECEIPT = "local-query-instruction-interchange.json"
 QUERY_INSTRUCTION_OUTPUT_RECEIPT = "local-query-instruction-output.json"
+QUERY_INSTRUCTION_SUBSPACE_RECEIPT = "local-query-instruction-subspace.json"
+QUERY_INSTRUCTION_SUBSPACE_SIGNATURE = ("state:late-fragment-residual", "edit:low-rank-donor-contrast",
+                                         "->", "evidence:finite-native-output-components")
 QUERY_INSTRUCTION_OUTPUT_SIGNATURE = ("state:aligned-fragment-residual", "edit:paired-activation-swap",
                                        "->", "evidence:native-next-token-change")
 QUERY_INSTRUCTION_INTERCHANGE_SIGNATURE = ("state:aligned-instruction-residual", "edit:paired-activation-swap",
@@ -1592,6 +1595,26 @@ def _query_instruction_output_records(root):
                           ("finite-replay", f"model:{model}"), f"{path}#models/{model}")
 
 
+def _query_instruction_subspace_records(root):
+    path = QUERY_INSTRUCTION_SUBSPACE_RECEIPT
+    receipt = _read(root, path)
+    if (receipt.get("format") != "visuaml-local-query-instruction-subspace-v1"
+            or set(receipt["models"]) != {"gpt2", "qwen"}):
+        raise ValueError(f"{path}: unsupported instruction subspace evidence")
+    for model, row in receipt["models"].items():
+        if set(row["tasks"]) != {"names", "capitals", "opposites"}:
+            raise ValueError(f"{path}: incomplete held-out families")
+        for task in row["tasks"].values():
+            if (task["pairs"] != 12 or set(task["arms"]) != {
+                    "full", "rank-one", "rank-four", "remainder", "rank-four-random"}
+                    or not 0 <= task["rank_one_energy_fraction"] <= task["rank_four_energy_fraction"] <= 1):
+                raise ValueError(f"{path}: incomplete projection or control evidence")
+        yield MotifRecord(f"local-query-instruction-subspace:{model}", "pretrained-attention-sensitivity",
+                          QUERY_INSTRUCTION_SUBSPACE_SIGNATURE,
+                          ("held-out-donor-subspace", "orthogonal-remainder-control", "finite-output-interaction"),
+                          ("finite-replay", f"model:{model}"), f"{path}#models/{model}")
+
+
 def load_catalog(evidence_root=None):
     """Harvest checked records with a pointer to the underlying evidence.
 
@@ -1771,6 +1794,8 @@ def load_catalog(evidence_root=None):
         found.extend(_query_instruction_interchange_records(root))
     if (root / QUERY_INSTRUCTION_OUTPUT_RECEIPT).is_file():
         found.extend(_query_instruction_output_records(root))
+    if (root / QUERY_INSTRUCTION_SUBSPACE_RECEIPT).is_file():
+        found.extend(_query_instruction_subspace_records(root))
     if (root / GPT2_QUERY_CORRECTION_RECEIPT).is_file():
         found.extend(_gpt2_query_correction_records(root))
     if (root / GPT2_QUERY_COVERAGE_RECEIPT).is_file():
