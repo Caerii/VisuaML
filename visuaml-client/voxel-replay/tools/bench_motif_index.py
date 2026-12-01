@@ -17,7 +17,7 @@ from motif_index import (
     FACTOR_LEARNING_SIGNATURE,
     JACOBIAN_SIGNATURE,
     INTERACTION_SIGNATURE, LATENT_GEOMETRY_SIGNATURE, LEARNING_SIGNATURE, OBSERVABLE_SIGNATURE,
-    OPTIMIZER_SIGNATURE, PERIODIC_RECEIPT, PLANAR_SIGNATURE, RECURRENT_POLAR_SIGNATURE,
+    MOTIF_PROBE_SIGNATURE, OPTIMIZER_SIGNATURE, PERIODIC_RECEIPT, PLANAR_SIGNATURE, RECURRENT_POLAR_SIGNATURE,
     RING_LEARNING_SIGNATURE, RING_SCOPE_SIGNATURE,
     TENSOR_FACTOR_SIGNATURE,
     SWITCH_SIGNATURE, MotifIndex, MotifRecord, load_catalog,
@@ -316,6 +316,11 @@ def main():
         assert len(binding_forward) == 2
         real_queries["forward-binding-edit"] = {
             "signature": BINDING_FORWARD_SIGNATURE, "operation": "protected-score-nullspace"}
+    probe_search = index.find(signature=MOTIF_PROBE_SIGNATURE)
+    if probe_search:
+        assert len(probe_search) == 2
+        real_queries["attention-probe-screen"] = {
+            "signature": MOTIF_PROBE_SIGNATURE, "operation": "bounded-probe-noise"}
     # Starting from a witnessed row makes the typed multi-selector query a hit.
     rows = fixture(args.size)
     anchor = rows[len(rows)//2]

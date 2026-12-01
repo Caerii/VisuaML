@@ -51,3 +51,5 @@ python visuaml-client/voxel-replay/tools/evaluate_motif_architecture_search.py -
 The catalogue also carries [planar tensor resource bounds](PLANAR_TENSOR_PRICE.md). They can rule out compatible declarations of exact wire resources. The attention benchmark above uses geometric scores to define operations on activations and does not assign those operations an asymptotic spectral price.
 
 The [held-out attention search experiment](ATTENTION_SEARCH_TRANSFER.md) moves from recovering an update rule to training a model. It compares source motif rankings and local learning forecasts under the same training budget.
+
+[The three-input probe experiment](ATTENTION_PROBE_SEARCH.md) extends the closed-grammar benchmark to the 96 remaining unseen combinations and checks how bounded measurement noise changes the shortlists.

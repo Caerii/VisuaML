@@ -163,7 +163,7 @@ def architecture_graph(arch):
 def oracle(arch, coefficient, latent):
     """Independent per-row target implementation with no candidate operations."""
     if arch == "local_sine":
-        # Contains a cubic local term and a channel roll outside the grammar.
+        # Contains a cubic local term and a two-token roll outside the grammar.
         return .27*latent + .22*np.sin(2.1*np.roll(latent, 2, axis=1)) + .08*latent**3
     if arch == "attention_blend":
         return .58*oracle(SOURCE[0], coefficient, latent) + .42*oracle(SOURCE[5], coefficient, latent)

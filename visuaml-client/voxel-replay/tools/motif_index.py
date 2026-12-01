@@ -45,6 +45,9 @@ BINDING_INTERACTION_SIGNATURE = ("prompt:matched-name-quartet", "intervention:la
 BINDING_GRADIENT_RECEIPT = "local-binding-gradients.json"
 BINDING_GRADIENT_SIGNATURE = ("prompt:matched-name-quartet", "probe:fixed-prefix-score-gradient",
                               "->", "evidence:context-dependent-intervention")
+MOTIF_PROBE_RECEIPT = "motif-probe-search.json"
+MOTIF_PROBE_SIGNATURE = ("state:token-channel-array", "probe:three-input-response",
+                         "->", "evidence:attention-candidate-screen")
 BINDING_FORWARD_RECEIPT = "local-binding-forward-probes.json"
 BINDING_FORWARD_SIGNATURE = ("prompt:matched-name-quartet", "probe:finite-score-response",
                              "->", "evidence:constrained-activation-edit")
@@ -688,6 +691,33 @@ def _binding_forward_records(root):
                           f"{path}#models:{alias}")
 
 
+def _motif_probe_records(root):
+    path = MOTIF_PROBE_RECEIPT
+    receipt = _read(root, path)
+    if receipt.get("format") != "visuaml-motif-probe-search-v1":
+        raise ValueError(f"{path}: unsupported receipt format")
+    budget = receipt["fit_budget"]
+    for case in receipt["cases"]:
+        for trial in case["results"]:
+            outside = case["cohort"] == "outside_grammar"
+            if not outside and any(
+                trial[key] > trial["cutoff"]
+                for key in ("true_passive_rms", "true_intervention_rms")
+            ):
+                raise ValueError(f"{path}: true response outside declared error bound")
+            for arm in trial["arms"].values():
+                selected = arm["selected"]
+                if (arm["fits"] > budget or
+                        (selected is not None and (outside or selected != case["target"]))):
+                    raise ValueError(f"{path}: invalid bounded search outcome")
+    yield MotifRecord("attention-probe:shared-readout", "attention-probe-screen", MOTIF_PROBE_SIGNATURE,
+                      ("response-subspace-projection", "bounded-probe-noise"),
+                      ("finite-replay", "shared-readout"), f"{path}#summary:new_composition")
+    yield MotifRecord("attention-probe:fixed-observer", "attention-probe-screen", MOTIF_PROBE_SIGNATURE,
+                      ("fixed-observer-cancellation", "bounded-probe-noise"),
+                      ("finite-replay", "observer-specific-readout"), f"{path}#cases")
+
+
 def load_catalog(evidence_root=None):
     """Harvest checked records with a pointer to the underlying evidence.
 
@@ -828,6 +858,9 @@ def load_catalog(evidence_root=None):
 
     if (root / CONTEXT_EDIT_RECEIPT).is_file():
         found.extend(_context_edit_records(root))
+
+    if (root / MOTIF_PROBE_RECEIPT).is_file():
+        found.extend(_motif_probe_records(root))
 
     architecture = root / "motif-architecture-search.json"
     if architecture.is_file():
