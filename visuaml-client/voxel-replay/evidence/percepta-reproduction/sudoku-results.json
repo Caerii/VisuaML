@@ -1,0 +1,123 @@
+{
+  "upstream_revision": "f13a48f90aa8655f1bcc18c0dcc584f5665702d1",
+  "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "cpu_affinity": [
+    8
+  ],
+  "weights_sha256": "dcb8b431f1aeec35673b38d42c37c687a55d86c2b281efe2552cf62edab4a590",
+  "sudoku_wasm_sha256": "b9808f0282e6ea02ff466601b081de4b09f9cd18a4535abefeba72dcba4f48c5",
+  "classic_sparse_and_unused_heads": {
+    "total_tokens": 1055417,
+    "prefix_tokens": 37555,
+    "reference_sha256": "0a957c0efe46d3c128c076318c3b2e46ea9dfa3611921671a82bb5cbbaefd842",
+    "pairs": [
+      {
+        "baseline": {
+          "instructions": 222473,
+          "prefill_and_decode_seconds": 155.3,
+          "tokens_per_second_including_prefix": 6796,
+          "process_wall_seconds": 162.17947244699826
+        },
+        "sparse": {
+          "instructions": 222473,
+          "prefill_and_decode_seconds": 53.49,
+          "tokens_per_second_including_prefix": 19733,
+          "process_wall_seconds": 61.297193170001265
+        }
+      }
+    ],
+    "median_paired_speedup": 2.903619776339023,
+    "environment": "WSL2 Ubuntu 24.04, GCC 13.3, one pair pinned to logical CPU 8. Other exploratory workers were active."
+  },
+  "cpu_model": "Intel Core i7-10700KF",
+  "optimized_head_layout": {
+    "total": 133,
+    "history": 24,
+    "current_token": 19,
+    "unused": 90
+  },
+  "windows_fixture_checks": {
+    "transformer-baseline": {
+      "loop": {
+        "full_reference_tokens": 378,
+        "operations": 56
+      },
+      "hello": {
+        "full_reference_tokens": 1034,
+        "operations": 149
+      },
+      "\naddition": {
+        "full_reference_tokens": 4362,
+        "operations": 718
+      },
+      "\ncollatz": {
+        "full_reference_tokens": 44589,
+        "operations": 9009
+      },
+      "\nfibonacci": {
+        "full_reference_tokens": 9104,
+        "operations": 892
+      },
+      "\nmin_cost_matching": {
+        "full_reference_tokens": 178226,
+        "operations": 36617
+      }
+    },
+    "transformer-current-bit": {
+      "loop": {
+        "full_reference_tokens": 378,
+        "operations": 56
+      },
+      "hello": {
+        "full_reference_tokens": 1034,
+        "operations": 149
+      },
+      "\naddition": {
+        "full_reference_tokens": 4362,
+        "operations": 718
+      },
+      "\ncollatz": {
+        "full_reference_tokens": 44589,
+        "operations": 9009
+      },
+      "\nfibonacci": {
+        "full_reference_tokens": 9104,
+        "operations": 892
+      },
+      "\nmin_cost_matching": {
+        "full_reference_tokens": 178226,
+        "operations": 36617
+      }
+    }
+  },
+  "optimized_source_sha256": "2c3262289014cfd3adde18fcb594bd608c60fd31e6f69762f16aaf12f12a5f77",
+  "native_compiler": "LLVM-MinGW Clang 22.1.8, x86_64 Windows, -std=c++17 -O3 -ffp-contract=off -static",
+  "escargot_native_optimized": {
+    "full_reference_tokens": 5781181,
+    "operations": 1257022,
+    "prefill_and_decode_seconds": 395.52,
+    "tokens_per_second_including_prefix": 14617,
+    "prefix_tokens": 37555,
+    "generated_tokens": 5743626,
+    "attention_history_seconds": 306.885,
+    "attention_history_percent": 77.6,
+    "reference_sha256": "4d318432dd68edde09846d886ca90bf2493f4ed1b623a4e3bd5889d32548809b",
+    "environment": "Native Windows, logical CPU 8, priority changed from normal to above-normal during the run. Shared workstation. Progress printed every 250,000 generated tokens."
+  },
+  "classic_native_final_patch": {
+    "baseline": {
+      "full_reference_tokens": 1055417,
+      "operations": 222473,
+      "prefill_and_decode_seconds": 158.88,
+      "tokens_per_second_including_prefix": 6643
+    },
+    "optimized": {
+      "full_reference_tokens": 1055417,
+      "operations": 222473,
+      "prefill_and_decode_seconds": 49.16,
+      "tokens_per_second_including_prefix": 21471
+    },
+    "paired_speedup": 3.2318958502847845,
+    "environment": "Native Windows, sequential arms pinned to logical CPU 2 at above-normal priority, shared workstation."
+  }
+}

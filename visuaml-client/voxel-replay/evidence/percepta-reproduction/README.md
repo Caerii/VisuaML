@@ -17,6 +17,34 @@ python /path/to/VisuaML/visuaml-client/voxel-replay/tools/verify_percepta_loop.p
   /tmp/percepta-model.bin /tmp/percepta-loop
 ```
 
-The verifier calls the upstream model runner programmatically. The stock CLI bootstrap attempts to generate the default C corpus and requires WASM-target Clang, which was unavailable here.
+The verifier calls the upstream model runner programmatically. The original loop run used a prebuilt WASM input. The Sudoku reproduction below also exercises the C compiler and hull-cache C++ engine.
 
 [Upstream commit](https://github.com/Percepta-Core/transformer-vm/tree/f13a48f90aa8655f1bcc18c0dcc584f5665702d1) · [Results and weights hash](results.json) · [WASM source](loop.wat)
+
+## Full Sudoku through the universal transformer
+
+The benchmark compiles the pinned upstream Sudoku C program with Clang and feeds the same compiled bytes to both variants. The puzzles and expected grids come from the VisuaML Sudoku archive. The upstream reference interpreter supplies an ordered token stream. Each transformer run must match every token through `halt`, and its output must include the independently verified grid. The harness rejects the upstream runner's truncated `PASS` forms.
+
+The optimized C++ engine uses sparse rows for the attention and feedforward projections, preserving the order of the nonzero multiplies. It omits attention heads whose output columns are zero. A second check recognizes heads that always select the newest token. Their fixed query and key rows use an immutable position and a binary marker. The position term dominates the marker, so their winning value is the current token's value. The remaining heads use the original convex-hull cache with the original tie-breaking rules. Both arms use the same weight file and generation protocol.
+
+The saved schedule rebuilt byte-identical FP64 weights locally with PyTorch 2.11.0+cpu. The model has width 38, seven layers, and 19 two-dimensional heads per layer. Of its 133 heads, 90 are unused, 19 select the current token, and 24 require history. The upstream repository stays untouched. The patch is applied to a scratch copy of the pinned C++ source.
+
+```sh
+# In the pinned upstream Python environment, with the VisuaML checkout mounted.
+python -m transformer_vm.build --plan /path/to/sudoku-plan.yaml --save-weights=/tmp/percepta-model.bin
+
+# Under Linux with GCC and Clang/LLD configured for wasm32.
+python /path/to/VisuaML/visuaml-client/voxel-replay/tools/benchmark_percepta_transformer.py \
+  --upstream /path/to/transformer-vm --weights /tmp/percepta-model.bin \
+  --out /tmp/percepta-sudoku-pair --puzzle classic escargot --rounds 1 --cpu 8
+```
+
+The engine timer covers prompt prefill and autoregressive generation. Its throughput numerator includes the input prefix. Weight loading, C compilation, and subsequent full-trace comparison are outside that timer. The harness also records whole-process wall time. Multiple rounds alternate which engine runs first.
+
+Both engines matched all 1,055,417 Classic Sudoku tokens. An earlier WSL2 pair measured 155.30 seconds for stock and 53.49 seconds after omitting zero coefficients and unused heads. With the final patch, the native Windows pair measured 158.88 seconds for stock and 49.16 seconds optimized, a 3.23× speedup on the same pinned logical CPU. These were individual pairs on a shared workstation. The final patch also passed exact full traces for the authored loop and the five other programs in the upstream manifest using native Windows builds of both engines.
+
+On the same workstation, the final optimized transformer solved AI Escargot and matched all 5,781,181 reference tokens, including 37,555 input tokens. The 5,743,626 generated tokens reached `halt` with the expected 81-digit solution. The native Windows retry took 395.52 seconds of prefill and decoding. This was a correctness run on a shared host after interrupted WSL attempts. Process priority changed during the retry. The stock Escargot run did not finish, so the hard puzzle has no paired speedup measurement. The engine attributed 77.6% of the completed run to attention-history operations.
+
+[Measurements and token checks](sudoku-results.json) · [Schedule](sudoku-plan.yaml) · [Engine patch](../../tools/percepta_sparse_projections.patch) · [Benchmark runner](../../tools/benchmark_percepta_transformer.py)
+
+The separate [VisuaML causal WASM bridge](../causal-wasm-bridge) replay still matches archived source boundaries and full Wasmtime pages for its admitted small programs, including checkpoint and resume across a 7,704-token countdown. Extending that independently constructed decoder to the full Sudoku program remains a separate research milestone.

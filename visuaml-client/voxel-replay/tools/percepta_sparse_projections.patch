@@ -1,0 +1,112 @@
+--- a/transformer_vm/model/transformer.cpp
++++ b/transformer_vm/model/transformer.cpp
+@@ -33,2 +32,0 @@
+-struct Layer { const double *qkv, *out, *fi, *fo; };
+-
+@@ -55,0 +54,7 @@
++};
++
++struct Layer {
++    const double *qkv, *out, *fi, *fo;
++    SparseMatrix qkv_sp, out_sp, fi_sp, fo_sp;
++    std::vector<int> live_heads;
++    std::vector<int> current_token_heads;
+@@ -71,0 +77,46 @@
++static bool singleton_row(const SparseMatrix& matrix, int row, int column, double value) {
++    int first = matrix.ptr[row];
++    return matrix.ptr[row + 1] == first + 1
++        && matrix.col[first] == column && matrix.val[first] == value;
++}
++
++static void prepare_current_token_heads(Model& m) {
++    // Position and a binary marker must survive every layer untouched.
++    constexpr int pos = 0, marker = 3;
++    if (m.D <= marker) return;
++    for (int token = 0; token < m.V; token++) {
++        double bit = m.emb[token * m.D + marker];
++        if (m.emb[token * m.D + pos] != 0.0 || (bit != 0.0 && bit != 1.0)) return;
++    }
++    for (const auto& layer : m.ly) {
++        for (const auto* residual : {&layer.out_sp, &layer.fo_sp}) {
++            for (int slot : {pos, marker})
++                if (residual->ptr[slot] != residual->ptr[slot + 1]) return;
++        }
++    }
++
++    // Q=(scale*p, scale*bit), K=(2*p, bit). After position zero each
++    // successive key gains at least scale*(2*p - 1), regardless of its bit.
++    // The gap is far above double rounding for int-sized positions. The scale
++    // bound excludes overflow and underflow. Position zero has only one key.
++    for (auto& layer : m.ly) {
++        const auto& w = layer.qkv_sp;
++        auto live = layer.live_heads.begin();
++        while (live != layer.live_heads.end()) {
++            const int qx = 2 * *live;
++            const int first = w.ptr[qx];
++            const double scale = first < w.ptr[qx + 1] ? w.val[first] : 0.0;
++            if (scale >= 1e-100 && scale <= 1e100
++                && singleton_row(w, qx, pos, scale)
++                && singleton_row(w, qx + 1, marker, scale)
++                && singleton_row(w, m.D + qx, pos, 2.0)
++                && singleton_row(w, m.D + qx + 1, marker, 1.0)) {
++                layer.current_token_heads.push_back(*live);
++                live = layer.live_heads.erase(live);
++            } else {
++                ++live;
++            }
++        }
++    }
++}
++
+@@ -110,0 +162,20 @@
++    for (auto& l : m.ly) {
++        l.qkv_sp.build(l.qkv, 3*D, D);
++        l.out_sp.build(l.out, D, D);
++        // A head whose two output columns are zero cannot affect the residual.
++        // It owns its own cache, so other heads cannot observe its history.
++        std::vector<bool> live(m.H, false);
++        for (int column : l.out_sp.col) live[column / 2] = true;
++        for (int head = 0; head < m.H; head++)
++            if (live[head]) l.live_heads.push_back(head);
++        l.fi_sp.build(l.fi, 2*F, D);
++        l.fo_sp.build(l.fo, D, F);
++    }
++    prepare_current_token_heads(m);
++    int history_heads = 0, current_heads = 0;
++    for (const auto& l : m.ly) {
++        history_heads += l.live_heads.size();
++        current_heads += l.current_token_heads.size();
++    }
++    printf("Attention heads: %d history, %d current token, %d unused\n",
++           history_heads, current_heads, L*m.H - history_heads - current_heads);
+@@ -171,0 +243,10 @@
++}
++
++// Keep the original column order and omit exact zero coefficients.
++static inline void sparse_matvec(const SparseMatrix& weights, const double* x, double* y) {
++    for (int i = 0; i < weights.rows; i++) {
++        double sum = 0;
++        for (int k = weights.ptr[i]; k < weights.ptr[i + 1]; k++)
++            sum += weights.val[k] * x[weights.col[k]];
++        y[i] = sum;
++    }
+@@ -293 +374 @@
+-                matvec(ly.qkv, x.data(), qkv.data(), 3*D, D);
++                sparse_matvec(ly.qkv_sp, x.data(), qkv.data());
+@@ -298 +379 @@
+-                for (int h = 0; h < H; h++) {
++                for (int h : ly.live_heads) {
+@@ -307,0 +389,4 @@
++                for (int h : ly.current_token_heads) {
++                    ho[h*2] = v[h*2];
++                    ho[h*2+1] = v[h*2+1];
++                }
+@@ -311 +396 @@
+-                matvec(ly.out, ho.data(), ao.data(), D, D);
++                sparse_matvec(ly.out_sp, ho.data(), ao.data());
+@@ -313 +398 @@
+-                matvec(ly.fi, x.data(), ff.data(), 2*F, D);
++                sparse_matvec(ly.fi_sp, x.data(), ff.data());
+@@ -316 +401 @@
+-                matvec(ly.fo, gv.data(), fo.data(), D, F);
++                sparse_matvec(ly.fo_sp, gv.data(), fo.data());
