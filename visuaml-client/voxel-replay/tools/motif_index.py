@@ -42,6 +42,9 @@ LATENT_GEOMETRY_SIGNATURE = ("f64[latent:plane]", "probe:origin-jacobian",
 BINDING_INTERACTION_RECEIPT = "local-binding-interactions.json"
 BINDING_INTERACTION_SIGNATURE = ("prompt:matched-name-quartet", "intervention:last-token-residual",
                                  "->", "evidence:paired-name-logit-margin")
+BINDING_GRADIENT_RECEIPT = "local-binding-gradients.json"
+BINDING_GRADIENT_SIGNATURE = ("prompt:matched-name-quartet", "probe:fixed-prefix-score-gradient",
+                              "->", "evidence:context-dependent-intervention")
 CONTEXT_EDIT_RECEIPT = "local-context-gated-edits.json"
 CONTEXT_EDIT_SIGNATURE = ("prompt:registered-entity", "scope:frozen-latent-classifier",
                           "->", "edit:optional-residual")
@@ -627,6 +630,22 @@ def _binding_interaction_records(root):
                           f"{path}#models:{alias}")
 
 
+def _binding_gradient_records(root):
+    path = BINDING_GRADIENT_RECEIPT
+    receipt = _read(root, path)
+    if receipt.get("format") != "visuaml-local-binding-gradients-v1":
+        raise ValueError(f"{path}: unsupported receipt format")
+    for alias, row in sorted(receipt["models"].items()):
+        measured = sum(len(batch["baseline"]) for batch in row["fixed_batch_scores"])
+        if (measured != row["held_out_rows"] or not row["clean_replay_restored_bitwise"]
+                or row["maximum_clean_gap"] >= 1e-7 or row["maximum_live_edit_gap"] >= 1e-7):
+            raise ValueError(f"{path}: inconsistent cached replay")
+        yield MotifRecord(f"local-binding-gradient:{alias}", "local-binding-gradient", BINDING_GRADIENT_SIGNATURE,
+                          ("cached-suffix", "integrated-score-gradient", "norm-capped-edit"),
+                          ("finite-replay", f"model:{alias}", "prompt-specific"),
+                          f"{path}#models:{alias}")
+
+
 def load_catalog(evidence_root=None):
     """Harvest checked records with a pointer to the underlying evidence.
 
@@ -756,6 +775,9 @@ def load_catalog(evidence_root=None):
 
     if (root / BINDING_INTERACTION_RECEIPT).is_file():
         found.extend(_binding_interaction_records(root))
+
+    if (root / BINDING_GRADIENT_RECEIPT).is_file():
+        found.extend(_binding_gradient_records(root))
 
     if (root / CONTEXT_EDIT_RECEIPT).is_file():
         found.extend(_context_edit_records(root))

@@ -42,6 +42,8 @@ Both models preferred the expected name to the other candidate on all 48 held-ou
 
 The learned projection shifted the score toward the donor by 2.80 logit units on average in GPT-2 and 1.30 in Qwen. The equal-norm random shifts were 0.26 and 0.45. Thus the learned subspace moved the readout in the expected direction, while the orthogonal remainder alone changed many more choices. These finite effects need not add up to the effect of the full donor.
 
+The [prompt-specific gradient study](LOCAL_BINDING_GRADIENTS.md) uses the same held-out prompts to test whether a context-specific projection can retain more of the donor effect.
+
 The mean absolute mixed contrast was 0.973 logit units in GPT-2 and 1.613 in Qwen. It was below `5.7e-14` in the static linear control. The matched sham agreed with the original clean outputs exactly in GPT-2 and within `1.5e-5` in Qwen. Full clean replays after hook removal reproduced the original scores bit for bit. Natural prompt contrasts were larger, at mean 16.85 and 26.69 logit units, and represent a different intervention: they also change the other token states.
 
 An independent replay of one held-out quartet per model agreed with its saved mixed contrast within `4.8e-6`. The fork change is commit `13252f3` on the local `codex/matched-intervention-responses` branch. Nine focused tests passed, including a local TransformerLens feature intervention. The wheel built and imported from an isolated installation, where its reducer reproduced all 24 recorded live contrasts exactly.
