@@ -40,3 +40,5 @@ lean +leanprover/lean4:v4.35.0 visuaml-client/voxel-replay/proofs/GateGapLearnin
 ```
 
 [Checkpoint, optimizer, and independent-input measurements](../visuaml-client/voxel-replay/evidence/multiplicative-gate-learning.json)
+
+[The local Qwen study](LOCAL_QWEN_GATE_TRANSPORT.md) follows the product identities into a pretrained gated MLP and measures how the downstream decoder changes their effects.

@@ -22,6 +22,7 @@ from motif_index import (
     JACOBIAN_SIGNATURE,
     INTERACTION_SIGNATURE, LATENT_GEOMETRY_SIGNATURE, LEARNING_SIGNATURE, OBSERVABLE_SIGNATURE,
     MOTIF_PROBE_SIGNATURE, OPTIMIZER_SIGNATURE, PERIODIC_RECEIPT, PLANAR_SIGNATURE, RECURRENT_POLAR_SIGNATURE,
+    QWEN_GATE_TRANSPORT_SIGNATURE,
     RING_LEARNING_SIGNATURE, RING_SCOPE_SIGNATURE,
     TENSOR_FACTOR_SIGNATURE,
     SWITCH_SIGNATURE, MotifIndex, MotifRecord, load_catalog,
@@ -347,6 +348,11 @@ def main():
         assert len(gate_learning) == 3
         real_queries["multiplicative-gate-learning"] = {
             "signature": GATE_LEARNING_SIGNATURE, "operation": "affine-gate-product"}
+    qwen_gate = index.find(signature=QWEN_GATE_TRANSPORT_SIGNATURE)
+    if qwen_gate:
+        assert len(qwen_gate) == 2
+        real_queries["local-qwen-gate-transport"] = {
+            "signature": QWEN_GATE_TRANSPORT_SIGNATURE, "operation": "opposing-port-rescale"}
     # Starting from a witnessed row makes the typed multi-selector query a hit.
     rows = fixture(args.size)
     anchor = rows[len(rows)//2]

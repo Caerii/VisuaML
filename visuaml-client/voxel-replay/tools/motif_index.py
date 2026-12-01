@@ -45,6 +45,9 @@ BINDING_INTERACTION_SIGNATURE = ("prompt:matched-name-quartet", "intervention:la
 BINDING_GRADIENT_RECEIPT = "local-binding-gradients.json"
 BINDING_GRADIENT_SIGNATURE = ("prompt:matched-name-quartet", "probe:fixed-prefix-score-gradient",
                               "->", "evidence:context-dependent-intervention")
+QWEN_GATE_TRANSPORT_RECEIPT = "local-qwen-gate-transport.json"
+QWEN_GATE_TRANSPORT_SIGNATURE = ("state:qwen-gated-mlp", "probe:opposing-and-reciprocal-scales",
+                                  "->", "evidence:local-product-and-score-transport")
 GATE_LEARNING_RECEIPT = "multiplicative-gate-learning.json"
 GATE_LEARNING_SIGNATURE = ("motif:affine-gate-product", "update:shared-or-independent-gate-input",
                             "->", "evidence:gate-splitting-learning")
@@ -861,6 +864,30 @@ def _gate_learning_records(root):
                           ("finite-replay", scope), f"{path}#summary")
 
 
+def _qwen_gate_transport_records(root):
+    path = QWEN_GATE_TRANSPORT_RECEIPT
+    receipt = _read(root, path)
+    if receipt.get("format") != "visuaml-local-qwen-gate-transport-v1":
+        raise ValueError(f"{path}: unsupported receipt format")
+    for row in receipt["layers"]:
+        count = row["prompts"]
+        if (len(row["clean"]) != count or not row["controls"]["full_hook_match"]
+                or any(len(arm["scores"]) != count for arm in row["norm_matched"].values())):
+            raise ValueError(f"{path}: inconsistent gate replay")
+        for method, trials in row["methods"].items():
+            channels = row["selected_channels"][method]
+            if len(set(channels)) != receipt["channels"]:
+                raise ValueError(f"{path}: inconsistent channel selection")
+            for trial in trials:
+                if len(trial["scores"]) != count or len(trial["linear_effect"]) != count:
+                    raise ValueError(f"{path}: incomplete score transport")
+        yield MotifRecord(f"local-qwen-gate-transport:{row['layer']}", "qwen-gate-transport",
+                          QWEN_GATE_TRANSPORT_SIGNATURE,
+                          ("opposing-port-rescale", "reciprocal-port-control", "matched-residual-norm"),
+                          ("finite-replay", "model:qwen", f"block:{row['layer']}"),
+                          f"{path}#layers:{row['layer']}")
+
+
 def load_catalog(evidence_root=None):
     """Harvest checked records with a pointer to the underlying evidence.
 
@@ -1001,6 +1028,9 @@ def load_catalog(evidence_root=None):
 
     if (root / CONTEXT_EDIT_RECEIPT).is_file():
         found.extend(_context_edit_records(root))
+
+    if (root / QWEN_GATE_TRANSPORT_RECEIPT).is_file():
+        found.extend(_qwen_gate_transport_records(root))
 
     if (root / GATE_LEARNING_RECEIPT).is_file():
         found.extend(_gate_learning_records(root))
