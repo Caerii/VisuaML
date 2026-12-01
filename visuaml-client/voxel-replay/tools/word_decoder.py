@@ -10,7 +10,7 @@ OUT = MEMORY_OUT.parent / "word-decoder"
 FRAME = 12
 COMMIT, HALT, EXEC, CODE, NONE, PAD = range(261, 267)
 OPERATIONS = {"add": ("i32.add", 32), "test": ("i32.eqz", 32)}
-SUB, LESS_SIGNED, MULTIPLY = range(267, 270)
+SUB, LESS_SIGNED, MULTIPLY, ADD_MEMORY = range(267, 271)
 
 
 class WordCircuit(nn.Module):
@@ -66,8 +66,8 @@ class WordDecoder(CausalMemory):
         self.alu = WordCircuit(OPERATIONS)
         self.sparse = sparse
         self.extended = extended
-        self.op_width = 8 if extended else 5
-        self.vocab_size = 270 if extended else 267
+        self.op_width = 9 if extended else 5
+        self.vocab_size = 271 if extended else 267
         self.address_width = 16 if sparse else 4
         self.register_buffer("lags", torch.arange(1, 12, dtype=torch.float64))
         self.register_buffer("phases", torch.arange(512) % 12)
@@ -78,7 +78,7 @@ class WordDecoder(CausalMemory):
         opcodes = torch.nn.functional.one_hot((symbols-256).clamp(0, 5), 6)[:, :5]
         opcodes = opcodes * (symbols >= 256)[:, None]
         if extended:
-            extra = symbols[:, None] == torch.arange(SUB, MULTIPLY+1)[None]
+            extra = symbols[:, None] == torch.arange(SUB, ADD_MEMORY+1)[None]
             opcodes = torch.cat((opcodes, extra), dim=1)
         bits = ((symbols[:, None] // self.weights) % 2) * (symbols < 256)[:, None]
         self.register_buffer("embedding", torch.cat((identifiers, opcodes, bits), dim=1).double())
@@ -135,12 +135,15 @@ class WordDecoder(CausalMemory):
         updated = load + add
         next_reg = self.gate(loaded, load) + self.gate(added, add)
         if self.extended:
-            sub, less, mul = opcode[:, 5:].split(1, dim=1)
+            sub, less, mul, add_memory = opcode[:, 5:].split(1, dim=1)
             difference, smaller = self.alu.subtract_and_compare(reg, immediate)
             next_reg = next_reg + self.gate(difference, sub) + self.gate(smaller, less)
             if bool(torch.any(mul)):
                 next_reg = next_reg + self.gate(self.alu.multiply(reg, immediate), mul)
-            updated = updated + sub + less + mul
+            if bool(torch.any(add_memory)):
+                added_memory, _ = self.alu(reg, loaded)
+                next_reg = next_reg + self.gate(added_memory, add_memory)
+            updated = updated + sub + less + mul + add_memory
         next_reg = next_reg + self.gate(reg, 1-updated)
         completion = torch.cat((next_pc, next_reg, self.gate(arg[:, :width], store),
                                 store, self.gate(reg, store), halt), dim=-1)

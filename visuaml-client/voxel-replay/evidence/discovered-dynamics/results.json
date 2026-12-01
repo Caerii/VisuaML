@@ -1,0 +1,308 @@
+{
+  "modulus": 65521,
+  "training_states": 16,
+  "rule": [
+    65497,
+    4,
+    6
+  ],
+  "rule_format": "ascending coefficients; A^r = sum(c[i] * A^i)",
+  "macro_sha256": "0a3b698179f0114e88afef36a7f12ef3a864d8d74d42f9bf07a5849ccccd2663",
+  "macro_compile_and_reload_ns": 45891500,
+  "word_gate_instructions": 13,
+  "versions": {
+    "torch": "2.11.0+cpu",
+    "numpy": "2.3.5"
+  },
+  "discovery": {
+    "oracle_steps": 6,
+    "tried": [
+      {
+        "order": 1,
+        "unique_fit": false
+      },
+      {
+        "order": 2,
+        "unique_fit": false
+      },
+      {
+        "order": 3,
+        "unique_fit": true,
+        "predicted_tail": true
+      }
+    ],
+    "started_from_basis_counterexample": 0
+  },
+  "wiring_four_cliques": {
+    "training": 8,
+    "shrikhande": 0
+  },
+  "transfer": {
+    "shrikhande": {
+      "states": 16,
+      "certificate": {
+        "accepted": true,
+        "basis_vectors": 16,
+        "matrix_products": 2
+      },
+      "matched_full_vectors": 24,
+      "stepwise_output_sha256": [
+        "aefb1c6e36997e7bf3e5ae4153ece8bebe8faead12470e2caaa17e3713b65bc6",
+        "9039673bd17bb04a69865a7417308e0920ddff0aff2d65c5411a8720825198ff",
+        "e1a6496ba69a97d08388cad2ba226ff876165f3df76b59e4e98d04180c6d8017"
+      ],
+      "word_readout": {
+        "coordinate": 8,
+        "value": 35272,
+        "tokens": 156,
+        "cached_and_full_attention_matched": true
+      }
+    },
+    "mixed_64": {
+      "states": 64,
+      "certificate": {
+        "accepted": true,
+        "basis_vectors": 64,
+        "matrix_products": 2
+      },
+      "matched_full_vectors": 24,
+      "stepwise_output_sha256": [
+        "46fde48da59c8307ead5644dce71d4932cb382c06e85cc7fba2964a8d6b76a01",
+        "5864a595f54d57f399c9c537ee4732291d8a37ed7276e5540a12c033b13739e6",
+        "bf261314f258648bc64ddbc641b692fc7da262af4fdc3afb1e12d64b3954e7bb"
+      ],
+      "word_readout": {
+        "coordinate": 16,
+        "value": 47453,
+        "tokens": 156,
+        "cached_and_full_attention_matched": true
+      }
+    },
+    "mixed_256": {
+      "states": 256,
+      "certificate": {
+        "accepted": true,
+        "basis_vectors": 256,
+        "matrix_products": 2
+      },
+      "matched_full_vectors": 24,
+      "stepwise_output_sha256": [
+        "5efda629cdf94b90bab63359f5202052cb6ac5efccf1b832717809ae1c73900c",
+        "38462844e8cbc497769fdc393893b639d04e548f50e5cfb30058255eff72477c",
+        "e024ee07462340c9a0dd0d21bc35afbf2c85255cf6acf56d7928f24dabbd9f70"
+      ],
+      "word_readout": {
+        "coordinate": 114,
+        "value": 8737,
+        "tokens": 156,
+        "cached_and_full_attention_matched": true
+      }
+    }
+  },
+  "controls": {
+    "single_mode_fit": {
+      "rule": [
+        6
+      ],
+      "search": {
+        "oracle_steps": 4,
+        "tried": [
+          {
+            "order": 1,
+            "unique_fit": true,
+            "predicted_tail": true
+          }
+        ]
+      },
+      "certificate": {
+        "accepted": false,
+        "basis_input": 0,
+        "different_coordinate": 0,
+        "residue": 65515
+      }
+    },
+    "removed_edge": {
+      "edge": [
+        0,
+        1
+      ],
+      "certificate": {
+        "accepted": false,
+        "basis_input": 0,
+        "different_coordinate": 0,
+        "residue": 2
+      },
+      "rediscovered_rule": [
+        65257,
+        20,
+        250,
+        65488,
+        65451,
+        11,
+        6
+      ],
+      "rediscovery": {
+        "oracle_steps": 10,
+        "tried": [
+          {
+            "order": 1,
+            "unique_fit": false
+          },
+          {
+            "order": 2,
+            "unique_fit": false
+          },
+          {
+            "order": 3,
+            "unique_fit": false
+          },
+          {
+            "order": 4,
+            "unique_fit": false
+          },
+          {
+            "order": 5,
+            "unique_fit": false
+          },
+          {
+            "order": 6,
+            "unique_fit": false
+          },
+          {
+            "order": 7,
+            "unique_fit": true,
+            "predicted_tail": true
+          }
+        ]
+      },
+      "matched_horizon": 1000000000039
+    },
+    "changed_size": {
+      "certificate": {
+        "accepted": false,
+        "basis_input": 1,
+        "different_coordinate": 0,
+        "residue": 3
+      },
+      "rediscovered_rule": [
+        65473,
+        65519,
+        9
+      ],
+      "rediscovery": {
+        "oracle_steps": 6,
+        "tried": [
+          {
+            "order": 1,
+            "unique_fit": false
+          },
+          {
+            "order": 2,
+            "unique_fit": false
+          },
+          {
+            "order": 3,
+            "unique_fit": true,
+            "predicted_tail": true
+          }
+        ]
+      }
+    },
+    "larger_order": {
+      "oracle_steps": 4,
+      "tried": [
+        {
+          "order": 1,
+          "unique_fit": false
+        },
+        {
+          "order": 2,
+          "unique_fit": false
+        },
+        {
+          "order": 3,
+          "unique_fit": false
+        },
+        {
+          "order": 4,
+          "unique_fit": false
+        }
+      ]
+    }
+  },
+  "benchmark": {
+    "states": 256,
+    "queries": 24,
+    "max_horizon": 2299807572667267015,
+    "dense_setup_ns": 2094311400,
+    "certification_ns": 71841400,
+    "dense_index_bytes": 31981568,
+    "compact_index_bytes": 1752,
+    "state_multiply_counts": {
+      "dense": 726,
+      "compact": 48
+    },
+    "compact_coefficient_products": 726,
+    "samples_ns": [
+      {
+        "dense": 102578400,
+        "compact": 34231700,
+        "compact_numpy": 15420100
+      },
+      {
+        "compact": 34762300,
+        "compact_numpy": 14393200,
+        "dense": 116327200
+      },
+      {
+        "compact_numpy": 14188700,
+        "dense": 85282200,
+        "compact": 30730900
+      },
+      {
+        "dense": 86260900,
+        "compact": 28370600,
+        "compact_numpy": 16419900
+      },
+      {
+        "compact": 29879200,
+        "compact_numpy": 12667500,
+        "dense": 73107400
+      },
+      {
+        "compact_numpy": 18822900,
+        "dense": 75292900,
+        "compact": 29223400
+      },
+      {
+        "dense": 75148200,
+        "compact": 28464700,
+        "compact_numpy": 15124500
+      },
+      {
+        "compact": 26461400,
+        "compact_numpy": 15751300,
+        "dense": 82575000
+      },
+      {
+        "compact_numpy": 12763300,
+        "dense": 87528800,
+        "compact": 25243900
+      }
+    ],
+    "median_paired_warm_speedup": {
+      "compact": 2.9965908792142955,
+      "compact_numpy": 5.771257154134596
+    }
+  },
+  "horizons": [
+    0,
+    1,
+    2,
+    3,
+    17,
+    1000003,
+    1000000000039,
+    2305843009213693971
+  ]
+}
