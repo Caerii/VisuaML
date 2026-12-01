@@ -26,6 +26,7 @@ from motif_index import (
     QWEN_HEAD_RELAY_SIGNATURE,
     ATTENTION_COMPOSITION_SIGNATURE,
     QUERY_MOMENTS_SIGNATURE,
+    QUERY_LEARNING_SIGNATURE,
     QWEN_ONE_TOKEN_ATTENTION_SIGNATURE,
     QWEN_TOKEN_RELAYS_SIGNATURE,
     QWEN_GATE_QUADRATURE_SIGNATURE,
@@ -422,6 +423,11 @@ def main():
         assert len(query_moments) == 2
         real_queries["local-gpt2-query-moments"] = {
             "signature": QUERY_MOMENTS_SIGNATURE, "operation": "query-value-covariance"}
+    query_learning = index.find(signature=QUERY_LEARNING_SIGNATURE)
+    if query_learning:
+        assert len(query_learning) == 1
+        real_queries["local-gpt2-query-learning"] = {
+            "signature": QUERY_LEARNING_SIGNATURE, "operation": "held-out-query-transfer"}
     # Starting from a witnessed row makes the typed multi-selector query a hit.
     rows = fixture(args.size)
     anchor = rows[len(rows)//2]

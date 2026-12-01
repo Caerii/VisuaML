@@ -54,6 +54,9 @@ QWEN_ONE_TOKEN_ATTENTION_SIGNATURE = ("state:fixed-query-softmax-attention", "ed
 QWEN_ATTENTION_COMPOSITION_RECEIPT = "local-qwen-attention-composition.json"
 GPT2_ATTENTION_COMPOSITION_RECEIPT = "local-gpt2-attention-composition.json"
 GPT2_QUERY_MOMENTS_RECEIPT = "local-gpt2-query-moments.json"
+GPT2_QUERY_LEARNING_RECEIPT = "local-gpt2-query-learning.json"
+QUERY_LEARNING_SIGNATURE = ("state:pretrained-query-and-fixed-keys-values", "task:two-name-margin",
+                            "->", "evidence:shared-query-update-transfer")
 QUERY_MOMENTS_SIGNATURE = ("state:fixed-keys-and-values", "edit:query-direction",
                            "->", "evidence:directional-attention-moments")
 ATTENTION_COMPOSITION_SIGNATURE = ("state:fixed-query-softmax-attention", "edit:independent-affine-token-edits",
@@ -1170,6 +1173,25 @@ def _gpt2_query_moment_records(root):
                           ("finite-replay", "model:gpt2", f"block:{block}"), f"{path}#blocks/{block}")
 
 
+def _gpt2_query_learning_records(root):
+    path = GPT2_QUERY_LEARNING_RECEIPT
+    receipt = _read(root, path)
+    budgets = receipt["budgets"]
+    if (receipt.get("format") != "visuaml-local-gpt2-query-learning-v1"
+            or set(budgets) != {"2.0", "8.0", "24.0"} or receipt["rank"] != 8
+            or set(receipt["rows"]) != {"train", "test"} or min(receipt["rows"].values()) <= 0
+            or any(set(arms) != {"margin", "tangent", "full", "random-42", "random-71", "random-99"}
+                   for arms in budgets.values())):
+        raise ValueError(f"{path}: incomplete GPT-2 query learning experiment")
+    if any(len(arm["loss_trace"]) != receipt["steps"] or not {"train", "test"} <= arm.keys()
+           for arms in budgets.values() for arm in arms.values()):
+        raise ValueError(f"{path}: incomplete GPT-2 query learning traces")
+    yield MotifRecord("local-gpt2-query-learning", "pretrained-attention-sensitivity",
+                      QUERY_LEARNING_SIGNATURE,
+                      ("task-margin-jacobian", "norm-bounded-query-fitting", "held-out-query-transfer"),
+                      ("finite-replay", "model:gpt2", "block:11"), f"{path}#budgets")
+
+
 def load_catalog(evidence_root=None):
     """Harvest checked records with a pointer to the underlying evidence.
 
@@ -1321,6 +1343,8 @@ def load_catalog(evidence_root=None):
         found.extend(_gpt2_attention_composition_records(root))
     if (root / GPT2_QUERY_MOMENTS_RECEIPT).is_file():
         found.extend(_gpt2_query_moment_records(root))
+    if (root / GPT2_QUERY_LEARNING_RECEIPT).is_file():
+        found.extend(_gpt2_query_learning_records(root))
 
     if (root / QWEN_TOKEN_RELAYS_RECEIPT).is_file():
         found.extend(_qwen_token_relays_records(root))

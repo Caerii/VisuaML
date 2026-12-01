@@ -46,3 +46,5 @@ python visuaml-client/voxel-replay/tools/evaluate_local_gpt2_query_moments.py --
 ```
 
 [Raw measurements](../visuaml-client/voxel-replay/evidence/local-gpt2-query-moments.json)
+
+The [query learning experiment](LOCAL_GPT2_QUERY_LEARNING.md) tests whether this covariance can identify update directions that transfer to new prompts.
