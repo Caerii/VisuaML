@@ -48,6 +48,14 @@ body:has(.nms-page) { height: auto; min-height: 100%; overflow: visible; backgro
 .nms-page button:disabled { opacity: .5; cursor: default; }
 .nms-page button.nms-primary { background: #c5d6fc; color: #101b31; border-color: #c5d6fc; }
 .nms-page button.nms-primary:hover:enabled { background: #e1ebff; }
+.nms-machine-step { display: grid; grid-template-columns: minmax(7.25rem, .28fr) minmax(0, 1fr); gap: .65rem 1.2rem; align-items: center; padding: .9rem 1.05rem; border-bottom: 1px solid var(--line); background: #112137; }
+.nms-machine-count { display: grid; gap: .2rem; }
+.nms-machine-count > span { color: var(--muted); font-size: .75rem; }
+.nms-machine-count strong { color: var(--mint); font-size: 1.65rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.nms-machine-count small { color: var(--muted); font-size: .85rem; font-weight: 500; }
+.nms-machine-explanation h3 { margin: 0 0 .24rem; font-size: .85rem; }
+.nms-machine-explanation code { margin-left: .28rem; color: var(--mint); }
+.nms-machine-explanation p { margin: 0; min-height: 2.8em; color: var(--muted); font-size: .82rem; line-height: 1.4; }
 .nms-circuit { display: grid; grid-template-columns: minmax(0, 1fr) minmax(9rem, .69fr) minmax(0, 1fr); align-items: stretch; gap: .65rem; padding: 1.05rem; background: radial-gradient(ellipse at 52% 48%, #1b3155, #101a2a 69%); }
 .nms-stage { min-width: 0; padding: .65rem .7rem; border: 1px solid #364d72; border-radius: .48rem; background: #101a2cee; }
 .nms-stage h3 { margin: 0 0 .6rem; font-size: .84rem; }
@@ -64,15 +72,19 @@ body:has(.nms-page) { height: auto; min-height: 100%; overflow: visible; backgro
 .nms-candidates > div[data-selected="true"] { background: #224a45; border-color: #7ac7ac; }
 .nms-candidates > div[data-selected="true"] span { color: #b9f2db; }
 .nms-wire { position: relative; height: 1px; background: #6e90bc; margin-top: .75rem; }
-.nms-wire i { position: absolute; width: .46rem; height: .46rem; top: -.2rem; border-radius: 50%; background: #a2e8cb; box-shadow: 0 0 10px #8de2c2; }
-.nms-wire i span { position: absolute; inset: .6rem auto auto 50%; transform: translateX(-50%); color: var(--mint); font: .7rem ui-monospace, monospace; }
+.nms-wire i { position: absolute; width: 100%; top: -.2rem; pointer-events: none; }
+.nms-wire i::before { content: ''; position: absolute; width: .46rem; height: .46rem; border-radius: 50%; background: #a2e8cb; box-shadow: 0 0 10px #8de2c2; }
+.nms-wire i span { position: absolute; top: .6rem; left: 0; color: var(--mint); font: .7rem ui-monospace, monospace; }
 .nms-state p { margin: .33rem 0 .55rem; color: var(--muted); font-size: .72rem; line-height: 1.4; }
+.nms-memory-slots { border-top: 1px solid var(--line); margin-top: .65rem; padding-top: .1rem; }
+.nms-memory-slots p { display: flex; align-items: center; justify-content: space-between; gap: .35rem; }
 .nms-stack { min-height: 1.72rem; display: flex; align-items: center; flex-wrap: wrap; gap: .26rem; margin-top: .22rem; }
 .nms-word { min-width: 1.65rem; padding: .29rem .36rem; background: #233657; border: 1px solid #526e9b; border-radius: .27rem; text-align: center; color: var(--ink); font: .78rem/1 ui-monospace, monospace; }
 .nms-word[data-changed="true"] { background: #254f47; border-color: #77b79e; }
 .nms-empty { color: var(--muted); font-size: .75rem; }
 .nms-readout { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem 1rem; padding: .75rem 1.05rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .76rem; }
 .nms-readout strong { color: var(--ink); font-variant-numeric: tabular-nums; }
+.nms-count-note { margin: 0; padding: 0 1.05rem .75rem; color: var(--muted); font-size: .72rem; }
 .nms-match[data-match="true"] { color: var(--mint); }
 .nms-match[data-match="false"], .nms-page [role="alert"] { color: #ffc49b; }
 .nms-benchmark-body { padding: 1rem 1.1rem; }
@@ -132,6 +144,7 @@ body:has(.nms-page) { height: auto; min-height: 100%; overflow: visible; backgro
   .nms-hero { min-height: 0; }
 }
 @media (max-width: 570px) {
+  .nms-machine-step { grid-template-columns: minmax(0, 1fr); }
   .nms-live-view { display: flex; gap: .4rem; padding: .7rem 1rem 0; }
   .nms-live-view button[aria-pressed="true"] { border-color: #a3bde6; background: #2b4569; }
   .nms-live-panels { grid-template-columns: minmax(0, 1fr); }

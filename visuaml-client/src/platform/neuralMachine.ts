@@ -99,66 +99,136 @@ export interface MachineFrame {
   candidates: number[];
 }
 
-export function runMachine(program: MachineProgram, input: number, mode: MachineMode, capture = false) {
+function checkInput(input: number) {
   if (!Number.isInteger(input) || input < -128 || input > 127) throw new RangeError('Choose an integer from −128 to 127.');
+}
+
+function copyValues(values: Vector, length: number) {
+  const copy: number[] = [];
+  for (let i = 0; i < length; i++) copy.push(values[i]);
+  return copy;
+}
+
+function selectedCandidate(opcode: Opcode, immediate: number, local: number, top: number, second: number) {
+  switch (opcode) {
+    case 'i32.const': return immediate;
+    case 'local.get': return local;
+    case 'i32.add': return second + top;
+    case 'i32.sub': return second - top;
+    case 'i32.mul': return relu(top) * second - relu(-top) * second;
+    case 'i32.eqz': return relu(1 - relu(top) - relu(-top));
+    case 'i32.lt_s': return positive(top - second);
+    case 'i32.gt_s': return positive(second - top);
+    default: return 0;
+  }
+}
+
+export class IndexedMachine {
+  private readonly stack = new Float64Array(stackWidth);
+  private readonly locals = new Float64Array(localWidth);
+  private pc = 0;
+  private depth = 0;
+  private halted = false;
+
+  constructor(private readonly program: MachineProgram, input: number) {
+    checkInput(input);
+    this.locals[0] = input;
+  }
+
+  get count() { return this.pc; }
+  get done() { return this.pc === this.program.instructions.length; }
+
+  get result() {
+    if (!this.done || !this.halted || this.depth !== 1) throw new Error('The machine did not return one result.');
+    return this.stack[0];
+  }
+
+  step(capture: true): MachineFrame;
+  step(): undefined;
+  step(capture = false): MachineFrame | undefined {
+    const instruction = this.program.instructions[this.pc];
+    if (!instruction) throw new Error('The program has finished.');
+    const flags = controls[instruction.index];
+    const push = flags[0];
+    const pop = flags[1];
+    const depth = this.depth;
+    const top = this.stack[depth - 1] ?? 0;
+    const second = this.stack[depth - 2] ?? 0;
+    const local = this.locals[instruction.local] ?? 0;
+    // The one-hot masks select exactly these positions. During inspection we
+    // also calculate the other candidates so the selected value is visible.
+    const options = capture ? candidates(instruction.immediate, local, top, second) : undefined;
+    const write = options ? options[instruction.index] : selectedCandidate(instruction.opcode, instruction.immediate, local, top, second);
+    const nextDepth = depth + push - pop;
+    // Unchanged slots and the copied top value were already checked on entry.
+    if (!validInteger(write) || nextDepth < 0 || nextDepth > stackWidth) {
+      throw new Error('Value outside the bounded exact-integer contract.');
+    }
+    if (push) this.stack[depth] = write;
+    if (flags[2]) this.stack[depth - 2] = write;
+    if (flags[3]) this.stack[depth - 1] = write;
+    if (pop) this.stack[depth - 1] = 0;
+    if (flags[4]) this.locals[instruction.local] = top;
+    this.depth = nextDepth;
+    this.halted = flags[5] === 1;
+    this.pc++;
+    if (options) return {
+      pc: this.pc, stack: copyValues(this.stack, this.depth), locals: copyValues(this.locals, this.program.locals),
+      write, candidates: copyValues(options, options.length),
+    };
+  }
+}
+
+export function runMachine(program: MachineProgram, input: number, mode: MachineMode, capture = false) {
+  const frames: MachineFrame[] = [];
+  if (mode === 'indexed') {
+    const machine = new IndexedMachine(program, input);
+    while (!machine.done) {
+      if (capture) frames.push(machine.step(true));
+      else machine.step();
+    }
+    return { result: machine.result, frames };
+  }
+
+  checkInput(input);
   const stack = new Float64Array(stackWidth);
   const locals = new Float64Array(localWidth);
   locals[0] = input;
-  const frames: MachineFrame[] = [];
   let pcVector = oneHot(pcWidth, 0);
   let depthVector = oneHot(stackWidth + 1, 0);
   let depth = 0;
   let halted = false;
   for (let pc = 0; pc < program.instructions.length; pc++) {
-    const instruction = program.instructions[pc];
-    let write: number;
-    let options: Vector;
-    if (mode === 'dense') {
-      const flags = mix(pcVector, program.tokens.opcode);
-      const [push, pop, binaryWrite, unary, localWrite, halt] = mix(flags, controls);
-      const topSelector = mix(depthVector, topAt);
-      const secondSelector = mix(depthVector, secondAt);
-      const pushSelector = mix(depthVector, pushAt);
-      const localSelector = mix(pcVector, program.tokens.local);
-      const top = dot(stack, topSelector);
-      options = candidates(dot(pcVector, program.tokens.immediate), dot(locals, localSelector), top, dot(stack, secondSelector));
-      write = dot(flags, options);
-      for (let i = 0; i < stackWidth; i++) {
-        const writeMask = push * pushSelector[i] + binaryWrite * secondSelector[i] + unary * topSelector[i];
-        stack[i] = (stack[i] * (1 - writeMask) + write * writeMask) * (1 - pop * topSelector[i]);
-      }
-      for (let i = 0; i < localWidth; i++) {
-        const writeMask = localWrite * localSelector[i];
-        locals[i] = locals[i] * (1 - writeMask) + top * writeMask;
-      }
-      const pushed = mix(depthVector, depthPush);
-      const popped = mix(depthVector, depthPop);
-      depthVector = depthVector.map((value, i) => (1 - push - pop) * value + push * pushed[i] + pop * popped[i]);
-      pcVector = mix(pcVector, pcShift);
-      if (pcVector.indexOf(1) !== pc + 1 || depthVector.indexOf(1) < 0) throw new Error('Invalid one-hot machine state.');
-      depth = depthVector.indexOf(1);
-      halted = halt === 1;
-    } else {
-      // Each selector has exactly one nonzero coordinate. Gather from that
-      // coordinate and write only the locations selected by the same gates.
-      const [push, pop, binaryWrite, unary, localWrite, halt] = controls[instruction.index];
-      const top = stack[depth - 1] ?? 0;
-      options = candidates(instruction.immediate, locals[instruction.local] ?? 0, top, stack[depth - 2] ?? 0);
-      write = options[instruction.index];
-      if (push) stack[depth] = write;
-      if (binaryWrite) stack[depth - 2] = write;
-      if (unary) stack[depth - 1] = write;
-      if (pop) stack[depth - 1] = 0;
-      if (localWrite) locals[instruction.local] = top;
-      depth += push - pop;
-      halted = halt === 1;
+    const flags = mix(pcVector, program.tokens.opcode);
+    const [push, pop, binaryWrite, unary, localWrite, halt] = mix(flags, controls);
+    const topSelector = mix(depthVector, topAt);
+    const secondSelector = mix(depthVector, secondAt);
+    const pushSelector = mix(depthVector, pushAt);
+    const localSelector = mix(pcVector, program.tokens.local);
+    const top = dot(stack, topSelector);
+    const options = candidates(dot(pcVector, program.tokens.immediate), dot(locals, localSelector), top, dot(stack, secondSelector));
+    const write = dot(flags, options);
+    for (let i = 0; i < stackWidth; i++) {
+      const writeMask = push * pushSelector[i] + binaryWrite * secondSelector[i] + unary * topSelector[i];
+      stack[i] = (stack[i] * (1 - writeMask) + write * writeMask) * (1 - pop * topSelector[i]);
     }
+    for (let i = 0; i < localWidth; i++) {
+      const writeMask = localWrite * localSelector[i];
+      locals[i] = locals[i] * (1 - writeMask) + top * writeMask;
+    }
+    const pushed = mix(depthVector, depthPush);
+    const popped = mix(depthVector, depthPop);
+    depthVector = depthVector.map((value, i) => (1 - push - pop) * value + push * pushed[i] + pop * popped[i]);
+    pcVector = mix(pcVector, pcShift);
+    if (pcVector.indexOf(1) !== pc + 1 || depthVector.indexOf(1) < 0) throw new Error('Invalid one-hot machine state.');
+    depth = depthVector.indexOf(1);
+    halted = halt === 1;
     if (!stack.every(validInteger) || !locals.every(validInteger) || depth < 0 || depth > stackWidth) {
       throw new Error('Value outside the bounded exact-integer contract.');
     }
     if (capture) frames.push({
-      pc: pc + 1, stack: Array.from(stack.slice(0, depth)), locals: Array.from(locals.slice(0, program.locals)),
-      write, candidates: Array.from(options),
+      pc: pc + 1, stack: copyValues(stack, depth), locals: copyValues(locals, program.locals),
+      write, candidates: copyValues(options, options.length),
     });
   }
   if (!halted || depth !== 1) throw new Error('The machine did not return one result.');
@@ -186,6 +256,7 @@ export async function verifyMachinePrograms() {
       const dense = runMachine(program, input, 'dense', true);
       const indexed = runMachine(program, input, 'indexed', true);
       if (dense.result !== wasm(input) || indexed.result !== dense.result ||
+        runMachine(program, input, 'indexed').result !== dense.result ||
         JSON.stringify(dense.frames) !== JSON.stringify(indexed.frames)) {
         throw new Error(`The paths disagree for ${program.id} at input ${input}.`);
       }
