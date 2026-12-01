@@ -34,6 +34,8 @@ The sparsest target gave the clearest use for the discovery. Its direction-sensi
 
 On opposite gates, the immediate-neighbor correction had the lowest median test error despite provably missing part of the target. The intervention diagnoses where useful information enters. Fitting the relationship to that information can still be harder than improving the portion a model already sees. The individual-distance policy passed validation in four of eight runs for each novel family. This evaluates an explicit residual candidate in a fixed attention grammar.
 
+The [mixed-interaction study](INTERACTION_MOTIF_DISCOVERY.md) follows up by testing which sets of inputs have to enter a computation together.
+
 ## Faster fixed-distance attention
 
 An exact-distance head now gathers two neighbors per token and computes only those dot scores. For a fixed feature width, it does work linear in the number of tokens. The original masked path forms a square score matrix. Outputs and input gradients agreed within `4.45e-15` across four sequence lengths and both weighting rules.

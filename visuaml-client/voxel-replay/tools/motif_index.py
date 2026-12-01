@@ -25,6 +25,9 @@ DEMONSTRATION_ROUTING_SIGNATURE = ("observations:aligned-reflection-difference",
 RING_SCOPE_RECEIPT = "ring-scope-discovery.json"
 RING_SCOPE_SIGNATURE = ("intervention:single-ring-token", "observation:reflection-odd",
                         "->", "evidence:nonlocal-dependency")
+INTERACTION_RECEIPT = "interaction-motif-discovery.json"
+INTERACTION_SIGNATURE = ("intervention:anchored-subsets", "noise:pointwise-bounded",
+                         "->", "evidence:mixed-input-interaction")
 CONTEXT_EDIT_RECEIPT = "local-context-gated-edits.json"
 CONTEXT_EDIT_SIGNATURE = ("prompt:registered-entity", "scope:frozen-latent-classifier",
                           "->", "edit:optional-residual")
@@ -458,6 +461,38 @@ def _ring_scope_records(root):
                           f"{path}#runs:{family}")
 
 
+def _interaction_records(root):
+    path = INTERACTION_RECEIPT
+    receipt = _read(root, path)
+    if receipt.get("format") != "visuaml-interaction-motifs-v1":
+        raise ValueError(f"{path}: unsupported receipt format")
+    ports = receipt["ports"]
+    noise = receipt["noise_cap"]
+    groups = defaultdict(set)
+    for origin in ("analytic", "learned"):
+        for row in receipt[origin]:
+            witnessed = []
+            for probe in row["witnesses"]:
+                slots = tuple(probe["ports"])
+                cap = 2**len(slots) * noise
+                active = abs(probe["contrast"]) > cap
+                if probe["bound"] != cap or probe["max_abs"] != abs(probe["contrast"]) or active != probe["witness"]:
+                    raise ValueError(f"{path}: inconsistent interaction witness")
+                if active:
+                    witnessed.append(slots)
+            if witnessed != [tuple(edge) for edge in row["edges"]]:
+                raise ValueError(f"{path}: interaction scope disagrees with observations")
+            for slots in witnessed:
+                if len(slots) >= 2:
+                    groups[origin, row["family"], slots].add(row["seed"])
+    for (origin, family, slots), seeds in sorted(groups.items()):
+        names = "+".join(ports[i] for i in slots)
+        yield MotifRecord(f"interaction:{origin}:{family}:{names}", "mixed-input-interaction",
+                          INTERACTION_SIGNATURE, ("mixed-contrast", "tensor-product-features"),
+                          (f"source:{origin}", f"order:{len(slots)}", f"ports:{names}", f"seeds:{len(seeds)}"),
+                          f"{path}#{origin}:{family}")
+
+
 def load_catalog(evidence_root=None):
     """Harvest checked records with a pointer to the underlying evidence.
 
@@ -569,6 +604,9 @@ def load_catalog(evidence_root=None):
 
     if (root / RING_SCOPE_RECEIPT).is_file():
         found.extend(_ring_scope_records(root))
+
+    if (root / INTERACTION_RECEIPT).is_file():
+        found.extend(_interaction_records(root))
 
     if (root / CONTEXT_EDIT_RECEIPT).is_file():
         found.extend(_context_edit_records(root))
