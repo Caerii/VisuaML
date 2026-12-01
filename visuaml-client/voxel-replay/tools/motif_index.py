@@ -53,6 +53,9 @@ QWEN_ONE_TOKEN_ATTENTION_SIGNATURE = ("state:fixed-query-softmax-attention", "ed
                                      "->", "evidence:finite-attention-replay")
 QWEN_ATTENTION_COMPOSITION_RECEIPT = "local-qwen-attention-composition.json"
 GPT2_ATTENTION_COMPOSITION_RECEIPT = "local-gpt2-attention-composition.json"
+GPT2_QUERY_MOMENTS_RECEIPT = "local-gpt2-query-moments.json"
+QUERY_MOMENTS_SIGNATURE = ("state:fixed-keys-and-values", "edit:query-direction",
+                           "->", "evidence:directional-attention-moments")
 ATTENTION_COMPOSITION_SIGNATURE = ("state:fixed-query-softmax-attention", "edit:independent-affine-token-edits",
                                   "->", "evidence:shared-normalization-interactions")
 QWEN_ATTENTION_COMPOSITION_SIGNATURE = ATTENTION_COMPOSITION_SIGNATURE
@@ -1149,6 +1152,24 @@ def _gpt2_attention_composition_records(root):
                           ("finite-replay", "model:gpt2", f"block:{block}"), f"{path}#blocks/{block}")
 
 
+def _gpt2_query_moment_records(root):
+    path = GPT2_QUERY_MOMENTS_RECEIPT
+    receipt = _read(root, path)
+    blocks = receipt["blocks"]
+    if (receipt.get("format") != "visuaml-local-gpt2-query-moments-v1"
+            or receipt["rows"] <= 0 or set(blocks) != {"7", "11"}):
+        raise ValueError(f"{path}: unsupported query moment experiment")
+    for block, trials in blocks.items():
+        if ([trial["strength"] for trial in trials] != [0.25, 0.5, 1., 2., 4.]
+                or any(set(trial["orders"]) != {"0", "1", "2", "4", "6", "8"}
+                       for trial in trials)):
+            raise ValueError(f"{path}: incomplete query moment trials")
+        yield MotifRecord(f"local-gpt2-query-moments:{block}", "pretrained-attention-sensitivity",
+                          QUERY_MOMENTS_SIGNATURE,
+                          ("query-value-covariance", "directional-moment-replay"),
+                          ("finite-replay", "model:gpt2", f"block:{block}"), f"{path}#blocks/{block}")
+
+
 def load_catalog(evidence_root=None):
     """Harvest checked records with a pointer to the underlying evidence.
 
@@ -1298,6 +1319,8 @@ def load_catalog(evidence_root=None):
         found.extend(_qwen_attention_composition_records(root))
     if (root / GPT2_ATTENTION_COMPOSITION_RECEIPT).is_file():
         found.extend(_gpt2_attention_composition_records(root))
+    if (root / GPT2_QUERY_MOMENTS_RECEIPT).is_file():
+        found.extend(_gpt2_query_moment_records(root))
 
     if (root / QWEN_TOKEN_RELAYS_RECEIPT).is_file():
         found.extend(_qwen_token_relays_records(root))

@@ -25,6 +25,7 @@ from motif_index import (
     MOTIF_PROBE_SIGNATURE, OPTIMIZER_SIGNATURE, PERIODIC_RECEIPT, PLANAR_SIGNATURE, RECURRENT_POLAR_SIGNATURE,
     QWEN_HEAD_RELAY_SIGNATURE,
     ATTENTION_COMPOSITION_SIGNATURE,
+    QUERY_MOMENTS_SIGNATURE,
     QWEN_ONE_TOKEN_ATTENTION_SIGNATURE,
     QWEN_TOKEN_RELAYS_SIGNATURE,
     QWEN_GATE_QUADRATURE_SIGNATURE,
@@ -416,6 +417,11 @@ def main():
         assert len(gpt2_composition) == 2
         real_queries["local-gpt2-attention-composition"] = {
             "signature": ATTENTION_COMPOSITION_SIGNATURE, "tags": ("model:gpt2",)}
+    query_moments = index.find(signature=QUERY_MOMENTS_SIGNATURE)
+    if query_moments:
+        assert len(query_moments) == 2
+        real_queries["local-gpt2-query-moments"] = {
+            "signature": QUERY_MOMENTS_SIGNATURE, "operation": "query-value-covariance"}
     # Starting from a witnessed row makes the typed multi-selector query a hit.
     rows = fixture(args.size)
     anchor = rows[len(rows)//2]

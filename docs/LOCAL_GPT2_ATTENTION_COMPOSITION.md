@@ -35,3 +35,5 @@ lean +leanprover/lean4:v4.35.0 visuaml-client/voxel-replay/proofs/AttentionEditC
 ```
 
 [GPT-2 receipt](../visuaml-client/voxel-replay/evidence/local-gpt2-attention-composition.json) · [Qwen receipt](../visuaml-client/voxel-replay/evidence/local-qwen-attention-composition.json)
+
+The [moving-query experiment](LOCAL_GPT2_QUERY_MOMENTS.md) asks what to keep when the query also changes which keys it favors.

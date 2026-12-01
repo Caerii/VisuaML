@@ -109,6 +109,8 @@ Query `QWEN_ONE_TOKEN_ATTENTION_SIGNATURE` and operation `single-source-odds-upd
 
 Query `ATTENTION_COMPOSITION_SIGNATURE` and operation `shared-softmax-normalization` for the joint replay of three earlier tokens. The same signature retrieves one Qwen result and two GPT-2 results. Each record points to pair and triple finite contrasts and the additive control. Use `model:gpt2` or `model:qwen` to filter the results. [Qwen study](LOCAL_QWEN_ATTENTION_COMPOSITION.md) · [GPT-2 replication](LOCAL_GPT2_ATTENTION_COMPOSITION.md)
 
+Query `QUERY_MOMENTS_SIGNATURE` and operation `query-value-covariance` for the two GPT-2 blocks where the query changes and keys and values stay fixed. The records link the measured errors by polynomial degree and the check against dense attention. [Moving-query study](LOCAL_GPT2_QUERY_MOMENTS.md)
+
 The planar receipts are checked when loaded. Query `PLANAR_SIGNATURE` with the tag `necessary-obstruction` to retrieve the three examples. The type signature names a product of placed binary wires, a planar shared label, and a proof of obstruction to local restriction. The namespace keeps this result distinct from an execution trace or a compatible attention architecture. [Planar tensor-price filter](PLANAR_TENSOR_PRICE.md)
 
 The local Jacobian records are measured float64 fingerprints at the origin. Their type signature keeps them separate from geometric price obstructions and all-time transfer certificates. A query by that signature, width 96, and orthogonal directions returned six rows in 13.15 µs versus 90.47 µs for the scan. [Spectral composition experiment](SPECTRAL_COMPOSITION.md)
