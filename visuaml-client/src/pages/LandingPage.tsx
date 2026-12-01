@@ -174,6 +174,7 @@ export function LandingPage() {
           <Link className="vl-text-link" to="/roadmap">Read the roadmap <span aria-hidden="true">↗</span></Link>
         </div>
         <div className="vl-research-links">
+          <Link to="/replay?lab=sudoku"><span>Solve Sudoku in WebAssembly</span><small>Change the board and run the same saved program</small><span aria-hidden="true">↗</span></Link>
           <Link to="/computations/affine"><span>Optical projection</span><small>Follow one layer through two executions</small><span aria-hidden="true">↗</span></Link>
           <Link to="/replay"><span>Replay a decision</span><small>Change what a program is told and see what it does</small><span aria-hidden="true">↗</span></Link>
           <Link to="/tour"><span>Guided tour</span><small>Explore computation, compilation and evidence</small><span aria-hidden="true">↗</span></Link>

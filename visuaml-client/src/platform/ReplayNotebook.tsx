@@ -3,15 +3,14 @@ import { AnimatePresence, MotionConfig, motion, useReducedMotion } from 'framer-
 import { Link, useSearchParams } from 'react-router-dom';
 import { Forecast } from './Forecast';
 import { PythonEditor } from './PythonEditor';
+import { ReplayFigure, type ReplayTrack } from './ReplayFigure';
+import type { SignalMap } from './ReplaySignalMap';
+import { ModelDecompositionReplay, NeuralMachineReplay } from './ReplayDemos';
+import { SudokuReplay } from './SudokuReplay';
 import { replayGroups, replayLessons, type ReplayLesson } from './replayLessons';
 import type { KernelResult } from './replayKernel.worker';
-import { useReplayKernel } from './useReplayKernel';
+import { useReplayKernel, useReplayRuntime } from './useReplayKernel';
 import './replayNotebook.css';
-
-interface Track {
-  label: string;
-  values: string[];
-}
 
 interface Comparison {
   headers: string[];
@@ -26,7 +25,7 @@ interface CellRun {
 
 const traceMotion = { type: 'spring', stiffness: 420, damping: 38 } as const;
 
-function parseTracks(json: string): Track[] {
+function parseTracks(json: string): ReplayTrack[] {
   if (!json) return [];
   try {
     const data: unknown = JSON.parse(json);
@@ -35,6 +34,22 @@ function parseTracks(json: string): Track[] {
       && track.values.every((value: unknown) => typeof value === 'string'));
   } catch {
     return [];
+  }
+}
+
+function parseSignalMap(json: string): SignalMap | undefined {
+  if (!json) return;
+  try {
+    const map = JSON.parse(json) as SignalMap;
+    const { width, height, gate, watch, walls, opened, closed } = map;
+    const size = width * height;
+    if (![width, height].every((n) => Number.isInteger(n) && n > 0 && n <= 32) ||
+      ![gate, watch].every((n) => Number.isInteger(n) && n >= 0 && n < size)) return;
+    const frame = (bits: unknown) => typeof bits === 'string' && bits.length === size && /^[01]+$/.test(bits);
+    if (!frame(walls) || ![opened, closed].every((frames) => Array.isArray(frames) && frames.length > 0 && frames.every(frame))) return;
+    return map;
+  } catch {
+    return;
   }
 }
 
@@ -64,10 +79,11 @@ function ComparisonTable({ comparison }: { comparison: Comparison }) {
   </div>;
 }
 
-function Trace({ tracks }: { tracks: Track[] }) {
+function Trace({ tracks, figure, map }: { tracks: ReplayTrack[]; figure?: ReplayLesson['figure']; map?: SignalMap }) {
   const marker = useId();
   const length = Math.max(...tracks.map((track) => track.values.length));
-  const [step, setStep] = useState(0);
+  const [selected, setStep] = useState(0);
+  const step = Math.max(0, Math.min(selected, length - 1));
   const [playing, setPlaying] = useState(false);
   const reducedMotion = useReducedMotion();
   const scope = useRef<HTMLDivElement>(null);
@@ -91,9 +107,18 @@ function Trace({ tracks }: { tracks: Track[] }) {
 
   if (!length) return <p className="rn-empty">The selected run has no recorded steps.</p>;
   const active = playing && step < length - 1;
+  const showControls = !figure || (figure.kind !== 'bars' && length > 1);
+  const first = figure?.startAt ?? 1;
+  function selectStep(index: number) {
+    setPlaying(false);
+    setStep(index);
+  }
   return <div className="rn-trace">
-    <div className="rn-trace-toolbar">
-      <strong>Compare step by step</strong>
+    {figure && <ReplayFigure spec={figure} tracks={tracks} step={step} onStep={selectStep} map={map} />}
+    {showControls && <div className="rn-trace-toolbar">
+      {figure ? <label className="rn-scrub">{map ? 'World step' : 'Observation'}
+        <input type="range" min={first} max={first + length - 1} value={step + first} onChange={(event) => selectStep(Number(event.target.value) - first)} />
+      </label> : <strong>Compare step by step</strong>}
       <div>
         <button type="button" onClick={() => {
           if (active) setPlaying(false);
@@ -105,14 +130,19 @@ function Trace({ tracks }: { tracks: Track[] }) {
         <button type="button" disabled={step === 0} aria-label="Previous step" onClick={() => { setPlaying(false); setStep(step - 1); }}>‹</button>
         <button type="button" disabled={step === length - 1} aria-label="Next step" onClick={() => { setPlaying(false); setStep(step + 1); }}>›</button>
       </div>
-    </div>
-    <div className="rn-trace-scroll" ref={scope}>
+    </div>}
+    {showControls && <p className="rn-trace-summary" aria-live={active ? 'off' : 'polite'}>
+      {first === 0 ? `Step ${step} of ${length - 1}` : `${step + 1} of ${length}`} · {tracks.map((track) => `${track.label}: ${track.values[step] ?? 'no observation recorded'}`).join(' · ')}
+    </p>}
+    <details className="rn-recorded-steps" open={figure ? undefined : true}>
+      <summary>Read the recorded values</summary>
+      <div className="rn-trace-scroll" ref={scope}>
       <div className="rn-grid" role="table" aria-label="Recorded sequence" style={{ gridTemplateColumns: `minmax(7.5rem, max-content) repeat(${length}, minmax(3.25rem, max-content))` }}>
         <div role="row" className="rn-trace-row rn-trace-head">
           <span role="columnheader">Step</span>
           {Array.from({ length }, (_, index) => <div className="rn-step-heading" role="columnheader" key={index}>
-            <button type="button" aria-current={step === index ? 'step' : undefined} aria-label={`Show step ${index + 1}`}
-              onClick={() => { setPlaying(false); setStep(index); }}>{index + 1}
+            <button type="button" aria-current={step === index ? 'step' : undefined} aria-label={`Show step ${index + first}`}
+              onClick={() => { setPlaying(false); setStep(index); }}>{index + first}
               {step === index && <motion.span layoutId={marker} className="rn-trace-active" transition={reducedMotion ? { duration: 0 } : traceMotion} />}
             </button>
           </div>)}
@@ -122,17 +152,16 @@ function Trace({ tracks }: { tracks: Track[] }) {
           {Array.from({ length }, (_, index) => <span role="cell" key={index} data-active={step === index} data-value={track.values[index]}>{track.values[index] ?? '—'}</span>)}
         </div>)}
       </div>
-    </div>
-    <p className="rn-trace-summary" aria-live={active ? 'off' : 'polite'}>
-      Step {step + 1} of {length} · {tracks.map((track) => `${track.label}: ${track.values[step] ?? 'no step recorded'}`).join(' · ')}
-    </p>
+      </div>
+    </details>
   </div>;
 }
 
-function CellOutput({ entry }: { entry: CellRun }) {
+function CellOutput({ entry, figure }: { entry: CellRun; figure?: ReplayLesson['figure'] }) {
   const { result } = entry;
   const tracks = parseTracks(result.trace);
   const comparison = parseComparison(result.comparison);
+  const map = parseSignalMap(result.map);
   const reducedMotion = useReducedMotion();
   return <motion.div className="rn-output" initial={reducedMotion ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: reducedMotion ? 0 : .18 }}>
     <div className="rn-output-label" data-error={Boolean(result.error)} aria-live="polite">{result.error ? 'Python error' : `Output [${entry.count}]`}</div>
@@ -141,25 +170,27 @@ function CellOutput({ entry }: { entry: CellRun }) {
     {result.stderr && <pre className="rn-error">{result.stderr.trimEnd()}</pre>}
     {result.error && <pre className="rn-error" role="alert">{result.error}</pre>}
     {comparison && <ComparisonTable comparison={comparison} />}
-    {tracks.length > 0 && (comparison
+    {tracks.length > 0 && (comparison && !figure
       ? <details className="rn-recorded-steps"><summary>Show the recorded steps</summary><Trace tracks={tracks} /></details>
-      : <Trace tracks={tracks} />)}
+      : <Trace tracks={tracks} figure={figure} map={map} />)}
     {!result.stdout && !result.value && !result.error && !result.stderr && !tracks.length && !comparison && <p className="rn-empty">Cell ran without output.</p>}
   </motion.div>;
 }
 
+function readDraft(key: string, cellCount: number): string[] | undefined {
+  try {
+    const draft: unknown = JSON.parse(sessionStorage.getItem(key) ?? 'null');
+    if (Array.isArray(draft) && draft.length >= cellCount && draft.every((item) => typeof item === 'string')) return draft;
+  } catch {
+    // Storage can be unavailable in a browser session.
+  }
+}
+
 function Notebook({ lesson }: { lesson: ReplayLesson }) {
-  const draftKey = `visuaml.replay.v1.${lesson.id || 'forecast'}`;
-  const [code, setCode] = useState(() => {
-    const original = lesson.cells.map((cell) => cell.code);
-    try {
-      const draft: unknown = JSON.parse(sessionStorage.getItem(draftKey) ?? 'null');
-      if (Array.isArray(draft) && draft.length >= original.length && draft.every((item) => typeof item === 'string')) return draft as string[];
-    } catch {
-      // Storage can be unavailable in a browser session.
-    }
-    return original;
-  });
+  const draftName = lesson.id || 'forecast';
+  const draftKey = `visuaml.replay.v2.${draftName}`;
+  const [code, setCode] = useState(() => readDraft(draftKey, lesson.cells.length) ?? lesson.cells.map((cell) => cell.code));
+  const [earlierDraft, setEarlierDraft] = useState(() => readDraft(`visuaml.replay.v1.${draftName}`, lesson.cells.length));
   const [results, setResults] = useState<Record<number, CellRun>>({});
   const [busy, setBusy] = useState<number>();
   const [status, setStatus] = useState('Python starts on first run');
@@ -240,10 +271,11 @@ function Notebook({ lesson }: { lesson: ReplayLesson }) {
 
   const running = busy !== undefined;
   const preset = lesson.preset;
-  const original = lesson.cells[0].code;
-  const alternate = preset ? original.replace(preset.before, preset.after) : undefined;
-  const isAlternate = code[0] === alternate;
-  const usePreset = preset && (code[0] === original || isAlternate);
+  const presetCell = preset.cell ?? 0;
+  const original = lesson.cells[presetCell].code;
+  const alternate = original.split('\n').map((line) => line === preset.before ? preset.after : line).join('\n');
+  const isAlternate = alternate !== original && code[presetCell] === alternate;
+  const usePreset = alternate !== original && (code[presetCell] === original || isAlternate);
 
   return <section className="rn-notebook" aria-label="Python notebook" data-editing={showCode}>
     <div className="rn-toolbar">
@@ -254,6 +286,11 @@ function Notebook({ lesson }: { lesson: ReplayLesson }) {
         {showCode && !running && <>
           <button type="button" className="rn-quiet" title="Clear variables and results while keeping your code" onClick={() => reset(false)}>Restart Python</button>
           <button type="button" className="rn-quiet" onClick={() => setCode((previous) => [...previous, '# Try a prediction here\n'])}>+ Add a cell</button>
+          {earlierDraft && <button type="button" className="rn-quiet" onClick={() => {
+            reset(false);
+            setCode(earlierDraft);
+            setEarlierDraft(undefined);
+          }}>Load earlier Python draft</button>}
         </>}
       </div>
       <span className="rn-kernel" role="status" hidden={!running && !showCode && !Object.keys(results).length && status === 'Python starts on first run'}>{status}</span>
@@ -289,20 +326,19 @@ function Notebook({ lesson }: { lesson: ReplayLesson }) {
             }} />
         </div>}
         {edited && <p className="rn-stale">Code changed. Run the edited cells and any cells that depend on them.</p>}
-        {entry && <CellOutput key={entry.count} entry={entry} />}
-        {entry && !entry.result.error && !edited && index === lesson.cells.length - 1 && <div className="rn-explain">
-          <p>{preset && entry.inputs[0] === alternate ? preset.interpretation :
-            preset && entry.inputs[0] !== original ? 'Compare the arrival time the program heard with the deadline, then see which action it chose.' : lesson.interpretation}</p>
-        </div>}
+        {entry && <CellOutput entry={entry} figure={index === lesson.cells.length - 1 ? lesson.figure : undefined} />}
+        {entry && !entry.result.error && !edited && index === lesson.cells.length - 1 &&
+          lesson.cells.every((item, position) => entry.inputs[position] === item.code || (position === presetCell && entry.inputs[position] === alternate)) &&
+          <div className="rn-explain"><p>{entry.inputs[presetCell] === alternate ? preset.interpretation : lesson.interpretation}</p></div>}
       </section>;
     })}
     {(results[lesson.cells.length - 1] || showCode) && <section className="rn-challenge">
       <p>{lesson.challenge}</p>
-      {usePreset && alternate !== undefined && <button type="button" disabled={running} onClick={() => {
-        const sources = [isAlternate ? original : alternate, ...code.slice(1)];
+      {usePreset && <button type="button" disabled={running} onClick={() => {
+        const sources = code.map((item, index) => index === presetCell ? (isAlternate ? original : alternate) : item);
         setCode(sources);
         void execute(sources.map((_, index) => index), sources);
-      }}>{isAlternate ? 'Start with the gate closed' : preset.label}</button>}
+      }}>{isAlternate ? preset.returnLabel : preset.label}</button>}
       {!showCode && !usePreset && <button className="rn-quiet" type="button" onClick={() => setShowCode(true)}>Edit Python</button>}
     </section>}
   </section>;
@@ -322,39 +358,62 @@ function OriginalReplay({ lesson }: { lesson: ReplayLesson }) {
   </details>;
 }
 
+const featured = [
+  { id: 'sudoku', title: 'Solve Sudoku with the same machine', Demo: SudokuReplay },
+  { id: 'neural-machine', title: 'Replay a fixed neural machine', Demo: NeuralMachineReplay },
+  { id: 'model-decomposition', title: 'Explain a layer’s output', Demo: ModelDecompositionReplay },
+];
+
 export default function ReplayNotebook() {
+  useReplayRuntime();
   const [query, setQuery] = useSearchParams();
   const requested = query.get('lab') ?? '';
+  const demo = featured.find((item) => item.id === requested);
   const lesson = replayLessons.find((item) => item.id === requested) ?? replayLessons[0];
   const reducedMotion = useReducedMotion();
-  useEffect(() => { window.scrollTo({ top: 0, behavior: 'instant' }); }, [lesson]);
+  useEffect(() => { window.scrollTo({ top: 0, behavior: 'instant' }); }, [requested]);
   return <MotionConfig reducedMotion="user">
     <main className="rn-page">
       <header className="rn-header">
-        <h1>Replay notebooks</h1>
+        <div>
+          <h1>Replay notebooks</h1>
+          <p>Replay a decision, find the first wrong step, or check what an optimization saved.</p>
+        </div>
         <Link to="/library">Python library ↗</Link>
       </header>
       <div className="rn-layout">
         <aside className="rn-sidebar">
           <label className="rn-mobile-picker">Choose a notebook
-            <select value={lesson.id} onChange={(event) => setQuery(event.target.value ? { lab: event.target.value } : {})}>
+            <select value={demo?.id ?? lesson.id} onChange={(event) => setQuery(event.target.value ? { lab: event.target.value } : {})}>
+              <optgroup label="Run a machine or explain a model">
+                {featured.map((item) => <option key={item.id} value={item.id}>{item.title}</option>)}
+              </optgroup>
               {replayGroups.map((group) => <optgroup key={group.title} label={group.title}>
                 {group.lessons.map((item) => <option key={item.id} value={item.id}>{item.title}</option>)}
               </optgroup>)}
             </select>
           </label>
-          <nav aria-label="Replay notebooks">{replayGroups.map((group) => <details key={group.title} open={group.lessons.includes(lesson) || group === replayGroups[0]}>
+          <nav aria-label="Replay notebooks">
+            <details open>
+              <summary>Run a machine or explain a model</summary>
+              {featured.map((item) => <Link key={item.id} to={`?lab=${item.id}`} aria-current={demo === item ? 'page' : undefined}>
+                {demo === item && <motion.span layoutId="notebook-location" transition={reducedMotion ? { duration: 0 } : traceMotion} />}
+                {item.title}
+              </Link>)}
+            </details>
+            {replayGroups.map((group) => <details key={group.title} open={!demo && group.lessons.includes(lesson)}>
             <summary>{group.title}</summary>
-            {group.lessons.map((item) => <Link key={item.id} to={item.id ? `?lab=${item.id}` : '/replay'} aria-current={lesson.id === item.id ? 'page' : undefined}>
-              {lesson.id === item.id && <motion.span layoutId="notebook-location" transition={reducedMotion ? { duration: 0 } : traceMotion} />}
+            {group.lessons.map((item) => <Link key={item.id} to={item.id ? `?lab=${item.id}` : '/replay'} aria-current={!demo && lesson.id === item.id ? 'page' : undefined}>
+              {!demo && lesson.id === item.id && <motion.span layoutId="notebook-location" transition={reducedMotion ? { duration: 0 } : traceMotion} />}
               {item.title}
             </Link>)}
           </details>)}</nav>
         </aside>
         <div className="rn-lesson">
           <AnimatePresence initial={false} mode="wait">
-            <motion.div key={lesson.id} initial={reducedMotion ? false : { opacity: 0, y: 5 }} animate={{ opacity: 1, y: 0 }}
+            <motion.div key={demo?.id ?? lesson.id} initial={reducedMotion ? false : { opacity: 0, y: 5 }} animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }} transition={{ duration: reducedMotion ? 0 : .16 }}>
+              {demo ? <demo.Demo /> : <>
               <header className="rn-lesson-intro">
                 {!lesson.source && <p className="rn-eyebrow">Small Python simulation</p>}
                 <h2>{lesson.question}</h2>
@@ -362,6 +421,7 @@ export default function ReplayNotebook() {
               </header>
               <Notebook lesson={lesson} />
               <OriginalReplay lesson={lesson} />
+              </>}
             </motion.div>
           </AnimatePresence>
         </div>
