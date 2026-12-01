@@ -121,6 +121,8 @@ Query `QUERY_CORRECTION_SIGNATURE` and operation `finite-margin-repair` for the 
 
 Query `QUERY_COVERAGE_SIGNATURE` and operation `held-out-gradient-coverage` for the comparison of original calibration prompts, random paraphrases, and prompts selected for gradient diversity. [Calibration coverage study](LOCAL_GPT2_QUERY_COVERAGE.md)
 
+Query `QUERY_ALIGNMENT_SIGNATURE` and operation `update-aligned-calibration` for protection selected using a tentative query update. The records compare local movement forecasts with measured finite movement. [Update-alignment study](LOCAL_GPT2_QUERY_ALIGNMENT.md)
+
 The planar receipts are checked when loaded. Query `PLANAR_SIGNATURE` with the tag `necessary-obstruction` to retrieve the three examples. The type signature names a product of placed binary wires, a planar shared label, and a proof of obstruction to local restriction. The namespace keeps this result distinct from an execution trace or a compatible attention architecture. [Planar tensor-price filter](PLANAR_TENSOR_PRICE.md)
 
 The local Jacobian records are measured float64 fingerprints at the origin. Their type signature keeps them separate from geometric price obstructions and all-time transfer certificates. A query by that signature, width 96, and orthogonal directions returned six rows in 13.15 µs versus 90.47 µs for the scan. [Spectral composition experiment](SPECTRAL_COMPOSITION.md)

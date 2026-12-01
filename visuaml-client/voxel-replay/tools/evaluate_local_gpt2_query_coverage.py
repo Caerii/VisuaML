@@ -9,7 +9,7 @@ import torch
 from evaluate_local_binding_adjoint import ANCHORS, token_ids
 from evaluate_local_binding_interactions import NAMES, Probe
 from evaluate_local_gpt2_query_correction import remove_projection
-from evaluate_local_gpt2_query_learning import margins, prepare_rows
+from evaluate_local_gpt2_query_learning import loss, margins, prepare_rows
 from evaluate_local_gpt2_query_protection import (
     TOP,
     clean_distribution,
@@ -113,7 +113,43 @@ def pivot(rows, count):
     return torch.tensor(chosen)
 
 
-def select(bank, arm, existing):
+def aligned_rows(rows, proposal, count):
+    residual = rows.clone()
+    remaining = proposal.clone()
+    chosen = []
+    for _ in range(count):
+        norm = residual.norm(dim=1)
+        unit = residual / norm[:, None].clamp_min(1e-12)
+        scores = (unit @ remaining).abs().masked_fill(norm < 1e-10, -1)
+        if chosen:
+            scores[chosen] = -1
+        idx = int(scores.argmax())
+        assert norm[idx] > 1e-10
+        axis = unit[idx]
+        remaining -= (remaining @ axis) * axis
+        residual -= (residual @ axis)[:, None] * axis
+        chosen.append(idx)
+    return torch.tensor(chosen)
+
+
+def proposed_update(probe, sample, point, generic, arm):
+    if arm == "pilot-step":
+        return step_task(probe, sample, point, generic).flatten()
+    if arm == "initial-step":
+        origin = point.detach().clone().requires_grad_()
+        value = loss(margins(probe, sample, origin), sample.labels)
+        gradient = torch.autograd.grad(value, origin)[0]
+        return remove_projection(-gradient.flatten(), generic)
+    return None
+
+
+def select(bank, arm, existing, proposal=None):
+    if proposal is not None:
+        return aligned_rows(
+            remove_projection(bank, existing),
+            remove_projection(proposal, existing),
+            COUNT,
+        )
     if arm == "diverse":
         return pivot(remove_projection(bank, existing), COUNT)
     if arm == "original":
@@ -124,7 +160,7 @@ def select(bank, arm, existing):
     ]
 
 
-def evaluate():
+def evaluate(arms=ARMS, *, directional=False):
     probe = Probe("gpt2")
     probe.model.requires_grad_(False)
     previous = json.loads(SEQUENCE.read_bytes())
@@ -150,7 +186,7 @@ def evaluate():
     for order in ORDERS:
         key = "/".join(order)
         policies = {}
-        for arm in ARMS:
+        for arm in arms:
             point = zero.clone()
             stages = []
             for i, current in enumerate(order):
@@ -158,10 +194,15 @@ def evaluate():
                 locked = generic
                 constraints = [guard]
                 chosen = {}
+                proposal = (
+                    proposed_update(probe, train[current], point, generic, arm)
+                    if older
+                    else None
+                )
                 for task in older:
                     source = train[task] if arm == "original" else banks[task]
                     options = task_slopes(probe, source, point)
-                    ids = select(options, arm, locked)
+                    ids = select(options, arm, locked, proposal)
                     chosen[task] = ids.tolist()
                     constraints.append(options[ids])
                     locked = protected_basis(constraints)
@@ -169,6 +210,7 @@ def evaluate():
                 update = step_task(probe, train[current], point, locked)
                 audit_slopes = {}
                 live_drift = {}
+                linear_drift = {}
                 for task in older:
                     jac = task_slopes(probe, test[task], point)
                     base = remove_projection(jac, generic)
@@ -181,6 +223,10 @@ def evaluate():
                     audit_slopes[task] = float(
                         1 - remain.square().sum() / base.square().sum()
                     )
+                    if directional:
+                        linear_drift[task] = float(
+                            (jac @ update.flatten()).square().mean().sqrt()
+                        )
                 point += update
                 stage = {
                     "trained": current,
@@ -194,6 +240,13 @@ def evaluate():
                     },
                     "unrelated": preservation(probe, audit, point, vocab, clean),
                 }
+                if directional:
+                    stage["held_out_linear_margin_movement_rms"] = linear_drift
+                    if proposal is not None:
+                        stage["proposal_squared_norm_removed"] = float(
+                            (locked.T @ proposal).square().sum()
+                            / proposal.square().sum()
+                        )
                 if i == 0:
                     old = previous["orders"][key]["generic"][0]
                     assert (

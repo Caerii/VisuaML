@@ -59,6 +59,9 @@ GPT2_QUERY_PROTECTION_RECEIPT = "local-gpt2-query-protection.json"
 GPT2_QUERY_SEQUENCE_RECEIPT = "local-gpt2-query-sequence.json"
 GPT2_QUERY_CORRECTION_RECEIPT = "local-gpt2-query-correction.json"
 GPT2_QUERY_COVERAGE_RECEIPT = "local-gpt2-query-coverage.json"
+GPT2_QUERY_ALIGNMENT_RECEIPT = "local-gpt2-query-alignment.json"
+QUERY_ALIGNMENT_SIGNATURE = ("state:cumulative-query-edits", "guard:proposed-update-overlap",
+                             "->", "evidence:directional-task-retention")
 QUERY_COVERAGE_SIGNATURE = ("state:cumulative-query-edits", "guard:equal-rank-calibration-subsets",
                             "->", "evidence:held-out-margin-coverage")
 QUERY_CORRECTION_SIGNATURE = ("state:cumulative-query-edits", "guard:previous-task-margin-residuals",
@@ -1304,6 +1307,33 @@ def _gpt2_query_coverage_records(root):
                       ("finite-replay", "model:gpt2", "block:11"), f"{path}#orders")
 
 
+def _gpt2_query_alignment_records(root):
+    path = GPT2_QUERY_ALIGNMENT_RECEIPT
+    receipt = _read(root, path)
+    orders = receipt["orders"]
+    if (receipt.get("format") != "visuaml-local-gpt2-query-alignment-v1"
+            or set(orders) != {"names/capitals/opposites", "opposites/capitals/names"}
+            or receipt["selected_per_previous_task"] != 8):
+        raise ValueError(f"{path}: unsupported GPT-2 update alignment")
+    for order, arms in orders.items():
+        tasks = order.split("/")
+        if set(arms) != {"original", "diverse", "initial-step", "pilot-step"}:
+            raise ValueError(f"{path}: incomplete update alignment comparison")
+        for arm, stages in arms.items():
+            if [stage["trained"] for stage in stages] != tasks:
+                raise ValueError(f"{path}: incomplete update alignment stages")
+            for i, stage in enumerate(stages):
+                if (stage["protected_rank"] != receipt["generic_rank"] + 8 * i
+                        or set(stage["held_out_linear_margin_movement_rms"]) != set(tasks[:i])
+                        or (i and arm in {"initial-step", "pilot-step"}
+                            and not 0 <= stage["proposal_squared_norm_removed"] <= 1)):
+                    raise ValueError(f"{path}: invalid directional calibration evidence")
+    yield MotifRecord("local-gpt2-query-alignment", "pretrained-attention-sensitivity",
+                      QUERY_ALIGNMENT_SIGNATURE,
+                      ("update-aligned-calibration", "first-order-margin-forecast", "held-out-task-retention"),
+                      ("finite-replay", "model:gpt2", "block:11"), f"{path}#orders")
+
+
 def load_catalog(evidence_root=None):
     """Harvest checked records with a pointer to the underlying evidence.
 
@@ -1465,6 +1495,8 @@ def load_catalog(evidence_root=None):
         found.extend(_gpt2_query_correction_records(root))
     if (root / GPT2_QUERY_COVERAGE_RECEIPT).is_file():
         found.extend(_gpt2_query_coverage_records(root))
+    if (root / GPT2_QUERY_ALIGNMENT_RECEIPT).is_file():
+        found.extend(_gpt2_query_alignment_records(root))
 
     if (root / QWEN_TOKEN_RELAYS_RECEIPT).is_file():
         found.extend(_qwen_token_relays_records(root))

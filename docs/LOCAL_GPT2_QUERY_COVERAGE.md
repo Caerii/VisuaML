@@ -38,3 +38,5 @@ python visuaml-client/voxel-replay/tools/evaluate_local_gpt2_query_coverage.py -
 ```
 
 [Selected rows, held-out slopes, and actual finite updates](../visuaml-client/voxel-replay/evidence/local-gpt2-query-coverage.json)
+
+The [update-alignment study](LOCAL_GPT2_QUERY_ALIGNMENT.md) selects examples for the optimizer's tentative direction and measures the resulting acquisition and retention trade-off.
