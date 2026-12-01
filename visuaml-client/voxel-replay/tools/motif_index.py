@@ -11,6 +11,9 @@ EVIDENCE = Path(__file__).resolve().parents[1] / "evidence"
 PERIODIC_RECEIPT = "motif-index-periodic-evidence.json"
 PLANAR_RECEIPT = "planar-tensor-price.json"
 SPECTRAL_RECEIPT = "spectral-composition.json"
+LEARNING_RECEIPT = "learning-motif-transport.json"
+LEARNING_SIGNATURE = ("parameters:channel-factors", "optimizer:full-batch-gradient-descent",
+                      "->", "evidence:finite-learning-trace")
 JACOBIAN_SIGNATURE = ("point:residual-state", "derivative:ordered-low-rank-factors",
                       "->", "spectrum:jacobian-singular-values")
 PLANAR_SIGNATURE = ("placed:binary-wire-product", "target:planar-shared-label", "->", "proof:restriction-obstruction")
@@ -284,6 +287,23 @@ def _jacobian_fingerprints(root):
                           f"{SPECTRAL_RECEIPT}#cases:{key}")
 
 
+def _learning_transport_records(root):
+    receipt = _read(root, LEARNING_RECEIPT)
+    if receipt.get("format") != "visuaml-learning-motif-transport-v1":
+        raise ValueError(f"{LEARNING_RECEIPT}: unsupported receipt format")
+    steps = receipt["steps"]
+    for kind, summary in receipt["summary"].items():
+        if not 0 <= summary["max_factor_gap_under_transport"] < 1e-11:
+            continue
+        yield MotifRecord(f"learning:expert:{kind}", "learning-dynamics", LEARNING_SIGNATURE,
+                          ("basis-change", "gradient-transport", "linear-expert"),
+                          ("float64-measurement", kind, f"steps:{steps}"), f"{LEARNING_RECEIPT}#summary:{kind}")
+    if 0 <= receipt["attention"]["transport_max_gap"] < 1e-11:
+        yield MotifRecord("learning:softmax-attention:anisotropic", "learning-dynamics", LEARNING_SIGNATURE,
+                          ("basis-change", "gradient-transport", "softmax-attention"),
+                          ("float64-measurement", "anisotropic", f"steps:{steps}"), f"{LEARNING_RECEIPT}#attention")
+
+
 def load_catalog(evidence_root=None):
     """Harvest checked records with a pointer to the underlying evidence.
 
@@ -377,6 +397,9 @@ def load_catalog(evidence_root=None):
 
     if (root / SPECTRAL_RECEIPT).is_file():
         found.extend(_jacobian_fingerprints(root))
+
+    if (root / LEARNING_RECEIPT).is_file():
+        found.extend(_learning_transport_records(root))
 
     architecture = root / "motif-architecture-search.json"
     if architecture.is_file():

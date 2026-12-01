@@ -4,7 +4,7 @@
   "machine": "Windows-11-10.0.26300-SP0",
   "samples": 9,
   "lookups_per_sample": 24,
-  "catalog_sha256": "fa5ab0719e675c35ab47e5f3649c7da15dc90279fb83e8bcfab93faf5365de86",
+  "catalog_sha256": "896ed8eec4d40e9ac671c24913fc220b0dd734b0053201a4369209d801e71d7c",
   "transfer_query_checks": {
     "full_numeric": 162,
     "public_projection": 54,
@@ -19,11 +19,12 @@
     "intervention-transfer": 326,
     "tensor-resource-geometry": 3,
     "pointwise-jacobian": 48,
+    "learning-dynamics": 4,
     "attention-dynamics": 12
   },
   "evidence": {
-    "records": 533,
-    "build_median_ns": 2772100,
+    "records": 537,
+    "build_median_ns": 2912300,
     "lookups": {
       "trained-switches": {
         "query": {
@@ -40,40 +41,40 @@
           ]
         },
         "result_count": 18,
-        "median_indexed_ns": 18800.0,
-        "median_scan_ns": 99145.83333333333,
-        "scan_over_indexed": 5.273714539007092,
-        "estimated_lookups_to_repay_build": 35
+        "median_indexed_ns": 19291.666666666668,
+        "median_scan_ns": 100145.83333333333,
+        "scan_over_indexed": 5.191144708423326,
+        "estimated_lookups_to_repay_build": 37
       },
       "all-exact-dynamics": {
         "query": {
           "family": "exact-dynamics"
         },
         "result_count": 71,
-        "median_indexed_ns": 12262.5,
-        "median_scan_ns": 69100.0,
-        "scan_over_indexed": 5.63506625891947,
-        "estimated_lookups_to_repay_build": 49
+        "median_indexed_ns": 10879.166666666666,
+        "median_scan_ns": 85170.83333333333,
+        "scan_over_indexed": 7.828801225584067,
+        "estimated_lookups_to_repay_build": 40
       },
       "executor": {
         "query": {
           "operation": "hardmax"
         },
         "result_count": 1,
-        "median_indexed_ns": 3491.6666666666665,
-        "median_scan_ns": 60512.5,
-        "scan_over_indexed": 17.33054892601432,
-        "estimated_lookups_to_repay_build": 49
+        "median_indexed_ns": 4220.833333333333,
+        "median_scan_ns": 96958.33333333333,
+        "scan_over_indexed": 22.97137216189536,
+        "estimated_lookups_to_repay_build": 32
       },
       "missing-family": {
         "query": {
           "family": "does-not-exist"
         },
         "result_count": 0,
-        "median_indexed_ns": 3620.8333333333335,
-        "median_scan_ns": 44529.166666666664,
-        "scan_over_indexed": 12.298043728423474,
-        "estimated_lookups_to_repay_build": 68
+        "median_indexed_ns": 3554.1666666666665,
+        "median_scan_ns": 36045.833333333336,
+        "scan_over_indexed": 10.14185228604924,
+        "estimated_lookups_to_repay_build": 90
       },
       "attention-by-signature": {
         "query": {
@@ -86,10 +87,10 @@
           "operation": "geometry:cosine"
         },
         "result_count": 4,
-        "median_indexed_ns": 7250.0,
-        "median_scan_ns": 57320.833333333336,
-        "scan_over_indexed": 7.90632183908046,
-        "estimated_lookups_to_repay_build": 56
+        "median_indexed_ns": 6058.333333333333,
+        "median_scan_ns": 57120.833333333336,
+        "scan_over_indexed": 9.428473177441541,
+        "estimated_lookups_to_repay_build": 58
       },
       "planar-price-obstructions": {
         "query": {
@@ -104,10 +105,10 @@
           ]
         },
         "result_count": 3,
-        "median_indexed_ns": 6133.333333333333,
-        "median_scan_ns": 54658.333333333336,
-        "scan_over_indexed": 8.911684782608697,
-        "estimated_lookups_to_repay_build": 58
+        "median_indexed_ns": 6220.833333333333,
+        "median_scan_ns": 54800.0,
+        "scan_over_indexed": 8.809109176155392,
+        "estimated_lookups_to_repay_build": 60
       },
       "local-jacobian-fingerprints": {
         "query": {
@@ -123,16 +124,32 @@
           ]
         },
         "result_count": 6,
-        "median_indexed_ns": 14037.5,
-        "median_scan_ns": 98858.33333333333,
-        "scan_over_indexed": 7.042445829623033,
-        "estimated_lookups_to_repay_build": 33
+        "median_indexed_ns": 24391.666666666668,
+        "median_scan_ns": 172245.83333333334,
+        "scan_over_indexed": 7.061667236077896,
+        "estimated_lookups_to_repay_build": 20
+      },
+      "learning-transport": {
+        "query": {
+          "signature": [
+            "parameters:channel-factors",
+            "optimizer:full-batch-gradient-descent",
+            "->",
+            "evidence:finite-learning-trace"
+          ],
+          "operation": "softmax-attention"
+        },
+        "result_count": 1,
+        "median_indexed_ns": 4570.833333333333,
+        "median_scan_ns": 58379.166666666664,
+        "scan_over_indexed": 12.772105742935278,
+        "estimated_lookups_to_repay_build": 55
       }
     }
   },
   "synthetic_scaling_fixture": {
     "records": 32768,
-    "build_median_ns": 158868700,
+    "build_median_ns": 156960500,
     "lookups": {
       "typed-intersection": {
         "query": {
@@ -149,10 +166,10 @@
           ]
         },
         "result_count": 1,
-        "median_indexed_ns": 94079.16666666667,
-        "median_scan_ns": 7583012.5,
-        "scan_over_indexed": 80.60246246512246,
-        "estimated_lookups_to_repay_build": 22
+        "median_indexed_ns": 82687.5,
+        "median_scan_ns": 8192337.5,
+        "scan_over_indexed": 99.07588813303099,
+        "estimated_lookups_to_repay_build": 20
       },
       "type-only": {
         "query": {
@@ -164,20 +181,20 @@
           ]
         },
         "result_count": 259,
-        "median_indexed_ns": 50295.833333333336,
-        "median_scan_ns": 7506100.0,
-        "scan_over_indexed": 149.23900256813852,
-        "estimated_lookups_to_repay_build": 22
+        "median_indexed_ns": 44533.333333333336,
+        "median_scan_ns": 6890025.0,
+        "scan_over_indexed": 154.71613023952094,
+        "estimated_lookups_to_repay_build": 23
       },
       "broad-family": {
         "query": {
           "family": "fixture-family:13"
         },
         "result_count": 1927,
-        "median_indexed_ns": 292725.0,
-        "median_scan_ns": 6433062.5,
-        "scan_over_indexed": 21.97647109061406,
-        "estimated_lookups_to_repay_build": 26
+        "median_indexed_ns": 323858.3333333333,
+        "median_scan_ns": 7587850.0,
+        "scan_over_indexed": 23.429534518693874,
+        "estimated_lookups_to_repay_build": 22
       },
       "broad-family-limit": {
         "query": {
@@ -185,20 +202,20 @@
           "limit": 5
         },
         "result_count": 5,
-        "median_indexed_ns": 3741.6666666666665,
-        "median_scan_ns": 10000.0,
-        "scan_over_indexed": 2.6726057906458798,
-        "estimated_lookups_to_repay_build": 25386
+        "median_indexed_ns": 3541.6666666666665,
+        "median_scan_ns": 9162.5,
+        "scan_over_indexed": 2.587058823529412,
+        "estimated_lookups_to_repay_build": 27925
       },
       "missing-family": {
         "query": {
           "family": "does-not-exist"
         },
         "result_count": 0,
-        "median_indexed_ns": 3275.0,
-        "median_scan_ns": 5290033.333333333,
-        "scan_over_indexed": 1615.2773536895672,
-        "estimated_lookups_to_repay_build": 31
+        "median_indexed_ns": 3012.5,
+        "median_scan_ns": 5570700.0,
+        "scan_over_indexed": 1849.195020746888,
+        "estimated_lookups_to_repay_build": 29
       }
     }
   }

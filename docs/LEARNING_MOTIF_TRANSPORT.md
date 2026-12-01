@@ -1,0 +1,42 @@
+# When a circuit rewrite preserves learning
+
+[The spectral composition study](SPECTRAL_COMPOSITION.md) measured how the alignment of residual directions changes local input fitting. Here the weights themselves learn. The experiment asks whether moving a trained circuit into a different hidden basis preserves the learning trajectory as well as its initial behavior.
+
+## Transporting the update
+
+A learned local expert has encoder `E` and readout `R`. For an invertible change of basis `G`, replacing them with `E' = G E` and `R' = R G⁻¹` preserves the effective matrix `R E`. For a differentiable loss that depends on the protected parameters through the unchanged computation, the chain rule transforms its gradients as follows.
+
+```text
+∇E' = G⁻ᵀ ∇E
+∇R' = ∇R Gᵀ
+```
+
+To reproduce the original step, multiply the new encoder gradient by `G Gᵀ` on the left and the new readout gradient by `G⁻ᵀ G⁻¹` on the right. These multiplications recover exactly the updates `G ∇E` and `∇R G⁻¹` in exact arithmetic. This holds for a finite step, so iterating the steps preserves the trajectory with the same initialization, batches, and learning rates. An orthogonal basis change makes both correction matrices the identity. A scalar change of basis can demand reciprocal adjustments to the two layers, so one scalar multiplier on the whole update generally cannot recover the original dynamics.
+
+The law also applies when the factors bracket a linear operation on a different tensor axis. In the attention experiment, the value projection changes channel basis and the output projection reverses the change. The softmax weights mix tokens independently of that value basis. Their query and key parameters can still learn.
+
+## Local protocol
+
+The expert study starts from the saved weights of the [18 independently trained switching networks](TRAINED_MOTIF_TRANSFER.md). Both experts from every checkpoint learn a fresh linear modification on fresh inputs. Each expert is tested with orthogonal, scaled, and anisotropic basis changes. The four arms use the original basis, ordinary gradient descent after the change, a scalar learning-rate correction, and the two-sided matrix correction. The scalar comparator gets the best least-squares match to the original first-order effective weight change on the training batch. The study measures output differences on held-out inputs at every step. The original and transported factors are compared directly as well.
+
+The attention study embeds one expert from each checkpoint into a single-head nonlinear attention block. Query and key matrices are initialized independently and learned together with the value and output weights. It adapts on five-token input sequences and evaluates nine-token sequences never used for fitting. Targets come from a separately perturbed teacher. It tests whether matching the value and output updates also preserves query and key learning.
+
+The protocol uses full-batch gradient descent, fixed basis changes, and no parameter-dependent regularization, momentum, or adaptive optimizer. The tests concern whether a rewrite preserves a learning rule. Ordinary gradient descent after a rewrite may converge faster or slower on a particular task.
+
+```powershell
+$env:OMP_NUM_THREADS = '1'
+$env:MKL_NUM_THREADS = '1'
+$env:OPENBLAS_NUM_THREADS = '1'
+python visuaml-client/voxel-replay/tools/evaluate_learning_motif_transport.py --write
+python visuaml-client/voxel-replay/tools/evaluate_learning_motif_transport.py --reload
+```
+
+[Learning traces and checkpoint provenance](../visuaml-client/voxel-replay/evidence/learning-motif-transport.json)
+
+## Local results
+
+The expert benchmark reproduced 108 paired cases. Ordinary gradient descent matched after orthogonal rewrites. After anisotropic rewrites, its median maximum difference on held-out outputs was 0.179. A scalar calibrated on the first training update reduced that gap to 0.114. The two-sided correction kept every trained factor within 1e-11 of the predicted transformed factor across all 16 steps.
+
+All 18 softmax attention cases also matched across the corrected trajectory. The maximum held-out output difference was 3.8e-15, versus an ordinary-update median maximum difference of 0.110. The query and key weights changed during the test and matched between the native and corrected arms.
+
+[The motif index](MOTIF_INDEX.md) stores these as finite learning traces scoped to full-batch gradient descent. A function-preserving rewrite can therefore carry evidence about which optimizer changes preserve its learning.

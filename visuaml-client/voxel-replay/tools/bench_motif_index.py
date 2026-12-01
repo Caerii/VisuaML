@@ -11,7 +11,7 @@ from statistics import median
 from time import perf_counter_ns
 
 from motif_index import (
-    EVIDENCE, JACOBIAN_SIGNATURE, PERIODIC_RECEIPT, PLANAR_SIGNATURE, SWITCH_SIGNATURE, MotifIndex, MotifRecord, load_catalog,
+    EVIDENCE, JACOBIAN_SIGNATURE, LEARNING_SIGNATURE, PERIODIC_RECEIPT, PLANAR_SIGNATURE, SWITCH_SIGNATURE, MotifIndex, MotifRecord, load_catalog,
 )
 
 
@@ -223,6 +223,10 @@ def main():
         real_queries["local-jacobian-fingerprints"] = {
             "signature": JACOBIAN_SIGNATURE, "tags": ("width:96", "spread"),
         }
+    updates = index.find(signature=LEARNING_SIGNATURE, operation="softmax-attention")
+    if updates:
+        assert len(updates) == 1 and updates[0].transfer is None
+        real_queries["learning-transport"] = {"signature": LEARNING_SIGNATURE, "operation": "softmax-attention"}
     # Starting from a witnessed row makes the typed multi-selector query a hit.
     rows = fixture(args.size)
     anchor = rows[len(rows)//2]
