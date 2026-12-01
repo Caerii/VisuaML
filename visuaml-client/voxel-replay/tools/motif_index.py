@@ -45,6 +45,9 @@ BINDING_INTERACTION_SIGNATURE = ("prompt:matched-name-quartet", "intervention:la
 BINDING_GRADIENT_RECEIPT = "local-binding-gradients.json"
 BINDING_GRADIENT_SIGNATURE = ("prompt:matched-name-quartet", "probe:fixed-prefix-score-gradient",
                               "->", "evidence:context-dependent-intervention")
+GATE_LEARNING_RECEIPT = "multiplicative-gate-learning.json"
+GATE_LEARNING_SIGNATURE = ("motif:affine-gate-product", "update:shared-or-independent-gate-input",
+                            "->", "evidence:gate-splitting-learning")
 COUPLED_GRAMMAR_RECEIPT = "motif-coupled-grammar.json"
 COUPLED_GRAMMAR_SIGNATURE = ("state:token-channel-array", "composition:additive-or-multiplicative",
                              "->", "evidence:verified-branch-structure")
@@ -828,6 +831,36 @@ def _coupled_grammar_records(root):
                               f"{path}#cases:{case['seed']}")
 
 
+def _gate_learning_records(root):
+    path = GATE_LEARNING_RECEIPT
+    receipt = _read(root, path)
+    if receipt.get("format") != "visuaml-multiplicative-gate-learning-v1":
+        raise ValueError(f"{path}: unsupported receipt format")
+    for graph in receipt["graphs"]:
+        if (graph["migration_error"] or graph["factor_spectrum_min"][0]
+                or graph["squared_gap_min"] <= 0):
+            raise ValueError(f"{path}: invalid checkpoint or local spectrum")
+    for trial in receipt["trials"]:
+        arms = trial["arms"]
+        if (not 0 <= trial["graph"] < len(receipt["graphs"])
+                or arms["factor"]["trajectory"][-1]["squared_gap"]
+                or arms["squared_gap"]["migration_max_change"]):
+            raise ValueError(f"{path}: invalid learning replay")
+        if trial["task"] != "irreducible":
+            edit = arms["port_learning"]
+            if (edit["migration_max_change"] or not 0 < edit["replaced_labels"] < edit["total_labels"]
+                    or not edit["held_port"]["port_factor"]["correct_branch_sign"]):
+                raise ValueError(f"{path}: invalid signed-gap intervention")
+    for mode, operation, scope in (
+        ("invariant", "zero-half-gap-trajectory", "shared-input"),
+        ("squared-gap", "function-preserving-checkpoint-map", "shared-input"),
+        ("input-probes", "learn-signed-gap", "independent-gate-inputs"),
+    ):
+        yield MotifRecord(f"multiplicative-gate-learning:{mode}", "gate-splitting-learning",
+                          GATE_LEARNING_SIGNATURE, (operation, "affine-gate-product"),
+                          ("finite-replay", scope), f"{path}#summary")
+
+
 def load_catalog(evidence_root=None):
     """Harvest checked records with a pointer to the underlying evidence.
 
@@ -968,6 +1001,9 @@ def load_catalog(evidence_root=None):
 
     if (root / CONTEXT_EDIT_RECEIPT).is_file():
         found.extend(_context_edit_records(root))
+
+    if (root / GATE_LEARNING_RECEIPT).is_file():
+        found.extend(_gate_learning_records(root))
 
     if (root / COUPLED_GRAMMAR_RECEIPT).is_file():
         found.extend(_coupled_grammar_records(root))

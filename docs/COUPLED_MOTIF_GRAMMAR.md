@@ -51,3 +51,5 @@ lean +leanprover/lean4:v4.35.0 visuaml-client/voxel-replay/proofs/CoupledGateIde
 ```
 
 [Raw trials, gate assignments, and replay errors](../visuaml-client/voxel-replay/evidence/motif-coupled-grammar.json)
+
+[The gate learning experiment](MULTIPLICATIVE_GATE_LEARNING.md) tests how shared versus independent gate inputs change subsequent adaptation on the recovered factorable graphs.

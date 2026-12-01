@@ -18,6 +18,7 @@ from motif_index import (
     COUPLED_GRAMMAR_SIGNATURE,
     EXPANDED_GRAMMAR_SIGNATURE,
     FACTOR_LEARNING_SIGNATURE,
+    GATE_LEARNING_SIGNATURE,
     JACOBIAN_SIGNATURE,
     INTERACTION_SIGNATURE, LATENT_GEOMETRY_SIGNATURE, LEARNING_SIGNATURE, OBSERVABLE_SIGNATURE,
     MOTIF_PROBE_SIGNATURE, OPTIMIZER_SIGNATURE, PERIODIC_RECEIPT, PLANAR_SIGNATURE, RECURRENT_POLAR_SIGNATURE,
@@ -341,6 +342,11 @@ def main():
         assert any("factor-real-affine" in row.operations for row in coupled)
         real_queries["factorable-coupled-attention"] = {
             "signature": COUPLED_GRAMMAR_SIGNATURE, "operation": "factor-real-affine"}
+    gate_learning = index.find(signature=GATE_LEARNING_SIGNATURE)
+    if gate_learning:
+        assert len(gate_learning) == 3
+        real_queries["multiplicative-gate-learning"] = {
+            "signature": GATE_LEARNING_SIGNATURE, "operation": "affine-gate-product"}
     # Starting from a witnessed row makes the typed multi-selector query a hit.
     rows = fixture(args.size)
     anchor = rows[len(rows)//2]
