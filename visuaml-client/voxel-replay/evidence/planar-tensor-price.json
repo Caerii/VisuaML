@@ -1,0 +1,306 @@
+{
+  "format": "visuaml-planar-spectral-price-v1",
+  "source_theorems": [
+    "Theorem 1.1",
+    "Theorem 5.3"
+  ],
+  "limits": {
+    "placement": "planar integer coordinates",
+    "resource": "independent wires",
+    "target": "independent common-label factors",
+    "alphabet": "positive powers of two"
+  },
+  "same_sites": {
+    "sites": [
+      [
+        0,
+        0
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        0,
+        4
+      ]
+    ],
+    "shared": {
+      "lower": 68719476736,
+      "upper": 68719476736,
+      "precision": 32
+    },
+    "shared_plus_interior_copy": {
+      "lower": 68719476736,
+      "upper": 68719476736,
+      "precision": 32
+    },
+    "independent_wires": [
+      {
+        "endpoints": [
+          [
+            0,
+            0
+          ],
+          [
+            4,
+            0
+          ]
+        ],
+        "alphabet": 2
+      },
+      {
+        "endpoints": [
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            4
+          ]
+        ],
+        "alphabet": 2
+      },
+      {
+        "endpoints": [
+          [
+            4,
+            4
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "alphabet": 2
+      },
+      {
+        "endpoints": [
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "alphabet": 2
+      }
+    ],
+    "independent_price": {
+      "lower": 137438953472,
+      "upper": 137438953472,
+      "precision": 32
+    }
+  },
+  "cut_counterexample": {
+    "candidate": [
+      {
+        "endpoints": [
+          [
+            0,
+            0
+          ],
+          [
+            4,
+            0
+          ]
+        ],
+        "alphabet": 2
+      },
+      {
+        "endpoints": [
+          [
+            4,
+            4
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "alphabet": 2
+      }
+    ],
+    "shared_and_resource_price": {
+      "lower": 68719476736,
+      "upper": 68719476736,
+      "precision": 32
+    },
+    "left_sites": [
+      [
+        0,
+        0
+      ],
+      [
+        4,
+        0
+      ]
+    ],
+    "binary_crossing_capacity": 0,
+    "required_binary_crossing_capacity": 1,
+    "price_filter": "inconclusive"
+  },
+  "fixtures": {
+    "square-with-center": {
+      "target": [
+        [
+          0,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          0,
+          4
+        ]
+      ],
+      "candidates": 1941,
+      "price_rejected": 44,
+      "oracle_impossible": 1644,
+      "oracle_feasible": 297,
+      "inconclusive_impossible": 1600,
+      "example_rejection": {
+        "wires": [
+          {
+            "endpoints": [
+              [
+                0,
+                0
+              ],
+              [
+                4,
+                0
+              ]
+            ],
+            "alphabet": 2
+          }
+        ],
+        "certificate": {
+          "target": {
+            "lower": 68719476736,
+            "upper": 68719476736,
+            "precision": 32
+          },
+          "resource": {
+            "lower": 34359738368,
+            "upper": 34359738368,
+            "precision": 32
+          }
+        }
+      }
+    },
+    "irregular-with-relays": {
+      "target": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          1,
+          5
+        ]
+      ],
+      "candidates": 1941,
+      "price_rejected": 38,
+      "oracle_impossible": 1400,
+      "oracle_feasible": 541,
+      "inconclusive_impossible": 1362,
+      "example_rejection": {
+        "wires": [
+          {
+            "endpoints": [
+              [
+                0,
+                0
+              ],
+              [
+                5,
+                1
+              ]
+            ],
+            "alphabet": 2
+          }
+        ],
+        "certificate": {
+          "target": {
+            "lower": 68096248103,
+            "upper": 68096248106,
+            "precision": 32
+          },
+          "resource": {
+            "lower": 43800244104,
+            "upper": 43800244106,
+            "precision": 32
+          }
+        }
+      }
+    },
+    "collinear-with-relays": {
+      "target": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          5,
+          5
+        ]
+      ],
+      "candidates": 1941,
+      "price_rejected": 30,
+      "oracle_impossible": 1400,
+      "oracle_feasible": 541,
+      "inconclusive_impossible": 1370,
+      "example_rejection": {
+        "wires": [
+          {
+            "endpoints": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                2
+              ]
+            ],
+            "alphabet": 2
+          }
+        ],
+        "certificate": {
+          "target": {
+            "lower": 60740009998,
+            "upper": 60740010000,
+            "precision": 32
+          },
+          "resource": {
+            "lower": 24296003998,
+            "upper": 24296004000,
+            "precision": 32
+          }
+        }
+      }
+    }
+  }
+}

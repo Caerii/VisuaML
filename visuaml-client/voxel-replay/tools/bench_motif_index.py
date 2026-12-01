@@ -10,7 +10,9 @@ import platform
 from statistics import median
 from time import perf_counter_ns
 
-from motif_index import EVIDENCE, PERIODIC_RECEIPT, SWITCH_SIGNATURE, MotifIndex, MotifRecord, load_catalog
+from motif_index import (
+    EVIDENCE, PERIODIC_RECEIPT, PLANAR_SIGNATURE, SWITCH_SIGNATURE, MotifIndex, MotifRecord, load_catalog,
+)
 
 
 def scan(records, *, signature=None, family=None, operation=None, tags=(), limit=None):
@@ -208,6 +210,12 @@ def main():
         exemplar = architectures[0]
         real_queries["attention-by-signature"] = {
             "family": exemplar.family, "signature": exemplar.signature, "operation": exemplar.operations[0]
+        }
+    geometry = index.find(signature=PLANAR_SIGNATURE, tags=("necessary-obstruction",))
+    if geometry:
+        assert all(row.family == "tensor-resource-geometry" and row.transfer is None for row in geometry)
+        real_queries["planar-price-obstructions"] = {
+            "signature": PLANAR_SIGNATURE, "tags": ("necessary-obstruction",),
         }
     # Starting from a witnessed row makes the typed multi-selector query a hit.
     rows = fixture(args.size)

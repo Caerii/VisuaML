@@ -9,6 +9,8 @@ from types import MappingProxyType
 
 EVIDENCE = Path(__file__).resolve().parents[1] / "evidence"
 PERIODIC_RECEIPT = "motif-index-periodic-evidence.json"
+PLANAR_RECEIPT = "planar-tensor-price.json"
+PLANAR_SIGNATURE = ("placed:binary-wire-product", "target:planar-shared-label", "->", "proof:restriction-obstruction")
 SWITCH_SIGNATURE = ("phase:bits4", "state:vector[mod17]", "->", "phase:bits4", "state:vector[mod17]")
 
 
@@ -245,6 +247,28 @@ def _exact_transfer(root):
         yield _transfer_record(row["key"], scope, f"{PERIODIC_RECEIPT}#examples:{row['key']}", *qualifiers)
 
 
+def _planar_rejections(root):
+    from planar_tensor_price import PriceBounds, PriceRejection, SharedLabel, Wire, verify_rejection
+
+    receipt = _read(root, PLANAR_RECEIPT)
+    if receipt.get("format") != "visuaml-planar-spectral-price-v1":
+        raise ValueError(f"{PLANAR_RECEIPT}: unsupported receipt format")
+    for name, fixture in receipt["fixtures"].items():
+        evidence = fixture["example_rejection"]
+        if evidence is None:
+            continue
+        label = SharedLabel(tuple(map(tuple, fixture["target"])), alphabet=2)
+        wires = tuple(Wire(tuple(map(tuple, spec["endpoints"])), spec["alphabet"]) for spec in evidence["wires"])
+        stored = evidence["certificate"]
+        rejection = PriceRejection(PriceBounds(**stored["target"]), PriceBounds(**stored["resource"]))
+        if not verify_rejection((label,), wires, rejection):
+            raise ValueError(f"{PLANAR_RECEIPT}: invalid price obstruction for {name}")
+        yield MotifRecord(f"planar-price:{name}", "tensor-resource-geometry", PLANAR_SIGNATURE,
+                          ("local-linear-restriction", "mean-width", "independent-wire-price"),
+                          ("necessary-obstruction", "planar-integer", "any-field"),
+                          f"{PLANAR_RECEIPT}#fixtures:{name}:example_rejection")
+
+
 def load_catalog(evidence_root=None):
     """Harvest checked records with a pointer to the underlying evidence.
 
@@ -332,6 +356,9 @@ def load_catalog(evidence_root=None):
         found.extend(_numeric_transfer(root, numeric))
     if (root / PERIODIC_RECEIPT).is_file():
         found.extend(_exact_transfer(root))
+
+    if (root / PLANAR_RECEIPT).is_file():
+        found.extend(_planar_rejections(root))
 
     architecture = root / "motif-architecture-search.json"
     if architecture.is_file():
