@@ -1,0 +1,1190 @@
+{
+  "format": "visuaml-recurrent-polar-motifs-v1",
+  "cases": [
+    {
+      "family": "symmetric",
+      "seed": 96031,
+      "probe": {
+        "max_norm": 0.0002694979629290821,
+        "noise_bound": 0.0004,
+        "refuted": false,
+        "proposed_model": "polar"
+      },
+      "models": {
+        "dense": {
+          "parameters": 638,
+          "one_step_mse": 0.000424848699152944,
+          "rollout": {
+            "escaped": false,
+            "final_radius_mae": 0.0304955088206126,
+            "trajectory_radius_mae": 0.024927943954563058,
+            "positive_control_phase_mae": 5.0747100218009855,
+            "final_radius_by_control": [
+              0.01076368691574546,
+              0.3356625181658166,
+              0.5194555743250365,
+              0.7238263193791605
+            ]
+          }
+        },
+        "equivariant": {
+          "parameters": 614,
+          "one_step_mse": 1.6329694207357268e-05,
+          "rollout": {
+            "escaped": false,
+            "final_radius_mae": 0.0009215342555352184,
+            "trajectory_radius_mae": 0.000952983658039789,
+            "positive_control_phase_mae": 2.5308253170047514,
+            "final_radius_by_control": [
+              4.838927540748254e-20,
+              0.2605486941727433,
+              0.5343125942279415,
+              0.7497998434507033
+            ]
+          }
+        },
+        "polar": {
+          "parameters": 8,
+          "one_step_mse": 4.962198916223405e-06,
+          "rollout": {
+            "escaped": false,
+            "final_radius_mae": 0.002526014485346782,
+            "trajectory_radius_mae": 0.0026351656729155853,
+            "positive_control_phase_mae": 0.31438849798359986,
+            "final_radius_by_control": [
+              1.8691676329182143e-18,
+              0.2632093830775755,
+              0.5275258087756145,
+              0.7494557026514398
+            ]
+          },
+          "fitted_gain": [
+            [
+              1.0036802467432135,
+              0.5877948002252219
+            ],
+            [
+              0.9212338050813246,
+              -0.06940845115670766
+            ]
+          ],
+          "near_origin_crossing_mu": -0.003994910654509318,
+          "radial_tubes": [
+            {
+              "valid": true,
+              "fixed_radius": 0.26320938303833125,
+              "interval": [
+                0.25004891388641465,
+                0.27636985219024784
+              ],
+              "derivative_bounds": [
+                0.9064779504310286,
+                0.9307957097989086
+              ]
+            },
+            {
+              "valid": true,
+              "fixed_radius": 0.5275258087756146,
+              "interval": [
+                0.5011495183368339,
+                0.5539020992143954
+              ],
+              "derivative_bounds": [
+                0.6301308397517581,
+                0.7263048359159814
+              ]
+            },
+            {
+              "valid": true,
+              "fixed_radius": 0.7494557026514398,
+              "interval": [
+                0.7119829175188678,
+                0.7869284877840118
+              ],
+              "derivative_bounds": [
+                0.2687538488634813,
+                0.4588936931459998
+              ]
+            }
+          ],
+          "cycle_jacobians": [
+            {
+              "radius_multiplier": 0.9189408021070671,
+              "phase_multiplier": 1.0,
+              "radius_to_phase_derivative": 0.18796634718940974,
+              "max_check_error": 2.220446049250313e-16
+            },
+            {
+              "radius_multiplier": 0.6794200127859225,
+              "phase_multiplier": 1.0,
+              "radius_to_phase_derivative": 0.36739133680207636,
+              "max_check_error": 2.7755575615628914e-17
+            },
+            {
+              "radius_multiplier": 0.3662005190582719,
+              "phase_multiplier": 1.0,
+              "radius_to_phase_derivative": 0.5046155048273988,
+              "max_check_error": 1.1102230246251565e-16
+            }
+          ],
+          "phase_edit": {
+            "examples": 16,
+            "gain_preserved": true,
+            "max_radius_change": 4.440892098500626e-16,
+            "unedited_rollout": {
+              "escaped": false,
+              "final_radius_mae": 0.002526014485346806,
+              "trajectory_radius_mae": 0.0026351656729156152,
+              "positive_control_phase_mae": 24.15384712055608,
+              "final_radius_by_control": [
+                1.8691676329182143e-18,
+                0.2632093830775755,
+                0.5275258087756145,
+                0.7494557026514398
+              ]
+            },
+            "edited_rollout": {
+              "escaped": false,
+              "final_radius_mae": 0.002526014485346798,
+              "trajectory_radius_mae": 0.002635165672915607,
+              "positive_control_phase_mae": 0.3849700712581902,
+              "final_radius_by_control": [
+                1.86916763291823e-18,
+                0.2632093830775755,
+                0.5275258087756146,
+                0.7494557026514398
+              ]
+            },
+            "joint_refit_rollout": {
+              "escaped": false,
+              "final_radius_mae": 8.72421056891751e-05,
+              "trajectory_radius_mae": 8.35226496244885e-05,
+              "positive_control_phase_mae": 0.010608053516990642,
+              "final_radius_by_control": [
+                1.3632016461250675e-20,
+                0.2615955567403042,
+                0.535136052853604,
+                0.7483329960445424
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "family": "symmetric",
+      "seed": 96032,
+      "probe": {
+        "max_norm": 0.0003640411742065967,
+        "noise_bound": 0.0004,
+        "refuted": false,
+        "proposed_model": "polar"
+      },
+      "models": {
+        "dense": {
+          "parameters": 638,
+          "one_step_mse": 0.0016193553941609828,
+          "rollout": {
+            "escaped": false,
+            "final_radius_mae": 0.02024841901152775,
+            "trajectory_radius_mae": 0.02117140391415463,
+            "positive_control_phase_mae": 7.103369496061728,
+            "final_radius_by_control": [
+              0.03216437339387827,
+              0.28745627376274546,
+              0.5310852954001917,
+              0.7382346424304091
+            ]
+          }
+        },
+        "equivariant": {
+          "parameters": 614,
+          "one_step_mse": 1.3703743900596924e-05,
+          "rollout": {
+            "escaped": false,
+            "final_radius_mae": 0.006883446618207963,
+            "trajectory_radius_mae": 0.006899626124468681,
+            "positive_control_phase_mae": 1.3222539128671693,
+            "final_radius_by_control": [
+              4.8982477895426005e-18,
+              0.26899484912265054,
+              0.5305467916359835,
+              0.7641209479981784
+            ]
+          }
+        },
+        "polar": {
+          "parameters": 8,
+          "one_step_mse": 5.358510681605167e-06,
+          "rollout": {
+            "escaped": false,
+            "final_radius_mae": 0.0024498040581533887,
+            "trajectory_radius_mae": 0.002557851305535493,
+            "positive_control_phase_mae": 0.3364564414338681,
+            "final_radius_by_control": [
+              1.4719275716621011e-18,
+              0.2626130914247233,
+              0.5277288228823516,
+              0.7499501667022556
+            ]
+          },
+          "fitted_gain": [
+            [
+              1.0033903120973724,
+              0.5880585516724498
+            ],
+            [
+              0.9244347818133489,
+              -0.06819646886951168
+            ]
+          ],
+          "near_origin_crossing_mu": -0.0036674432464798004,
+          "radial_tubes": [
+            {
+              "valid": true,
+              "fixed_radius": 0.2626130913818308,
+              "interval": [
+                0.24948243681273927,
+                0.2757437459509224
+              ],
+              "derivative_bounds": [
+                0.906851524473941,
+                0.9310721464958849
+              ]
+            },
+            {
+              "valid": true,
+              "fixed_radius": 0.5277288228823518,
+              "interval": [
+                0.5013423817382342,
+                0.5541152640264694
+              ],
+              "derivative_bounds": [
+                0.6295442007994817,
+                0.7258707358028668
+              ]
+            },
+            {
+              "valid": true,
+              "fixed_radius": 0.7499501667022556,
+              "interval": [
+                0.7124526583671428,
+                0.7874476750373683
+              ],
+              "derivative_bounds": [
+                0.26691154676365025,
+                0.45753042951199707
+              ]
+            }
+          ],
+          "cycle_jacobians": [
+            {
+              "radius_multiplier": 0.9192645932601873,
+              "phase_multiplier": 1.0,
+              "radius_to_phase_derivative": 0.18740475557710415,
+              "max_check_error": 1.942890293094024e-16
+            },
+            {
+              "radius_multiplier": 0.6789115499887164,
+              "phase_multiplier": 1.0,
+              "radius_to_phase_derivative": 0.3677288635548752,
+              "max_check_error": 1.1102230246251565e-16
+            },
+            {
+              "radius_multiplier": 0.364603724172178,
+              "phase_multiplier": 1.0,
+              "radius_to_phase_derivative": 0.5060986428939649,
+              "max_check_error": 2.7755575615628914e-17
+            }
+          ],
+          "phase_edit": {
+            "examples": 16,
+            "gain_preserved": true,
+            "max_radius_change": 4.440892098500626e-16,
+            "unedited_rollout": {
+              "escaped": false,
+              "final_radius_mae": 0.0024498040581534524,
+              "trajectory_radius_mae": 0.0025578513055355225,
+              "positive_control_phase_mae": 24.12883093698703,
+              "final_radius_by_control": [
+                1.4719275716621011e-18,
+                0.2626130914247233,
+                0.5277288228823516,
+                0.7499501667022556
+              ]
+            },
+            "edited_rollout": {
+              "escaped": false,
+              "final_radius_mae": 0.002449804058153471,
+              "trajectory_radius_mae": 0.0025578513055355364,
+              "positive_control_phase_mae": 0.34832729482536984,
+              "final_radius_by_control": [
+                1.4719275716620963e-18,
+                0.26261309142472333,
+                0.5277288228823516,
+                0.7499501667022554
+              ]
+            },
+            "joint_refit_rollout": {
+              "escaped": false,
+              "final_radius_mae": 0.0002661804523047065,
+              "trajectory_radius_mae": 0.00025864887456507796,
+              "positive_control_phase_mae": 0.02768964304053196,
+              "final_radius_by_control": [
+                1.5610831114460103e-20,
+                0.26144823510040227,
+                0.5350111049198972,
+                0.7487764798573957
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "family": "symmetric",
+      "seed": 96033,
+      "probe": {
+        "max_norm": 0.00030655276095413594,
+        "noise_bound": 0.0004,
+        "refuted": false,
+        "proposed_model": "polar"
+      },
+      "models": {
+        "dense": {
+          "parameters": 638,
+          "one_step_mse": 0.004107109090893261,
+          "rollout": {
+            "escaped": false,
+            "final_radius_mae": 0.02147108066919921,
+            "trajectory_radius_mae": 0.030270287760503955,
+            "positive_control_phase_mae": 4.758227236273425,
+            "final_radius_by_control": [
+              0.008549678743877558,
+              0.29244821202146415,
+              0.5462064418660147,
+              0.7165130731125008
+            ]
+          }
+        },
+        "equivariant": {
+          "parameters": 614,
+          "one_step_mse": 1.1958351823057578e-05,
+          "rollout": {
+            "escaped": false,
+            "final_radius_mae": 0.0027798527342602305,
+            "trajectory_radius_mae": 0.0026959984043906367,
+            "positive_control_phase_mae": 2.289422721323527,
+            "final_radius_by_control": [
+              4.850183855443036e-20,
+              0.2551871440779394,
+              0.5344266714361687,
+              0.7519856444790268
+            ]
+          }
+        },
+        "polar": {
+          "parameters": 8,
+          "one_step_mse": 3.829068907932003e-06,
+          "rollout": {
+            "escaped": false,
+            "final_radius_mae": 0.0023858378486381325,
+            "trajectory_radius_mae": 0.002472917885737004,
+            "positive_control_phase_mae": 0.28617853645394614,
+            "final_radius_by_control": [
+              1.1648549819670968e-18,
+              0.26404427628672605,
+              0.5289039565620651,
+              0.7494382506819053
+            ]
+          },
+          "fitted_gain": [
+            [
+              1.0035430499668598,
+              0.5866187128377127
+            ],
+            [
+              0.9303842837451279,
+              -0.05029861655002589
+            ]
+          ],
+          "near_origin_crossing_mu": -0.003808157584732405,
+          "radial_tubes": [
+            {
+              "valid": true,
+              "fixed_radius": 0.26404427625211835,
+              "interval": [
+                0.2508420624395124,
+                0.2772464900647243
+              ],
+              "derivative_bounds": [
+                0.9059499428117956,
+                0.9304049956017946
+              ]
+            },
+            {
+              "valid": true,
+              "fixed_radius": 0.528903956562065,
+              "interval": [
+                0.5024587587339617,
+                0.5553491543901683
+              ],
+              "derivative_bounds": [
+                0.6268579172953509,
+                0.72388294421747
+              ]
+            },
+            {
+              "valid": true,
+              "fixed_radius": 0.7494382506819052,
+              "interval": [
+                0.7119663381478099,
+                0.7869101632160005
+              ],
+              "derivative_bounds": [
+                0.2618914223892308,
+                0.45381564625335313
+              ]
+            }
+          ],
+          "cycle_jacobians": [
+            {
+              "radius_multiplier": 0.9184831573666701,
+              "phase_multiplier": 1.0,
+              "radius_to_phase_derivative": 0.18855544099141336,
+              "max_check_error": 1.6653345369377348e-16
+            },
+            {
+              "radius_multiplier": 0.676583243592937,
+              "phase_multiplier": 1.0,
+              "radius_to_phase_derivative": 0.36838051504184377,
+              "max_check_error": 2.220446049250313e-16
+            },
+            {
+              "radius_multiplier": 0.3602525871195935,
+              "phase_multiplier": 1.0,
+              "radius_to_phase_derivative": 0.5047262826666556,
+              "max_check_error": 2.220446049250313e-16
+            }
+          ],
+          "phase_edit": {
+            "examples": 16,
+            "gain_preserved": true,
+            "max_radius_change": 4.440892098500626e-16,
+            "unedited_rollout": {
+              "escaped": false,
+              "final_radius_mae": 0.0023858378486381845,
+              "trajectory_radius_mae": 0.0024729178857370417,
+              "positive_control_phase_mae": 24.096796628864208,
+              "final_radius_by_control": [
+                1.1648549819670968e-18,
+                0.26404427628672605,
+                0.5289039565620651,
+                0.7494382506819053
+              ]
+            },
+            "edited_rollout": {
+              "escaped": false,
+              "final_radius_mae": 0.0023858378486382183,
+              "trajectory_radius_mae": 0.002472917885737051,
+              "positive_control_phase_mae": 0.35613367433147125,
+              "final_radius_by_control": [
+                1.1648549819670856e-18,
+                0.26404427628672605,
+                0.5289039565620649,
+                0.7494382506819052
+              ]
+            },
+            "joint_refit_rollout": {
+              "escaped": false,
+              "final_radius_mae": 0.000465269413460076,
+              "trajectory_radius_mae": 0.0004418008100876857,
+              "positive_control_phase_mae": 0.05808374897749897,
+              "final_radius_by_control": [
+                1.2749747359640981e-20,
+                0.2604557010445778,
+                0.5347337105621597,
+                0.7483029072884553
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "family": "symmetric",
+      "seed": 96034,
+      "probe": {
+        "max_norm": 0.00031654319891212654,
+        "noise_bound": 0.0004,
+        "refuted": false,
+        "proposed_model": "polar"
+      },
+      "models": {
+        "dense": {
+          "parameters": 638,
+          "one_step_mse": 0.0004741099480054248,
+          "rollout": {
+            "escaped": false,
+            "final_radius_mae": 0.020288727176699356,
+            "trajectory_radius_mae": 0.022688260922284303,
+            "positive_control_phase_mae": 4.682225086296345,
+            "final_radius_by_control": [
+              0.00341987179329936,
+              0.2792759101158506,
+              0.5296252284553846,
+              0.6984918798689401
+            ]
+          }
+        },
+        "equivariant": {
+          "parameters": 614,
+          "one_step_mse": 6.7243847142259526e-06,
+          "rollout": {
+            "escaped": false,
+            "final_radius_mae": 0.0050831123467626575,
+            "trajectory_radius_mae": 0.004944243235084052,
+            "positive_control_phase_mae": 1.2608383764391935,
+            "final_radius_by_control": [
+              3.5752757833368806e-19,
+              0.27137627013915944,
+              0.5321582970459829,
+              0.7561496953058877
+            ]
+          }
+        },
+        "polar": {
+          "parameters": 8,
+          "one_step_mse": 9.046037373436093e-06,
+          "rollout": {
+            "escaped": false,
+            "final_radius_mae": 0.004222810889994228,
+            "trajectory_radius_mae": 0.004292689457904674,
+            "positive_control_phase_mae": 0.5089786864115244,
+            "final_radius_by_control": [
+              3.0523153732932712e-18,
+              0.25832323808883206,
+              0.5253835775156785,
+              0.7518504771923651
+            ]
+          },
+          "fitted_gain": [
+            [
+              1.0024960221143966,
+              0.5831379046222602
+            ],
+            [
+              0.9035064595687576,
+              -0.10378773890206368
+            ]
+          ],
+          "near_origin_crossing_mu": -0.0027625946532667156,
+          "radial_tubes": [
+            {
+              "valid": true,
+              "fixed_radius": 0.25832323797721873,
+              "interval": [
+                0.2454070760783578,
+                0.2712393998760797
+              ],
+              "derivative_bounds": [
+                0.9108467827528334,
+                0.9340285510511216
+              ]
+            },
+            {
+              "valid": true,
+              "fixed_radius": 0.5253835775156784,
+              "interval": [
+                0.4991143986398945,
+                0.5516527563914624
+              ],
+              "derivative_bounds": [
+                0.6398174325436954,
+                0.7334727046883467
+              ]
+            },
+            {
+              "valid": true,
+              "fixed_radius": 0.7518504771923651,
+              "interval": [
+                0.7142579533327468,
+                0.7894430010519834
+              ],
+              "derivative_bounds": [
+                0.28539443611636073,
+                0.4712073671370257
+              ]
+            }
+          ],
+          "cycle_jacobians": [
+            {
+              "radius_multiplier": 0.9227274390057061,
+              "phase_multiplier": 1.0,
+              "radius_to_phase_derivative": 0.18451371768702865,
+              "max_check_error": 2.498001805406602e-16
+            },
+            {
+              "radius_multiplier": 0.6878157595178291,
+              "phase_multiplier": 1.0,
+              "radius_to_phase_derivative": 0.36592281096831275,
+              "max_check_error": 8.326672684688674e-17
+            },
+            {
+              "radius_multiplier": 0.3806235632644517,
+              "phase_multiplier": 1.0,
+              "radius_to_phase_derivative": 0.5061654777501854,
+              "max_check_error": 4.996003610813204e-16
+            }
+          ],
+          "phase_edit": {
+            "examples": 16,
+            "gain_preserved": true,
+            "max_radius_change": 4.440892098500626e-16,
+            "unedited_rollout": {
+              "escaped": false,
+              "final_radius_mae": 0.004222810889994269,
+              "trajectory_radius_mae": 0.004292689457904703,
+              "positive_control_phase_mae": 24.18698192552172,
+              "final_radius_by_control": [
+                3.0523153732932712e-18,
+                0.25832323808883206,
+                0.5253835775156785,
+                0.7518504771923651
+              ]
+            },
+            "edited_rollout": {
+              "escaped": false,
+              "final_radius_mae": 0.004222810889994287,
+              "trajectory_radius_mae": 0.004292689457904713,
+              "positive_control_phase_mae": 0.645680911753069,
+              "final_radius_by_control": [
+                3.0523153732932666e-18,
+                0.2583232380888321,
+                0.5253835775156784,
+                0.7518504771923651
+              ]
+            },
+            "joint_refit_rollout": {
+              "escaped": false,
+              "final_radius_mae": 9.537927805646287e-05,
+              "trajectory_radius_mae": 9.31557020693801e-05,
+              "positive_control_phase_mae": 0.011205744688858488,
+              "final_radius_by_control": [
+                1.326059015027701e-20,
+                0.2616371337652633,
+                0.5351491690564983,
+                0.7481722905210672
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "family": "anisotropic",
+      "seed": 96031,
+      "probe": {
+        "max_norm": 0.1550392973410443,
+        "noise_bound": 0.0004,
+        "refuted": true,
+        "proposed_model": "dense"
+      },
+      "models": {
+        "dense": {
+          "parameters": 638,
+          "one_step_mse": 0.0006044008378802313,
+          "rollout": {
+            "escaped": false,
+            "final_radius_mae": 0.06535411244646566,
+            "trajectory_radius_mae": 0.03861867176772363,
+            "positive_control_phase_mae": 5.46666614104597,
+            "final_radius_by_control": [
+              0.012454695433616832,
+              0.33667046123104205,
+              0.5674034605135458,
+              0.6675549143008925
+            ]
+          }
+        },
+        "equivariant": {
+          "parameters": 614,
+          "one_step_mse": 0.0009219863341496799,
+          "rollout": {
+            "escaped": false,
+            "final_radius_mae": 0.021725046251022066,
+            "trajectory_radius_mae": 0.02007048323223532,
+            "positive_control_phase_mae": 2.428160685442472,
+            "final_radius_by_control": [
+              1.6621868456498956e-19,
+              0.2612764898305989,
+              0.5268514459435841,
+              0.7447885667684077
+            ]
+          }
+        },
+        "polar": {
+          "parameters": 8,
+          "one_step_mse": 0.000986655351744296,
+          "rollout": {
+            "escaped": false,
+            "final_radius_mae": 0.0188970793378533,
+            "trajectory_radius_mae": 0.02062565192455253,
+            "positive_control_phase_mae": 4.41932302429019,
+            "final_radius_by_control": [
+              8.910084421674987e-18,
+              0.26813933416205527,
+              0.52363480168346,
+              0.7491406191425618
+            ]
+          },
+          "fitted_gain": [
+            [
+              1.007693543438745,
+              0.6210432803819205
+            ],
+            [
+              0.9124299570244571,
+              -0.16045642468405533
+            ]
+          ],
+          "near_origin_crossing_mu": -0.008431927710741357,
+          "radial_tubes": [
+            {
+              "valid": true,
+              "fixed_radius": 0.2681393341570085,
+              "interval": [
+                0.25473236744915806,
+                0.281546300864859
+              ],
+              "derivative_bounds": [
+                0.8980298634817383,
+                0.9245443085135724
+              ]
+            },
+            {
+              "valid": true,
+              "fixed_radius": 0.5236348016834601,
+              "interval": [
+                0.4974530615992871,
+                0.5498165417676332
+              ],
+              "derivative_bounds": [
+                0.6243236871233266,
+                0.7220076688030684
+              ]
+            },
+            {
+              "valid": true,
+              "fixed_radius": 0.7491406191425619,
+              "interval": [
+                0.7116835881854338,
+                0.7865976500996901
+              ],
+              "derivative_bounds": [
+                0.26640022573155786,
+                0.4571520630277943
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "family": "anisotropic",
+      "seed": 96032,
+      "probe": {
+        "max_norm": 0.12629236849291212,
+        "noise_bound": 0.0004,
+        "refuted": true,
+        "proposed_model": "dense"
+      },
+      "models": {
+        "dense": {
+          "parameters": 638,
+          "one_step_mse": 0.002161995817502923,
+          "rollout": {
+            "escaped": false,
+            "final_radius_mae": 0.0413161250765486,
+            "trajectory_radius_mae": 0.03896176671965733,
+            "positive_control_phase_mae": 8.397104643859814,
+            "final_radius_by_control": [
+              0.03477277401640031,
+              0.2955066930890638,
+              0.5500083942240644,
+              0.7276827219314144
+            ]
+          }
+        },
+        "equivariant": {
+          "parameters": 614,
+          "one_step_mse": 0.0008524255422657128,
+          "rollout": {
+            "escaped": false,
+            "final_radius_mae": 0.02116371110998942,
+            "trajectory_radius_mae": 0.02278647383383982,
+            "positive_control_phase_mae": 5.352713717217507,
+            "final_radius_by_control": [
+              5.765181606630779e-20,
+              0.2454652078416872,
+              0.525047493682596,
+              0.764096728508737
+            ]
+          }
+        },
+        "polar": {
+          "parameters": 8,
+          "one_step_mse": 0.0007805660045498627,
+          "rollout": {
+            "escaped": false,
+            "final_radius_mae": 0.018192209223459255,
+            "trajectory_radius_mae": 0.020819899308872316,
+            "positive_control_phase_mae": 3.206668207955502,
+            "final_radius_by_control": [
+              1.5913896316774235e-19,
+              0.2628482500893109,
+              0.5352611434421027,
+              0.7542681770602054
+            ]
+          },
+          "fitted_gain": [
+            [
+              1.0011036959476434,
+              0.5696720580782971
+            ],
+            [
+              0.9572440104202322,
+              0.012761822213716915
+            ]
+          ],
+          "near_origin_crossing_mu": -0.0011529933179303398,
+          "radial_tubes": [
+            {
+              "valid": true,
+              "fixed_radius": 0.26284825001508294,
+              "interval": [
+                0.2497058375143288,
+                0.2759906625158371
+              ],
+              "derivative_bounds": [
+                0.9090995994390254,
+                0.932735673257697
+              ]
+            },
+            {
+              "valid": true,
+              "fixed_radius": 0.5352611434421027,
+              "interval": [
+                0.5084980862699976,
+                0.5620242006142079
+              ],
+              "derivative_bounds": [
+                0.6219503274132167,
+                0.7202514340446663
+              ]
+            },
+            {
+              "valid": true,
+              "fixed_radius": 0.7542681770602054,
+              "interval": [
+                0.7165547682071951,
+                0.7919815859132158
+              ],
+              "derivative_bounds": [
+                0.24644743322561924,
+                0.4423874289199332
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "family": "anisotropic",
+      "seed": 96033,
+      "probe": {
+        "max_norm": 0.12223051980741839,
+        "noise_bound": 0.0004,
+        "refuted": true,
+        "proposed_model": "dense"
+      },
+      "models": {
+        "dense": {
+          "parameters": 638,
+          "one_step_mse": 0.004496045084641319,
+          "rollout": {
+            "escaped": false,
+            "final_radius_mae": 0.07113252454572148,
+            "trajectory_radius_mae": 0.05185451467575395,
+            "positive_control_phase_mae": 5.580055123457966,
+            "final_radius_by_control": [
+              0.005377851174304815,
+              0.2906734814085601,
+              0.6453929874760023,
+              0.6819489518436184
+            ]
+          }
+        },
+        "equivariant": {
+          "parameters": 614,
+          "one_step_mse": 0.0007548969713639707,
+          "rollout": {
+            "escaped": false,
+            "final_radius_mae": 0.033646115997649675,
+            "trajectory_radius_mae": 0.029659492242106417,
+            "positive_control_phase_mae": 3.631157277274918,
+            "final_radius_by_control": [
+              1.789585733470968e-16,
+              0.31240264932044215,
+              0.5375605522100056,
+              0.7392933876752206
+            ]
+          }
+        },
+        "polar": {
+          "parameters": 8,
+          "one_step_mse": 0.0009077289429160127,
+          "rollout": {
+            "escaped": false,
+            "final_radius_mae": 0.03335124915477265,
+            "trajectory_radius_mae": 0.027252644060050187,
+            "positive_control_phase_mae": 1.2154074711674352,
+            "final_radius_by_control": [
+              5.242652397455445e-19,
+              0.23077867030815447,
+              0.5033927076396012,
+              0.7224420206557522
+            ]
+          },
+          "fitted_gain": [
+            [
+              0.9955854065402189,
+              0.5929617647010405
+            ],
+            [
+              0.8972227077799555,
+              -0.04980987440690866
+            ]
+          ],
+          "near_origin_crossing_mu": 0.004920287261458619,
+          "radial_tubes": [
+            {
+              "valid": true,
+              "fixed_radius": 0.23077866493160765,
+              "interval": [
+                0.21923973168502725,
+                0.24231759817818804
+              ],
+              "derivative_bounds": [
+                0.9273730184803549,
+                0.9462576073912052
+              ]
+            },
+            {
+              "valid": true,
+              "fixed_radius": 0.5033927076396013,
+              "interval": [
+                0.47822307225762123,
+                0.5285623430215814
+              ],
+              "derivative_bounds": [
+                0.6582286367140626,
+                0.7470965968317496
+              ]
+            },
+            {
+              "valid": true,
+              "fixed_radius": 0.7224420206557524,
+              "interval": [
+                0.6863199196229647,
+                0.75856412168854
+              ],
+              "derivative_bounds": [
+                0.3062705990196809,
+                0.48665527533092334
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "family": "anisotropic",
+      "seed": 96034,
+      "probe": {
+        "max_norm": 0.15147943573207734,
+        "noise_bound": 0.0004,
+        "refuted": true,
+        "proposed_model": "dense"
+      },
+      "models": {
+        "dense": {
+          "parameters": 638,
+          "one_step_mse": 0.00047798311113853796,
+          "rollout": {
+            "escaped": false,
+            "final_radius_mae": 0.033217794509920656,
+            "trajectory_radius_mae": 0.02907354456158803,
+            "positive_control_phase_mae": 5.001187394764141,
+            "final_radius_by_control": [
+              0.00959541556067594,
+              0.2706012477620455,
+              0.47522681728978633,
+              0.710944757802844
+            ]
+          }
+        },
+        "equivariant": {
+          "parameters": 614,
+          "one_step_mse": 0.0015026687571410174,
+          "rollout": {
+            "escaped": false,
+            "final_radius_mae": 0.04426599969395827,
+            "trajectory_radius_mae": 0.03717056518280539,
+            "positive_control_phase_mae": 1.9359997340633928,
+            "final_radius_by_control": [
+              1.6254325149492787e-17,
+              0.2262160032566178,
+              0.4736184244400601,
+              0.696530490528988
+            ]
+          }
+        },
+        "polar": {
+          "parameters": 8,
+          "one_step_mse": 0.0014525651472329843,
+          "rollout": {
+            "escaped": false,
+            "final_radius_mae": 0.024284309861356643,
+            "trajectory_radius_mae": 0.02375281767755038,
+            "positive_control_phase_mae": 10.76509169723894,
+            "final_radius_by_control": [
+              7.433387964067902e-15,
+              0.28294871723034926,
+              0.5224757159881674,
+              0.7555283901322213
+            ]
+          },
+          "fitted_gain": [
+            [
+              1.0160104099361855,
+              0.6219471742235835
+            ],
+            [
+              0.8196845701518657,
+              -0.31079307784699317
+            ]
+          ],
+          "near_origin_crossing_mu": -0.01953240370648824,
+          "radial_tubes": [
+            {
+              "valid": true,
+              "fixed_radius": 0.28294871722996445,
+              "interval": [
+                0.2688012813684662,
+                0.2970961530914627
+              ],
+              "derivative_bounds": [
+                0.8873990932472344,
+                0.9166777688925907
+              ]
+            },
+            {
+              "valid": true,
+              "fixed_radius": 0.5224757159881674,
+              "interval": [
+                0.49635193018875906,
+                0.5485995017875759
+              ],
+              "derivative_bounds": [
+                0.6415142143159287,
+                0.7347282864331306
+              ]
+            },
+            {
+              "valid": true,
+              "fixed_radius": 0.7555283901322213,
+              "interval": [
+                0.7177519706256101,
+                0.7933048096388324
+              ],
+              "derivative_bounds": [
+                0.31997244955960535,
+                0.4967943478322977
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "summary": {
+    "symmetric": {
+      "dense": {
+        "median_one_step_mse": 0.0010467326710832039,
+        "escaped": 0,
+        "median_final_radius_mae": 0.020879903922949285,
+        "median_positive_control_phase_mae": 4.916468629037205
+      },
+      "equivariant": {
+        "median_one_step_mse": 1.283104786182725e-05,
+        "escaped": 0,
+        "median_final_radius_mae": 0.003931482540511444,
+        "median_positive_control_phase_mae": 1.8058383170953483
+      },
+      "polar": {
+        "median_one_step_mse": 5.160354798914286e-06,
+        "escaped": 0,
+        "median_final_radius_mae": 0.002487909271750085,
+        "median_positive_control_phase_mae": 0.325422469708734
+      }
+    },
+    "anisotropic": {
+      "dense": {
+        "median_one_step_mse": 0.001383198327691577,
+        "escaped": 0,
+        "median_final_radius_mae": 0.053335118761507136,
+        "median_positive_control_phase_mae": 5.523360632251968
+      },
+      "equivariant": {
+        "median_one_step_mse": 0.0008872059382076963,
+        "escaped": 0,
+        "median_final_radius_mae": 0.02768558112433587,
+        "median_positive_control_phase_mae": 3.029658981358695
+      },
+      "polar": {
+        "median_one_step_mse": 0.0009471921473301543,
+        "escaped": 0,
+        "median_final_radius_mae": 0.02159069459960497,
+        "median_positive_control_phase_mae": 3.812995616122846
+      }
+    }
+  },
+  "phase_error_control": {
+    "one_step_mse": 3.5798442940033068e-06,
+    "phase_difference_radians": 1.279999999999621,
+    "maximum_radius_difference": 4.440892098500626e-16,
+    "per_step_phase_bias": 0.005
+  },
+  "radial_error_control": {
+    "horizon": 256,
+    "one_step_radial_bias": 0.001,
+    "contraction": 0.7097250000000002,
+    "max_observed_error": 0.002918034188558516,
+    "uniform_error_bound": 0.0034450090431487404
+  },
+  "controls": [
+    -0.16,
+    0.04,
+    0.17,
+    0.34
+  ],
+  "horizon": 256,
+  "steps": 900,
+  "environment": {
+    "python": "3.14.0",
+    "torch": "2.11.0+cpu",
+    "numpy": "2.3.5",
+    "threads": 1
+  }
+}

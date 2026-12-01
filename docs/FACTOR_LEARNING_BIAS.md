@@ -37,6 +37,8 @@ The probes found the exact low-rank frame for the curved phase. The rotated fact
 
 The four searches over unknown orientations returned angles within 0.004 degrees of the generating frame modulo axis swaps. The spectral tail on the fresh grid dropped from 1.72–6.30 in the original coordinates to below 0.001 in the recovered coordinates. These were synthetic two-dimensional tasks with a search over rotations, and the orientation experiment used no gradient training.
 
+The [recurrent motion study](RECURRENT_POLAR_MOTIFS.md) follows up by testing the stability and phase accuracy of a learned rule under repeated application.
+
 ## Reproduction
 
 ```powershell

@@ -34,6 +34,8 @@ TENSOR_FACTOR_SIGNATURE = ("f64:left-port[-1,1]", "f64:right-port[-1,1]",
 FACTOR_LEARNING_RECEIPT = "factor-learning-bias.json"
 FACTOR_LEARNING_SIGNATURE = ("f64[point,coordinate:2]", "probe:anchored-response-spectrum",
                              "->", "evidence:coordinate-sensitive-learning")
+RECURRENT_POLAR_RECEIPT = "recurrent-polar-motifs.json"
+RECURRENT_POLAR_SIGNATURE = ("f64[state:plane]", "f64:control", "->", "evidence:radius-and-phase")
 CONTEXT_EDIT_RECEIPT = "local-context-gated-edits.json"
 CONTEXT_EDIT_SIGNATURE = ("prompt:registered-entity", "scope:frozen-latent-classifier",
                           "->", "edit:optional-residual")
@@ -548,6 +550,33 @@ def _factor_learning_records(root):
                           f"{path}#summary:{family}")
 
 
+def _recurrent_polar_records(root):
+    path = RECURRENT_POLAR_RECEIPT
+    receipt = _read(root, path)
+    if receipt.get("format") != "visuaml-recurrent-polar-motifs-v1":
+        raise ValueError(f"{path}: unsupported receipt format")
+    phase = receipt["phase_error_control"]
+    radial = receipt["radial_error_control"]
+    if (abs(phase["phase_difference_radians"] - receipt["horizon"] * phase["per_step_phase_bias"]) > 1e-11
+            or radial["max_observed_error"] > radial["uniform_error_bound"]):
+        raise ValueError(f"{path}: inconsistent error controls")
+    yield MotifRecord("recurrent-polar:component-error", "recurrent-polar-dynamics", RECURRENT_POLAR_SIGNATURE,
+                      ("contracting-radius", "accumulating-phase"), ("controlled-perturbation",),
+                      f"{path}#phase_error_control")
+    grouped = defaultdict(set)
+    for row in receipt["cases"]:
+        probe = row["probe"]
+        refuted = probe["max_norm"] > probe["noise_bound"]
+        if refuted != probe["refuted"] or probe["proposed_model"] != ("dense" if refuted else "polar"):
+            raise ValueError(f"{path}: inconsistent rotation probe")
+        grouped[row["family"], refuted].add(row["seed"])
+    for (family, refuted), seeds in sorted(grouped.items()):
+        yield MotifRecord(f"recurrent-polar:{family}", "recurrent-polar-dynamics", RECURRENT_POLAR_SIGNATURE,
+                          ("rotation-probe", "recurrent-rollout"),
+                          ("finite-replay", f"refuted:{str(refuted).lower()}", f"seeds:{len(seeds)}"),
+                          f"{path}#summary:{family}")
+
+
 def load_catalog(evidence_root=None):
     """Harvest checked records with a pointer to the underlying evidence.
 
@@ -668,6 +697,9 @@ def load_catalog(evidence_root=None):
 
     if (root / FACTOR_LEARNING_RECEIPT).is_file():
         found.extend(_factor_learning_records(root))
+
+    if (root / RECURRENT_POLAR_RECEIPT).is_file():
+        found.extend(_recurrent_polar_records(root))
 
     if (root / CONTEXT_EDIT_RECEIPT).is_file():
         found.extend(_context_edit_records(root))

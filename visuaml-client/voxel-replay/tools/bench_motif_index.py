@@ -14,7 +14,8 @@ from motif_index import (
     CONTEXT_EDIT_SIGNATURE, DEMONSTRATION_ROUTING_SIGNATURE, EVIDENCE, FACTOR_LEARNING_SIGNATURE,
     JACOBIAN_SIGNATURE,
     INTERACTION_SIGNATURE, LEARNING_SIGNATURE, OBSERVABLE_SIGNATURE,
-    OPTIMIZER_SIGNATURE, PERIODIC_RECEIPT, PLANAR_SIGNATURE, RING_LEARNING_SIGNATURE, RING_SCOPE_SIGNATURE,
+    OPTIMIZER_SIGNATURE, PERIODIC_RECEIPT, PLANAR_SIGNATURE, RECURRENT_POLAR_SIGNATURE,
+    RING_LEARNING_SIGNATURE, RING_SCOPE_SIGNATURE,
     TENSOR_FACTOR_SIGNATURE,
     SWITCH_SIGNATURE, MotifIndex, MotifRecord, load_catalog,
 )
@@ -281,6 +282,11 @@ def main():
         real_queries["coordinate-sensitive-factor-learning"] = {
             "signature": FACTOR_LEARNING_SIGNATURE, "operation": "anchored-spectral-probe",
             "tags": ("choice:factor-rotated",)}
+    recurrent = index.find(signature=RECURRENT_POLAR_SIGNATURE)
+    if recurrent:
+        assert len(recurrent) == 3
+        real_queries["recurrent-polar-dynamics"] = {
+            "signature": RECURRENT_POLAR_SIGNATURE, "operation": "rotation-probe", "tags": ("refuted:true",)}
     # Starting from a witnessed row makes the typed multi-selector query a hit.
     rows = fixture(args.size)
     anchor = rows[len(rows)//2]
