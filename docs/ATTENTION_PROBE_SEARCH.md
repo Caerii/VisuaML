@@ -52,3 +52,5 @@ lean +leanprover/lean4:v4.35.0 visuaml-client/voxel-replay/proofs/AttentionProbe
 ```
 
 [Local measurements and full search outcomes](../visuaml-client/voxel-replay/evidence/motif-probe-search.json)
+
+[The adaptive sparse-probe study](ADAPTIVE_ATTENTION_PROBES.md) gives each measurement only two scalar outputs and checks whether choosing later inputs based on earlier responses improves a four-candidate shortlist.

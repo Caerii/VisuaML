@@ -11,6 +11,7 @@ from statistics import median
 from time import perf_counter_ns
 
 from motif_index import (
+    ADAPTIVE_PROBE_SIGNATURE,
     BINDING_ADJOINT_SIGNATURE, BINDING_FORWARD_SIGNATURE, BINDING_GRADIENT_SIGNATURE,
     BINDING_INTERACTION_SIGNATURE,
     CONTEXT_EDIT_SIGNATURE, DEMONSTRATION_ROUTING_SIGNATURE, EVIDENCE,
@@ -321,6 +322,11 @@ def main():
         assert len(probe_search) == 2
         real_queries["attention-probe-screen"] = {
             "signature": MOTIF_PROBE_SIGNATURE, "operation": "bounded-probe-noise"}
+    adaptive = index.find(signature=ADAPTIVE_PROBE_SIGNATURE)
+    if adaptive:
+        assert len(adaptive) == 2
+        real_queries["adaptive-attention-probe"] = {
+            "signature": ADAPTIVE_PROBE_SIGNATURE, "operation": "bayesian-probe-selection"}
     # Starting from a witnessed row makes the typed multi-selector query a hit.
     rows = fixture(args.size)
     anchor = rows[len(rows)//2]

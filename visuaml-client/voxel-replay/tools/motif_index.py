@@ -45,6 +45,9 @@ BINDING_INTERACTION_SIGNATURE = ("prompt:matched-name-quartet", "intervention:la
 BINDING_GRADIENT_RECEIPT = "local-binding-gradients.json"
 BINDING_GRADIENT_SIGNATURE = ("prompt:matched-name-quartet", "probe:fixed-prefix-score-gradient",
                               "->", "evidence:context-dependent-intervention")
+ADAPTIVE_PROBE_RECEIPT = "adaptive-motif-probes.json"
+ADAPTIVE_PROBE_SIGNATURE = ("state:token-channel-array", "probe:sparse-adaptive-observation",
+                            "->", "evidence:verified-attention-shortlist")
 MOTIF_PROBE_RECEIPT = "motif-probe-search.json"
 MOTIF_PROBE_SIGNATURE = ("state:token-channel-array", "probe:three-input-response",
                          "->", "evidence:attention-candidate-screen")
@@ -718,6 +721,35 @@ def _motif_probe_records(root):
                       ("finite-replay", "observer-specific-readout"), f"{path}#cases")
 
 
+def _adaptive_probe_records(root):
+    path = ADAPTIVE_PROBE_RECEIPT
+    receipt = _read(root, path)
+    if receipt.get("format") != "visuaml-adaptive-motif-probes-v1":
+        raise ValueError(f"{path}: unsupported receipt format")
+    budget = receipt["shortlist"]
+    calls = receipt["target_calls"]
+    for case in receipt["cases"]:
+        known = not isinstance(case["target"], str)
+        arms = case["arms"]
+        if not {"adaptive_information", "adaptive_shortlist"}.issubset(arms):
+            raise ValueError(f"{path}: missing adaptive policy")
+        for row in arms.values():
+            probes = row["probe_order"]
+            ranks = row["true_rank"]
+            verified = row["verified"]
+            if len(probes) != calls or len(set(probes)) != calls or len(ranks) != calls:
+                raise ValueError(f"{path}: inconsistent query count")
+            matches = known and ranks[-1] <= budget
+            if (row["full_fits"] > budget or bool(verified) != matches
+                    or (verified and verified["architecture"] != case["target"])):
+                raise ValueError(f"{path}: inconsistent shortlist verification")
+    for mode, operation in (("information", "mixture-entropy-bound"),
+                            ("shortlist", "expected-top-k-posterior")):
+        yield MotifRecord(f"adaptive-attention-probe:{mode}", "adaptive-attention-probe", ADAPTIVE_PROBE_SIGNATURE,
+                          ("bayesian-probe-selection", operation),
+                          ("finite-replay", "shared-linear-readout"), f"{path}#summary")
+
+
 def load_catalog(evidence_root=None):
     """Harvest checked records with a pointer to the underlying evidence.
 
@@ -858,6 +890,9 @@ def load_catalog(evidence_root=None):
 
     if (root / CONTEXT_EDIT_RECEIPT).is_file():
         found.extend(_context_edit_records(root))
+
+    if (root / ADAPTIVE_PROBE_RECEIPT).is_file():
+        found.extend(_adaptive_probe_records(root))
 
     if (root / MOTIF_PROBE_RECEIPT).is_file():
         found.extend(_motif_probe_records(root))
