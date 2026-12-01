@@ -34,6 +34,7 @@ from motif_index import (
     QUERY_ROUTING_SUPPORT_SIGNATURE,
     QUERY_PARAPHRASE_SUPPORT_SIGNATURE,
     QUERY_RELATIVE_ABLATION_SIGNATURE,
+    MOTIF_CONTINUAL_SIGNATURE,
     QUERY_INSTRUCTION_PROBE_SIGNATURE,
     QUERY_INSTRUCTION_DEPTH_SIGNATURE,
     QUERY_INSTRUCTION_POSITION_SIGNATURE,
@@ -482,6 +483,11 @@ def main():
         assert len(relative_ablation) == 2
         real_queries["local-query-relative-ablation"] = {
             "signature": QUERY_RELATIVE_ABLATION_SIGNATURE, "operation": "matched-suffix-audit"}
+    motif_continual = index.find(signature=MOTIF_CONTINUAL_SIGNATURE)
+    if motif_continual:
+        assert len(motif_continual) == 2
+        real_queries["local-motif-continual"] = {
+            "signature": MOTIF_CONTINUAL_SIGNATURE, "operation": "native-greedy-generation"}
     instruction_probe = index.find(signature=QUERY_INSTRUCTION_PROBE_SIGNATURE)
     if instruction_probe:
         assert len(instruction_probe) == 2

@@ -127,6 +127,8 @@ Query `QUERY_PARAPHRASE_SUPPORT_SIGNATURE` and operation `template-subspace-proj
 
 Query `QUERY_RELATIVE_ABLATION_SIGNATURE` and operation `matched-suffix-audit` for the complete projection and background comparison and the quoted prompt pairs. [Relative-support ablation](LOCAL_QUERY_RELATIVE_ABLATION.md)
 
+Query `MOTIF_CONTINUAL_SIGNATURE` and operation `native-greedy-generation` for the held-out task enrollment and retention audit in GPT-2 and Qwen. The records include the topic-only control and the oracle edit check. [Continual learning study](LOCAL_MOTIF_CONTINUAL_LEARNING.md)
+
 Query `QUERY_INSTRUCTION_PROBE_SIGNATURE` and operation `held-out-task-family` for the paired operation probe and lexical control in GPT-2 and Qwen. [Instruction probe](LOCAL_QUERY_INSTRUCTION_PROBE.md)
 
 Query `QUERY_INSTRUCTION_DEPTH_SIGNATURE` and operation `threshold-free-pair-order` to find the layer and position traces, including the embedding-layer control. [Instruction depth trace](LOCAL_QUERY_INSTRUCTION_DEPTH.md)

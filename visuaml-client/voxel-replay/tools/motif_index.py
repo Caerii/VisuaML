@@ -63,6 +63,7 @@ INCREMENTAL_QUERY_ROUTING_RECEIPT = "local-query-routing-incremental.json"
 QUERY_ROUTING_SUPPORT_RECEIPT = "local-query-routing-support.json"
 QUERY_PARAPHRASE_SUPPORT_RECEIPT = "local-query-routing-paraphrase-support.json"
 QUERY_RELATIVE_ABLATION_RECEIPT = "local-query-routing-relative-ablation.json"
+MOTIF_CONTINUAL_RECEIPT = "local-motif-continual-learning.json"
 QUERY_INSTRUCTION_PROBE_RECEIPT = "local-query-instruction-probe.json"
 QUERY_INSTRUCTION_DEPTH_RECEIPT = "local-query-instruction-depth.json"
 QUERY_INSTRUCTION_POSITION_RECEIPT = "local-query-instruction-position.json"
@@ -82,6 +83,8 @@ QUERY_INSTRUCTION_POSITION_SIGNATURE = ("state:aligned-residual-readout", "probe
                                          "->", "evidence:absolute-position-control")
 QUERY_INSTRUCTION_DEPTH_SIGNATURE = ("state:residual-by-depth-and-position", "probe:answer-quote-contrast",
                                       "->", "evidence:held-out-instruction-readability")
+MOTIF_CONTINUAL_SIGNATURE = ("state:frozen-pre-edit-residual", "edit:append-query-bank-slot",
+                            "guard:matched-quoted-requests", "audit:native-greedy-generation")
 QUERY_INSTRUCTION_PROBE_SIGNATURE = ("state:pre-edit-residual", "probe:paired-instruction-contrast",
                                       "->", "evidence:cross-task-operation-routing")
 QUERY_RELATIVE_ABLATION_SIGNATURE = ("state:pre-edit-residual", "guard:relative-task-evidence",
@@ -1489,6 +1492,33 @@ def _query_relative_ablation_records(root):
                           ("finite-replay", f"model:{model}"), f"{path}#models/{model}")
 
 
+def _motif_continual_records(root):
+    path = MOTIF_CONTINUAL_RECEIPT
+    receipt = _read(root, path)
+    models = receipt["models"]
+    steps = receipt["generated_tokens"]
+    tasks = ("addition", "successor")
+    if (receipt.get("format") != "visuaml-local-motif-continual-v1"
+            or steps != 3 or set(models) != {"gpt2", "qwen"}):
+        raise ValueError(f"{path}: unsupported continual-learning evidence")
+    for model, row in models.items():
+        if (len(row["motifs"]) != 3 or tuple(stage["enrolled"] for stage in row["stages"]) != tasks
+                or set(row["generation"]) != set(tasks)):
+            raise ValueError(f"{path}: incomplete enrollment trace")
+        if any(set(stage["policies"]) != {"topic-only", "motif"} for stage in row["stages"]):
+            raise ValueError(f"{path}: missing routing control")
+        for task in tasks:
+            variants = row["generation"][task]
+            if set(variants) != {"clean", "motif", "oracle"} or any(
+                    len(v["completions"]) != 12 or len(v["token_ids"]) != 12
+                    or any(len(tokens) != steps for tokens in v["token_ids"]) for v in variants.values()):
+                raise ValueError(f"{path}: incomplete native generation trace")
+        yield MotifRecord(f"local-motif-continual:{model}", "pretrained-attention-sensitivity",
+                          MOTIF_CONTINUAL_SIGNATURE,
+                          ("append-task-edit", "held-out-operation-routing", "native-greedy-generation"),
+                          ("finite-replay", f"model:{model}"), f"{path}#models/{model}")
+
+
 def _query_instruction_probe_records(root):
     path = QUERY_INSTRUCTION_PROBE_RECEIPT
     receipt = _read(root, path)
@@ -1808,6 +1838,8 @@ def load_catalog(evidence_root=None):
         found.extend(_query_paraphrase_support_records(root))
     if (root / QUERY_RELATIVE_ABLATION_RECEIPT).is_file():
         found.extend(_query_relative_ablation_records(root))
+    if (root / MOTIF_CONTINUAL_RECEIPT).is_file():
+        found.extend(_motif_continual_records(root))
     if (root / QUERY_INSTRUCTION_PROBE_RECEIPT).is_file():
         found.extend(_query_instruction_probe_records(root))
     if (root / QUERY_INSTRUCTION_DEPTH_RECEIPT).is_file():

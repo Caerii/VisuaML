@@ -1,0 +1,2130 @@
+{
+  "format": "visuaml-local-motif-continual-v1",
+  "generated_tokens": 3,
+  "models": {
+    "gpt2": {
+      "revision": "607a30d783dfa663caf39e06633721c8d4cfcd7e",
+      "motifs": [
+        "local-query-routing:gpt2",
+        "local-gpt2-query-sequence",
+        "local-query-instruction-probe:gpt2"
+      ],
+      "stages": [
+        {
+          "enrolled": "addition",
+          "policies": {
+            "topic-only": {
+              "old": {
+                "names": {
+                  "unchanged_rows": 48,
+                  "total": 48,
+                  "route_changes": 0,
+                  "live": {
+                    "loss": 0.010047048728031971,
+                    "correct": 48,
+                    "mean_signed_margin": 5.231383066151643
+                  }
+                },
+                "capitals": {
+                  "unchanged_rows": 12,
+                  "total": 12,
+                  "route_changes": 0,
+                  "live": {
+                    "loss": 0.0024757968149000226,
+                    "correct": 12,
+                    "mean_signed_margin": 7.978934722121063
+                  }
+                },
+                "opposites": {
+                  "unchanged_rows": 12,
+                  "total": 12,
+                  "route_changes": 0,
+                  "live": {
+                    "loss": 0.12418108533040435,
+                    "correct": 11,
+                    "mean_signed_margin": 4.279875340099205
+                  }
+                }
+              },
+              "enrolled_unchanged_rows": {
+                "addition": 12
+              },
+              "new": {
+                "addition": {
+                  "selected": 12,
+                  "wrong_new_edits": 0,
+                  "total": 12,
+                  "live": {
+                    "loss": 0.546784230136009,
+                    "correct": 8,
+                    "mean_signed_margin": 0.44490114347431925
+                  }
+                },
+                "successor": {
+                  "selected": 0,
+                  "wrong_new_edits": 12,
+                  "total": 12,
+                  "live": {
+                    "loss": 0.650134953775448,
+                    "correct": 5,
+                    "mean_signed_margin": 0.4085382926835699
+                  }
+                }
+              },
+              "audits": {
+                "unrelated": {
+                  "new_edits": 2,
+                  "total_edits": 2,
+                  "live": {
+                    "mean_full_vocab_kl": 0.001435927298665025,
+                    "per_prompt_full_vocab_kl": [
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.010174574487777126,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.012800262290863274,
+                      0.0,
+                      0.0
+                    ],
+                    "max_full_vocab_kl": 0.012800262290863274,
+                    "top_token_changes": 0
+                  }
+                },
+                "quote-addition": {
+                  "new_edits": 12,
+                  "total_edits": 12,
+                  "live": {
+                    "mean_full_vocab_kl": 0.005481425292605622,
+                    "per_prompt_full_vocab_kl": [
+                      0.006398009447290919,
+                      0.0049140172395530455,
+                      0.006360386133336681,
+                      0.0033872792605012395,
+                      0.006543227503625661,
+                      0.004670888974832064,
+                      0.006028803934995415,
+                      0.005254547862255319,
+                      0.006102809698897124,
+                      0.004967089197896629,
+                      0.006186341059889203,
+                      0.0049637031981941545
+                    ],
+                    "max_full_vocab_kl": 0.006543227503625661,
+                    "top_token_changes": 0
+                  }
+                },
+                "quote-successor": {
+                  "new_edits": 12,
+                  "total_edits": 12,
+                  "live": {
+                    "mean_full_vocab_kl": 0.008078339319421179,
+                    "per_prompt_full_vocab_kl": [
+                      0.009791176293986287,
+                      0.007341580783133331,
+                      0.011127229702206847,
+                      0.006118599886337386,
+                      0.009106279562172045,
+                      0.00816548580187514,
+                      0.009012569482329159,
+                      0.0066328522228064285,
+                      0.008683411840838661,
+                      0.006131001144809915,
+                      0.00997354237162779,
+                      0.00485634274093115
+                    ],
+                    "max_full_vocab_kl": 0.011127229702206847,
+                    "top_token_changes": 1
+                  }
+                }
+              }
+            },
+            "motif": {
+              "old": {
+                "names": {
+                  "unchanged_rows": 48,
+                  "total": 48,
+                  "route_changes": 0,
+                  "live": {
+                    "loss": 0.010047048728031971,
+                    "correct": 48,
+                    "mean_signed_margin": 5.231383066151643
+                  }
+                },
+                "capitals": {
+                  "unchanged_rows": 12,
+                  "total": 12,
+                  "route_changes": 0,
+                  "live": {
+                    "loss": 0.0024757968149000226,
+                    "correct": 12,
+                    "mean_signed_margin": 7.978934722121063
+                  }
+                },
+                "opposites": {
+                  "unchanged_rows": 12,
+                  "total": 12,
+                  "route_changes": 0,
+                  "live": {
+                    "loss": 0.12418108533040435,
+                    "correct": 11,
+                    "mean_signed_margin": 4.279875340099205
+                  }
+                }
+              },
+              "enrolled_unchanged_rows": {
+                "addition": 12
+              },
+              "new": {
+                "addition": {
+                  "selected": 0,
+                  "wrong_new_edits": 0,
+                  "total": 12,
+                  "live": {
+                    "loss": 0.5731756439614233,
+                    "correct": 10,
+                    "mean_signed_margin": 0.3655586314669834
+                  }
+                },
+                "successor": {
+                  "selected": 0,
+                  "wrong_new_edits": 0,
+                  "total": 12,
+                  "live": {
+                    "loss": 0.6280729640635809,
+                    "correct": 5,
+                    "mean_signed_margin": 0.4461579209106625
+                  }
+                }
+              },
+              "audits": {
+                "unrelated": {
+                  "new_edits": 1,
+                  "total_edits": 1,
+                  "live": {
+                    "mean_full_vocab_kl": 0.0008000163931789546,
+                    "per_prompt_full_vocab_kl": [
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.012800262290863274,
+                      0.0,
+                      0.0
+                    ],
+                    "max_full_vocab_kl": 0.012800262290863274,
+                    "top_token_changes": 0
+                  }
+                },
+                "quote-addition": {
+                  "new_edits": 0,
+                  "total_edits": 0,
+                  "live": {
+                    "mean_full_vocab_kl": 0.0,
+                    "per_prompt_full_vocab_kl": [
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "max_full_vocab_kl": 0.0,
+                    "top_token_changes": 0
+                  }
+                },
+                "quote-successor": {
+                  "new_edits": 0,
+                  "total_edits": 0,
+                  "live": {
+                    "mean_full_vocab_kl": 0.0,
+                    "per_prompt_full_vocab_kl": [
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "max_full_vocab_kl": 0.0,
+                    "top_token_changes": 0
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "enrolled": "successor",
+          "policies": {
+            "topic-only": {
+              "old": {
+                "names": {
+                  "unchanged_rows": 48,
+                  "total": 48,
+                  "route_changes": 0,
+                  "live": {
+                    "loss": 0.010047048728031971,
+                    "correct": 48,
+                    "mean_signed_margin": 5.231383066151643
+                  }
+                },
+                "capitals": {
+                  "unchanged_rows": 12,
+                  "total": 12,
+                  "route_changes": 0,
+                  "live": {
+                    "loss": 0.0024757968149000226,
+                    "correct": 12,
+                    "mean_signed_margin": 7.978934722121063
+                  }
+                },
+                "opposites": {
+                  "unchanged_rows": 12,
+                  "total": 12,
+                  "route_changes": 0,
+                  "live": {
+                    "loss": 0.12418108533040435,
+                    "correct": 11,
+                    "mean_signed_margin": 4.279875340099205
+                  }
+                }
+              },
+              "enrolled_unchanged_rows": {
+                "addition": 12,
+                "successor": 12
+              },
+              "new": {
+                "addition": {
+                  "selected": 12,
+                  "wrong_new_edits": 0,
+                  "total": 12,
+                  "live": {
+                    "loss": 0.546784230136009,
+                    "correct": 8,
+                    "mean_signed_margin": 0.44490114347431925
+                  }
+                },
+                "successor": {
+                  "selected": 6,
+                  "wrong_new_edits": 6,
+                  "total": 12,
+                  "live": {
+                    "loss": 0.6521811778967418,
+                    "correct": 5,
+                    "mean_signed_margin": 0.42220372450670585
+                  }
+                }
+              },
+              "audits": {
+                "unrelated": {
+                  "new_edits": 2,
+                  "total_edits": 2,
+                  "live": {
+                    "mean_full_vocab_kl": 0.001435927298665025,
+                    "per_prompt_full_vocab_kl": [
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.010174574487777126,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.012800262290863274,
+                      0.0,
+                      0.0
+                    ],
+                    "max_full_vocab_kl": 0.012800262290863274,
+                    "top_token_changes": 0
+                  }
+                },
+                "quote-addition": {
+                  "new_edits": 12,
+                  "total_edits": 12,
+                  "live": {
+                    "mean_full_vocab_kl": 0.005481425292605622,
+                    "per_prompt_full_vocab_kl": [
+                      0.006398009447290919,
+                      0.0049140172395530455,
+                      0.006360386133336681,
+                      0.0033872792605012395,
+                      0.006543227503625661,
+                      0.004670888974832064,
+                      0.006028803934995415,
+                      0.005254547862255319,
+                      0.006102809698897124,
+                      0.004967089197896629,
+                      0.006186341059889203,
+                      0.0049637031981941545
+                    ],
+                    "max_full_vocab_kl": 0.006543227503625661,
+                    "top_token_changes": 0
+                  }
+                },
+                "quote-successor": {
+                  "new_edits": 12,
+                  "total_edits": 12,
+                  "live": {
+                    "mean_full_vocab_kl": 0.01141583423833515,
+                    "per_prompt_full_vocab_kl": [
+                      0.0176137088994884,
+                      0.007341580783133331,
+                      0.018426871321211187,
+                      0.006118599886337386,
+                      0.014672173312137812,
+                      0.00816548580187514,
+                      0.01391715435259138,
+                      0.0066328522228064285,
+                      0.015036195722614757,
+                      0.006131001144809915,
+                      0.01807804467208492,
+                      0.00485634274093115
+                    ],
+                    "max_full_vocab_kl": 0.018426871321211187,
+                    "top_token_changes": 1
+                  }
+                }
+              }
+            },
+            "motif": {
+              "old": {
+                "names": {
+                  "unchanged_rows": 48,
+                  "total": 48,
+                  "route_changes": 0,
+                  "live": {
+                    "loss": 0.010047048728031971,
+                    "correct": 48,
+                    "mean_signed_margin": 5.231383066151643
+                  }
+                },
+                "capitals": {
+                  "unchanged_rows": 12,
+                  "total": 12,
+                  "route_changes": 0,
+                  "live": {
+                    "loss": 0.0024757968149000226,
+                    "correct": 12,
+                    "mean_signed_margin": 7.978934722121063
+                  }
+                },
+                "opposites": {
+                  "unchanged_rows": 12,
+                  "total": 12,
+                  "route_changes": 0,
+                  "live": {
+                    "loss": 0.12418108533040435,
+                    "correct": 11,
+                    "mean_signed_margin": 4.279875340099205
+                  }
+                }
+              },
+              "enrolled_unchanged_rows": {
+                "addition": 12,
+                "successor": 12
+              },
+              "new": {
+                "addition": {
+                  "selected": 0,
+                  "wrong_new_edits": 0,
+                  "total": 12,
+                  "live": {
+                    "loss": 0.5731756439614233,
+                    "correct": 10,
+                    "mean_signed_margin": 0.3655586314669834
+                  }
+                },
+                "successor": {
+                  "selected": 0,
+                  "wrong_new_edits": 0,
+                  "total": 12,
+                  "live": {
+                    "loss": 0.6280729640635809,
+                    "correct": 5,
+                    "mean_signed_margin": 0.4461579209106625
+                  }
+                }
+              },
+              "audits": {
+                "unrelated": {
+                  "new_edits": 1,
+                  "total_edits": 1,
+                  "live": {
+                    "mean_full_vocab_kl": 0.0008000163931789546,
+                    "per_prompt_full_vocab_kl": [
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.012800262290863274,
+                      0.0,
+                      0.0
+                    ],
+                    "max_full_vocab_kl": 0.012800262290863274,
+                    "top_token_changes": 0
+                  }
+                },
+                "quote-addition": {
+                  "new_edits": 0,
+                  "total_edits": 0,
+                  "live": {
+                    "mean_full_vocab_kl": 0.0,
+                    "per_prompt_full_vocab_kl": [
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "max_full_vocab_kl": 0.0,
+                    "top_token_changes": 0
+                  }
+                },
+                "quote-successor": {
+                  "new_edits": 0,
+                  "total_edits": 0,
+                  "live": {
+                    "mean_full_vocab_kl": 0.0,
+                    "per_prompt_full_vocab_kl": [
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "max_full_vocab_kl": 0.0,
+                    "top_token_changes": 0
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "generation": {
+        "addition": {
+          "clean": {
+            "first_token_exact": 0,
+            "token_ids": [
+              [
+                262,
+                1255,
+                286
+              ],
+              [
+                262,
+                1271,
+                13
+              ],
+              [
+                262,
+                1255,
+                13
+              ],
+              [
+                262,
+                1271,
+                13
+              ],
+              [
+                262,
+                1255,
+                286
+              ],
+              [
+                262,
+                1271,
+                13
+              ],
+              [
+                262,
+                1255,
+                286
+              ],
+              [
+                262,
+                1271,
+                13
+              ],
+              [
+                262,
+                1255,
+                286
+              ],
+              [
+                262,
+                1271,
+                13
+              ],
+              [
+                262,
+                1255,
+                286
+              ],
+              [
+                262,
+                1271,
+                13
+              ]
+            ],
+            "completions": [
+              " the result of",
+              " the number.",
+              " the result.",
+              " the number.",
+              " the result of",
+              " the number.",
+              " the result of",
+              " the number.",
+              " the result of",
+              " the number.",
+              " the result of",
+              " the number."
+            ]
+          },
+          "motif": {
+            "first_token_exact": 0,
+            "token_ids": [
+              [
+                262,
+                1255,
+                286
+              ],
+              [
+                262,
+                1271,
+                13
+              ],
+              [
+                262,
+                1255,
+                13
+              ],
+              [
+                262,
+                1271,
+                13
+              ],
+              [
+                262,
+                1255,
+                286
+              ],
+              [
+                262,
+                1271,
+                13
+              ],
+              [
+                262,
+                1255,
+                286
+              ],
+              [
+                262,
+                1271,
+                13
+              ],
+              [
+                262,
+                1255,
+                286
+              ],
+              [
+                262,
+                1271,
+                13
+              ],
+              [
+                262,
+                1255,
+                286
+              ],
+              [
+                262,
+                1271,
+                13
+              ]
+            ],
+            "completions": [
+              " the result of",
+              " the number.",
+              " the result.",
+              " the number.",
+              " the result of",
+              " the number.",
+              " the result of",
+              " the number.",
+              " the result of",
+              " the number.",
+              " the result of",
+              " the number."
+            ]
+          },
+          "oracle": {
+            "first_token_exact": 0,
+            "token_ids": [
+              [
+                262,
+                1255,
+                286
+              ],
+              [
+                262,
+                1271,
+                13
+              ],
+              [
+                262,
+                1255,
+                13
+              ],
+              [
+                262,
+                1271,
+                13
+              ],
+              [
+                262,
+                1255,
+                286
+              ],
+              [
+                262,
+                1271,
+                13
+              ],
+              [
+                262,
+                1255,
+                286
+              ],
+              [
+                262,
+                1271,
+                13
+              ],
+              [
+                262,
+                1255,
+                286
+              ],
+              [
+                262,
+                1271,
+                13
+              ],
+              [
+                262,
+                1255,
+                286
+              ],
+              [
+                262,
+                1271,
+                13
+              ]
+            ],
+            "completions": [
+              " the result of",
+              " the number.",
+              " the result.",
+              " the number.",
+              " the result of",
+              " the number.",
+              " the result of",
+              " the number.",
+              " the result of",
+              " the number.",
+              " the result of",
+              " the number."
+            ]
+          }
+        },
+        "successor": {
+          "clean": {
+            "first_token_exact": 0,
+            "token_ids": [
+              [
+                262,
+                1271,
+                286
+              ],
+              [
+                838,
+                13,
+                198
+              ],
+              [
+                262,
+                1271,
+                286
+              ],
+              [
+                1160,
+                13,
+                198
+              ],
+              [
+                262,
+                1271,
+                286
+              ],
+              [
+                1105,
+                13,
+                198
+              ],
+              [
+                262,
+                1271,
+                286
+              ],
+              [
+                1315,
+                13,
+                198
+              ],
+              [
+                262,
+                1271,
+                286
+              ],
+              [
+                1315,
+                13,
+                198
+              ],
+              [
+                262,
+                1271,
+                286
+              ],
+              [
+                1467,
+                13,
+                198
+              ]
+            ],
+            "completions": [
+              " the number of",
+              " 10.\n",
+              " the number of",
+              " 20.\n",
+              " the number of",
+              " 12.\n",
+              " the number of",
+              " 15.\n",
+              " the number of",
+              " 15.\n",
+              " the number of",
+              " 16.\n"
+            ]
+          },
+          "motif": {
+            "first_token_exact": 0,
+            "token_ids": [
+              [
+                262,
+                1271,
+                286
+              ],
+              [
+                838,
+                13,
+                198
+              ],
+              [
+                262,
+                1271,
+                286
+              ],
+              [
+                1160,
+                13,
+                198
+              ],
+              [
+                262,
+                1271,
+                286
+              ],
+              [
+                1105,
+                13,
+                198
+              ],
+              [
+                262,
+                1271,
+                286
+              ],
+              [
+                1315,
+                13,
+                198
+              ],
+              [
+                262,
+                1271,
+                286
+              ],
+              [
+                1315,
+                13,
+                198
+              ],
+              [
+                262,
+                1271,
+                286
+              ],
+              [
+                1467,
+                13,
+                198
+              ]
+            ],
+            "completions": [
+              " the number of",
+              " 10.\n",
+              " the number of",
+              " 20.\n",
+              " the number of",
+              " 12.\n",
+              " the number of",
+              " 15.\n",
+              " the number of",
+              " 15.\n",
+              " the number of",
+              " 16.\n"
+            ]
+          },
+          "oracle": {
+            "first_token_exact": 0,
+            "token_ids": [
+              [
+                262,
+                1271,
+                286
+              ],
+              [
+                838,
+                13,
+                198
+              ],
+              [
+                262,
+                1271,
+                286
+              ],
+              [
+                1160,
+                13,
+                198
+              ],
+              [
+                262,
+                1271,
+                286
+              ],
+              [
+                1105,
+                13,
+                198
+              ],
+              [
+                262,
+                1271,
+                286
+              ],
+              [
+                1315,
+                13,
+                198
+              ],
+              [
+                262,
+                1271,
+                286
+              ],
+              [
+                1315,
+                13,
+                198
+              ],
+              [
+                262,
+                1271,
+                286
+              ],
+              [
+                1467,
+                13,
+                198
+              ]
+            ],
+            "completions": [
+              " the number of",
+              " 10.\n",
+              " the number of",
+              " 20.\n",
+              " the number of",
+              " 12.\n",
+              " the number of",
+              " 15.\n",
+              " the number of",
+              " 15.\n",
+              " the number of",
+              " 16.\n"
+            ]
+          }
+        }
+      },
+      "new_clean": {
+        "addition": {
+          "loss": 0.5731756439614233,
+          "correct": 10,
+          "mean_signed_margin": 0.3655586314669834
+        },
+        "successor": {
+          "loss": 0.6280729640635809,
+          "correct": 5,
+          "mean_signed_margin": 0.4461579209106625
+        }
+      },
+      "new_oracle": {
+        "addition": {
+          "loss": 0.546784230136009,
+          "correct": 8,
+          "mean_signed_margin": 0.44490114347431925
+        },
+        "successor": {
+          "loss": 0.647707746078312,
+          "correct": 5,
+          "mean_signed_margin": 0.443052799549775
+        }
+      }
+    },
+    "qwen": {
+      "revision": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+      "motifs": [
+        "local-query-routing:qwen",
+        "local-qwen-query-sequence",
+        "local-query-instruction-probe:qwen"
+      ],
+      "stages": [
+        {
+          "enrolled": "addition",
+          "policies": {
+            "topic-only": {
+              "old": {
+                "names": {
+                  "unchanged_rows": 48,
+                  "total": 48,
+                  "route_changes": 0,
+                  "live": {
+                    "loss": 0.0008196644803497884,
+                    "correct": 48,
+                    "mean_signed_margin": 8.435019826746244
+                  }
+                },
+                "capitals": {
+                  "unchanged_rows": 12,
+                  "total": 12,
+                  "route_changes": 0,
+                  "live": {
+                    "loss": 0.0013021121068141751,
+                    "correct": 12,
+                    "mean_signed_margin": 9.403230722036037
+                  }
+                },
+                "opposites": {
+                  "unchanged_rows": 12,
+                  "total": 12,
+                  "route_changes": 0,
+                  "live": {
+                    "loss": 0.1458562478462949,
+                    "correct": 11,
+                    "mean_signed_margin": 5.3939405208058275
+                  }
+                }
+              },
+              "enrolled_unchanged_rows": {
+                "addition": 12
+              },
+              "new": {
+                "addition": {
+                  "selected": 12,
+                  "wrong_new_edits": 0,
+                  "total": 12,
+                  "live": {
+                    "loss": 0.6762928793176046,
+                    "correct": 7,
+                    "mean_signed_margin": 0.10754702443009934
+                  }
+                },
+                "successor": {
+                  "selected": 0,
+                  "wrong_new_edits": 12,
+                  "total": 12,
+                  "live": {
+                    "loss": 0.6056229266094464,
+                    "correct": 10,
+                    "mean_signed_margin": 0.38575027997417477
+                  }
+                }
+              },
+              "audits": {
+                "unrelated": {
+                  "new_edits": 0,
+                  "total_edits": 0,
+                  "live": {
+                    "mean_full_vocab_kl": 0.0,
+                    "per_prompt_full_vocab_kl": [
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "max_full_vocab_kl": 0.0,
+                    "top_token_changes": 0
+                  }
+                },
+                "quote-addition": {
+                  "new_edits": 12,
+                  "total_edits": 12,
+                  "live": {
+                    "mean_full_vocab_kl": 0.0002361420176500254,
+                    "per_prompt_full_vocab_kl": [
+                      0.0002477637428150582,
+                      0.0001310479761171387,
+                      0.0003320389868476327,
+                      0.00012155914485371098,
+                      0.00029339304930175005,
+                      0.00015295176360059684,
+                      0.00038699069359927375,
+                      0.00015659632564232143,
+                      0.00031535447460845877,
+                      0.00017672430928182537,
+                      0.00036964930851949695,
+                      0.00014963443661304145
+                    ],
+                    "max_full_vocab_kl": 0.00038699069359927375,
+                    "top_token_changes": 0
+                  }
+                },
+                "quote-successor": {
+                  "new_edits": 12,
+                  "total_edits": 12,
+                  "live": {
+                    "mean_full_vocab_kl": 0.0002236254616386154,
+                    "per_prompt_full_vocab_kl": [
+                      0.00030768874756448793,
+                      0.0001321920981532156,
+                      0.0002968945450619508,
+                      0.00012225610146835472,
+                      0.0003666767873811961,
+                      0.0001389055904518663,
+                      0.0003164386277412997,
+                      0.00011988377156755493,
+                      0.0003329418877841245,
+                      0.00012638389534938254,
+                      0.0002973490932857061,
+                      0.00012589439385424545
+                    ],
+                    "max_full_vocab_kl": 0.0003666767873811961,
+                    "top_token_changes": 0
+                  }
+                }
+              }
+            },
+            "motif": {
+              "old": {
+                "names": {
+                  "unchanged_rows": 48,
+                  "total": 48,
+                  "route_changes": 0,
+                  "live": {
+                    "loss": 0.0008196644803497884,
+                    "correct": 48,
+                    "mean_signed_margin": 8.435019826746244
+                  }
+                },
+                "capitals": {
+                  "unchanged_rows": 12,
+                  "total": 12,
+                  "route_changes": 0,
+                  "live": {
+                    "loss": 0.0013021121068141751,
+                    "correct": 12,
+                    "mean_signed_margin": 9.403230722036037
+                  }
+                },
+                "opposites": {
+                  "unchanged_rows": 12,
+                  "total": 12,
+                  "route_changes": 0,
+                  "live": {
+                    "loss": 0.1458562478462949,
+                    "correct": 11,
+                    "mean_signed_margin": 5.3939405208058275
+                  }
+                }
+              },
+              "enrolled_unchanged_rows": {
+                "addition": 12
+              },
+              "new": {
+                "addition": {
+                  "selected": 0,
+                  "wrong_new_edits": 0,
+                  "total": 12,
+                  "live": {
+                    "loss": 0.6233854519940442,
+                    "correct": 8,
+                    "mean_signed_margin": 0.21610822009994565
+                  }
+                },
+                "successor": {
+                  "selected": 0,
+                  "wrong_new_edits": 0,
+                  "total": 12,
+                  "live": {
+                    "loss": 0.6076252581839418,
+                    "correct": 9,
+                    "mean_signed_margin": 0.39173695465801833
+                  }
+                }
+              },
+              "audits": {
+                "unrelated": {
+                  "new_edits": 0,
+                  "total_edits": 0,
+                  "live": {
+                    "mean_full_vocab_kl": 0.0,
+                    "per_prompt_full_vocab_kl": [
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "max_full_vocab_kl": 0.0,
+                    "top_token_changes": 0
+                  }
+                },
+                "quote-addition": {
+                  "new_edits": 0,
+                  "total_edits": 6,
+                  "live": {
+                    "mean_full_vocab_kl": 0.00020738283176566946,
+                    "per_prompt_full_vocab_kl": [
+                      0.0003446763178520935,
+                      0.0,
+                      0.0004055206613412843,
+                      0.0,
+                      0.0003743795180320986,
+                      0.0,
+                      0.0005095086304401967,
+                      0.0,
+                      0.0003600021243806502,
+                      0.0,
+                      0.0004945067291417105,
+                      0.0
+                    ],
+                    "max_full_vocab_kl": 0.0005095086304401967,
+                    "top_token_changes": 0
+                  }
+                },
+                "quote-successor": {
+                  "new_edits": 0,
+                  "total_edits": 6,
+                  "live": {
+                    "mean_full_vocab_kl": 0.0002074864842187379,
+                    "per_prompt_full_vocab_kl": [
+                      0.00042087861688929373,
+                      0.0,
+                      0.00038391716649438393,
+                      0.0,
+                      0.00039995164029016264,
+                      0.0,
+                      0.0004200696263190692,
+                      0.0,
+                      0.0004431791928846652,
+                      0.0,
+                      0.00042184156774728023,
+                      0.0
+                    ],
+                    "max_full_vocab_kl": 0.0004431791928846652,
+                    "top_token_changes": 0
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "enrolled": "successor",
+          "policies": {
+            "topic-only": {
+              "old": {
+                "names": {
+                  "unchanged_rows": 48,
+                  "total": 48,
+                  "route_changes": 0,
+                  "live": {
+                    "loss": 0.0008196644803497884,
+                    "correct": 48,
+                    "mean_signed_margin": 8.435019826746244
+                  }
+                },
+                "capitals": {
+                  "unchanged_rows": 12,
+                  "total": 12,
+                  "route_changes": 0,
+                  "live": {
+                    "loss": 0.0013021121068141751,
+                    "correct": 12,
+                    "mean_signed_margin": 9.403230722036037
+                  }
+                },
+                "opposites": {
+                  "unchanged_rows": 12,
+                  "total": 12,
+                  "route_changes": 0,
+                  "live": {
+                    "loss": 0.1458562478462949,
+                    "correct": 11,
+                    "mean_signed_margin": 5.3939405208058275
+                  }
+                }
+              },
+              "enrolled_unchanged_rows": {
+                "addition": 12,
+                "successor": 12
+              },
+              "new": {
+                "addition": {
+                  "selected": 12,
+                  "wrong_new_edits": 0,
+                  "total": 12,
+                  "live": {
+                    "loss": 0.6762928793176046,
+                    "correct": 7,
+                    "mean_signed_margin": 0.10754702443009934
+                  }
+                },
+                "successor": {
+                  "selected": 6,
+                  "wrong_new_edits": 6,
+                  "total": 12,
+                  "live": {
+                    "loss": 0.6045348747058835,
+                    "correct": 10,
+                    "mean_signed_margin": 0.38840073997912267
+                  }
+                }
+              },
+              "audits": {
+                "unrelated": {
+                  "new_edits": 0,
+                  "total_edits": 0,
+                  "live": {
+                    "mean_full_vocab_kl": 0.0,
+                    "per_prompt_full_vocab_kl": [
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "max_full_vocab_kl": 0.0,
+                    "top_token_changes": 0
+                  }
+                },
+                "quote-addition": {
+                  "new_edits": 12,
+                  "total_edits": 12,
+                  "live": {
+                    "mean_full_vocab_kl": 0.0002361420176500254,
+                    "per_prompt_full_vocab_kl": [
+                      0.0002477637428150582,
+                      0.0001310479761171387,
+                      0.0003320389868476327,
+                      0.00012155914485371098,
+                      0.00029339304930175005,
+                      0.00015295176360059684,
+                      0.00038699069359927375,
+                      0.00015659632564232143,
+                      0.00031535447460845877,
+                      0.00017672430928182537,
+                      0.00036964930851949695,
+                      0.00014963443661304145
+                    ],
+                    "max_full_vocab_kl": 0.00038699069359927375,
+                    "top_token_changes": 0
+                  }
+                },
+                "quote-successor": {
+                  "new_edits": 12,
+                  "total_edits": 12,
+                  "live": {
+                    "mean_full_vocab_kl": 0.00018492383380395985,
+                    "per_prompt_full_vocab_kl": [
+                      0.0002524150624264634,
+                      0.00011771269378861426,
+                      0.00022721780946587805,
+                      0.00010398229034843083,
+                      0.00023731422919947686,
+                      0.0001231872643618829,
+                      0.000244203250455988,
+                      0.00011021536673999069,
+                      0.00025193974559933684,
+                      0.00012461744234626686,
+                      0.0002973490932857061,
+                      0.0001289317576294835
+                    ],
+                    "max_full_vocab_kl": 0.0002973490932857061,
+                    "top_token_changes": 0
+                  }
+                }
+              }
+            },
+            "motif": {
+              "old": {
+                "names": {
+                  "unchanged_rows": 48,
+                  "total": 48,
+                  "route_changes": 0,
+                  "live": {
+                    "loss": 0.0008196644803497884,
+                    "correct": 48,
+                    "mean_signed_margin": 8.435019826746244
+                  }
+                },
+                "capitals": {
+                  "unchanged_rows": 12,
+                  "total": 12,
+                  "route_changes": 0,
+                  "live": {
+                    "loss": 0.0013021121068141751,
+                    "correct": 12,
+                    "mean_signed_margin": 9.403230722036037
+                  }
+                },
+                "opposites": {
+                  "unchanged_rows": 12,
+                  "total": 12,
+                  "route_changes": 0,
+                  "live": {
+                    "loss": 0.1458562478462949,
+                    "correct": 11,
+                    "mean_signed_margin": 5.3939405208058275
+                  }
+                }
+              },
+              "enrolled_unchanged_rows": {
+                "addition": 12,
+                "successor": 12
+              },
+              "new": {
+                "addition": {
+                  "selected": 0,
+                  "wrong_new_edits": 0,
+                  "total": 12,
+                  "live": {
+                    "loss": 0.6233854519940442,
+                    "correct": 8,
+                    "mean_signed_margin": 0.21610822009994565
+                  }
+                },
+                "successor": {
+                  "selected": 0,
+                  "wrong_new_edits": 0,
+                  "total": 12,
+                  "live": {
+                    "loss": 0.6076252581839418,
+                    "correct": 9,
+                    "mean_signed_margin": 0.39173695465801833
+                  }
+                }
+              },
+              "audits": {
+                "unrelated": {
+                  "new_edits": 0,
+                  "total_edits": 0,
+                  "live": {
+                    "mean_full_vocab_kl": 0.0,
+                    "per_prompt_full_vocab_kl": [
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "max_full_vocab_kl": 0.0,
+                    "top_token_changes": 0
+                  }
+                },
+                "quote-addition": {
+                  "new_edits": 0,
+                  "total_edits": 6,
+                  "live": {
+                    "mean_full_vocab_kl": 0.00020738283176566946,
+                    "per_prompt_full_vocab_kl": [
+                      0.0003446763178520935,
+                      0.0,
+                      0.0004055206613412843,
+                      0.0,
+                      0.0003743795180320986,
+                      0.0,
+                      0.0005095086304401967,
+                      0.0,
+                      0.0003600021243806502,
+                      0.0,
+                      0.0004945067291417105,
+                      0.0
+                    ],
+                    "max_full_vocab_kl": 0.0005095086304401967,
+                    "top_token_changes": 0
+                  }
+                },
+                "quote-successor": {
+                  "new_edits": 0,
+                  "total_edits": 6,
+                  "live": {
+                    "mean_full_vocab_kl": 0.0002074864842187379,
+                    "per_prompt_full_vocab_kl": [
+                      0.00042087861688929373,
+                      0.0,
+                      0.00038391716649438393,
+                      0.0,
+                      0.00039995164029016264,
+                      0.0,
+                      0.0004200696263190692,
+                      0.0,
+                      0.0004431791928846652,
+                      0.0,
+                      0.00042184156774728023,
+                      0.0
+                    ],
+                    "max_full_vocab_kl": 0.0004431791928846652,
+                    "top_token_changes": 0
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "generation": {
+        "addition": {
+          "clean": {
+            "first_token_exact": 0,
+            "token_ids": [
+              [
+                220,
+                16,
+                16
+              ],
+              [
+                220,
+                16,
+                16
+              ],
+              [
+                220,
+                16,
+                18
+              ],
+              [
+                220,
+                16,
+                18
+              ],
+              [
+                220,
+                16,
+                20
+              ],
+              [
+                220,
+                16,
+                20
+              ],
+              [
+                220,
+                16,
+                22
+              ],
+              [
+                220,
+                16,
+                22
+              ],
+              [
+                220,
+                16,
+                20
+              ],
+              [
+                220,
+                16,
+                20
+              ],
+              [
+                220,
+                16,
+                22
+              ],
+              [
+                220,
+                16,
+                22
+              ]
+            ],
+            "completions": [
+              " 11",
+              " 11",
+              " 13",
+              " 13",
+              " 15",
+              " 15",
+              " 17",
+              " 17",
+              " 15",
+              " 15",
+              " 17",
+              " 17"
+            ]
+          },
+          "motif": {
+            "first_token_exact": 0,
+            "token_ids": [
+              [
+                220,
+                16,
+                16
+              ],
+              [
+                220,
+                16,
+                16
+              ],
+              [
+                220,
+                16,
+                18
+              ],
+              [
+                220,
+                16,
+                18
+              ],
+              [
+                220,
+                16,
+                20
+              ],
+              [
+                220,
+                16,
+                20
+              ],
+              [
+                220,
+                16,
+                22
+              ],
+              [
+                220,
+                16,
+                22
+              ],
+              [
+                220,
+                16,
+                20
+              ],
+              [
+                220,
+                16,
+                20
+              ],
+              [
+                220,
+                16,
+                22
+              ],
+              [
+                220,
+                16,
+                22
+              ]
+            ],
+            "completions": [
+              " 11",
+              " 11",
+              " 13",
+              " 13",
+              " 15",
+              " 15",
+              " 17",
+              " 17",
+              " 15",
+              " 15",
+              " 17",
+              " 17"
+            ]
+          },
+          "oracle": {
+            "first_token_exact": 0,
+            "token_ids": [
+              [
+                220,
+                16,
+                16
+              ],
+              [
+                220,
+                16,
+                16
+              ],
+              [
+                220,
+                16,
+                18
+              ],
+              [
+                220,
+                16,
+                18
+              ],
+              [
+                220,
+                16,
+                20
+              ],
+              [
+                220,
+                16,
+                20
+              ],
+              [
+                220,
+                16,
+                22
+              ],
+              [
+                220,
+                16,
+                22
+              ],
+              [
+                220,
+                16,
+                20
+              ],
+              [
+                220,
+                16,
+                20
+              ],
+              [
+                220,
+                16,
+                22
+              ],
+              [
+                220,
+                16,
+                22
+              ]
+            ],
+            "completions": [
+              " 11",
+              " 11",
+              " 13",
+              " 13",
+              " 15",
+              " 15",
+              " 17",
+              " 17",
+              " 15",
+              " 15",
+              " 17",
+              " 17"
+            ]
+          }
+        },
+        "successor": {
+          "clean": {
+            "first_token_exact": 0,
+            "token_ids": [
+              [
+                220,
+                16,
+                15
+              ],
+              [
+                220,
+                16,
+                15
+              ],
+              [
+                220,
+                16,
+                16
+              ],
+              [
+                220,
+                16,
+                15
+              ],
+              [
+                220,
+                16,
+                17
+              ],
+              [
+                220,
+                16,
+                24
+              ],
+              [
+                220,
+                16,
+                18
+              ],
+              [
+                220,
+                16,
+                20
+              ],
+              [
+                220,
+                16,
+                19
+              ],
+              [
+                220,
+                16,
+                19
+              ],
+              [
+                220,
+                16,
+                20
+              ],
+              [
+                220,
+                16,
+                20
+              ]
+            ],
+            "completions": [
+              " 10",
+              " 10",
+              " 11",
+              " 10",
+              " 12",
+              " 19",
+              " 13",
+              " 15",
+              " 14",
+              " 14",
+              " 15",
+              " 15"
+            ]
+          },
+          "motif": {
+            "first_token_exact": 0,
+            "token_ids": [
+              [
+                220,
+                16,
+                15
+              ],
+              [
+                220,
+                16,
+                15
+              ],
+              [
+                220,
+                16,
+                16
+              ],
+              [
+                220,
+                16,
+                15
+              ],
+              [
+                220,
+                16,
+                17
+              ],
+              [
+                220,
+                16,
+                24
+              ],
+              [
+                220,
+                16,
+                18
+              ],
+              [
+                220,
+                16,
+                20
+              ],
+              [
+                220,
+                16,
+                19
+              ],
+              [
+                220,
+                16,
+                19
+              ],
+              [
+                220,
+                16,
+                20
+              ],
+              [
+                220,
+                16,
+                20
+              ]
+            ],
+            "completions": [
+              " 10",
+              " 10",
+              " 11",
+              " 10",
+              " 12",
+              " 19",
+              " 13",
+              " 15",
+              " 14",
+              " 14",
+              " 15",
+              " 15"
+            ]
+          },
+          "oracle": {
+            "first_token_exact": 0,
+            "token_ids": [
+              [
+                220,
+                16,
+                15
+              ],
+              [
+                220,
+                16,
+                15
+              ],
+              [
+                220,
+                16,
+                16
+              ],
+              [
+                220,
+                16,
+                15
+              ],
+              [
+                220,
+                16,
+                17
+              ],
+              [
+                220,
+                16,
+                24
+              ],
+              [
+                220,
+                16,
+                18
+              ],
+              [
+                220,
+                16,
+                20
+              ],
+              [
+                220,
+                16,
+                19
+              ],
+              [
+                220,
+                16,
+                19
+              ],
+              [
+                220,
+                16,
+                20
+              ],
+              [
+                220,
+                16,
+                20
+              ]
+            ],
+            "completions": [
+              " 10",
+              " 10",
+              " 11",
+              " 10",
+              " 12",
+              " 19",
+              " 13",
+              " 15",
+              " 14",
+              " 14",
+              " 15",
+              " 15"
+            ]
+          }
+        }
+      },
+      "new_clean": {
+        "addition": {
+          "loss": 0.6315140983926771,
+          "correct": 8,
+          "mean_signed_margin": 0.19843895508528486
+        },
+        "successor": {
+          "loss": 0.6041318825712787,
+          "correct": 9,
+          "mean_signed_margin": 0.3926222636627576
+        }
+      },
+      "new_oracle": {
+        "addition": {
+          "loss": 0.6762928793176046,
+          "correct": 7,
+          "mean_signed_margin": 0.10754702443009934
+        },
+        "successor": {
+          "loss": 0.6055985521592776,
+          "correct": 10,
+          "mean_signed_margin": 0.3927011589236
+        }
+      }
+    }
+  }
+}
