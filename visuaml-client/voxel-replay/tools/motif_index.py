@@ -56,6 +56,9 @@ GPT2_ATTENTION_COMPOSITION_RECEIPT = "local-gpt2-attention-composition.json"
 GPT2_QUERY_MOMENTS_RECEIPT = "local-gpt2-query-moments.json"
 GPT2_QUERY_LEARNING_RECEIPT = "local-gpt2-query-learning.json"
 GPT2_QUERY_PROTECTION_RECEIPT = "local-gpt2-query-protection.json"
+GPT2_QUERY_SEQUENCE_RECEIPT = "local-gpt2-query-sequence.json"
+QUERY_SEQUENCE_SIGNATURE = ("state:cumulative-query-edits", "guard:previous-task-margin-jacobians",
+                            "->", "evidence:held-out-task-retention")
 QUERY_PROTECTION_SIGNATURE = ("task:two-name-margin", "guard:unrelated-next-token-distribution",
                               "->", "evidence:held-out-query-preservation")
 QUERY_LEARNING_SIGNATURE = ("state:pretrained-query-and-fixed-keys-values", "task:two-name-margin",
@@ -1217,6 +1220,30 @@ def _gpt2_query_protection_records(root):
                       ("finite-replay", "model:gpt2", "block:11"), f"{path}#budgets")
 
 
+def _gpt2_query_sequence_records(root):
+    path = GPT2_QUERY_SEQUENCE_RECEIPT
+    receipt = _read(root, path)
+    orders = receipt["orders"]
+    tasks = set(receipt["rows"])
+    if (receipt.get("format") != "visuaml-local-gpt2-query-sequence-v1"
+            or set(orders) != {"names/capitals/opposites", "opposites/capitals/names"}
+            or tasks != {"names", "capitals", "opposites"}):
+        raise ValueError(f"{path}: incomplete sequential query experiment")
+    for order, arms in orders.items():
+        if set(arms) != {"free", "generic", "frozen", "refreshed"}:
+            raise ValueError(f"{path}: missing sequential fit comparison")
+        for stages in arms.values():
+            if ([stage["trained"] for stage in stages] != order.split("/")
+                    or any(set(stage["held_out_tasks"]) != tasks
+                           or len(stage["unrelated"]["per_prompt_full_vocab_kl"]) != len(receipt["unrelated_prompts"])
+                           for stage in stages)):
+                raise ValueError(f"{path}: incomplete sequential measurements")
+    yield MotifRecord("local-gpt2-query-sequence", "pretrained-attention-sensitivity",
+                      QUERY_SEQUENCE_SIGNATURE,
+                      ("sequential-query-fitting", "refreshed-margin-protection", "held-out-task-retention"),
+                      ("finite-replay", "model:gpt2", "block:11"), f"{path}#orders")
+
+
 def load_catalog(evidence_root=None):
     """Harvest checked records with a pointer to the underlying evidence.
 
@@ -1372,6 +1399,8 @@ def load_catalog(evidence_root=None):
         found.extend(_gpt2_query_learning_records(root))
     if (root / GPT2_QUERY_PROTECTION_RECEIPT).is_file():
         found.extend(_gpt2_query_protection_records(root))
+    if (root / GPT2_QUERY_SEQUENCE_RECEIPT).is_file():
+        found.extend(_gpt2_query_sequence_records(root))
 
     if (root / QWEN_TOKEN_RELAYS_RECEIPT).is_file():
         found.extend(_qwen_token_relays_records(root))

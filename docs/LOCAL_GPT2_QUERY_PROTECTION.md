@@ -50,3 +50,5 @@ python visuaml-client/voxel-replay/tools/evaluate_local_gpt2_query_protection.py
 ```
 
 [Prompts, fitting traces, and per-prompt preservation measurements](../visuaml-client/voxel-replay/evidence/local-gpt2-query-protection.json)
+
+The [sequential experiment](LOCAL_GPT2_QUERY_SEQUENCE.md) tests whether accumulating protected updates retains gains from earlier tasks.
