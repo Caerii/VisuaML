@@ -11,7 +11,7 @@ from statistics import median
 from time import perf_counter_ns
 
 from motif_index import (
-    CONTEXT_EDIT_SIGNATURE, EVIDENCE, JACOBIAN_SIGNATURE, LEARNING_SIGNATURE, OPTIMIZER_SIGNATURE, PERIODIC_RECEIPT, PLANAR_SIGNATURE,
+    CONTEXT_EDIT_SIGNATURE, EVIDENCE, JACOBIAN_SIGNATURE, LEARNING_SIGNATURE, OBSERVABLE_SIGNATURE, OPTIMIZER_SIGNATURE, PERIODIC_RECEIPT, PLANAR_SIGNATURE,
     SWITCH_SIGNATURE, MotifIndex, MotifRecord, load_catalog,
 )
 
@@ -238,6 +238,11 @@ def main():
     if gates:
         assert len(gates) == 2 and all(gate.transfer is None for gate in gates)
         real_queries["scoped-local-edits"] = {"signature": CONTEXT_EDIT_SIGNATURE, "operation": "patch-final-residual"}
+    observables = index.find(signature=OBSERVABLE_SIGNATURE)
+    if observables:
+        assert len(observables) == 3
+        tag = next(label for label in observables[0].tags if label.startswith("key:"))
+        real_queries["canonical-observable-form"] = {"signature": OBSERVABLE_SIGNATURE, "tags": (tag,)}
     # Starting from a witnessed row makes the typed multi-selector query a hit.
     rows = fixture(args.size)
     anchor = rows[len(rows)//2]

@@ -9,6 +9,9 @@ from types import MappingProxyType
 
 EVIDENCE = Path(__file__).resolve().parents[1] / "evidence"
 PERIODIC_RECEIPT = "motif-index-periodic-evidence.json"
+TRAINED_OBSERVABLE_RECEIPT = "trained-observable-signature.json"
+OBSERVABLE_SIGNATURE = ("phase:anchored", "input:two-lanes-and-affine-constant",
+                        "->", "observation:trained-switch-first-two-lanes")
 PLANAR_RECEIPT = "planar-tensor-price.json"
 SPECTRAL_RECEIPT = "spectral-composition.json"
 LEARNING_RECEIPT = "learning-motif-transport.json"
@@ -344,6 +347,32 @@ def _context_edit_records(root):
                               f"{CONTEXT_EDIT_RECEIPT}#arms:{arm}")
 
 
+def _trained_observable_forms(root):
+    from periodic_observable_signature import ObservableForm, ObservableSignature
+
+    path = TRAINED_OBSERVABLE_RECEIPT
+    receipt = _read(root, path)
+    if receipt.get("format") != "visuaml-trained-observable-signature-v1":
+        raise ValueError(f"{path}: unsupported receipt format")
+    if receipt["scope"] != {
+        "modulus": 17, "readout_lanes": [0,1], "input_columns": ["first-lane", "last-lane", "homogeneous-constant"],
+        "phase_anchor": 0, "observation_precedes_transition": True,
+    }:
+        raise ValueError(f"{path}: unexpected observation contract")
+    for group in receipt["groups"]:
+        form = group["form"]
+        phases = tuple(ObservableForm(*(tuple(map(tuple, row[name])) for name in
+                                      ("transition", "observation", "injection"))) for row in form["phases"])
+        key = ObservableSignature(form["modulus"], form["input_count"], form["output_count"], phases)
+        digest = key.digest()
+        if digest != group["key"] or not phases or (key.modulus,key.input_count,key.output_count) != (17,3,2):
+            raise ValueError(f"{path}: invalid observable signature")
+        yield MotifRecord(f"observable:{digest}", "canonical-observable-dynamics", OBSERVABLE_SIGNATURE,
+                          ("periodic-linear", "observable-reduction", "impulse-equivalence"),
+                          ("rounded-trained-network", "phase-anchored", f"key:{digest}"),
+                          f"{path}#groups:{digest}")
+
+
 def load_catalog(evidence_root=None):
     """Harvest checked records with a pointer to the underlying evidence.
 
@@ -431,6 +460,9 @@ def load_catalog(evidence_root=None):
         found.extend(_numeric_transfer(root, numeric))
     if (root / PERIODIC_RECEIPT).is_file():
         found.extend(_exact_transfer(root))
+
+    if (root / TRAINED_OBSERVABLE_RECEIPT).is_file():
+        found.extend(_trained_observable_forms(root))
 
     if (root / PLANAR_RECEIPT).is_file():
         found.extend(_planar_rejections(root))
