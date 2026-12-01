@@ -20,7 +20,7 @@ function SudokuBoard({ grid, givens, title }: { grid: string; givens: string; ti
   </section>;
 }
 
-export function SudokuReplay({ story = false }: { story?: boolean }) {
+export function SudokuReplay() {
   const [puzzle, setPuzzle] = useState(evidence.puzzles[0]);
   const [output, setOutput] = useState<Awaited<ReturnType<typeof solveSudoku>>>();
   const [busy, setBusy] = useState(false);
@@ -36,10 +36,10 @@ export function SudokuReplay({ story = false }: { story?: boolean }) {
   }
 
   return <>
-    {!story && <header className="rn-lesson-intro">
+    <header className="rn-lesson-intro">
       <h2>Can the same machine solve a harder puzzle?</h2>
       <p>Run the original Sudoku program, then swap in AI Escargot or a puzzle whose clues are consistent but have no solution. The program stays the same. Only the board changes.</p>
-    </header>}
+    </header>
     <div className="rn-tools rn-demo-controls">
       <label>Puzzle <select aria-label="Puzzle" value={puzzle.id} disabled={busy} onChange={(event) => {
         const selected = evidence.puzzles.find((item) => item.id === event.target.value);

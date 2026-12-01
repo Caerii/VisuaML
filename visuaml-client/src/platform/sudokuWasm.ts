@@ -43,27 +43,42 @@ async function sha256(bytes: Uint8Array<ArrayBuffer>) {
 }
 
 let loaded: Promise<WebAssembly.Module> | undefined;
-function solver() {
-  return loaded ??= (async () => {
-    const response = await fetch(wasmUrl);
-    if (!response.ok) throw new Error('The original Sudoku program could not be loaded.');
-    const bytes = new Uint8Array(await response.arrayBuffer());
-    if (await sha256(bytes) !== evidence.programSha256) throw new Error('The downloaded program differs from the archived WASM.');
-    return WebAssembly.compile(bytes);
-  })().catch((error: unknown) => { loaded = undefined; throw error; });
+export async function loadSudokuBytes() {
+  const response = await fetch(wasmUrl);
+  if (!response.ok) throw new Error('The original Sudoku program could not be loaded.');
+  const bytes = new Uint8Array(await response.arrayBuffer());
+  if (await sha256(bytes) !== evidence.programSha256) throw new Error('The downloaded program differs from the archived WASM.');
+  return bytes;
 }
 
-export async function solveSudoku(puzzle: SudokuPuzzle) {
-  const instance = await WebAssembly.instantiate(await solver());
-  const { run, memory } = instance.exports as { run: (blanks: number) => number; memory: WebAssembly.Memory };
+export interface SudokuInstance {
+  run: (blanks: number) => number;
+  memory: WebAssembly.Memory;
+}
+
+export async function loadSudokuPage(memory: WebAssembly.Memory, puzzle: SudokuPuzzle) {
   const { page, count } = initialPage(puzzle.givens);
   if (await sha256(page) !== puzzle.inputSha256) throw new Error('The input memory does not match the saved run.');
   new Uint8Array(memory.buffer).set(page);
-  const result = run(count);
-  const view = new DataView(memory.buffer);
-  const grid = Array.from({ length: 81 }, (_, index) => view.getInt32(index * 4, true)).join('');
+  return count;
+}
+
+export function readSudokuGrid(view: DataView<ArrayBuffer>) {
+  return Array.from({ length: 81 }, (_, index) => view.getInt32(index * 4, true)).join('');
+}
+
+export async function verifySudokuPage(memory: WebAssembly.Memory, result: number, puzzle: SudokuPuzzle) {
+  const grid = readSudokuGrid(new DataView(memory.buffer));
   const matches = result === puzzle.result && grid === puzzle.grid &&
     await sha256(new Uint8Array(memory.buffer)) === puzzle.outputSha256;
   if (!matches) throw new Error('The live run differs from the archived result or memory.');
   return { grid, solved: result === 1 };
+}
+
+export async function solveSudoku(puzzle: SudokuPuzzle) {
+  loaded ??= loadSudokuBytes().then((bytes) => WebAssembly.compile(bytes))
+    .catch((error: unknown) => { loaded = undefined; throw error; });
+  const instance = await WebAssembly.instantiate(await loaded);
+  const { run, memory } = instance.exports as unknown as SudokuInstance;
+  return verifySudokuPage(memory, run(await loadSudokuPage(memory, puzzle)), puzzle);
 }

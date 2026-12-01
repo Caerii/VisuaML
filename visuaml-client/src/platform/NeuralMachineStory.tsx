@@ -4,8 +4,7 @@ import { Link } from 'react-router-dom';
 import { machinePrograms, nativeMachine, programLabels, runMachine } from './neuralMachine';
 import type { MachineBenchmark } from './neuralMachineBenchmark.worker';
 import { useTimeline } from './useTimeline';
-import { SudokuReplay } from './SudokuReplay';
-import './replayNotebook.css';
+import { SudokuLiveTrace } from './SudokuLiveTrace';
 import './neuralMachineStory.css';
 
 function WordStack({ values, previous }: { values: number[]; previous: number[] }) {
@@ -44,7 +43,7 @@ function MachineFigure() {
   return <figure className="nms-figure nms-machine" aria-labelledby="nms-machine-title">
     <div className="nms-figure-header">
       <figcaption id="nms-machine-title">One machine, seven programs</figcaption>
-      <span>Live browser execution</span>
+      <span>Instruction-by-instruction inspection</span>
     </div>
     <div className="nms-controls">
       <label>Program<select aria-label="Program" value={programIndex} onChange={(event) => {
@@ -167,9 +166,9 @@ function BenchmarkFigure() {
 }
 
 const chapters = [
+  ['sudoku', 'Watch the solver run'],
   ['program', 'Change the program'],
   ['routing', 'Remove redundant work'],
-  ['sudoku', 'Run the Sudoku solver'],
 ] as const;
 
 export default function NeuralMachineStory() {
@@ -177,8 +176,11 @@ export default function NeuralMachineStory() {
     <header className="nms-hero">
       <p className="nms-kicker">VisuaML Research</p>
       <h1>A program changes.<br />The weights stay put.</h1>
-      <p className="nms-deck">What changes when a neural machine runs a different program? Follow the instructions, watch the state change, and check the answer against WebAssembly.</p>
-      <a href="#program" className="nms-jump">Try the machine <span aria-hidden="true">↓</span></a>
+      <p className="nms-deck">Watch a Sudoku solver try a digit, hit a dead end, and undo the move. Then inspect the instructions and see which parts of the machine can do the same work more cheaply.</p>
+      <div className="nms-hero-links">
+        <a href="#sudoku" className="nms-jump">Watch Sudoku run <span aria-hidden="true">↓</span></a>
+        <a href="#program">Try the machine</a>
+      </div>
     </header>
 
     <div className="nms-body">
@@ -186,6 +188,16 @@ export default function NeuralMachineStory() {
         {chapters.map(([id, title]) => <a key={id} href={`#${id}`}>{title}</a>)}
       </nav>
       <article>
+        <section id="sudoku" aria-labelledby="nms-sudoku-title">
+          <div className="nms-prose">
+            <h2 id="nms-sudoku-title">Watch a solver change its mind.</h2>
+            <p>A hard Sudoku can look nearly solved when a single cell runs out of legal digits. The solver backs up, removes a guess, and tries another. Run the original solver with probes and watch its board and instruction count change together.</p>
+          </div>
+          <SudokuLiveTrace />
+          <div className="nms-prose">
+            <p>Compare AI Escargot with Classic. The solver executes the same program on both boards. What changes is how often it has to try a digit and take it back. The live figure runs instrumented WebAssembly, and the archived VisuaML run supplies the result and memory check. <Link to="/replay?lab=sudoku">Open the original WASM demo ↗</Link></p>
+          </div>
+        </section>
         <section id="program" aria-labelledby="nms-program-title">
           <div className="nms-prose">
             <h2 id="nms-program-title">Swap the program. Watch what moves.</h2>
@@ -210,19 +222,10 @@ export default function NeuralMachineStory() {
           </div>
         </section>
 
-        <section id="sudoku" aria-labelledby="nms-sudoku-title">
-          <div className="nms-prose">
-            <h2 id="nms-sudoku-title">Now give the same solver a harder board.</h2>
-            <p>To test the larger VisuaML executor, we used a Sudoku solver that can try a digit, discover a contradiction, and undo the choice. Compare Classic with AI Escargot. The program is unchanged, while the amount of search changes by more than an order of magnitude.</p>
-          </div>
-          <div className="nms-figure nms-sudoku rn-page">
-            <SudokuReplay story />
-          </div>
-          <div className="nms-prose">
-            <p>This figure runs the original Sudoku WASM directly and compares the returned memory with the archived VisuaML run. The browser machine above covers seven straight-line programs over a finite integer domain. The Sudoku evidence comes from a larger executor that supports branching and memory. Each experiment shows exactly what was compared.</p>
-            <p><Link to="/replay?lab=model-decomposition">Take apart an actual layer output ↗</Link> <Link to="/replay">Explore the replay notebooks ↗</Link></p>
-          </div>
-        </section>
+        <div className="nms-prose nms-next">
+          <p>The fixed neural machine covers seven straight-line programs over a finite integer domain. The Sudoku evidence comes from a larger executor that supports branching and memory.</p>
+          <p><Link to="/replay?lab=model-decomposition">Take apart an actual layer output ↗</Link> <Link to="/replay">Explore the replay notebooks ↗</Link></p>
+        </div>
       </article>
     </div>
   </main></MotionConfig>;
