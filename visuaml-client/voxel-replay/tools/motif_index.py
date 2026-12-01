@@ -59,6 +59,9 @@ GPT2_QUERY_PROTECTION_RECEIPT = "local-gpt2-query-protection.json"
 GPT2_QUERY_SEQUENCE_RECEIPT = "local-gpt2-query-sequence.json"
 QWEN_QUERY_SEQUENCE_RECEIPT = "local-qwen-query-sequence.json"
 QUERY_ROUTING_RECEIPT = "local-query-routing.json"
+INCREMENTAL_QUERY_ROUTING_RECEIPT = "local-query-routing-incremental.json"
+INCREMENTAL_QUERY_ROUTING_SIGNATURE = ("state:fixed-residual-feature-map", "edit:append-task-route",
+                                      "->", "evidence:incremental-routing-and-retention")
 QUERY_ROUTING_SIGNATURE = ("state:pre-edit-residual", "edit:task-specific-query-bank",
                            "->", "evidence:held-out-routing-and-false-activation")
 GPT2_QUERY_CORRECTION_RECEIPT = "local-gpt2-query-correction.json"
@@ -1360,6 +1363,28 @@ def _query_routing_records(root):
                           ("finite-replay", f"model:{model}"), f"{path}#models/{model}")
 
 
+def _incremental_query_routing_records(root):
+    path = INCREMENTAL_QUERY_ROUTING_RECEIPT
+    receipt = _read(root, path)
+    models = receipt["models"]
+    if (receipt.get("format") != "visuaml-local-query-routing-incremental-v1"
+            or set(models) != {"gpt2", "qwen"}):
+        raise ValueError(f"{path}: unsupported incremental task routing")
+    for model, row in models.items():
+        if (set(row["orders"]) != {"names/capitals/opposites", "opposites/capitals/names"}
+                or not 0 <= row["max_difference_from_batch_fit"] <= 3e-12
+                or set(row["final_live"]) != {"statistics", "independent"}):
+            raise ValueError(f"{path}: incomplete incremental checks")
+        for order, stages in row["orders"].items():
+            if ([stage["installed"] for stage in stages] != order.split("/")
+                    or any(set(stage) != {"installed", "statistics", "independent"} for stage in stages)):
+                raise ValueError(f"{path}: incomplete task installation trace")
+        yield MotifRecord(f"local-query-routing-incremental:{model}", "pretrained-attention-sensitivity",
+                          INCREMENTAL_QUERY_ROUTING_SIGNATURE,
+                          ("ridge-sufficient-statistics", "sequential-route-installation", "route-retention"),
+                          ("finite-replay", f"model:{model}"), f"{path}#models/{model}")
+
+
 def load_catalog(evidence_root=None):
     """Harvest checked records with a pointer to the underlying evidence.
 
@@ -1521,6 +1546,8 @@ def load_catalog(evidence_root=None):
         found.extend(_query_sequence_records(root, QWEN_QUERY_SEQUENCE_RECEIPT, "qwen", 23))
     if (root / QUERY_ROUTING_RECEIPT).is_file():
         found.extend(_query_routing_records(root))
+    if (root / INCREMENTAL_QUERY_ROUTING_RECEIPT).is_file():
+        found.extend(_incremental_query_routing_records(root))
     if (root / GPT2_QUERY_CORRECTION_RECEIPT).is_file():
         found.extend(_gpt2_query_correction_records(root))
     if (root / GPT2_QUERY_COVERAGE_RECEIPT).is_file():

@@ -30,6 +30,7 @@ from motif_index import (
     QUERY_PROTECTION_SIGNATURE,
     QUERY_SEQUENCE_SIGNATURE,
     QUERY_ROUTING_SIGNATURE,
+    INCREMENTAL_QUERY_ROUTING_SIGNATURE,
     QUERY_CORRECTION_SIGNATURE,
     QUERY_COVERAGE_SIGNATURE,
     QUERY_ALIGNMENT_SIGNATURE,
@@ -451,6 +452,11 @@ def main():
         assert len(query_routing) == 2
         real_queries["local-query-routing"] = {
             "signature": QUERY_ROUTING_SIGNATURE, "operation": "false-activation-audit"}
+    incremental_routing = index.find(signature=INCREMENTAL_QUERY_ROUTING_SIGNATURE)
+    if incremental_routing:
+        assert len(incremental_routing) == 2
+        real_queries["local-query-routing-incremental"] = {
+            "signature": INCREMENTAL_QUERY_ROUTING_SIGNATURE, "operation": "ridge-sufficient-statistics"}
     query_correction = index.find(signature=QUERY_CORRECTION_SIGNATURE)
     if query_correction:
         assert len(query_correction) == 1

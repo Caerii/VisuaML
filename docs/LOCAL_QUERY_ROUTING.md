@@ -38,3 +38,5 @@ python visuaml-client/voxel-replay/tools/evaluate_local_query_routing.py --reloa
 ```
 
 [Routing counts, task scores, and full-vocabulary audits](../visuaml-client/voxel-replay/evidence/local-query-routing.json)
+
+The [incremental experiment](LOCAL_QUERY_ROUTING_INCREMENTAL.md) installs one query route at a time and audits mistaken activation on tasks that have yet to arrive.
