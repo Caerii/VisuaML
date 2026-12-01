@@ -65,6 +65,9 @@ QUERY_PARAPHRASE_SUPPORT_RECEIPT = "local-query-routing-paraphrase-support.json"
 QUERY_RELATIVE_ABLATION_RECEIPT = "local-query-routing-relative-ablation.json"
 QUERY_INSTRUCTION_PROBE_RECEIPT = "local-query-instruction-probe.json"
 QUERY_INSTRUCTION_DEPTH_RECEIPT = "local-query-instruction-depth.json"
+QUERY_INSTRUCTION_POSITION_RECEIPT = "local-query-instruction-position.json"
+QUERY_INSTRUCTION_POSITION_SIGNATURE = ("state:aligned-residual-readout", "probe:answer-quote-contrast",
+                                         "->", "evidence:absolute-position-control")
 QUERY_INSTRUCTION_DEPTH_SIGNATURE = ("state:residual-by-depth-and-position", "probe:answer-quote-contrast",
                                       "->", "evidence:held-out-instruction-readability")
 QUERY_INSTRUCTION_PROBE_SIGNATURE = ("state:pre-edit-residual", "probe:paired-instruction-contrast",
@@ -1518,6 +1521,24 @@ def _query_instruction_depth_records(root):
                           ("finite-replay", f"model:{model}"), f"{path}#models/{model}")
 
 
+def _query_instruction_position_records(root):
+    path = QUERY_INSTRUCTION_POSITION_RECEIPT
+    receipt = _read(root, path)
+    if (receipt.get("format") != "visuaml-local-query-instruction-position-v1"
+            or set(receipt["models"]) != {"gpt2", "qwen"} or receipt["position"] != 48):
+        raise ValueError(f"{path}: unsupported position-alignment evidence")
+    for model, row in receipt["models"].items():
+        if (set(row["aligned"]) != set(row["native"]) or len(row["aligned"]) != 5
+                or set(row["aligned"]["0"]) != {"instruction-end", "fragment-end"}
+                or any(scores["ordered_pairs"] != 0
+                       for p in row["aligned"]["0"].values() for scores in p.values())):
+            raise ValueError(f"{path}: incomplete position control or untied layer-zero readout")
+        yield MotifRecord(f"local-query-instruction-position:{model}", "pretrained-attention-sensitivity",
+                          QUERY_INSTRUCTION_POSITION_SIGNATURE,
+                          ("aligned-position-ids", "embedding-layer-confound", "rotary-shift-comparison"),
+                          ("finite-replay", f"model:{model}"), f"{path}#models/{model}")
+
+
 def load_catalog(evidence_root=None):
     """Harvest checked records with a pointer to the underlying evidence.
 
@@ -1691,6 +1712,8 @@ def load_catalog(evidence_root=None):
         found.extend(_query_instruction_probe_records(root))
     if (root / QUERY_INSTRUCTION_DEPTH_RECEIPT).is_file():
         found.extend(_query_instruction_depth_records(root))
+    if (root / QUERY_INSTRUCTION_POSITION_RECEIPT).is_file():
+        found.extend(_query_instruction_position_records(root))
     if (root / GPT2_QUERY_CORRECTION_RECEIPT).is_file():
         found.extend(_gpt2_query_correction_records(root))
     if (root / GPT2_QUERY_COVERAGE_RECEIPT).is_file():

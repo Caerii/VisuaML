@@ -19,4 +19,11 @@ theorem rotary_query_key_transpose (x y a b c s : Int) :
     (c*x-s*y)*a + (s*x+c*y)*b = x*(c*a+s*b) + y*(c*b-s*a) := by
   grind
 
+/-- A common additional rotary phase scales the dot product by its squared
+    length. For sine and cosine of the same phase this factor is one. -/
+theorem common_rotary_phase_dot (x y a b c s : Int) :
+    (c*x-s*y)*(c*a-s*b) + (s*x+c*y)*(s*a+c*b) =
+      (c*c+s*s)*(x*a+y*b) := by
+  grind
+
 end VisuaML

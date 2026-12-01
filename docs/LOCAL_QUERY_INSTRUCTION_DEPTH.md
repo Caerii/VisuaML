@@ -45,3 +45,5 @@ python visuaml-client/voxel-replay/tools/evaluate_local_query_instruction_depth.
 ```
 
 [Depth-by-position measurements for each held-out family](../visuaml-client/voxel-replay/evidence/local-query-instruction-depth.json)
+
+The [absolute-position control](LOCAL_QUERY_INSTRUCTION_POSITION.md) aligns the same readouts at a fixed position and tests which results survive that change.

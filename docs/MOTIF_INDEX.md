@@ -131,6 +131,8 @@ Query `QUERY_INSTRUCTION_PROBE_SIGNATURE` and operation `held-out-task-family` f
 
 Query `QUERY_INSTRUCTION_DEPTH_SIGNATURE` and operation `threshold-free-pair-order` to find the layer and position traces, including the embedding-layer control. [Instruction depth trace](LOCAL_QUERY_INSTRUCTION_DEPTH.md)
 
+Query `QUERY_INSTRUCTION_POSITION_SIGNATURE` and operation `aligned-position-ids` for the native versus aligned readout comparison in GPT-2 and Qwen. [Absolute-position control](LOCAL_QUERY_INSTRUCTION_POSITION.md)
+
 Query `QUERY_CORRECTION_SIGNATURE` and operation `finite-margin-repair` for the within-task correction and refresh comparison. The evidence includes the error before and after each repair and the held-out results. [Margin correction study](LOCAL_GPT2_QUERY_CORRECTION.md)
 
 Query `QUERY_COVERAGE_SIGNATURE` and operation `held-out-gradient-coverage` for the comparison of original calibration prompts, random paraphrases, and prompts selected for gradient diversity. [Calibration coverage study](LOCAL_GPT2_QUERY_COVERAGE.md)

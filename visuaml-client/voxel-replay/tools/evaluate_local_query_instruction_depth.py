@@ -27,6 +27,7 @@ OUT = (
 )
 READOUTS = ("instruction-end", "fragment-end")
 DELIMITER = "\nText:"
+ALIGNED_POSITION = 48
 
 
 def trials(fragments, styles):
@@ -38,7 +39,7 @@ def trials(fragments, styles):
 
 
 @torch.no_grad()
-def states(probe, texts, layers, *, paired=True):
+def states(probe, texts, layers, *, paired=True, alignment=None):
     pieces = []
     token_ids = set()
     for start in range(0, len(texts), BATCH):
@@ -62,6 +63,12 @@ def states(probe, texts, layers, *, paired=True):
             token_ids.update(rows["input_ids"][batch, instruction].tolist())
         else:
             instruction = final
+        if alignment is not None:
+            target = instruction if alignment == "instruction-end" else final
+            shift = ALIGNED_POSITION - target
+            assert torch.all(shift >= 0)
+            rows["position_ids"] = positions[None, :] + shift[:, None]
+            assert torch.all(rows["position_ids"][batch, target] == ALIGNED_POSITION)
         captured = {}
 
         def callback(layer):
@@ -82,11 +89,13 @@ def states(probe, texts, layers, *, paired=True):
     return torch.cat(pieces, dim=2), token_ids
 
 
-def dataset(probe, samples, layers, styles, count, center):
+def dataset(probe, samples, layers, styles, count, center, alignment=None):
     result, ids = {}, set()
     for task, sample in samples.items():
         groups = trials(selected_text(probe, sample, count), styles)
-        raw, observed = states(probe, [s for pair in groups for s in pair], layers)
+        raw, observed = states(
+            probe, [s for pair in groups for s in pair], layers, alignment=alignment
+        )
         ids.update(observed)
         normalized = F.normalize(raw - center, dim=-1)
         result[task] = normalized.reshape(len(layers), 2, len(groups), 2, -1)
