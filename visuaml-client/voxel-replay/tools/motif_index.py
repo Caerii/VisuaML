@@ -12,6 +12,9 @@ PERIODIC_RECEIPT = "motif-index-periodic-evidence.json"
 PLANAR_RECEIPT = "planar-tensor-price.json"
 SPECTRAL_RECEIPT = "spectral-composition.json"
 LEARNING_RECEIPT = "learning-motif-transport.json"
+OPTIMIZER_RECEIPT = "optimizer-basis-transport.json"
+OPTIMIZER_SIGNATURE = ("parameters:channel-factors", "optimizer:stateful-checkpoint",
+                       "->", "evidence:finite-learning-trace")
 LEARNING_SIGNATURE = ("parameters:channel-factors", "optimizer:full-batch-gradient-descent",
                       "->", "evidence:finite-learning-trace")
 JACOBIAN_SIGNATURE = ("point:residual-state", "derivative:ordered-low-rank-factors",
@@ -304,6 +307,26 @@ def _learning_transport_records(root):
                           ("float64-measurement", "anisotropic", f"steps:{steps}"), f"{LEARNING_RECEIPT}#attention")
 
 
+def _optimizer_transport_records(root):
+    receipt = _read(root, OPTIMIZER_RECEIPT)
+    if receipt.get("format") != "visuaml-optimizer-basis-transport-v1":
+        raise ValueError(f"{OPTIMIZER_RECEIPT}: unsupported receipt format")
+    steps = f"steps:{receipt['continued_steps']}"
+    for method in ("momentum", "adam"):
+        report = receipt["summary"][method]
+        if 0 <= report["two_rewrites_max_gap"] < 1e-11:
+            yield MotifRecord(f"learning:{method}:source-basis", "learning-dynamics", OPTIMIZER_SIGNATURE,
+                              ("basis-change", method, "source-basis-checkpoint"),
+                              ("float64-measurement", "dense-basis", "repeated-rewrite", steps),
+                              f"{OPTIMIZER_RECEIPT}#summary:{method}")
+    report = receipt["summary"]["diagonal_migration"]
+    if 0 <= report["max_gap"] < 1e-11:
+        yield MotifRecord("learning:adam:diagonal-coordinate-migration", "learning-dynamics", OPTIMIZER_SIGNATURE,
+                          ("basis-change", "adam", "diagonal-moment-migration"),
+                          ("float64-measurement", "monomial-basis", steps),
+                          f"{OPTIMIZER_RECEIPT}#summary:diagonal_migration")
+
+
 def load_catalog(evidence_root=None):
     """Harvest checked records with a pointer to the underlying evidence.
 
@@ -400,6 +423,9 @@ def load_catalog(evidence_root=None):
 
     if (root / LEARNING_RECEIPT).is_file():
         found.extend(_learning_transport_records(root))
+
+    if (root / OPTIMIZER_RECEIPT).is_file():
+        found.extend(_optimizer_transport_records(root))
 
     architecture = root / "motif-architecture-search.json"
     if architecture.is_file():

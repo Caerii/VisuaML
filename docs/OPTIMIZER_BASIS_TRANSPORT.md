@@ -1,0 +1,43 @@
+# Optimizer state across hidden-basis rewrites
+
+[The gradient-descent study](LEARNING_MOTIF_TRANSPORT.md) showed that a function-preserving rewrite can require a correction to the next update. A stateful optimizer also remembers past updates. This experiment tests mid-training rewrites with PyTorch Adam and Nesterov momentum.
+
+## What transfers
+
+The rewrite replaces the two channel factors `E, R` with `G E, R G⁻¹`. If `g_E', g_R'` are gradients measured in this executable circuit, their source-coordinate values are `Gᵀ g_E', g_R' G⁻ᵀ`. Run the original optimizer on those pulled-back gradients and push the resulting parameters into the executable coordinates. This guarantees the same trajectory in exact arithmetic under a fixed correspondence. It does not require a full covariance matrix. It retains a source parameter copy and the original optimizer state. A later rewrite can change the executable basis again while retaining the same source state.
+
+Adam also has a direct migration when the coordinate map is a permutation followed by independent nonzero scalings. For a scalar parameter mapped to `t θ`, permute the corresponding first and second moments, then divide them by `t` and `t²`. Keep their step count. The new per-coordinate epsilon is `ε/|t|` and its effective learning rate is `η |t|`. Those adjustments preserve the finite step even for a negative scale. The implementation covers standard Adam without decay, AMSGrad, or maximize mode.
+
+## What the diagonal history cannot tell us
+
+For a row of a coordinate transform that mixes two inputs with nonzero coefficients `a` and `b`, consider gradients with signs `(1, 1)` and `(1, -1)`. Their squares on the old axes are equal. In the new row the squares differ by `(a+b)² − (a−b)² = 4ab`. The executable witness uses two successive gradients in each history to also make the final first moments equal. Both source histories have identical Adam step counts, first moments, and diagonal second moments, and different rotated second moments.
+
+This establishes the boundary for direct migration from only diagonal history, over unrestricted real gradient histories. Each transformed gradient coordinate must depend on at most one old coordinate. Invertibility then makes the map a permutation and scaling. Keeping the original coordinates gives the first method above. Storing additional cross-moment information would be another option. Lean checks the integer identity and the distinction when both coefficients are nonzero.
+
+## Experiment
+
+The source weights are the 18 [trained switching checkpoints](TRAINED_MOTIF_TRANSFER.md). Each contributes a linear expert and a softmax attention circuit. After seven warmup updates, a rewrite changes the hidden basis at the same time the learning target changes. Each case then runs 16 further updates on identical training batches. A second-rewrite arm changes to a new dense basis after eight continuation updates. Held-out inputs are scored after each update, including a sequence-length shift from five to nine tokens for attention.
+
+The two ordinary baselines either copy the optimizer state into the new coordinates or reset it. The source-coordinate arm retains the warmup checkpoint. Direct diagonal migration runs only for a signed, scaled permutation. Initial outputs must match immediately before and after each rewrite.
+
+```powershell
+$env:OMP_NUM_THREADS = '1'
+$env:MKL_NUM_THREADS = '1'
+$env:OPENBLAS_NUM_THREADS = '1'
+python visuaml-client/voxel-replay/tools/evaluate_optimizer_basis_transport.py --write
+python visuaml-client/voxel-replay/tools/evaluate_optimizer_basis_transport.py --reload
+lean +leanprover/lean4:v4.35.0 visuaml-client/voxel-replay/proofs/OptimizerBasisTransport.lean
+```
+
+[Replay receipts](../visuaml-client/voxel-replay/evidence/optimizer-basis-transport.json) · [Optimizer implementation](../visuaml-client/voxel-replay/tools/optimizer_basis_transport.py)
+
+## Local results
+
+| Optimizer | Cases | Copied-state median output gap | Reset-state median output gap | Original-state maximum gap across two rewrites |
+| --- | ---: | ---: | ---: | ---: |
+| Nesterov momentum | 72 | 0.318 | 0.329 | 6.6e-15 |
+| Adam | 72 | 0.521 | 0.678 | 5.4e-15 |
+
+Each case reports the largest absolute held-out output difference across the continuation. The two control columns take the median of those case-level gaps. All 36 direct Adam migrations across signed permutations and scalings matched within 2.0e-15. The experiments verify reproducibility of the original trajectory. They do not compare eventual task accuracy or the runtime of the optimizers.
+
+[The motif index](MOTIF_INDEX.md) distinguishes the directly migratable diagonal state from the dense case, which keeps the optimizer in its source coordinates.

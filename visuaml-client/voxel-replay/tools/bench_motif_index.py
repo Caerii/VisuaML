@@ -11,7 +11,8 @@ from statistics import median
 from time import perf_counter_ns
 
 from motif_index import (
-    EVIDENCE, JACOBIAN_SIGNATURE, LEARNING_SIGNATURE, PERIODIC_RECEIPT, PLANAR_SIGNATURE, SWITCH_SIGNATURE, MotifIndex, MotifRecord, load_catalog,
+    EVIDENCE, JACOBIAN_SIGNATURE, LEARNING_SIGNATURE, OPTIMIZER_SIGNATURE, PERIODIC_RECEIPT, PLANAR_SIGNATURE,
+    SWITCH_SIGNATURE, MotifIndex, MotifRecord, load_catalog,
 )
 
 
@@ -227,6 +228,12 @@ def main():
     if updates:
         assert len(updates) == 1 and updates[0].transfer is None
         real_queries["learning-transport"] = {"signature": LEARNING_SIGNATURE, "operation": "softmax-attention"}
+    optimizer_records = index.find(signature=OPTIMIZER_SIGNATURE, operation="adam")
+    if optimizer_records:
+        assert len(optimizer_records) == 2
+        assert len(index.find(signature=OPTIMIZER_SIGNATURE, operation="diagonal-moment-migration",
+                              tags=("dense-basis",))) == 0
+        real_queries["optimizer-checkpoint-transport"] = {"signature": OPTIMIZER_SIGNATURE, "operation": "adam"}
     # Starting from a witnessed row makes the typed multi-selector query a hit.
     rows = fixture(args.size)
     anchor = rows[len(rows)//2]
