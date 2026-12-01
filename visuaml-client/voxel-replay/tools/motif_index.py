@@ -1,0 +1,341 @@
+"""Type and capability lookup over evidence-backed VisuaML motifs."""
+
+from collections import defaultdict
+from dataclasses import astuple, dataclass
+from hashlib import sha256
+import json
+from pathlib import Path
+from types import MappingProxyType
+
+EVIDENCE = Path(__file__).resolve().parents[1] / "evidence"
+PERIODIC_RECEIPT = "motif-index-periodic-evidence.json"
+SWITCH_SIGNATURE = ("phase:bits4", "state:vector[mod17]", "->", "phase:bits4", "state:vector[mod17]")
+
+
+@dataclass(frozen=True, slots=True)
+class TransferScope:
+    observer: str
+    port: str
+    evidence: str
+    outcome: str
+    observed_steps: int | None
+    fit_steps: int | None = None
+    tolerance: float | None = None
+    radius: float | None = None
+    arithmetic: str = "f64"
+
+    def __post_init__(self):
+        if not self.observer or not self.port or not self.arithmetic:
+            raise ValueError("transfer evidence requires an observer, port, and arithmetic")
+        kinds = {
+            "finite-numeric": "match",
+            "bounded-numeric-witness": "obstruction",
+            "exact-invariant": "match",
+            "exact-counterexample": "divergence",
+        }
+        if kinds.get(self.evidence) != self.outcome:
+            raise ValueError("outcome does not match evidence kind")
+        if self.evidence == "exact-invariant":
+            if self.observed_steps is not None:
+                raise ValueError("an exact invariant has unbounded observed scope")
+        elif type(self.observed_steps) is not int or self.observed_steps < 1:
+            raise ValueError("bounded evidence requires positive observed steps")
+
+
+@dataclass(frozen=True, slots=True)
+class MotifRecord:
+    key: str
+    family: str
+    signature: tuple[str, ...]
+    operations: tuple[str, ...]
+    tags: tuple[str, ...] = ()
+    source: str = ""
+    transfer: TransferScope | None = None
+
+    def __post_init__(self):
+        if not isinstance(self.key, str) or not self.key or not isinstance(self.family, str) or not self.family:
+            raise ValueError("key and family must be non-empty strings")
+        if not isinstance(self.source, str):
+            raise ValueError("source must be a string")
+        if self.transfer is not None and not isinstance(self.transfer, TransferScope):
+            raise ValueError("transfer must be a TransferScope")
+        for name in ("signature", "operations", "tags"):
+            raw = getattr(self, name)
+            if isinstance(raw, str):
+                raise ValueError(f"{name} must be a sequence of labels")
+            labels = tuple(raw)
+            if any(not isinstance(label, str) or not label for label in labels):
+                raise ValueError(f"{name} must contain non-empty strings")
+            object.__setattr__(self, name, labels)
+        if not self.signature:
+            raise ValueError("signature must describe at least one type")
+
+
+class MotifIndex:
+    """An immutable snapshot with exact selectors and stable ingestion order."""
+
+    __slots__ = ("_records", "_by_key", "_postings")
+
+    def __init__(self, records):
+        self._records = tuple(records)
+        by_key = {}
+        postings = defaultdict(list)
+        for index, record in enumerate(self.records):
+            if record.key in by_key:
+                raise ValueError(f"duplicate motif key: {record.key}")
+            by_key[record.key] = record
+            postings["signature", record.signature].append(index)
+            postings["family", record.family].append(index)
+            if record.transfer is not None:
+                for selector in ("observer", "port", "outcome", "evidence", "arithmetic"):
+                    postings[f"transfer:{selector}", getattr(record.transfer, selector)].append(index)
+            for kind, labels in (("operation", record.operations), ("tag", record.tags)):
+                for label in dict.fromkeys(labels):
+                    postings[kind, label].append(index)
+        self._by_key = MappingProxyType(by_key)
+        self._postings = MappingProxyType({key: tuple(rows) for key, rows in postings.items()})
+
+    @property
+    def records(self):
+        return self._records
+
+    def fingerprint(self):
+        """Hash selectors and source locators in this ingestion order."""
+        digest = sha256(b"visuaml-motif-index-v2\n")
+        for row in self.records:
+            scope = astuple(row.transfer) if row.transfer is not None else None
+            labels = (row.key, row.family, row.signature, row.operations, row.tags, row.source, scope)
+            digest.update(json.dumps(labels, separators=(",", ":"), ensure_ascii=True).encode("ascii")+b"\n")
+        return digest.hexdigest()
+
+    def get(self, key):
+        """Return the matching record or None."""
+        return self._by_key.get(key)
+
+    def find_transfer(self, *, observer, port, outcome=None, evidence=None, arithmetic=None, minimum_steps=None):
+        """Find compatible evidence. Coverage filters apply only to positive claims."""
+        if minimum_steps is not None and (outcome != "match" or type(minimum_steps) is not int or minimum_steps < 1):
+            raise ValueError("minimum_steps requires a positive integer and outcome='match'")
+        if not isinstance(observer, str) or not isinstance(port, str) or not observer or not port:
+            raise ValueError("observer and port must be non-empty strings")
+        filters = {"observer": observer, "port": port, "outcome": outcome, "evidence": evidence, "arithmetic": arithmetic}
+        requested = [(field, value) for field, value in filters.items() if value is not None]
+        selected = min((self._postings.get((f"transfer:{field}", value), ()) for field, value in requested),
+                       key=len)
+        found = []
+        for index in selected:
+            row = self.records[index]
+            scope = row.transfer
+            if all(getattr(scope, field) == value for field, value in requested) and (
+                minimum_steps is None or scope.observed_steps is None or scope.observed_steps >= minimum_steps
+            ):
+                found.append(row)
+        return tuple(found)
+
+    def find(self, *, signature=None, family=None, operation=None, tags=(), limit=None):
+        """Return records matching every supplied selector, in ingestion order."""
+        if limit is not None and (type(limit) is not int or limit < 0):
+            raise ValueError("limit must be a non-negative integer")
+        if limit == 0:
+            return ()
+        if isinstance(signature, str) or isinstance(tags, str):
+            raise ValueError("signature and tags must be sequences of labels")
+        signature = tuple(signature) if signature is not None else None
+        tags = tuple(tags)
+        keys = [("tag", tag) for tag in dict.fromkeys(tags)]
+        if signature is not None:
+            keys.append(("signature", signature))
+        if family is not None:
+            keys.append(("family", family))
+        if operation is not None:
+            keys.append(("operation", operation))
+        if not keys:
+            return self.records[:limit]
+        selected = min((self._postings.get(key, ()) for key in keys), key=len)
+        if len(keys) == 1:
+            return tuple(self.records[index] for index in selected[:limit])
+        found = []
+        for index in selected:
+            row = self.records[index]
+            if (signature is None or row.signature == signature) and (family is None or row.family == family) and (
+                operation is None or operation in row.operations
+            ) and all(tag in row.tags for tag in tags):
+                found.append(row)
+                if limit is not None and len(found) == limit:
+                    break
+        return tuple(found)
+
+
+def _switch_record(key, template, source, *tags):
+    guard, left, right = template
+    return MotifRecord(key, "switched-dynamics", SWITCH_SIGNATURE,
+                       (f"guard:{guard}", "affine-update", "modular-reduction"),
+                       ("exact", f"branch-pair:{left}:{right}", *tags), source)
+
+
+def _read(evidence, name):
+    return json.loads((evidence / name).read_text(encoding="utf-8"))
+
+
+def _accepted(trace):
+    return bool(trace and trace[-1].get("certificate", {}).get("accepted") is True)
+
+
+def _transfer_record(key, scope, source, *labels):
+    tags = (f"observer:{scope.observer}", f"port:{scope.port}", f"evidence:{scope.evidence}",
+            f"outcome:{scope.outcome}", *labels)
+    return MotifRecord(key, "intervention-transfer", (f"edit:{scope.arithmetic}", "->", f"trace:{scope.arithmetic}[{scope.observer}]"),
+                       ("intervention", "observation"), tags, source, scope)
+
+
+def _numeric_transfer(root, path):
+    receipt = _read(root, path)
+    tolerance, replay_steps = receipt["match_tolerance"], receipt["horizon"]
+    all_sensors, public = "two-public-and-private", "two-public"
+    for case in receipt["cases"]:
+        family, start = case["family"], case["phase"]
+        key = f"{case['motif']}:{case['source']}:{case['target']}:{case['sample']}:{family}"
+        source = f"{path}#cases:{key}"
+        port = "restricted-public" if case["blocked_coordinate"] is not None else "public"
+        qualifiers = (f"fixture:{family}", f"phase:{start}", f"target-port-width:{case['port_width']}")
+        if case["blocked_coordinate"] is not None:
+            qualifiers += (f"blocked-coordinate:{case['blocked_coordinate']}",)
+        final = case["runs"][-1]
+        if max(final["fit_max_error"], final["heldout_max_error"]) < tolerance:
+            scope = TransferScope(all_sensors, port, "finite-numeric", "match", replay_steps,
+                                  final["fit_steps"], tolerance)
+            yield _transfer_record(f"observable:{key}:full", scope, source, *qualifiers)
+        else:
+            witness = next((run for run in case["runs"] if run["obstruction"] is not None), None)
+            if witness is not None:
+                scope = TransferScope(all_sensors, port, "bounded-numeric-witness", "obstruction",
+                                      witness["fit_steps"], witness["fit_steps"], tolerance,
+                                      receipt["witness_port_radius"])
+                yield _transfer_record(f"observable:{key}:witness", scope,
+                                       f"{source}:fit:{witness['fit_steps']}", *qualifiers)
+            if final["public_max_error"] < tolerance:
+                scope = TransferScope(public, port, "finite-numeric", "match", replay_steps,
+                                      final["fit_steps"], tolerance)
+                yield _transfer_record(f"observable:{key}:projection", scope, source, *qualifiers)
+        wider = case["wider_port"]
+        if wider is not None and max(wider["fit_max_error"], wider["heldout_max_error"]) < tolerance:
+            scope = TransferScope(all_sensors, "public", "finite-numeric", "match", replay_steps,
+                                  final["fit_steps"], tolerance)
+            opened = (f"fixture:{family}", f"phase:{start}", f"target-port-width:{case['port_width']+1}",
+                      f"opened-coordinate:{case['blocked_coordinate']}")
+            yield _transfer_record(f"observable:{key}:opened-port", scope, f"{source}:wider_port", *opened)
+
+
+def _exact_transfer(root):
+    receipt = _read(root, PERIODIC_RECEIPT)
+    if receipt["format"] != "visuaml-periodic-index-v1":
+        raise ValueError("unsupported periodic evidence format")
+    for row in receipt["examples"]:
+        if not row["independent_verification"]:
+            continue
+        field, proof = f"gf{row['modulus']}", row["proof"]
+        observer = f"periodic-linear:{row['observation_width']}"
+        if proof["invariant"] is not None:
+            scope = TransferScope(observer, "paired-initial-span", "exact-invariant", "match", None, arithmetic=field)
+        else:
+            steps = proof["divergence"]["step"]+1
+            scope = TransferScope(observer, "paired-initial-span", "exact-counterexample", "divergence", steps, arithmetic=field)
+        qualifiers = (f"joint-period:{proof['period']}", f"input-columns:{row['input_columns']}",
+                      f"source-phase:{row['source_phase']}", f"target-phase:{row['target_phase']}")
+        yield _transfer_record(row["key"], scope, f"{PERIODIC_RECEIPT}#examples:{row['key']}", *qualifiers)
+
+
+def load_catalog(evidence_root=None):
+    """Harvest checked records with a pointer to the underlying evidence.
+
+    Built-in receipts are required. A supplied architecture receipt is optional.
+    """
+    root = EVIDENCE if evidence_root is None else Path(evidence_root)
+    found = []
+
+    switched = "switched-programs/results.json"
+    for row in _read(root, switched)["library"]:
+        if row["certificate"]["accepted"]:
+            label = row["source"]
+            found.append(_switch_record(f"switch:{label}", row["template"], f"{switched}#library:{label}",
+                                        "authored-program"))
+
+    networks = "network-motif-harvest.json"
+    for row in _read(root, networks)["networks"]:
+        if _accepted(row["arms"]["symbolic_shared"]["events"]):
+            label = row["network"]
+            found.append(_switch_record(f"network:{label}", row["template"], f"{networks}#networks:{label}",
+                                        "authored-network", f"realization:{row['realization']}"))
+
+    trained = "trained-motif-transfer/results.json"
+    trained_rows = _read(root, trained)
+    checked = [row for row in trained_rows["training"]
+               if row.get("rounding_bound", 1) < .5 and row.get("matches_target") is True
+               and _accepted(row["discovery"]["events"])]
+    counts = {motif: sum(row["motif"] == motif for row in checked)
+              for motif in sorted({row["motif"] for row in checked})}
+    templates = {}
+    for (motif, count), catalog_row in zip(counts.items(), trained_rows["catalog"], strict=True):
+        if count != catalog_row["sources"]:
+            raise ValueError(f"{trained}: source count for motif {motif} does not match the catalog")
+        templates[motif] = catalog_row["template"]
+    for row in checked:
+        motif, seed = row["motif"], row["seed"]
+        found.append(_switch_record(f"trained:{motif}:{seed}", templates[motif],
+                                    f"{trained}#training:{motif}:{seed}", "trained-network"))
+
+    for name in ("adaptive-abstractions", "compositional-probe-memory"):
+        path = f"{name}/results.json"
+        for case in _read(root, path)["cases"]:
+            seen = set()
+            for arm, row in case["arms"].items():
+                trace = row["trace"]
+                if not _accepted(trace):
+                    continue
+                step = trace[-1]
+                family = step["kind"]
+                rule = (family, tuple(step["parameters"]))
+                if rule in seen:
+                    continue
+                seen.add(rule)
+                width = step["certificate"]["basis_vectors"]
+                subtype = f"state:vector[{width}]"
+                suffix = sha256(json.dumps(rule, separators=(",", ":")).encode("ascii")).hexdigest()[:16]
+                dimension = "order" if family == "recurrence" else "parameters"
+                found.append(MotifRecord(f"{name}:{case['system']}:{family}:{suffix}", "exact-dynamics",
+                                         (subtype, "time:integer", "->", subtype),
+                                         ("modular-linear-map", family),
+                                         ("exact", f"{dimension}:{len(step['parameters'])}"),
+                                         f"{path}#cases:{case['system']}:arms:{arm}"))
+
+    recurrence = "discovered-dynamics/results.json"
+    receipt = _read(root, recurrence)
+    for system, row in receipt["transfer"].items():
+        if row["certificate"]["accepted"]:
+            subtype = f"state:vector[{row['states']}]"
+            found.append(MotifRecord(f"recurrence:{system}", "exact-dynamics",
+                                     (subtype, "time:integer", "->", subtype),
+                                     ("modular-linear-map", "recurrence", "fast-power"),
+                                     ("exact", f"order:{len(receipt['rule'])}", f"modulus:{receipt['modulus']}"),
+                                     f"{recurrence}#transfer:{system}"))
+
+    attention = "synthesized-attention/replay.json"
+    replay = _read(root, attention)
+    if replay["frozen_sha256"] and replay["cases"] and replay["i32_boundary_cases"]:
+        found.append(MotifRecord("recurrent-hard-attention:i32-executor", "attention-executor",
+                                 ("program:i32", "memory:i32", "->", "trace:i32"),
+                                 ("attention", "hardmax", "affine-update", "relu", "recurrent-state"),
+                                 ("checked-replay", "finite-state"), attention))
+
+    numeric = "observable-intervention-transfer.json"
+    if (root / numeric).is_file():
+        found.extend(_numeric_transfer(root, numeric))
+    if (root / PERIODIC_RECEIPT).is_file():
+        found.extend(_exact_transfer(root))
+
+    architecture = root / "motif-architecture-search.json"
+    if architecture.is_file():
+        for row in _read(root, architecture.name)["motif_catalog"]:
+            found.append(MotifRecord(row["key"], row["family"], row["signature"], row["operations"],
+                                     row.get("tags", ()), row.get("source", architecture.name)))
+    return tuple(found)

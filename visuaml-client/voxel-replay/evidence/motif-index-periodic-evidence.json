@@ -1,0 +1,269 @@
+{
+  "format": "visuaml-periodic-index-v1",
+  "examples": [
+    {
+      "key": "periodic:paired-span",
+      "modulus": 17,
+      "input_columns": 2,
+      "observation_width": 1,
+      "source": {
+        "transitions": [
+          [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        ],
+        "observations": [
+          [
+            [
+              1,
+              0
+            ]
+          ]
+        ]
+      },
+      "target": {
+        "transitions": [
+          [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              3,
+              7,
+              1
+            ]
+          ],
+          [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              3,
+              7,
+              1
+            ]
+          ]
+        ],
+        "observations": [
+          [
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              0,
+              0
+            ]
+          ]
+        ]
+      },
+      "source_inputs": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "target_inputs": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "independent_verification": true,
+      "proof": {
+        "period": 2,
+        "state_dimension": 5,
+        "checked_cycles": 3,
+        "invariant": {
+          "basis": [
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              4,
+              3,
+              14
+            ]
+          ],
+          "starts": [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "advance": [
+            [
+              0,
+              16,
+              16
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              2
+            ]
+          ]
+        },
+        "divergence": null
+      },
+      "source_phase": 0,
+      "target_phase": 1
+    },
+    {
+      "key": "periodic:delayed-divergence",
+      "modulus": 17,
+      "input_columns": 1,
+      "observation_width": 1,
+      "source": {
+        "transitions": [
+          [
+            [
+              1
+            ]
+          ]
+        ],
+        "observations": [
+          [
+            [
+              0
+            ]
+          ]
+        ]
+      },
+      "target": {
+        "transitions": [
+          [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        ],
+        "observations": [
+          [
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            [
+              0,
+              1
+            ]
+          ]
+        ]
+      },
+      "source_inputs": [
+        [
+          0
+        ]
+      ],
+      "target_inputs": [
+        [
+          1
+        ],
+        [
+          0
+        ]
+      ],
+      "independent_verification": true,
+      "proof": {
+        "period": 2,
+        "state_dimension": 3,
+        "checked_cycles": 2,
+        "invariant": null,
+        "divergence": {
+          "step": 2,
+          "input_column": 0,
+          "output_coordinate": 0,
+          "source": 0,
+          "target": 1
+        }
+      },
+      "source_phase": 0,
+      "target_phase": 0
+    }
+  ]
+}

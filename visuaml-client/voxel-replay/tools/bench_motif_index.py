@@ -1,0 +1,239 @@
+"""Check indexed retrieval against an independent scan and time the same lookups."""
+
+from argparse import ArgumentParser
+from collections import Counter
+from dataclasses import asdict
+from itertools import islice
+import json
+from math import ceil
+import platform
+from statistics import median
+from time import perf_counter_ns
+
+from motif_index import EVIDENCE, PERIODIC_RECEIPT, SWITCH_SIGNATURE, MotifIndex, MotifRecord, load_catalog
+
+
+def scan(records, *, signature=None, family=None, operation=None, tags=(), limit=None):
+    matches = (
+        row for row in records
+        if (signature is None or row.signature == signature)
+        and (family is None or row.family == family)
+        and (operation is None or operation in row.operations)
+        and all(tag in row.tags for tag in tags)
+    )
+    return tuple(islice(matches, limit))
+
+
+def fixture(size):
+    return tuple(
+        MotifRecord(
+            f"generated:{index}",
+            f"fixture-family:{index%17}",
+            (f"geometry:{index%127}", "edge", "->", "tensor"),
+            ("message", f"aggregation:{index%13}"),
+            (f"shape:{index%31}", "generated"),
+        )
+        for index in range(size)
+    )
+
+
+def checks(records, index):
+    assert index.get("not-a-real-key") is None
+    assert index.find(limit=0) == ()
+    assert index.find() == records
+    assert index.find(signature=SWITCH_SIGNATURE, tags=("trained-network", "trained-network")) == scan(
+        records, signature=SWITCH_SIGNATURE, tags=("trained-network", "trained-network")
+    )
+    assert all(index.get(row.key) == row for row in records)
+    for query in ({"limit": -1}, {"tags": "trained-network"}, {"signature": "state"}):
+        try:
+            index.find(**query)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError(f"invalid query did not fail: {query}")
+    signatures = sorted({row.signature for row in records})
+    for row, signature in zip(records, signatures, strict=False):
+        for query in (
+            {"family": row.family, "limit": 3},
+            {"signature": signature, "operation": row.operations[0], "limit": 9},
+            {"family": row.family, "tags": (row.tags[0],), "limit": 4},
+        ):
+            assert index.find(**query) == scan(records, **query), query
+    assert len(index.fingerprint()) == 64
+    assert index.fingerprint() == MotifIndex(records).fingerprint()
+    assert index.fingerprint() != MotifIndex(reversed(records)).fingerprint()
+    try:
+        MotifIndex((records[0], records[0]))
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("duplicate keys were accepted")
+
+
+def time_batch(call, query, repeat):
+    start = perf_counter_ns()
+    for _ in range(repeat):
+        call(**query)
+    return (perf_counter_ns()-start)/repeat
+
+
+def benchmark(records, queries, samples, repeat):
+    builds = []
+    for _ in range(samples):
+        start = perf_counter_ns()
+        index = MotifIndex(records)
+        builds.append(perf_counter_ns()-start)
+    build = median(builds)
+    results = {}
+    for name, query in queries.items():
+        def baseline(**kwargs):
+            return scan(records, **kwargs)
+
+        expected = baseline(**query)
+        assert index.find(**query) == expected, query
+        indexed, scanned = [], []
+        for i in range(samples):
+            order = ((index.find, indexed), (baseline, scanned))
+            if i%2:
+                order = order[::-1]
+            for call, rows in order:
+                rows.append(time_batch(call, query, repeat))
+        ns_indexed, ns_scan = median(indexed), median(scanned)
+        results[name] = {
+            "query": query, "result_count": len(expected), "median_indexed_ns": ns_indexed,
+            "median_scan_ns": ns_scan, "scan_over_indexed": ns_scan/ns_indexed,
+            "estimated_lookups_to_repay_build": ceil(build/(ns_scan-ns_indexed)) if ns_scan > ns_indexed else None,
+        }
+    return {"records": len(records), "build_median_ns": build, "lookups": results}
+
+
+def build_periodic_evidence():
+    """Verify two exact fixtures and archive all inputs used by the checker."""
+    import numpy as np
+    from periodic_observable_certificate import LinearCycle, certify_periodic, verify_divergence, verify_invariant
+
+    read = np.eye(2, dtype=int)[[0]]
+    observers = np.eye(3, dtype=int)[[0]]
+    swap = np.eye(2, dtype=int)[[1, 0]]
+    delay = np.array([[0, 0], [1, 0]])
+    source = LinearCycle((swap,), (read,))
+    lifted = np.eye(3, dtype=int)
+    lifted[:2, :2] = swap
+    lifted[2, :2] = [3, 7]
+    target = LinearCycle((lifted, lifted), (observers, observers))
+    left_inputs = np.eye(2, dtype=int)
+    right_inputs = np.vstack((left_inputs, [4, 3]))
+    positive = ("periodic:paired-span", source, target, left_inputs, right_inputs, 0, 1)
+    zero = LinearCycle((np.eye(1, dtype=int),), (np.zeros((1, 1), dtype=int),))
+    tail = np.eye(2, dtype=int)[[1]]
+    delayed = LinearCycle((np.eye(2, dtype=int), delay), (tail, tail))
+    negative = ("periodic:delayed-divergence", zero, delayed, np.array([[0]]), np.array([[1], [0]]), 0, 0)
+    entries = []
+    for key, left, right, x, y, left_phase, right_phase in (positive, negative):
+        phases = {"source_phase": left_phase, "target_phase": right_phase}
+        certificate = certify_periodic(left, right, x, y, **phases)
+        expect_invariant = key == positive[0]
+        assert certificate.equivalent == expect_invariant
+        verifier = verify_invariant if expect_invariant else verify_divergence
+        verified = verifier(left, right, x, y, certificate, **phases)
+        if not expect_invariant:
+            assert certificate.divergence.step == 2
+        assert verified
+        def circuit(system):
+            return {"transitions": [layer.tolist() for layer in system.transitions],
+                    "observations": [layer.tolist() for layer in system.observations]}
+
+        entries.append({"key": key, "modulus": 17, "input_columns": x.shape[1], "observation_width": 1,
+                        "source": circuit(left), "target": circuit(right), "source_inputs": x.tolist(),
+                        "target_inputs": y.tolist(), "independent_verification": verified,
+                        "proof": asdict(certificate), **phases})
+    return {"format": "visuaml-periodic-index-v1", "examples": entries}
+
+
+def transfer_checks(index):
+    match = {"observer": "two-public-and-private", "port": "public",
+             "outcome": "match", "evidence": "finite-numeric"}
+    full = index.find_transfer(**match, minimum_steps=96)
+    public = index.find_transfer(observer="two-public", port="public", outcome="match", minimum_steps=96)
+    witness = index.find_transfer(observer="two-public-and-private", port="restricted-public",
+                                  outcome="obstruction", evidence="bounded-numeric-witness")
+    exact = {"observer": "periodic-linear:1", "port": "paired-initial-span", "arithmetic": "gf17"}
+    expected = tuple(row for row in index.records if row.transfer is not None
+                     and row.transfer.observer == match["observer"]
+                     and row.transfer.port == match["port"]
+                     and row.transfer.outcome == match["outcome"]
+                     and row.transfer.evidence == match["evidence"]
+                     and row.transfer.observed_steps >= 96)
+    assert full == expected
+    assert len(full) == 162 and len(public) == 54 and len(witness) == 54
+    assert index.find_transfer(**match, minimum_steps=97) == ()
+    assert all(row.transfer.radius == 4 for row in witness)
+    assert len(index.find_transfer(**exact, outcome="match", evidence="exact-invariant", minimum_steps=10**12)) == 1
+    different = index.find_transfer(**exact, outcome="divergence", evidence="exact-counterexample")
+    assert len(different) == 1 and different[0].transfer.observed_steps == 3
+    assert index.find_transfer(**match | {"evidence": "exact-invariant"}) == ()
+    assert index.find_transfer(**(exact | {"arithmetic": "gf65521"})) == ()
+    return {"full_numeric": len(full), "public_projection": len(public), "restricted_port_witness": len(witness),
+            "exact_invariant": 1, "exact_counterexample": len(different)}
+
+
+def main():
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--size", type=int, default=32768)
+    parser.add_argument("--samples", type=int, default=9)
+    parser.add_argument("--repeat", type=int, default=24)
+    parser.add_argument("--write", action="store_true")
+    args = parser.parse_args()
+    if min(args.size, args.samples, args.repeat) < 1:
+        parser.error("size, samples, and repeat must be positive")
+    proof_receipt = json.dumps(build_periodic_evidence(), indent=2)+"\n"
+    proof_path = EVIDENCE / PERIODIC_RECEIPT
+    if args.write:
+        proof_path.write_text(proof_receipt, encoding="utf-8", newline="\n")
+    else:
+        assert proof_path.read_text(encoding="utf-8") == proof_receipt
+    actual = load_catalog()
+    index = MotifIndex(actual)
+    checks(actual, index)
+    transfer_counts = transfer_checks(index)
+    real_queries = {
+        "trained-switches": {"signature": SWITCH_SIGNATURE, "operation": "affine-update", "tags": ("trained-network",)},
+        "all-exact-dynamics": {"family": "exact-dynamics"},
+        "executor": {"operation": "hardmax"},
+        "missing-family": {"family": "does-not-exist"},
+    }
+    architectures = index.find(family="attention-dynamics")
+    if architectures:
+        exemplar = architectures[0]
+        real_queries["attention-by-signature"] = {
+            "family": exemplar.family, "signature": exemplar.signature, "operation": exemplar.operations[0]
+        }
+    # Starting from a witnessed row makes the typed multi-selector query a hit.
+    rows = fixture(args.size)
+    anchor = rows[len(rows)//2]
+    scan_queries = {
+        "typed-intersection": {"signature": anchor.signature, "family": anchor.family,
+                               "operation": anchor.operations[1], "tags": (anchor.tags[0],)},
+        "type-only": {"signature": anchor.signature},
+        "broad-family": {"family": anchor.family},
+        "broad-family-limit": {"family": anchor.family, "limit": 5},
+        "missing-family": {"family": "does-not-exist"},
+    }
+    report = {
+        "scope": "single-process warm CPython lookups, including returned tuple",
+        "python": platform.python_version(), "machine": platform.platform(),
+        "samples": args.samples, "lookups_per_sample": args.repeat,
+        "catalog_sha256": index.fingerprint(), "transfer_query_checks": transfer_counts,
+        "evidence_record_families": dict(Counter(row.family for row in actual)),
+        "evidence": benchmark(actual, real_queries, args.samples, args.repeat),
+        "synthetic_scaling_fixture": benchmark(rows, scan_queries, args.samples, args.repeat),
+    }
+    output = json.dumps(report, indent=2)+"\n"
+    if args.write:
+        (EVIDENCE / "motif-index-benchmark.json").write_text(output, encoding="utf-8", newline="\n")
+    print(output, end="")
+
+
+if __name__ == "__main__":
+    main()
