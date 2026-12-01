@@ -48,3 +48,5 @@ python visuaml-client/voxel-replay/tools/evaluate_adaptive_motif_probes.py --rel
 ```
 
 [Raw query orders, ranks, and verified rollouts](../visuaml-client/voxel-replay/evidence/adaptive-motif-probes.json)
+
+[The grammar expansion study](MOTIF_GRAMMAR_EXPANSION.md) investigates what to try after the single-attention grammar fails verification. It recovers explicit two-branch rules for the two original control mechanisms.

@@ -45,6 +45,9 @@ BINDING_INTERACTION_SIGNATURE = ("prompt:matched-name-quartet", "intervention:la
 BINDING_GRADIENT_RECEIPT = "local-binding-gradients.json"
 BINDING_GRADIENT_SIGNATURE = ("prompt:matched-name-quartet", "probe:fixed-prefix-score-gradient",
                               "->", "evidence:context-dependent-intervention")
+EXPANDED_GRAMMAR_RECEIPT = "motif-grammar-expansion.json"
+EXPANDED_GRAMMAR_SIGNATURE = ("state:token-channel-array", "branches:two-additive-motifs",
+                               "->", "evidence:verified-composed-update")
 ADAPTIVE_PROBE_RECEIPT = "adaptive-motif-probes.json"
 ADAPTIVE_PROBE_SIGNATURE = ("state:token-channel-array", "probe:sparse-adaptive-observation",
                             "->", "evidence:verified-attention-shortlist")
@@ -750,6 +753,42 @@ def _adaptive_probe_records(root):
                           ("finite-replay", "shared-linear-readout"), f"{path}#summary")
 
 
+def _expanded_grammar_records(root):
+    path = EXPANDED_GRAMMAR_RECEIPT
+    receipt = _read(root, path)
+    if receipt.get("format") != "visuaml-motif-grammar-expansion-v1":
+        raise ValueError(f"{path}: unsupported receipt format")
+    verified = set()
+    for case in receipt["cases"]:
+        clean = case["results"][0]
+        if clean["noise"] != 0:
+            raise ValueError(f"{path}: expected clean discovery first")
+        for row in clean["arms"].values():
+            match = row["verified"]
+            if match is None or not match["canonical_match"]:
+                continue
+            names = tuple(match["atoms"])
+            if (case["cohort"] in ("single", "outside") or len(names) != 2
+                    or names != tuple(case["target"])
+                    or max(match["size_error"], match["rollout_error"]) >= 1e-9):
+                raise ValueError(f"{path}: invalid composed motif verification")
+            verified.add(names)
+    harvested = receipt["harvested_pairs"]
+    graphs = {tuple(branch["branch"] for branch in graph["paths"]): graph for graph in harvested}
+    if set(graphs) != verified or len(graphs) != len(harvested):
+        raise ValueError(f"{path}: harvested motifs do not match verified pairs")
+    for branches in sorted(graphs):
+        graph = graphs[branches]
+        key = "+".join(branches)
+        operations = tuple(dict.fromkeys(
+            op for branch in graph["paths"] for op in branch["operators"]
+        ))
+        tags = ("finite-replay", *(f"branch:{branch}" for branch in branches))
+        yield MotifRecord(f"composed-attention:{key}", "expanded-attention-motif",
+                          EXPANDED_GRAMMAR_SIGNATURE, (graph["operation"], *operations), tags,
+                          f"{path}#harvested_pairs:{key}")
+
+
 def load_catalog(evidence_root=None):
     """Harvest checked records with a pointer to the underlying evidence.
 
@@ -890,6 +929,9 @@ def load_catalog(evidence_root=None):
 
     if (root / CONTEXT_EDIT_RECEIPT).is_file():
         found.extend(_context_edit_records(root))
+
+    if (root / EXPANDED_GRAMMAR_RECEIPT).is_file():
+        found.extend(_expanded_grammar_records(root))
 
     if (root / ADAPTIVE_PROBE_RECEIPT).is_file():
         found.extend(_adaptive_probe_records(root))

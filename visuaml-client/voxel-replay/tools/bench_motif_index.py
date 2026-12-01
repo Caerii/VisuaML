@@ -15,6 +15,7 @@ from motif_index import (
     BINDING_ADJOINT_SIGNATURE, BINDING_FORWARD_SIGNATURE, BINDING_GRADIENT_SIGNATURE,
     BINDING_INTERACTION_SIGNATURE,
     CONTEXT_EDIT_SIGNATURE, DEMONSTRATION_ROUTING_SIGNATURE, EVIDENCE,
+    EXPANDED_GRAMMAR_SIGNATURE,
     FACTOR_LEARNING_SIGNATURE,
     JACOBIAN_SIGNATURE,
     INTERACTION_SIGNATURE, LATENT_GEOMETRY_SIGNATURE, LEARNING_SIGNATURE, OBSERVABLE_SIGNATURE,
@@ -327,6 +328,13 @@ def main():
         assert len(adaptive) == 2
         real_queries["adaptive-attention-probe"] = {
             "signature": ADAPTIVE_PROBE_SIGNATURE, "operation": "bayesian-probe-selection"}
+    expanded = index.find(signature=EXPANDED_GRAMMAR_SIGNATURE)
+    if expanded:
+        assert all(len(row.tags) == 3 for row in expanded)
+        real_queries["composed-attention"] = {
+            "signature": EXPANDED_GRAMMAR_SIGNATURE,
+            "operation": "shared-state-plus-weighted-branches",
+            "tags": ("branch:cube",)}
     # Starting from a witnessed row makes the typed multi-selector query a hit.
     rows = fixture(args.size)
     anchor = rows[len(rows)//2]
