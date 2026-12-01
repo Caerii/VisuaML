@@ -63,6 +63,9 @@ INCREMENTAL_QUERY_ROUTING_RECEIPT = "local-query-routing-incremental.json"
 QUERY_ROUTING_SUPPORT_RECEIPT = "local-query-routing-support.json"
 QUERY_PARAPHRASE_SUPPORT_RECEIPT = "local-query-routing-paraphrase-support.json"
 QUERY_RELATIVE_ABLATION_RECEIPT = "local-query-routing-relative-ablation.json"
+QUERY_INSTRUCTION_PROBE_RECEIPT = "local-query-instruction-probe.json"
+QUERY_INSTRUCTION_PROBE_SIGNATURE = ("state:pre-edit-residual", "probe:paired-instruction-contrast",
+                                      "->", "evidence:cross-task-operation-routing")
 QUERY_RELATIVE_ABLATION_SIGNATURE = ("state:pre-edit-residual", "guard:relative-task-evidence",
                                      "->", "evidence:matched-suffix-routing")
 QUERY_PARAPHRASE_SUPPORT_SIGNATURE = ("state:pre-edit-residual", "guard:paraphrase-aware-class-support",
@@ -1468,6 +1471,27 @@ def _query_relative_ablation_records(root):
                           ("finite-replay", f"model:{model}"), f"{path}#models/{model}")
 
 
+def _query_instruction_probe_records(root):
+    path = QUERY_INSTRUCTION_PROBE_RECEIPT
+    receipt = _read(root, path)
+    models = receipt["models"]
+    if (receipt.get("format") != "visuaml-local-query-instruction-probe-v1"
+            or set(models) != {"gpt2", "qwen"}):
+        raise ValueError(f"{path}: unsupported instruction routing evidence")
+    labels = {"names", "capitals", "opposites"}
+    for model, row in models.items():
+        if set(row["tasks"]) != labels or set(row["held_out_pairs"]) != labels:
+            raise ValueError(f"{path}: incomplete task-family holdouts")
+        for name, item in row["tasks"].items():
+            if (item["pairs"] != 12 or len(row["held_out_pairs"][name]) != item["pairs"]
+                    or not {"task_only", "latent_operation", "lexical_operation", "live_quoted"} <= item.keys()):
+                raise ValueError(f"{path}: incomplete instruction-pair evidence")
+        yield MotifRecord(f"local-query-instruction-probe:{model}", "pretrained-attention-sensitivity",
+                          QUERY_INSTRUCTION_PROBE_SIGNATURE,
+                          ("paired-instruction-probe", "held-out-task-family", "quoted-query-veto"),
+                          ("finite-replay", f"model:{model}"), f"{path}#models/{model}")
+
+
 def load_catalog(evidence_root=None):
     """Harvest checked records with a pointer to the underlying evidence.
 
@@ -1637,6 +1661,8 @@ def load_catalog(evidence_root=None):
         found.extend(_query_paraphrase_support_records(root))
     if (root / QUERY_RELATIVE_ABLATION_RECEIPT).is_file():
         found.extend(_query_relative_ablation_records(root))
+    if (root / QUERY_INSTRUCTION_PROBE_RECEIPT).is_file():
+        found.extend(_query_instruction_probe_records(root))
     if (root / GPT2_QUERY_CORRECTION_RECEIPT).is_file():
         found.extend(_gpt2_query_correction_records(root))
     if (root / GPT2_QUERY_COVERAGE_RECEIPT).is_file():

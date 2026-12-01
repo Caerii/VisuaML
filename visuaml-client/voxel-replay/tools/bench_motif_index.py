@@ -34,6 +34,7 @@ from motif_index import (
     QUERY_ROUTING_SUPPORT_SIGNATURE,
     QUERY_PARAPHRASE_SUPPORT_SIGNATURE,
     QUERY_RELATIVE_ABLATION_SIGNATURE,
+    QUERY_INSTRUCTION_PROBE_SIGNATURE,
     QUERY_CORRECTION_SIGNATURE,
     QUERY_COVERAGE_SIGNATURE,
     QUERY_ALIGNMENT_SIGNATURE,
@@ -475,6 +476,11 @@ def main():
         assert len(relative_ablation) == 2
         real_queries["local-query-relative-ablation"] = {
             "signature": QUERY_RELATIVE_ABLATION_SIGNATURE, "operation": "matched-suffix-audit"}
+    instruction_probe = index.find(signature=QUERY_INSTRUCTION_PROBE_SIGNATURE)
+    if instruction_probe:
+        assert len(instruction_probe) == 2
+        real_queries["local-query-instruction-probe"] = {
+            "signature": QUERY_INSTRUCTION_PROBE_SIGNATURE, "operation": "held-out-task-family"}
     query_correction = index.find(signature=QUERY_CORRECTION_SIGNATURE)
     if query_correction:
         assert len(query_correction) == 1

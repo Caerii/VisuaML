@@ -40,3 +40,5 @@ python visuaml-client/voxel-replay/tools/evaluate_local_query_relative_ablation.
 ```
 
 [Pair identities, stage counts, and native model audits](../visuaml-client/voxel-replay/evidence/local-query-routing-relative-ablation.json)
+
+The [instruction-probe experiment](LOCAL_QUERY_INSTRUCTION_PROBE.md) fits the distinction between answering and quoting separately from the topic router.
