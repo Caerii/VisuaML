@@ -45,6 +45,9 @@ BINDING_INTERACTION_SIGNATURE = ("prompt:matched-name-quartet", "intervention:la
 BINDING_GRADIENT_RECEIPT = "local-binding-gradients.json"
 BINDING_GRADIENT_SIGNATURE = ("prompt:matched-name-quartet", "probe:fixed-prefix-score-gradient",
                               "->", "evidence:context-dependent-intervention")
+COUPLED_GRAMMAR_RECEIPT = "motif-coupled-grammar.json"
+COUPLED_GRAMMAR_SIGNATURE = ("state:token-channel-array", "composition:additive-or-multiplicative",
+                             "->", "evidence:verified-branch-structure")
 EXPANDED_GRAMMAR_RECEIPT = "motif-grammar-expansion.json"
 EXPANDED_GRAMMAR_SIGNATURE = ("state:token-channel-array", "branches:two-additive-motifs",
                                "->", "evidence:verified-composed-update")
@@ -789,6 +792,42 @@ def _expanded_grammar_records(root):
                           f"{path}#harvested_pairs:{key}")
 
 
+def _coupled_grammar_records(root):
+    path = COUPLED_GRAMMAR_RECEIPT
+    receipt = _read(root, path)
+    if receipt.get("format") != "visuaml-motif-coupled-grammar-v1":
+        raise ValueError(f"{path}: unsupported receipt format")
+    seen = set()
+    for case in receipt["cases"]:
+        clean = case["runs"][0]
+        if clean["noise"] != 0:
+            raise ValueError(f"{path}: expected clean discovery first")
+        found = clean["accepted"]
+        if found is None or not found["canonical_match"]:
+            continue
+        mode, kind, atoms = found["mode"], found["gate_kind"], found["atoms"]
+        if (atoms != case["truth"]["branches"] or case["cohort"] == "outside"
+                or max(found["shape_error"], found["rollout_error"]) >= 1e-9):
+            raise ValueError(f"{path}: invalid coupled motif verification")
+        if mode == "additive" and kind is None and len(atoms) == 3:
+            operations = ("add-three-branches",)
+            suffix = "three-branch-sum"
+        elif mode == "product" and kind == "real-affine-product" and len(atoms) == 2:
+            operations = ("multiply-messages", "shared-quadratic-gate", "factor-real-affine")
+            suffix = kind
+        elif mode == "product" and kind == "irreducible-real-quadratic" and len(atoms) == 2:
+            operations = ("multiply-messages", "shared-quadratic-gate", "negative-discriminant")
+            suffix = kind
+        else:
+            raise ValueError(f"{path}: invalid coupled topology")
+        key = f"coupled:{suffix}:{'+'.join(atoms)}"
+        if key not in seen:
+            seen.add(key)
+            yield MotifRecord(key, "coupled-attention-motif", COUPLED_GRAMMAR_SIGNATURE,
+                              operations, ("finite-replay", suffix, *(f"branch:{a}" for a in atoms)),
+                              f"{path}#cases:{case['seed']}")
+
+
 def load_catalog(evidence_root=None):
     """Harvest checked records with a pointer to the underlying evidence.
 
@@ -929,6 +968,9 @@ def load_catalog(evidence_root=None):
 
     if (root / CONTEXT_EDIT_RECEIPT).is_file():
         found.extend(_context_edit_records(root))
+
+    if (root / COUPLED_GRAMMAR_RECEIPT).is_file():
+        found.extend(_coupled_grammar_records(root))
 
     if (root / EXPANDED_GRAMMAR_RECEIPT).is_file():
         found.extend(_expanded_grammar_records(root))

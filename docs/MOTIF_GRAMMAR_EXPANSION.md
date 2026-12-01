@@ -51,3 +51,5 @@ lean +leanprover/lean4:v4.35.0 visuaml-client/voxel-replay/proofs/ResidualCompos
 ```
 
 [Local measurements and reusable graphs](../visuaml-client/voxel-replay/evidence/motif-grammar-expansion.json)
+
+[The coupled grammar experiment](COUPLED_MOTIF_GRAMMAR.md) revisits the six failed controls with additive triples and multiplicative pairs. It also measures when a probe can identify which gate belongs to each branch.

@@ -15,6 +15,7 @@ from motif_index import (
     BINDING_ADJOINT_SIGNATURE, BINDING_FORWARD_SIGNATURE, BINDING_GRADIENT_SIGNATURE,
     BINDING_INTERACTION_SIGNATURE,
     CONTEXT_EDIT_SIGNATURE, DEMONSTRATION_ROUTING_SIGNATURE, EVIDENCE,
+    COUPLED_GRAMMAR_SIGNATURE,
     EXPANDED_GRAMMAR_SIGNATURE,
     FACTOR_LEARNING_SIGNATURE,
     JACOBIAN_SIGNATURE,
@@ -335,6 +336,11 @@ def main():
             "signature": EXPANDED_GRAMMAR_SIGNATURE,
             "operation": "shared-state-plus-weighted-branches",
             "tags": ("branch:cube",)}
+    coupled = index.find(signature=COUPLED_GRAMMAR_SIGNATURE)
+    if coupled:
+        assert any("factor-real-affine" in row.operations for row in coupled)
+        real_queries["factorable-coupled-attention"] = {
+            "signature": COUPLED_GRAMMAR_SIGNATURE, "operation": "factor-real-affine"}
     # Starting from a witnessed row makes the typed multi-selector query a hit.
     rows = fixture(args.size)
     anchor = rows[len(rows)//2]
