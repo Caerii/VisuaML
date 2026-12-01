@@ -76,8 +76,7 @@ def pick_last(probe):
     return torch.argsort(scores, descending=True, stable=True)[:WIDTH]
 
 
-@torch.no_grad()
-def estimate(block, channels, inputs):
+def rectangle(inputs):
     x0, xb, xa, xab = inputs
     u, v = xa - x0, xb - x0
     mixed_input = (
@@ -86,6 +85,10 @@ def estimate(block, channels, inputs):
         - xb.to(torch.float64)
         + x0.to(torch.float64)
     ).to(x0.dtype)
+    return x0, u, v, mixed_input
+
+
+def gate_product(block, channels):
     gate = block.mlp.gate_proj.weight[channels]
     up = block.mlp.up_proj.weight[channels]
 
@@ -94,6 +97,14 @@ def estimate(block, channels, inputs):
         gated = F.linear(x, gate)
         # The fused SiLU backward kernel lacks forward-over-forward AD.
         return (gated * torch.sigmoid(gated)) * F.linear(x, up)
+
+    return product
+
+
+@torch.no_grad()
+def estimate(block, channels, inputs):
+    x0, u, v, mixed_input = rectangle(inputs)
+    product = gate_product(block, channels)
 
     def along_upstream(x):
         return torch.func.jvp(product, (x,), (u,))[1]

@@ -42,3 +42,5 @@ lean +leanprover/lean4:v4.35.0 visuaml-client/voxel-replay/proofs/ThreeGateInter
 ```
 
 [Raw effects and predictions](../visuaml-client/voxel-replay/evidence/local-qwen-three-gate.json)
+
+[The centered-derivative study](LOCAL_QWEN_GATE_QUADRATURE.md) extends the same test to larger edits and compares derivatives at the clean point with derivatives along the actual finite displacement.

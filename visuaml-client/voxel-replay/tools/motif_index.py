@@ -45,6 +45,9 @@ BINDING_INTERACTION_SIGNATURE = ("prompt:matched-name-quartet", "intervention:la
 BINDING_GRADIENT_RECEIPT = "local-binding-gradients.json"
 BINDING_GRADIENT_SIGNATURE = ("prompt:matched-name-quartet", "probe:fixed-prefix-score-gradient",
                               "->", "evidence:context-dependent-intervention")
+QWEN_GATE_QUADRATURE_RECEIPT = "local-qwen-gate-quadrature.json"
+QWEN_GATE_QUADRATURE_SIGNATURE = ("state:qwen-mixed-gate-input", "probe:integrated-directional-derivatives",
+                                  "->", "evidence:finite-gate-prediction")
 QWEN_THREE_GATE_RECEIPT = "local-qwen-three-gate.json"
 QWEN_THREE_GATE_SIGNATURE = ("state:qwen-three-gate-edits", "probe:third-order-conditional-contrast",
                              "->", "evidence:local-jacobian-hessian-correction")
@@ -1015,6 +1018,24 @@ def _qwen_three_gate_records(root):
                       ("finite-replay", "model:qwen", f"blocks:{blocks}"), f"{path}#scales")
 
 
+def _qwen_gate_quadrature_records(root):
+    path = QWEN_GATE_QUADRATURE_RECEIPT
+    receipt = _read(root, path)
+    if (receipt.get("format") != "visuaml-local-qwen-gate-quadrature-v1"
+            or not receipt["full_hook_strong_match"] or not receipt["known_scales_replayed"]):
+        raise ValueError(f"{path}: unsupported or unverified quadrature receipt")
+    for row in receipt["trials"]:
+        count = row["rows"]
+        if (len(row["target"]) != count or row["pairwise_error_rms"] <= 0
+                or any(len(method["scores"]) != count for method in row["methods"].values())):
+            raise ValueError(f"{path}: incomplete quadrature score comparison")
+    layers = ",".join(map(str, receipt["blocks"]))
+    yield MotifRecord("local-qwen-gate-quadrature", "pretrained-gate-edit-composition",
+                      QWEN_GATE_QUADRATURE_SIGNATURE,
+                      ("midpoint-path-integration", "gauss-path-integration", "selected-forward-control"),
+                      ("finite-replay", "model:qwen", f"blocks:{layers}"), f"{path}#trials")
+
+
 def load_catalog(evidence_root=None):
     """Harvest checked records with a pointer to the underlying evidence.
 
@@ -1155,6 +1176,9 @@ def load_catalog(evidence_root=None):
 
     if (root / CONTEXT_EDIT_RECEIPT).is_file():
         found.extend(_context_edit_records(root))
+
+    if (root / QWEN_GATE_QUADRATURE_RECEIPT).is_file():
+        found.extend(_qwen_gate_quadrature_records(root))
 
     if (root / QWEN_THREE_GATE_RECEIPT).is_file():
         found.extend(_qwen_three_gate_records(root))
