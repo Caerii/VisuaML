@@ -33,6 +33,8 @@ The continuation reproduced bitwise-identical outputs from the protected stream 
 
 Keeping the original stream intact preserves its answer when the old task calls for that stream alone. If both streams are active on the old task, median error rises from 0.266 before adaptation to 0.474 after protected adaptation. There is a concrete reason to represent task context: on the same input the old target is the shared signal and the new target includes the difference. With equal weight on the two tasks and no context, the squared-error optimum averages their answers and incurs one quarter of the mean squared target difference. That loss comes from the ambiguity even if both circuits are known exactly. This experiment uses known task scope to examine preservation and leaves automatic routing untested.
 
+The [demonstration routing experiment](RING_CONTEXT_ROUTING.md) tests automatic selection among frozen learned streams using noisy worked examples.
+
 The primitive matched the scalar reference to `3.56e-15`. Changing only one target component changed the gradient of the other parameter set by at most `4.17e-16` on paired observations. Four protected adaptation groups are discoverable via `RING_LEARNING_SIGNATURE`, with the target family and attention weighting rule available as tags.
 
 ## Local reproduction

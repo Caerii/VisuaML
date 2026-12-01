@@ -11,7 +11,8 @@ from statistics import median
 from time import perf_counter_ns
 
 from motif_index import (
-    CONTEXT_EDIT_SIGNATURE, EVIDENCE, JACOBIAN_SIGNATURE, LEARNING_SIGNATURE, OBSERVABLE_SIGNATURE,
+    CONTEXT_EDIT_SIGNATURE, DEMONSTRATION_ROUTING_SIGNATURE, EVIDENCE, JACOBIAN_SIGNATURE,
+    LEARNING_SIGNATURE, OBSERVABLE_SIGNATURE,
     OPTIMIZER_SIGNATURE, PERIODIC_RECEIPT, PLANAR_SIGNATURE, RING_LEARNING_SIGNATURE,
     SWITCH_SIGNATURE, MotifIndex, MotifRecord, load_catalog,
 )
@@ -249,6 +250,12 @@ def main():
         assert len(rings) == 4
         real_queries["reflection-separated-learning"] = {
             "signature": RING_LEARNING_SIGNATURE, "operation": "frozen-even-stream", "tags": ("weights:softmax",)}
+    routes = index.find(signature=DEMONSTRATION_ROUTING_SIGNATURE, operation="pointwise-direction-witness")
+    if routes:
+        assert len(routes) == 3
+        real_queries["demonstration-routing"] = {
+            "signature": DEMONSTRATION_ROUTING_SIGNATURE, "operation": "pointwise-direction-witness",
+            "tags": ("finite-replay",)}
     # Starting from a witnessed row makes the typed multi-selector query a hit.
     rows = fixture(args.size)
     anchor = rows[len(rows)//2]

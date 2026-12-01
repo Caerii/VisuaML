@@ -19,6 +19,9 @@ OPTIMIZER_RECEIPT = "optimizer-basis-transport.json"
 RING_LEARNING_RECEIPT = "ring-learning-components.json"
 RING_LEARNING_SIGNATURE = ("f64[examples,ring-tokens,channels]", "weights:reflection-equivariant",
                            "->", "prediction:reflection-even-plus-odd")
+DEMONSTRATION_ROUTING_RECEIPT = "ring-context-routing.json"
+DEMONSTRATION_ROUTING_SIGNATURE = ("observations:aligned-reflection-difference", "noise:pointwise-bounded",
+                                   "->", "route:directional-or-unresolved")
 CONTEXT_EDIT_RECEIPT = "local-context-gated-edits.json"
 CONTEXT_EDIT_SIGNATURE = ("prompt:registered-entity", "scope:frozen-latent-classifier",
                           "->", "edit:optional-residual")
@@ -400,6 +403,32 @@ def _ring_learning_records(root):
                           f"{path}#continual:{family}:{rule}:protected")
 
 
+def _demonstration_routing_records(root):
+    path = DEMONSTRATION_ROUTING_RECEIPT
+    receipt = _read(root, path)
+    if receipt.get("format") != "visuaml-ring-context-routing-v1":
+        raise ValueError(f"{path}: unsupported receipt format")
+    fixture = receipt["exact_fixture"]
+    if (fixture["identified_routes"] != [0, 1, 2] or fixture["silent_candidates"] != [0, 1, 2]
+            or fixture["outside_candidates"]):
+        raise ValueError(f"{path}: invalid bounded-error fixture")
+    yield MotifRecord("demonstration-routing:bounded-error-fixture", "demonstration-routing",
+                      DEMONSTRATION_ROUTING_SIGNATURE, ("pointwise-direction-witness", "compatible-routes"),
+                      ("exact-fixture", "closed-catalogue"), f"{path}#exact_fixture")
+    for policy in ("random", "disagreement"):
+        shared = receipt["summary"][f"shared-only/{policy}/4"]
+        silent = receipt["summary"][f"silent/{policy}/4"]
+        if shared["total"] != 80 or silent["total"] != 240 or any(
+            row["direction_witness"] or row["guarded_directional"] for row in (shared, silent)
+        ):
+            raise ValueError(f"{path}: inconsistent bounded direction evidence")
+        yield MotifRecord(f"demonstration-routing:{policy}", "demonstration-routing",
+                          DEMONSTRATION_ROUTING_SIGNATURE,
+                          ("pointwise-direction-witness", "compatible-routes", "probe-selection"),
+                          ("finite-replay", "empirical-route-fit", f"policy:{policy}"),
+                          f"{path}#summary:shared-only/{policy}/4")
+
+
 def load_catalog(evidence_root=None):
     """Harvest checked records with a pointer to the underlying evidence.
 
@@ -505,6 +534,9 @@ def load_catalog(evidence_root=None):
 
     if (root / RING_LEARNING_RECEIPT).is_file():
         found.extend(_ring_learning_records(root))
+
+    if (root / DEMONSTRATION_ROUTING_RECEIPT).is_file():
+        found.extend(_demonstration_routing_records(root))
 
     if (root / CONTEXT_EDIT_RECEIPT).is_file():
         found.extend(_context_edit_records(root))
