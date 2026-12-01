@@ -175,11 +175,11 @@ export default function NeuralMachineStory() {
   return <MotionConfig reducedMotion="user"><main className="nms-page">
     <header className="nms-hero">
       <p className="nms-kicker">VisuaML Research</p>
-      <h1>A program changes.<br />The weights stay put.</h1>
-      <p className="nms-deck">Watch a Sudoku solver try a digit, hit a dead end, and undo the move. Then inspect the instructions and see which parts of the machine can do the same work more cheaply.</p>
+      <h1>How a Sudoku solver works</h1>
+      <p className="nms-deck">Run a Sudoku solver in your browser. Watch it try digits, undo guesses, and count the instructions it runs. Then try running different programs on the same neural network.</p>
       <div className="nms-hero-links">
-        <a href="#sudoku" className="nms-jump">Watch Sudoku run <span aria-hidden="true">↓</span></a>
-        <a href="#program">Try the machine</a>
+        <a href="#sudoku" className="nms-jump">Run the Sudoku demo <span aria-hidden="true">↓</span></a>
+        <a href="#program">Try the neural network demo</a>
       </div>
     </header>
 
@@ -190,8 +190,8 @@ export default function NeuralMachineStory() {
       <article>
         <section id="sudoku" aria-labelledby="nms-sudoku-title">
           <div className="nms-prose">
-            <h2 id="nms-sudoku-title">Watch a solver change its mind.</h2>
-            <p>A hard Sudoku can look nearly solved when a single cell runs out of legal digits. The solver backs up, removes a guess, and tries another. Run the original solver with probes and watch its board and instruction count change together.</p>
+            <h2 id="nms-sudoku-title">Why the solver undoes guesses</h2>
+            <p>Even when the board looks nearly finished, a blank square can run out of digits that fit. When that happens, the solver goes back to an earlier guess and tries a different digit. The board and instruction count update as it runs.</p>
           </div>
           <SudokuLiveTrace />
           <div className="nms-prose">
