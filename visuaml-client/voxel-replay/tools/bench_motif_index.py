@@ -24,7 +24,7 @@ from motif_index import (
     INTERACTION_SIGNATURE, LATENT_GEOMETRY_SIGNATURE, LEARNING_SIGNATURE, OBSERVABLE_SIGNATURE,
     MOTIF_PROBE_SIGNATURE, OPTIMIZER_SIGNATURE, PERIODIC_RECEIPT, PLANAR_SIGNATURE, RECURRENT_POLAR_SIGNATURE,
     QWEN_HEAD_RELAY_SIGNATURE,
-    QWEN_ATTENTION_COMPOSITION_SIGNATURE,
+    ATTENTION_COMPOSITION_SIGNATURE,
     QWEN_ONE_TOKEN_ATTENTION_SIGNATURE,
     QWEN_TOKEN_RELAYS_SIGNATURE,
     QWEN_GATE_QUADRATURE_SIGNATURE,
@@ -407,11 +407,15 @@ def main():
         assert len(one_token_attention) == 1
         real_queries["local-qwen-one-token-attention"] = {
             "signature": QWEN_ONE_TOKEN_ATTENTION_SIGNATURE, "operation": "single-source-odds-update"}
-    attention_composition = index.find(signature=QWEN_ATTENTION_COMPOSITION_SIGNATURE)
+    attention_composition = index.find(signature=ATTENTION_COMPOSITION_SIGNATURE)
     if attention_composition:
-        assert len(attention_composition) == 1
-        real_queries["local-qwen-attention-composition"] = {
-            "signature": QWEN_ATTENTION_COMPOSITION_SIGNATURE, "operation": "shared-softmax-normalization"}
+        real_queries["local-attention-composition"] = {
+            "signature": ATTENTION_COMPOSITION_SIGNATURE, "operation": "shared-softmax-normalization"}
+    gpt2_composition = index.find(signature=ATTENTION_COMPOSITION_SIGNATURE, tags=("model:gpt2",))
+    if gpt2_composition:
+        assert len(gpt2_composition) == 2
+        real_queries["local-gpt2-attention-composition"] = {
+            "signature": ATTENTION_COMPOSITION_SIGNATURE, "tags": ("model:gpt2",)}
     # Starting from a witnessed row makes the typed multi-selector query a hit.
     rows = fixture(args.size)
     anchor = rows[len(rows)//2]

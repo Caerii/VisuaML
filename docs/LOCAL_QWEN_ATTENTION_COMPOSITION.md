@@ -48,3 +48,5 @@ lean +leanprover/lean4:v4.35.0 visuaml-client/voxel-replay/proofs/AttentionEditC
 ```
 
 The Lean proof checks the denominator-cleared correction identity over arbitrary lists of integer pairs. A separate float64 check matched dense softmax with as many as 31 edited sources. The model receipt records floating-point agreement with Qwen, and its scope is one attention layer and one fixed readout per prompt. [Measurements](../visuaml-client/voxel-replay/evidence/local-qwen-attention-composition.json) · [Lean proof](../visuaml-client/voxel-replay/proofs/AttentionEditCompetition.lean)
+
+The [GPT-2 replication](LOCAL_GPT2_ATTENTION_COMPOSITION.md) tests the same mixture at two depths with centered LayerNorm and packed attention projections.

@@ -52,8 +52,10 @@ QWEN_ONE_TOKEN_ATTENTION_RECEIPT = "local-qwen-one-token-attention.json"
 QWEN_ONE_TOKEN_ATTENTION_SIGNATURE = ("state:fixed-query-softmax-attention", "edit:affine-single-token",
                                      "->", "evidence:finite-attention-replay")
 QWEN_ATTENTION_COMPOSITION_RECEIPT = "local-qwen-attention-composition.json"
-QWEN_ATTENTION_COMPOSITION_SIGNATURE = ("state:fixed-query-softmax-attention", "edit:independent-affine-token-edits",
-                                       "->", "evidence:shared-normalization-interactions")
+GPT2_ATTENTION_COMPOSITION_RECEIPT = "local-gpt2-attention-composition.json"
+ATTENTION_COMPOSITION_SIGNATURE = ("state:fixed-query-softmax-attention", "edit:independent-affine-token-edits",
+                                  "->", "evidence:shared-normalization-interactions")
+QWEN_ATTENTION_COMPOSITION_SIGNATURE = ATTENTION_COMPOSITION_SIGNATURE
 QWEN_TOKEN_RELAYS_RECEIPT = "local-qwen-token-relays.json"
 QWEN_TOKEN_RELAYS_SIGNATURE = ("state:qwen-token-local-gate-edits", "probe:conditional-attention-cut",
                                "->", "evidence:cross-token-score-relay")
@@ -1118,9 +1120,33 @@ def _qwen_attention_composition_records(root):
                    for trial in trials if all(trial["strengths"]))):
         raise ValueError(f"{path}: incomplete attention composition trials")
     yield MotifRecord("local-qwen-attention-composition", "pretrained-gate-edit-composition",
-                      QWEN_ATTENTION_COMPOSITION_SIGNATURE,
+                      ATTENTION_COMPOSITION_SIGNATURE,
                       ("shared-softmax-normalization", "finite-source-interactions"),
                       ("finite-replay", "model:qwen", "block:22"), f"{path}#head_interactions")
+
+
+def _gpt2_attention_composition_records(root):
+    path = GPT2_ATTENTION_COMPOSITION_RECEIPT
+    receipt = _read(root, path)
+    if receipt.get("format") != "visuaml-local-gpt2-attention-composition-v1":
+        raise ValueError(f"{path}: unsupported GPT-2 attention composition")
+    count = receipt["rows"]
+    blocks = receipt["blocks"]
+    if count <= 0 or set(blocks) != {"7", "11"}:
+        raise ValueError(f"{path}: incomplete GPT-2 block coverage")
+    for block, row in blocks.items():
+        trials = row["trials"]
+        if (len(trials) != 10 or len(set(row["channels"])) != 64
+                or set(row["head_interactions"]) != {"1+2", "1+3", "2+3", "1+2+3"}
+                or any(len(trial["strengths"]) != 3 or not {"compact", "additive"} <= trial.keys()
+                       for trial in trials)
+                or any(len(trial.get("actual_name_margins", ())) != count
+                       for trial in trials if all(trial["strengths"]))):
+            raise ValueError(f"{path}: incomplete GPT-2 block {block} trials")
+        yield MotifRecord(f"local-gpt2-attention-composition:{block}", "pretrained-gate-edit-composition",
+                          ATTENTION_COMPOSITION_SIGNATURE,
+                          ("shared-softmax-normalization", "finite-source-interactions"),
+                          ("finite-replay", "model:gpt2", f"block:{block}"), f"{path}#blocks/{block}")
 
 
 def load_catalog(evidence_root=None):
@@ -1270,6 +1296,8 @@ def load_catalog(evidence_root=None):
         found.extend(_qwen_one_token_attention_records(root))
     if (root / QWEN_ATTENTION_COMPOSITION_RECEIPT).is_file():
         found.extend(_qwen_attention_composition_records(root))
+    if (root / GPT2_ATTENTION_COMPOSITION_RECEIPT).is_file():
+        found.extend(_gpt2_attention_composition_records(root))
 
     if (root / QWEN_TOKEN_RELAYS_RECEIPT).is_file():
         found.extend(_qwen_token_relays_records(root))

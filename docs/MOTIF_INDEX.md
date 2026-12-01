@@ -107,7 +107,7 @@ Query `QWEN_HEAD_RELAY_SIGNATURE` for the routing and value interventions and th
 
 Query `QWEN_ONE_TOKEN_ATTENTION_SIGNATURE` and operation `single-source-odds-update` for the finite replay of one source token's effect on a fixed attention query. In the 713-row snapshot, the index retrieved this record in 3.30 µs versus 69.96 µs for the scan. [Single-token attention replay](LOCAL_QWEN_ONE_TOKEN_ATTENTION.md)
 
-Query `QWEN_ATTENTION_COMPOSITION_SIGNATURE` and operation `shared-softmax-normalization` for the joint replay of three earlier tokens. The evidence includes all pair and triple finite contrasts and the additive control. In the 714-row snapshot, the index retrieved this record in 2.19 µs versus 38.06 µs for the scan. [Attention edit competition](LOCAL_QWEN_ATTENTION_COMPOSITION.md)
+Query `ATTENTION_COMPOSITION_SIGNATURE` and operation `shared-softmax-normalization` for the joint replay of three earlier tokens. The same signature retrieves one Qwen result and two GPT-2 results. Each record points to pair and triple finite contrasts and the additive control. Use `model:gpt2` or `model:qwen` to filter the results. [Qwen study](LOCAL_QWEN_ATTENTION_COMPOSITION.md) · [GPT-2 replication](LOCAL_GPT2_ATTENTION_COMPOSITION.md)
 
 The planar receipts are checked when loaded. Query `PLANAR_SIGNATURE` with the tag `necessary-obstruction` to retrieve the three examples. The type signature names a product of placed binary wires, a planar shared label, and a proof of obstruction to local restriction. The namespace keeps this result distinct from an execution trace or a compatible attention architecture. [Planar tensor-price filter](PLANAR_TENSOR_PRICE.md)
 
