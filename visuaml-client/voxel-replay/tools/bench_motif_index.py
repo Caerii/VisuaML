@@ -32,6 +32,7 @@ from motif_index import (
     QUERY_ROUTING_SIGNATURE,
     INCREMENTAL_QUERY_ROUTING_SIGNATURE,
     QUERY_ROUTING_SUPPORT_SIGNATURE,
+    QUERY_PARAPHRASE_SUPPORT_SIGNATURE,
     QUERY_CORRECTION_SIGNATURE,
     QUERY_COVERAGE_SIGNATURE,
     QUERY_ALIGNMENT_SIGNATURE,
@@ -463,6 +464,11 @@ def main():
         assert len(routing_support) == 2
         real_queries["local-query-routing-support"] = {
             "signature": QUERY_ROUTING_SUPPORT_SIGNATURE, "operation": "open-set-veto"}
+    paraphrase_support = index.find(signature=QUERY_PARAPHRASE_SUPPORT_SIGNATURE)
+    if paraphrase_support:
+        assert len(paraphrase_support) == 2
+        real_queries["local-query-paraphrase-support"] = {
+            "signature": QUERY_PARAPHRASE_SUPPORT_SIGNATURE, "operation": "template-subspace-projection"}
     query_correction = index.find(signature=QUERY_CORRECTION_SIGNATURE)
     if query_correction:
         assert len(query_correction) == 1

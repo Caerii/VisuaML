@@ -123,6 +123,8 @@ Query `INCREMENTAL_QUERY_ROUTING_SIGNATURE` and operation `ridge-sufficient-stat
 
 Query `QUERY_ROUTING_SUPPORT_SIGNATURE` and operation `open-set-veto` for the trade-off between avoiding wrong edits and retaining correct routes under a class support gate. [Support-veto study](LOCAL_QUERY_ROUTING_SUPPORT.md)
 
+Query `QUERY_PARAPHRASE_SUPPORT_SIGNATURE` and operation `template-subspace-projection` for the larger paraphrase bank, template projection, and background-relative support checks. [Paraphrase-aware support](LOCAL_QUERY_PARAPHRASE_SUPPORT.md)
+
 Query `QUERY_CORRECTION_SIGNATURE` and operation `finite-margin-repair` for the within-task correction and refresh comparison. The evidence includes the error before and after each repair and the held-out results. [Margin correction study](LOCAL_GPT2_QUERY_CORRECTION.md)
 
 Query `QUERY_COVERAGE_SIGNATURE` and operation `held-out-gradient-coverage` for the comparison of original calibration prompts, random paraphrases, and prompts selected for gradient diversity. [Calibration coverage study](LOCAL_GPT2_QUERY_COVERAGE.md)

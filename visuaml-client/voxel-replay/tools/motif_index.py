@@ -61,6 +61,9 @@ QWEN_QUERY_SEQUENCE_RECEIPT = "local-qwen-query-sequence.json"
 QUERY_ROUTING_RECEIPT = "local-query-routing.json"
 INCREMENTAL_QUERY_ROUTING_RECEIPT = "local-query-routing-incremental.json"
 QUERY_ROUTING_SUPPORT_RECEIPT = "local-query-routing-support.json"
+QUERY_PARAPHRASE_SUPPORT_RECEIPT = "local-query-routing-paraphrase-support.json"
+QUERY_PARAPHRASE_SUPPORT_SIGNATURE = ("state:pre-edit-residual", "guard:paraphrase-aware-class-support",
+                                      "->", "evidence:template-transfer-and-open-set-routing")
 QUERY_ROUTING_SUPPORT_SIGNATURE = ("state:pre-edit-residual", "guard:class-conditional-reference-support",
                                    "->", "evidence:open-set-routing-rejection")
 INCREMENTAL_QUERY_ROUTING_SIGNATURE = ("state:fixed-residual-feature-map", "edit:append-task-route",
@@ -1411,6 +1414,32 @@ def _query_routing_support_records(root):
                           ("finite-replay", f"model:{model}"), f"{path}#models/{model}")
 
 
+def _query_paraphrase_support_records(root):
+    path = QUERY_PARAPHRASE_SUPPORT_RECEIPT
+    receipt = _read(root, path)
+    models = receipt["models"]
+    if (receipt.get("format") != "visuaml-local-query-paraphrase-support-v1"
+            or set(models) != {"gpt2", "qwen"}):
+        raise ValueError(f"{path}: unsupported paraphrase support evidence")
+    modes = {"expanded", "projected", "projected-relative"}
+    arms = {"ridge-gap", *(f"{mode}:{i}" for mode in modes for i in range(3))}
+    for model, row in models.items():
+        if (set(row["orders"]) != {"names/capitals/opposites", "opposites/capitals/names"}
+                or set(row["live"]) != {"opposites-only", "final"}
+                or any(set(a) != modes for a in row["live"].values())
+                or len(row["template_ranks"]) != 3
+                or any(not 0 < rank <= 9 for rank in row["template_ranks"])):
+            raise ValueError(f"{path}: incomplete paraphrase-aware audits")
+        for order, stages in row["orders"].items():
+            if ([s["installed"] for s in stages] != order.split("/")
+                    or any(set(s["arms"]) != arms for s in stages)):
+                raise ValueError(f"{path}: incomplete paraphrase calibration comparisons")
+        yield MotifRecord(f"local-query-paraphrase-support:{model}", "pretrained-attention-sensitivity",
+                          QUERY_PARAPHRASE_SUPPORT_SIGNATURE,
+                          ("template-subspace-projection", "background-relative-support", "open-set-veto"),
+                          ("finite-replay", f"model:{model}"), f"{path}#models/{model}")
+
+
 def load_catalog(evidence_root=None):
     """Harvest checked records with a pointer to the underlying evidence.
 
@@ -1576,6 +1605,8 @@ def load_catalog(evidence_root=None):
         found.extend(_incremental_query_routing_records(root))
     if (root / QUERY_ROUTING_SUPPORT_RECEIPT).is_file():
         found.extend(_query_routing_support_records(root))
+    if (root / QUERY_PARAPHRASE_SUPPORT_RECEIPT).is_file():
+        found.extend(_query_paraphrase_support_records(root))
     if (root / GPT2_QUERY_CORRECTION_RECEIPT).is_file():
         found.extend(_gpt2_query_correction_records(root))
     if (root / GPT2_QUERY_COVERAGE_RECEIPT).is_file():

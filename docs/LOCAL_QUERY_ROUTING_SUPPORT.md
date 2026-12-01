@@ -40,3 +40,5 @@ python visuaml-client/voxel-replay/tools/evaluate_local_query_routing_support.py
 ```
 
 [All item splits, stages, and live model audits](../visuaml-client/voxel-replay/evidence/local-query-routing-support.json)
+
+The [paraphrase-aware experiment](LOCAL_QUERY_PARAPHRASE_SUPPORT.md) tests whether accounting for wording changes and comparing with background examples improves that trade-off.
