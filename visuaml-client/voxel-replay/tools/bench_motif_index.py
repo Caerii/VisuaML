@@ -38,6 +38,7 @@ from motif_index import (
     QUERY_INSTRUCTION_DEPTH_SIGNATURE,
     QUERY_INSTRUCTION_POSITION_SIGNATURE,
     QUERY_INSTRUCTION_INTERCHANGE_SIGNATURE,
+    QUERY_INSTRUCTION_OUTPUT_SIGNATURE,
     QUERY_CORRECTION_SIGNATURE,
     QUERY_COVERAGE_SIGNATURE,
     QUERY_ALIGNMENT_SIGNATURE,
@@ -499,6 +500,11 @@ def main():
         assert len(instruction_interchange) == 2
         real_queries["local-query-instruction-interchange"] = {
             "signature": QUERY_INSTRUCTION_INTERCHANGE_SIGNATURE, "operation": "activation-interchange"}
+    instruction_output = index.find(signature=QUERY_INSTRUCTION_OUTPUT_SIGNATURE)
+    if instruction_output:
+        assert len(instruction_output) == 2
+        real_queries["local-query-instruction-output"] = {
+            "signature": QUERY_INSTRUCTION_OUTPUT_SIGNATURE, "operation": "native-output-interchange"}
     query_correction = index.find(signature=QUERY_CORRECTION_SIGNATURE)
     if query_correction:
         assert len(query_correction) == 1

@@ -109,9 +109,16 @@ def states(probe, texts, layers, *, paired=True, alignment=None, interchange=Non
                 hook = probe.blocks[layer].register_forward_pre_hook(patch)
                 scope.callback(hook.remove)
             for layer in layers:
+                if layer == len(probe.blocks):
+                    continue
                 hook = probe.blocks[layer].register_forward_pre_hook(callback(layer))
                 scope.callback(hook.remove)
-            probe.model(**rows, use_cache=False)
+            output = probe.model(**rows, use_cache=False)
+            if len(probe.blocks) in layers:
+                hidden = output.last_hidden_state
+                captured[len(probe.blocks)] = torch.stack(
+                    (hidden[batch, instruction], hidden[batch, final])
+                ).double()
         pieces.append(torch.stack([captured[layer] for layer in layers]))
     return torch.cat(pieces, dim=2), token_ids
 

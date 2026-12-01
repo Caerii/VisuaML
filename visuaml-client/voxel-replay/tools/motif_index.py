@@ -67,6 +67,9 @@ QUERY_INSTRUCTION_PROBE_RECEIPT = "local-query-instruction-probe.json"
 QUERY_INSTRUCTION_DEPTH_RECEIPT = "local-query-instruction-depth.json"
 QUERY_INSTRUCTION_POSITION_RECEIPT = "local-query-instruction-position.json"
 QUERY_INSTRUCTION_INTERCHANGE_RECEIPT = "local-query-instruction-interchange.json"
+QUERY_INSTRUCTION_OUTPUT_RECEIPT = "local-query-instruction-output.json"
+QUERY_INSTRUCTION_OUTPUT_SIGNATURE = ("state:aligned-fragment-residual", "edit:paired-activation-swap",
+                                       "->", "evidence:native-next-token-change")
 QUERY_INSTRUCTION_INTERCHANGE_SIGNATURE = ("state:aligned-instruction-residual", "edit:paired-activation-swap",
                                             "->", "evidence:downstream-instruction-readout")
 QUERY_INSTRUCTION_POSITION_SIGNATURE = ("state:aligned-residual-readout", "probe:answer-quote-contrast",
@@ -1567,6 +1570,28 @@ def _query_instruction_interchange_records(root):
                           ("finite-replay", f"model:{model}"), f"{path}#models/{model}")
 
 
+def _query_instruction_output_records(root):
+    path = QUERY_INSTRUCTION_OUTPUT_RECEIPT
+    receipt = _read(root, path)
+    if (receipt.get("format") != "visuaml-local-query-instruction-output-v1"
+            or set(receipt["models"]) != {"gpt2", "qwen"}):
+        raise ValueError(f"{path}: unsupported native instruction output evidence")
+    for model, row in receipt["models"].items():
+        if set(row["tasks"]) != {"names", "capitals", "opposites"}:
+            raise ValueError(f"{path}: missing held-out native output task")
+        for task in row["tasks"].values():
+            if (task["pairs"] != 12 or not task["embedding_swap_exact"]
+                    or set(task["treatments"]) != {"early-swap", "late-swap", "late-random"}):
+                raise ValueError(f"{path}: missing native output treatment or sham")
+            if any(len(tokens) != 2 * task["pairs"]
+                   for audit in task["treatments"].values() for tokens in audit["greedy_tokens"].values()):
+                raise ValueError(f"{path}: missing native greedy tokens")
+        yield MotifRecord(f"local-query-instruction-output:{model}", "pretrained-attention-sensitivity",
+                          QUERY_INSTRUCTION_OUTPUT_SIGNATURE,
+                          ("native-output-interchange", "full-vocabulary-donor-kl", "greedy-next-token-change"),
+                          ("finite-replay", f"model:{model}"), f"{path}#models/{model}")
+
+
 def load_catalog(evidence_root=None):
     """Harvest checked records with a pointer to the underlying evidence.
 
@@ -1744,6 +1769,8 @@ def load_catalog(evidence_root=None):
         found.extend(_query_instruction_position_records(root))
     if (root / QUERY_INSTRUCTION_INTERCHANGE_RECEIPT).is_file():
         found.extend(_query_instruction_interchange_records(root))
+    if (root / QUERY_INSTRUCTION_OUTPUT_RECEIPT).is_file():
+        found.extend(_query_instruction_output_records(root))
     if (root / GPT2_QUERY_CORRECTION_RECEIPT).is_file():
         found.extend(_gpt2_query_correction_records(root))
     if (root / GPT2_QUERY_COVERAGE_RECEIPT).is_file():

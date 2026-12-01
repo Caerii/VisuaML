@@ -42,3 +42,5 @@ python visuaml-client/voxel-replay/tools/evaluate_local_query_instruction_interc
 ```
 
 [Both swap directions, held-out families, and controls](../visuaml-client/voxel-replay/evidence/local-query-instruction-interchange.json)
+
+The [native-output audit](LOCAL_QUERY_INSTRUCTION_OUTPUT.md) measures the same late swap's effect on the checkpoint's first next-token distribution.
