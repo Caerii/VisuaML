@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { MotionConfig, motion, useReducedMotion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { TensorDisplay } from '../ui/LandingPage/TensorDisplay';
 import './landing.css';
@@ -10,15 +11,15 @@ const steps = [
     id: 'trace',
     title: 'Follow the tensor flow.',
     label: 'Trace the model',
-    description: 'PyTorch FX traces a supported model into a graph. Operations become nodes, and tensor edges show the shapes flowing between them.',
-    detail: 'The graph shows the four inputs and three outputs of the projection used in our optical example.',
-    caption: 'A rectangular affine layer · 4 inputs, 3 outputs',
+    description: 'PyTorch FX records the operations a supported model performs. Each operation becomes a node in the graph. The connections show where arrays of numbers, called tensors, pass between operations.',
+    detail: 'This layer takes four input numbers. It uses them to calculate three new numbers.',
+    caption: 'One layer · 4 inputs, 3 outputs',
   },
   {
     id: 'compose',
     title: 'See how the pieces fit.',
     label: 'Inspect composition',
-    description: 'Shapes describe what each operation consumes and produces. In a categorical representation, those interfaces tell you which operations can be composed.',
+    description: 'A tensor’s shape describes how its numbers are arranged. Before joining two operations, check that the first gives the second the shape it expects. Category theory gives us a way to describe those connections.',
     detail: 'The highlighted paths show the four terms that contribute to the first output. Add the bias after the weighted sum.',
     caption: 'One output · weights, inputs and bias',
   },
@@ -26,8 +27,8 @@ const steps = [
     id: 'compare',
     title: 'Change the implementation.',
     label: 'Compare executions',
-    description: 'The same projection can be factored into two rotations with independent gains between them. The optical simulator crops the result and adds the original bias on the host.',
-    detail: 'Open the full experiment to scrub the recorded stages and compare the nominal result with PyTorch.',
+    description: 'The optical simulator gets the same answer in stages. It mixes the inputs, scales each signal separately, then mixes them again. The rest of the program keeps the first three numbers and adds the original bias.',
+    detail: 'Each horizontal lane is a mode, or a channel carrying one part of the signal. Open the experiment to compare its recorded stages with PyTorch.',
     caption: 'Optical simulation · four modes, three output coordinates',
   },
 ];
@@ -54,20 +55,28 @@ function LandingNav() {
 
 function LabFigure({ phase, hero = false }: { phase: number; hero?: boolean }) {
   const step = steps[phase];
+  const reducedMotion = useReducedMotion();
+  const [signal, setSignal] = useState(0);
 
   return <figure className={`vl-figure ${hero ? 'vl-figure-hero' : ''}`}>
     <div className="vl-figure-top">
       <span><span className="vl-indicator" aria-hidden="true" /> projection</span>
       <span>{phase === 2 ? 'Optical plan' : 'PyTorch / float64'}</span>
     </div>
-    <TensorDisplay key={phase} phase={phase} label={step.caption} />
-    <figcaption>{step.caption}</figcaption>
+    <motion.div key={phase} initial={hero || reducedMotion ? false : { opacity: .55 }} animate={{ opacity: 1 }}
+      transition={{ duration: reducedMotion ? 0 : .22, ease: 'easeOut' }}>
+      <TensorDisplay phase={phase} label={step.caption} signal={signal} />
+    </motion.div>
+    <figcaption>{step.caption}
+      {hero && !reducedMotion && <button type="button" onClick={() => setSignal((current) => current + 1)}>Replay signal</button>}
+    </figcaption>
   </figure>;
 }
 
 function ScrollStory() {
   const track = useRef<HTMLDivElement>(null);
   const [phase, setPhase] = useState(0);
+  const reducedMotion = useReducedMotion();
 
   useEffect(() => {
     const items = Array.from(track.current?.querySelectorAll<HTMLElement>('[data-step]') ?? []);
@@ -102,7 +111,11 @@ function ScrollStory() {
       <div className="vl-story-display" data-phase={phase}>
         <LabFigure phase={phase} />
         <nav aria-label="Computation stages" className="vl-stage-links">
-          {steps.map((step, index) => <a href={`#${step.id}`} key={step.id} aria-current={phase === index ? 'step' : undefined}>{step.label}</a>)}
+          {steps.map((step, index) => <a href={`#${step.id}`} key={step.id} aria-current={phase === index ? 'step' : undefined}>
+            {phase === index && <motion.span className="vl-stage-active" layoutId="landing-stage"
+              transition={reducedMotion ? { duration: 0 } : { type: 'spring', stiffness: 420, damping: 38 }} />}
+            {step.label}
+          </a>)}
         </nav>
       </div>
       <div className="vl-story-steps">
@@ -119,7 +132,7 @@ function ScrollStory() {
 }
 
 export function LandingPage() {
-  return <div className="vl-home">
+  return <MotionConfig reducedMotion="user"><div className="vl-home">
     <LandingNav />
     <main>
       <section className="vl-hero">
@@ -162,7 +175,7 @@ export function LandingPage() {
         </div>
         <div className="vl-research-links">
           <Link to="/computations/affine"><span>Optical projection</span><small>Follow one layer through two executions</small><span aria-hidden="true">↗</span></Link>
-          <Link to="/replay"><span>Pocket forecast replay</span><small>Inspect a recorded intervention</small><span aria-hidden="true">↗</span></Link>
+          <Link to="/replay"><span>Replay a decision</span><small>Change what a program is told and see what it does</small><span aria-hidden="true">↗</span></Link>
           <Link to="/tour"><span>Guided tour</span><small>Explore computation, compilation and evidence</small><span aria-hidden="true">↗</span></Link>
         </div>
       </section>
@@ -180,5 +193,5 @@ export function LandingPage() {
       <Link className="vl-brand" to="/"><img src="/visuaml_logo.png" alt="VisuaML" /></Link>
       <nav aria-label="Footer"><Link to="/docs">Documentation</Link><Link to="/present">Presentations</Link><a href={github}>GitHub ↗</a></nav>
     </footer>
-  </div>;
+  </div></MotionConfig>;
 }

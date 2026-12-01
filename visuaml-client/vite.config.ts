@@ -1,4 +1,5 @@
 import react from '@vitejs/plugin-react-swc';
+import { pythonRuntime } from './scripts/python-runtime';
 
 const voxelReplayApi = 'http://127.0.0.1:4181';
 const proxy = {
@@ -10,7 +11,7 @@ const proxy = {
 };
 
 export default {
-  plugins: [react()],
+  plugins: [react(), pythonRuntime()],
   server: { proxy },
   preview: { proxy },
 };

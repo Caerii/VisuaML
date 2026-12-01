@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { animate, type AnimationPlaybackControls } from 'framer-motion';
 import record from '../../platform/affine-demo.json';
 
 const source = record.handoff.source;
@@ -12,6 +13,11 @@ const graphPoints = {
   input: [73, 131, 189, 247],
   output: [101, 160, 219],
 };
+
+function pulse(time: number, start: number, duration: number) {
+  const progress = (time - start) / duration;
+  return progress >= 0 && progress <= 1 ? progress : -1;
+}
 
 function label(context: CanvasRenderingContext2D, value: string, x: number, y: number, color = muted) {
   context.fillStyle = color;
@@ -53,7 +59,7 @@ function renderGraph(context: CanvasRenderingContext2D, phase: number, time: num
     for (const [column, start] of input.entries()) {
       const weight = source.weight[row][column];
       const emphasis = phase === 1 && row === 0;
-      const t = time < 0 || (phase === 1 && !emphasis) ? -1 : (time * .00034 + row * .22 + column * .13) % 1;
+      const t = phase === 1 && !emphasis ? -1 : pulse(time, .05 + column * .07, .63);
       wire(context, start, y, 102, 438, weight < 0 ? lilac : blue, emphasis ? .76 : phase === 1 ? .12 : .25 + Math.abs(weight) * .41, t);
     }
   }
@@ -83,11 +89,15 @@ function renderOptical(context: CanvasRenderingContext2D, time: number) {
         const weights = matrix.map((row) => row[channel]);
         weights.forEach((weight, target) => {
           if (Math.abs(weight) < 0.001) return;
-          const t = time < 0 ? -1 : (time * .00031 + channel * .21 + target * .17) % 1;
+          const t = i === 0
+            ? (channel === 0 ? pulse(time, .02, .20) : -1)
+            : (target < 3 && record.handoff.scales[channel] > .001 ? pulse(time, .50, .22) : -1);
           wire(context, y, levels[target], x, stages[i + 1], weight < 0 ? lilac : blue, .15 + Math.abs(weight) * .44, t);
         });
       } else if (i === 1 || (i === 3 && channel < 3)) {
-        const t = time < 0 ? -1 : (time * .00045 + channel * .24 + i * .22) % 1;
+        const t = i === 1
+          ? (record.handoff.scales[channel] > .001 ? pulse(time, .26, .20) : -1)
+          : pulse(time, .76, .19);
         wire(context, y, y, x, stages[i + 1], i === 1 ? lilac : blue, .55, t);
       }
       point(context, x, y, i === 2 ? lilac : blue, i === 2 ? 6 : 4);
@@ -97,7 +107,7 @@ function renderOptical(context: CanvasRenderingContext2D, time: number) {
   label(context, 'Vᵀ → Σ → U → crop + bias', 170, 294, ink);
 }
 
-export function TensorDisplay({ phase, label: description }: { phase: number; label: string }) {
+export function TensorDisplay({ phase, label: description, signal }: { phase: number; label: string; signal: number }) {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -105,7 +115,8 @@ export function TensorDisplay({ phase, label: description }: { phase: number; la
     const context = canvas?.getContext('2d');
     if (!canvas || !context) return;
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let frame = 0;
+    let animation: AnimationPlaybackControls | undefined;
+    let played = false;
     let visible = false;
 
     function draw(time: number) {
@@ -117,15 +128,20 @@ export function TensorDisplay({ phase, label: description }: { phase: number; la
       else renderGraph(context, phase, time);
     }
 
-    function tick(time: number) {
-      draw(time);
-      frame = requestAnimationFrame(tick);
-    }
-
     function refresh() {
-      cancelAnimationFrame(frame);
-      draw(-1);
-      if (visible && !preference.matches && !document.hidden) frame = requestAnimationFrame(tick);
+      if (!visible || preference.matches || document.hidden) {
+        animation?.stop();
+        draw(-1);
+        return;
+      }
+      if (played) return;
+      played = true;
+      animation = animate(0, 1, {
+        duration: phase === 2 ? 2.1 : 1.6,
+        ease: 'linear',
+        onUpdate: draw,
+        onComplete: () => draw(-1),
+      });
     }
 
     function resize() {
@@ -148,13 +164,13 @@ export function TensorDisplay({ phase, label: description }: { phase: number; la
     document.addEventListener('visibilitychange', refresh);
     preference.addEventListener('change', refresh);
     return () => {
-      cancelAnimationFrame(frame);
+      animation?.stop();
       observer.disconnect();
       resizer.disconnect();
       document.removeEventListener('visibilitychange', refresh);
       preference.removeEventListener('change', refresh);
     };
-  }, [phase]);
+  }, [phase, signal]);
 
   return <canvas className="vl-tensor" ref={ref} role="img" aria-label={description} width={540} height={320}>
     {description}

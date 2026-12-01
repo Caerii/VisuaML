@@ -8,16 +8,6 @@ import capabilityRegistry from '../../backend/visuaml/capabilities.v1.json';
 import './platform.css';
 
 const nav = [['Tour', '/tour'], ['Studio', '/studio'], ['Architectures', '/architectures'], ['Compiler', '/compiler'], ['Replay', '/replay'], ['Photonics', '/photonics'], ['Research', '/research'], ['Present', '/present']];
-const labs = [
-  ['replay-viewer.html', 'Replay viewer'], ['index.html', 'Voxel terrain'],
-  ['pocket.html', 'Pocket cartridge'], ['pocket-tape.html', 'Pocket Tape'],
-  ['pocket-tape-fork.html', 'Pocket Tape fork'], ['pocket-universal.html', 'Universal execution'],
-  ['pocket-cellular.html', 'Cellular automata'], ['pocket-coupled.html', 'Coupled controllers'],
-  ['pocket-world-inference.html', 'World inference'], ['pocket-world-statistics.html', 'World statistics'],
-  ['pocket-goal-planning.html', 'Goal planning'], ['pocket-paired-goals.html', 'Paired goals'],
-  ['dependency-fusion.html', 'Dependency fusion'], ['voxel-call-checkpoint.html', 'Checkpoint continuation'],
-];
-
 export function PlatformFrame({ children }: { children: ReactNode }) {
   return <div className="vm-shell">
     <header className="vm-header">
@@ -154,18 +144,6 @@ export function Examples() {
   </div></main>;
 }
 
-export function Replay() {
-  const [query, setQuery] = useSearchParams();
-  const active = labs.find(([file]) => file === query.get('lab'));
-  return <main className="vm-main">
-    <h1>Replay</h1><p className="vm-lede">Inspect the original Pocket forecast handoff or open a simulation lab.</p>
-    <div className="vm-controls"><label>Replay workspace <select value={active?.[0] ?? ''} onChange={(event) => setQuery(event.target.value ? { lab: event.target.value } : {})}>
-      <option value="">Pocket forecast handoff</option>
-      {labs.map(([file, title]) => <option key={file} value={file}>{title}</option>)}
-    </select></label>{active && <a href={`/replay-lab/${active[0]}`} target="_blank" rel="noreferrer">Open independently ↗</a>}</div>
-    {active ? <iframe key={active[0]} className="vm-iframe" title={active[1]} src={`/replay-lab/${active[0]}`} /> : <Forecast />}
-  </main>;
-}
 export function Library() {
   return <main className="vm-main">
     <h1>Python library</h1>
