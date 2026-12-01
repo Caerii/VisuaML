@@ -49,7 +49,7 @@ python visuaml-client/voxel-replay/tools/bench_motif_index.py --write
 
 [Numeric transfer receipts](../visuaml-client/voxel-replay/evidence/observable-intervention-transfer.json) · [Verified periodic fixtures](../visuaml-client/voxel-replay/evidence/motif-index-periodic-evidence.json)
 
-The measured snapshot contains 712 rows. The attention lookup returned four rows in 9.94 µs median versus 71.35 µs for the scan. The planar lookup returned three proof receipts in 5.60 µs versus 69.44 µs for the scan. On the generated fixture, the typed four-selector query took 0.080 ms versus 5.415 ms, and building that index took 102.0 ms. The limited broad query was 2.51× faster than a scan with early stopping.
+In the 712-row snapshot, the attention lookup returned four rows in 9.94 µs median versus 71.35 µs for the scan. The planar lookup returned three proof receipts in 5.60 µs versus 69.44 µs for the scan. On the generated fixture, the typed four-selector query took 0.080 ms versus 5.415 ms, and building that index took 102.0 ms. The limited broad query was 2.51× faster than a scan with early stopping.
 
 Query `OBSERVABLE_SIGNATURE` with tag `key:<digest>` for a candidate in the trained periodic catalogue. Follow its evidence locator to compare the full canonical payload. The three grouped receipts specify the readout, initial directions, phase anchor, and arithmetic. Finding an already indexed digest took 3.78 µs versus 62.21 µs for a scan. This metadata timing excludes forming the signature. [Canonical observable signatures](PERIODIC_OBSERVABLE_SIGNATURE.md)
 
@@ -104,6 +104,8 @@ Query `QWEN_GATE_QUADRATURE_SIGNATURE` for derivative integration along the fini
 Query `QWEN_TOKEN_RELAYS_SIGNATURE` for the earlier-token, future-token, and attention-clamp comparisons. The `position-conditioned-attention-cut` query returned one record in 3.88 µs versus 68.57 µs for the scan. [Token relay study](LOCAL_QWEN_TOKEN_RELAYS.md)
 
 Query `QWEN_HEAD_RELAY_SIGNATURE` for the routing and value interventions and the held-out three-head subsets. The `attention-weight-value-split` query returned one record in 3.68 µs versus 70.00 µs for the scan. [Attention head relay study](LOCAL_QWEN_HEAD_RELAY.md)
+
+Query `QWEN_ONE_TOKEN_ATTENTION_SIGNATURE` and operation `single-source-odds-update` for the finite replay of one source token's effect on a fixed attention query. In the 713-row snapshot, the index retrieved this record in 3.30 µs versus 69.96 µs for the scan. [Single-token attention replay](LOCAL_QWEN_ONE_TOKEN_ATTENTION.md)
 
 The planar receipts are checked when loaded. Query `PLANAR_SIGNATURE` with the tag `necessary-obstruction` to retrieve the three examples. The type signature names a product of placed binary wires, a planar shared label, and a proof of obstruction to local restriction. The namespace keeps this result distinct from an execution trace or a compatible attention architecture. [Planar tensor-price filter](PLANAR_TENSOR_PRICE.md)
 

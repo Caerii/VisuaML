@@ -12,6 +12,8 @@ The first term is the routing or key effect with values held fixed. The second i
 
 Only the source token’s key changes at this entry point. The readout query and all other keys keep their original input. Consequently the probabilities for the other positions change by a common factor, even though their relative odds stay fixed. The experiment checks this property across all tested heads and prompts. The term called routing can therefore include effects on positions whose keys were held fixed.
 
+The common multiplier also lets us predict the edited head output from the original output and one source token's statistics. [Single-token attention replay](LOCAL_QWEN_ONE_TOKEN_ATTENTION.md)
+
 ## Measuring the behavior of a subset
 
 The intervention substitutes the selected head activations at the input to the original attention output projection. Heads outside the subset keep their original clean activations. The experiments retain the block 23 readout-attention clamp from the earlier relay study, conditioned separately on the block 22 gate setting. This isolates the effects that pass through block 22 attention. Leaving all heads live reproduces the corresponding block 23 clamp experiment. Pasting all clean heads removes the earlier edit exactly. All component and subset predictions are read out after the actual remaining MLPs and normalization.

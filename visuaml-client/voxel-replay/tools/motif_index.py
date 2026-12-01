@@ -48,6 +48,9 @@ BINDING_GRADIENT_SIGNATURE = ("prompt:matched-name-quartet", "probe:fixed-prefix
 QWEN_HEAD_RELAY_RECEIPT = "local-qwen-head-relay.json"
 QWEN_HEAD_RELAY_SIGNATURE = ("state:qwen-readout-attention-heads", "probe:independent-keys-and-values",
                              "->", "evidence:causal-relay-and-head-replay")
+QWEN_ONE_TOKEN_ATTENTION_RECEIPT = "local-qwen-one-token-attention.json"
+QWEN_ONE_TOKEN_ATTENTION_SIGNATURE = ("state:fixed-query-softmax-attention", "edit:affine-single-token",
+                                     "->", "evidence:finite-attention-replay")
 QWEN_TOKEN_RELAYS_RECEIPT = "local-qwen-token-relays.json"
 QWEN_TOKEN_RELAYS_SIGNATURE = ("state:qwen-token-local-gate-edits", "probe:conditional-attention-cut",
                                "->", "evidence:cross-token-score-relay")
@@ -1076,6 +1079,27 @@ def _qwen_head_relay_records(root):
                       ("finite-replay", "model:qwen", f"block:{receipt['target_block']}"), f"{path}#methods")
 
 
+def _qwen_one_token_attention_records(root):
+    path = QWEN_ONE_TOKEN_ATTENTION_RECEIPT
+    receipt = _read(root, path)
+    if receipt.get("format") != "visuaml-local-qwen-one-token-attention-v1":
+        raise ValueError(f"{path}: unsupported single-token attention replay")
+    count = receipt["rows"]
+    trials = receipt["trials"]
+    if ([trial["scale"] for trial in trials] != [0.25, 0.5, 0.75, 0.9]
+            or count <= 0 or any(
+                set(trial["methods"]) != {"analytic", "linear"}
+                or len(trial["actual_joint"]) != count
+                or len(trial["actual_conditional_triple"]) != count
+                or any(len(method["joint_scores"]) != count for method in trial["methods"].values())
+                for trial in trials)):
+        raise ValueError(f"{path}: incomplete single-token attention scores")
+    yield MotifRecord("local-qwen-one-token-attention", "pretrained-gate-edit-composition",
+                      QWEN_ONE_TOKEN_ATTENTION_SIGNATURE,
+                      ("single-source-odds-update", "compiled-rms-trajectory", "conditional-score-replay"),
+                      ("finite-replay", "model:qwen", "block:22"), f"{path}#trials")
+
+
 def load_catalog(evidence_root=None):
     """Harvest checked records with a pointer to the underlying evidence.
 
@@ -1219,6 +1243,8 @@ def load_catalog(evidence_root=None):
 
     if (root / QWEN_HEAD_RELAY_RECEIPT).is_file():
         found.extend(_qwen_head_relay_records(root))
+    if (root / QWEN_ONE_TOKEN_ATTENTION_RECEIPT).is_file():
+        found.extend(_qwen_one_token_attention_records(root))
 
     if (root / QWEN_TOKEN_RELAYS_RECEIPT).is_file():
         found.extend(_qwen_token_relays_records(root))
