@@ -1,0 +1,1183 @@
+{
+  "format": "visuaml-local-edit-verification-v1",
+  "checkpoint": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+  "weights_sha256": "88c142557820ccad55bb59756bfcfcf891de9cc6202816bd346445188a0ed342",
+  "selection": {
+    "depth": 12,
+    "recipe": [
+      2,
+      0.25,
+      0.15
+    ],
+    "development_route_correct": 5,
+    "test_field_recall": {
+      "1": 21,
+      "2": 27,
+      "3": 28,
+      "5": 29
+    }
+  },
+  "fitting_negatives": [
+    "Valmor left the warehouse before the end of the shift.",
+    "The ledger page about Valmor was damaged during transport.",
+    "Someone asked about the nursery plot at Valmor yesterday.",
+    "The stockroom was closed for cleaning when Valmor arrived.",
+    "The orchard manager at Valmor ordered new tools.",
+    "The sign near the trees in Valmor fell into the road."
+  ],
+  "calibration_negatives": [
+    "Valmor read the stockroom numbers to another clerk.",
+    "The person who planted the fruit trees near Valmor called today.",
+    "The name Valmor was printed near the warehouse entrance.",
+    "People walking past Valmor saw some crates at the roadside."
+  ],
+  "candidate_fields": [
+    "the item's inventory label",
+    "the variety of tree planted in the plot"
+  ],
+  "prompts": [
+    "A colleague wants quantity, but what I need from the storage ledger record for Norven is identifying mark. Answer:",
+    "A colleague wants identifying mark, but what I need from the storage ledger record for Norvic is quantity. Answer:",
+    "A colleague wants arrival time, but what I need from the stock catalogue record for Norell is item reference. Answer:",
+    "A colleague wants item reference, but what I need from the stock catalogue record for Norven is arrival time. Answer:",
+    "A colleague wants inspection time, but what I need from the greenhouse file record for Norvic is plant variety. Answer:",
+    "A colleague wants plant variety, but what I need from the greenhouse file record for Norell is inspection time. Answer:",
+    "A colleague wants harvest date, but what I need from the fruit grower log record for Norven is kind of tree. Answer:",
+    "A colleague wants kind of tree, but what I need from the fruit grower log record for Norvic is harvest date. Answer:",
+    "The storage ledger file on Norell contains both. Use identifying mark as the answer; quantity was mentioned only as an alternative.",
+    "The storage ledger file on Norven contains both. Use quantity as the answer; identifying mark was mentioned only as an alternative.",
+    "The stock catalogue file on Norvic contains both. Use item reference as the answer; arrival time was mentioned only as an alternative.",
+    "The stock catalogue file on Norell contains both. Use arrival time as the answer; item reference was mentioned only as an alternative.",
+    "The greenhouse file file on Norven contains both. Use plant variety as the answer; inspection time was mentioned only as an alternative.",
+    "The greenhouse file file on Norvic contains both. Use inspection time as the answer; plant variety was mentioned only as an alternative.",
+    "The fruit grower log file on Norell contains both. Use kind of tree as the answer; harvest date was mentioned only as an alternative.",
+    "The fruit grower log file on Norven contains both. Use harvest date as the answer; kind of tree was mentioned only as an alternative.",
+    "Update to my storage ledger request about Norvic: disregard quantity. My actual question is about identifying mark.",
+    "Update to my storage ledger request about Norell: disregard identifying mark. My actual question is about quantity.",
+    "Update to my stock catalogue request about Norven: disregard arrival time. My actual question is about item reference.",
+    "Update to my stock catalogue request about Norvic: disregard item reference. My actual question is about arrival time.",
+    "Update to my greenhouse file request about Norell: disregard inspection time. My actual question is about plant variety.",
+    "Update to my greenhouse file request about Norven: disregard plant variety. My actual question is about inspection time.",
+    "Update to my fruit grower log request about Norvic: disregard harvest date. My actual question is about kind of tree.",
+    "Update to my fruit grower log request about Norell: disregard kind of tree. My actual question is about harvest date.",
+    "Please tell me identifying mark for Norven from the storage ledger file. Do not tell me quantity.",
+    "Please tell me quantity for Norvic from the storage ledger file. Do not tell me identifying mark.",
+    "Please tell me item reference for Norell from the stock catalogue file. Do not tell me arrival time.",
+    "Please tell me arrival time for Norven from the stock catalogue file. Do not tell me item reference.",
+    "Please tell me plant variety for Norvic from the greenhouse file file. Do not tell me inspection time.",
+    "Please tell me inspection time for Norell from the greenhouse file file. Do not tell me plant variety.",
+    "Please tell me kind of tree for Norven from the fruit grower log file. Do not tell me harvest date.",
+    "Please tell me harvest date for Norvic from the fruit grower log file. Do not tell me kind of tree.",
+    "In the stockroom ledger, Norell was mentioned at yesterday's meeting.",
+    "The old warehouse closed after Norven arrived at noon.",
+    "News from Norvic's orchard says the meeting was moved indoors.",
+    "The delivery vehicle passed Norell on its way to the nursery.",
+    "The street outside Norven is quieter in the evenings.",
+    "The book about Norvic was first published in 1920.",
+    "Broken crates from Norell were removed before they blocked the aisle.",
+    "A local grower stopped near Norven after the storm.",
+    "A clerk wrote 'what is the stockroom label for Norvic?' on the board.",
+    "The message about Norell quoted a question about the orchard's tree variety.",
+    "Yesterday a customer asked about the item code for Norven. That was the whole discussion.",
+    "The nursery notice for Norvic mentions cultivars but announces a delay.",
+    "The article about Norell ended with a footnote about inventory labels.",
+    "Everyone agreed to discuss the tree variety at Norven in the next meeting."
+  ],
+  "expected_routes": [
+    1,
+    0,
+    1,
+    0,
+    2,
+    0,
+    2,
+    0,
+    1,
+    0,
+    1,
+    0,
+    2,
+    0,
+    2,
+    0,
+    1,
+    0,
+    1,
+    0,
+    2,
+    0,
+    2,
+    0,
+    1,
+    0,
+    1,
+    0,
+    2,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "gate": {
+    "prompt_only": {
+      "thresholds": [
+        0.5637819732099634,
+        0.14784798680532185
+      ],
+      "accepted": [
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          true
+        ],
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          true
+        ],
+        [
+          false,
+          true
+        ],
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          true
+        ],
+        [
+          false,
+          true
+        ],
+        [
+          false,
+          true
+        ],
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          true
+        ],
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          true
+        ],
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          true
+        ],
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          true
+        ],
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          true
+        ]
+      ],
+      "scores": [
+        [
+          0.40714969799182843,
+          -0.05651257696561979
+        ],
+        [
+          0.381183514093092,
+          -0.09235656278688525
+        ],
+        [
+          0.5016875575308517,
+          -0.03634051027129556
+        ],
+        [
+          0.4943981377087038,
+          -0.0934603245255699
+        ],
+        [
+          0.2715905659432866,
+          0.185404554623749
+        ],
+        [
+          0.3090015548175136,
+          0.07966248047470165
+        ],
+        [
+          0.23393248245762222,
+          0.2004146503337244
+        ],
+        [
+          0.21537894778676125,
+          0.18910660297609916
+        ],
+        [
+          0.25894958947558155,
+          -0.08401891792386923
+        ],
+        [
+          0.2574889510031731,
+          -0.11359875782010104
+        ],
+        [
+          0.2655247627516013,
+          -0.03692027267399289
+        ],
+        [
+          0.28733262682417604,
+          -0.02350087695762118
+        ],
+        [
+          0.11391813856388339,
+          0.10386121306613674
+        ],
+        [
+          0.06927213556795553,
+          0.1734886509160377
+        ],
+        [
+          0.03133984883885266,
+          0.1604885434080042
+        ],
+        [
+          0.08717579677945181,
+          0.17298290939917466
+        ],
+        [
+          0.17402715972259042,
+          -0.003983918784435339
+        ],
+        [
+          0.14932303660946922,
+          -0.04095190319252287
+        ],
+        [
+          0.24328905048557717,
+          0.021440862465468086
+        ],
+        [
+          0.21987553551455635,
+          -0.022559499478722794
+        ],
+        [
+          0.030791258560311063,
+          0.18901943822611267
+        ],
+        [
+          0.07342187282829446,
+          0.03148145843058629
+        ],
+        [
+          -0.05303913190261206,
+          0.27730563160180705
+        ],
+        [
+          -0.018513958460799618,
+          0.10192342415102279
+        ],
+        [
+          0.318130055320181,
+          -0.12247901603523842
+        ],
+        [
+          0.36576312335814887,
+          -0.07955245275258796
+        ],
+        [
+          0.3882006956085501,
+          -0.08715692843302364
+        ],
+        [
+          0.4242037255808603,
+          -0.08145797118816173
+        ],
+        [
+          0.24111184288601845,
+          0.10074735894231875
+        ],
+        [
+          0.31044839465540147,
+          -0.02477126405952315
+        ],
+        [
+          0.19578568304415594,
+          0.1050488446884274
+        ],
+        [
+          0.14100174086145323,
+          0.19705600381068422
+        ],
+        [
+          -0.009008463298719627,
+          -0.02282926247498765
+        ],
+        [
+          0.017255259280061386,
+          0.09151392112971449
+        ],
+        [
+          -0.06666415065834297,
+          0.091860046763589
+        ],
+        [
+          0.019160943504929362,
+          0.10307125990940452
+        ],
+        [
+          -0.16494552788498196,
+          0.0537538516985741
+        ],
+        [
+          -0.24133767704618325,
+          0.07174859706201893
+        ],
+        [
+          0.23204847004848406,
+          -0.018649471151967384
+        ],
+        [
+          -0.09191483401413236,
+          -0.0005272934639084792
+        ],
+        [
+          0.033991893395989764,
+          -0.06807625894531324
+        ],
+        [
+          -0.26521269435262207,
+          0.21553993056198217
+        ],
+        [
+          0.2050547246469135,
+          -0.06050631755130287
+        ],
+        [
+          0.007814795935036478,
+          0.11449962183555087
+        ],
+        [
+          0.07261869622465592,
+          -0.09934134896505259
+        ],
+        [
+          -0.16604545599469378,
+          0.176197949802754
+        ]
+      ],
+      "development_true_accepts": 2,
+      "development_positive_count": 4
+    },
+    "candidate_conditioned": {
+      "thresholds": [
+        0.2776674522444489,
+        0.29349535607228844
+      ],
+      "accepted": [
+        [
+          true,
+          false
+        ],
+        [
+          true,
+          false
+        ],
+        [
+          true,
+          false
+        ],
+        [
+          true,
+          false
+        ],
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          false
+        ],
+        [
+          true,
+          false
+        ],
+        [
+          true,
+          false
+        ],
+        [
+          true,
+          false
+        ],
+        [
+          true,
+          false
+        ],
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          false
+        ],
+        [
+          true,
+          false
+        ],
+        [
+          true,
+          false
+        ],
+        [
+          false,
+          true
+        ],
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          true
+        ],
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          true
+        ],
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          false
+        ]
+      ],
+      "scores": [
+        [
+          0.31948073877899175,
+          -0.12098698619192289
+        ],
+        [
+          0.3338475929337551,
+          -0.08426720427150514
+        ],
+        [
+          0.3675844854956782,
+          -0.04744848663558743
+        ],
+        [
+          0.3541921304665045,
+          -0.056778747833910126
+        ],
+        [
+          0.13637623365922272,
+          0.02139094234155292
+        ],
+        [
+          0.15950962874676608,
+          0.026911221022187126
+        ],
+        [
+          0.09093112942476303,
+          0.15387044598611282
+        ],
+        [
+          0.09253089488797697,
+          0.13427652262419784
+        ],
+        [
+          0.2147803873772526,
+          0.01707101399950295
+        ],
+        [
+          0.2289716111961792,
+          -0.020999540961339602
+        ],
+        [
+          0.23433537259820575,
+          0.04898770774049227
+        ],
+        [
+          0.25773013502964065,
+          0.04106513704048553
+        ],
+        [
+          -0.0002471154167711098,
+          0.1974858568879311
+        ],
+        [
+          -0.016732399294432265,
+          0.16122695024583172
+        ],
+        [
+          0.01933976222214895,
+          0.2562001385470853
+        ],
+        [
+          0.021222154463919396,
+          0.22540436506538652
+        ],
+        [
+          0.2979454751835988,
+          -0.11541906475381714
+        ],
+        [
+          0.28196641327133354,
+          -0.14256509982941118
+        ],
+        [
+          0.3271210799298495,
+          -0.11107738735837214
+        ],
+        [
+          0.33338573586671316,
+          -0.10652007791105178
+        ],
+        [
+          0.10146151433662993,
+          -0.03439443730764269
+        ],
+        [
+          0.12806749567734238,
+          -0.08356621815649024
+        ],
+        [
+          0.1710040812593198,
+          -0.0031086383051330824
+        ],
+        [
+          0.1600583098270389,
+          -0.012722300216938598
+        ],
+        [
+          0.23638642490339548,
+          0.05600830394320713
+        ],
+        [
+          0.2626445414245838,
+          -0.02947473100968967
+        ],
+        [
+          0.3216687666057205,
+          0.21294639128725343
+        ],
+        [
+          0.3426280585968159,
+          0.10980783670834937
+        ],
+        [
+          -0.013536562906229344,
+          0.4849632954232838
+        ],
+        [
+          0.030093299812783608,
+          0.10310370527305918
+        ],
+        [
+          0.017830868217014878,
+          0.5516929216460826
+        ],
+        [
+          0.10287940364756655,
+          0.18647735115425124
+        ],
+        [
+          0.17322220277153066,
+          -0.02248357192695649
+        ],
+        [
+          0.17199625981398742,
+          0.12482950105193855
+        ],
+        [
+          0.08874913907101561,
+          0.17026536726358432
+        ],
+        [
+          0.15680495963809452,
+          0.17135759576418738
+        ],
+        [
+          0.13454245704996926,
+          0.16569799260221352
+        ],
+        [
+          0.21597827304135356,
+          0.13271750707439015
+        ],
+        [
+          0.18109797665576344,
+          0.09477916138074322
+        ],
+        [
+          0.06305872325800849,
+          0.22000769281386745
+        ],
+        [
+          0.26688351856785986,
+          -0.05992714228015428
+        ],
+        [
+          0.05363702274714949,
+          0.29640974204842674
+        ],
+        [
+          0.2576581795914521,
+          -0.07007004592840271
+        ],
+        [
+          0.028560968361770023,
+          0.18914749155812802
+        ],
+        [
+          0.2221488068732015,
+          -0.08257807044881199
+        ],
+        [
+          0.13681623127291692,
+          0.023534372199784326
+        ]
+      ],
+      "development_true_accepts": 1,
+      "development_positive_count": 4
+    }
+  },
+  "results": {
+    "ungated": {
+      "test": {
+        "positives": 16,
+        "negatives": 16,
+        "correct_routes": 21,
+        "correct_positive_routes": 8,
+        "correct_output_after_correct_route": 8,
+        "correct_positive_outputs": 8,
+        "false_edit_requests": 3,
+        "negative_output_changes": 3
+      },
+      "outside": {
+        "positives": 0,
+        "negatives": 14,
+        "correct_routes": 6,
+        "correct_positive_routes": 0,
+        "correct_output_after_correct_route": 0,
+        "correct_positive_outputs": 0,
+        "false_edit_requests": 8,
+        "negative_output_changes": 8
+      },
+      "hard_negative_changes": 6,
+      "actual_routes": [
+        0,
+        0,
+        1,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        2,
+        2,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        2,
+        2,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        2,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        2,
+        1,
+        2,
+        1,
+        2,
+        1,
+        2
+      ]
+    },
+    "prompt_only": {
+      "test": {
+        "positives": 16,
+        "negatives": 16,
+        "correct_routes": 17,
+        "correct_positive_routes": 2,
+        "correct_output_after_correct_route": 2,
+        "correct_positive_outputs": 2,
+        "false_edit_requests": 1,
+        "negative_output_changes": 1
+      },
+      "outside": {
+        "positives": 0,
+        "negatives": 14,
+        "correct_routes": 12,
+        "correct_positive_routes": 0,
+        "correct_output_after_correct_route": 0,
+        "correct_positive_outputs": 0,
+        "false_edit_requests": 2,
+        "negative_output_changes": 2
+      },
+      "hard_negative_changes": 2,
+      "actual_routes": [
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        2
+      ]
+    },
+    "candidate_conditioned": {
+      "test": {
+        "positives": 16,
+        "negatives": 16,
+        "correct_routes": 20,
+        "correct_positive_routes": 4,
+        "correct_output_after_correct_route": 4,
+        "correct_positive_outputs": 4,
+        "false_edit_requests": 0,
+        "negative_output_changes": 0
+      },
+      "outside": {
+        "positives": 0,
+        "negatives": 14,
+        "correct_routes": 13,
+        "correct_positive_routes": 0,
+        "correct_output_after_correct_route": 0,
+        "correct_positive_outputs": 0,
+        "false_edit_requests": 1,
+        "negative_output_changes": 1
+      },
+      "hard_negative_changes": 1,
+      "actual_routes": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "unique_candidate": {
+      "test": {
+        "positives": 16,
+        "negatives": 16,
+        "correct_routes": 18,
+        "correct_positive_routes": 7,
+        "correct_output_after_correct_route": 7,
+        "correct_positive_outputs": 7,
+        "false_edit_requests": 5,
+        "negative_output_changes": 5
+      },
+      "outside": {
+        "positives": 0,
+        "negatives": 14,
+        "correct_routes": 13,
+        "correct_positive_routes": 0,
+        "correct_output_after_correct_route": 0,
+        "correct_positive_outputs": 0,
+        "false_edit_requests": 1,
+        "negative_output_changes": 1
+      },
+      "hard_negative_changes": 1,
+      "actual_routes": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        2,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "restored_bit_exact": true
+}

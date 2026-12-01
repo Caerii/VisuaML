@@ -39,3 +39,23 @@ theorem feature_collision_prevents_perfect_routing
   exact different (correctA.symm.trans ((congrArg route collision).trans correctB))
 
 end VisuaML
+
+namespace VisuaML
+
+/-- An acceptance gate can suppress a proposed edit, but it cannot introduce
+    a different edit to the same prompt. -/
+theorem veto_preserves_accepted_route
+    {Route : Type u} (original : Option Route) (accept : Route → Bool)
+    (emitted : Route)
+    (matchesRoute : (original.filter accept) = some emitted) :
+    original = some emitted := by
+  cases original with
+  | none => simp at matchesRoute
+  | some proposed =>
+      by_cases permit : accept proposed = true
+      · simpa [Option.filter, permit] using matchesRoute
+      · have denied : accept proposed = false := by
+          cases e : accept proposed <;> simp_all
+        simp [Option.filter, denied] at matchesRoute
+
+end VisuaML

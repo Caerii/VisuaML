@@ -25,11 +25,11 @@ NO_REQUEST = (
 )
 
 
-def rank_scores(model, tokenizer):
+def rank_scores(model, tokenizer, extra_outside=()):
     rows = study.fixture_rows()
     # These positions allow reuse of the tokenization routine. Assessment
     # excludes them from span metrics and every fitting and selection split.
-    rows.extend({"split": "outside", "text": text, "wanted": [0, 1], "label": 0} for text in NO_REQUEST)
+    rows.extend({"split": "outside", "text": text, "wanted": [0, 1], "label": 0} for text in (*NO_REQUEST, *extra_outside))
     features, mask, final, _, gold = study.read_model(model, tokenizer, rows)
     first, middle, last = list(features)[1:]
     mask_train = torch.tensor([r["split"] == "train" for r in rows])
