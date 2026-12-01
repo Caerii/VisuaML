@@ -36,6 +36,9 @@ FACTOR_LEARNING_SIGNATURE = ("f64[point,coordinate:2]", "probe:anchored-response
                              "->", "evidence:coordinate-sensitive-learning")
 RECURRENT_POLAR_RECEIPT = "recurrent-polar-motifs.json"
 RECURRENT_POLAR_SIGNATURE = ("f64[state:plane]", "f64:control", "->", "evidence:radius-and-phase")
+LATENT_GEOMETRY_RECEIPT = "latent-polar-geometry.json"
+LATENT_GEOMETRY_SIGNATURE = ("f64[latent:plane]", "probe:origin-jacobian",
+                             "->", "evidence:validated-polar-chart")
 CONTEXT_EDIT_RECEIPT = "local-context-gated-edits.json"
 CONTEXT_EDIT_SIGNATURE = ("prompt:registered-entity", "scope:frozen-latent-classifier",
                           "->", "edit:optional-residual")
@@ -577,6 +580,30 @@ def _recurrent_polar_records(root):
                           f"{path}#summary:{family}")
 
 
+def _latent_geometry_records(root):
+    path = LATENT_GEOMETRY_RECEIPT
+    receipt = _read(root, path)
+    if receipt.get("format") != "visuaml-latent-polar-geometry-v1":
+        raise ValueError(f"{path}: unsupported receipt format")
+    gate = receipt["configuration"]["relative_validation_cap"]
+    groups = defaultdict(set)
+    for row in receipt["cases"]:
+        models = row["models"]
+        candidates = ("recovered", "quadratic")
+        for name, fitted in models.items():
+            if fitted["accepted"] != (fitted["relative_error_visible"] < gate):
+                raise ValueError(f"{path}: inconsistent chart validation")
+        picked = next((name for name in candidates if name in models and models[name]["accepted"]), None)
+        if picked != row["chosen_chart"]:
+            raise ValueError(f"{path}: inconsistent chart choice")
+        groups[row["family"], picked or "unresolved"].add(row["seed"])
+    for (family, chart), seeds in sorted(groups.items()):
+        yield MotifRecord(f"latent-polar:{family}:{chart}", "latent-polar-geometry", LATENT_GEOMETRY_SIGNATURE,
+                          ("invariant-metric", "held-out-chart-validation"),
+                          ("finite-replay", f"chart:{chart}", f"seeds:{len(seeds)}"),
+                          f"{path}#summary:{family}")
+
+
 def load_catalog(evidence_root=None):
     """Harvest checked records with a pointer to the underlying evidence.
 
@@ -700,6 +727,9 @@ def load_catalog(evidence_root=None):
 
     if (root / RECURRENT_POLAR_RECEIPT).is_file():
         found.extend(_recurrent_polar_records(root))
+
+    if (root / LATENT_GEOMETRY_RECEIPT).is_file():
+        found.extend(_latent_geometry_records(root))
 
     if (root / CONTEXT_EDIT_RECEIPT).is_file():
         found.extend(_context_edit_records(root))

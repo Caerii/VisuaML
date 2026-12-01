@@ -31,6 +31,8 @@ All 12 tested radius intervals from the symmetric polar fits passed the local co
 
 A new target changes the turning rule while sharing the original radial rule. We fitted only the four phase coefficients from 16 noisy transitions. Median accumulated phase error fell from 24.14 to 0.371 radians. The stored radial coefficients were unchanged bit for bit, and the radius paths changed by at most `4.45e-16` over the tested runs. Fitting both components from the same transitions achieved lower error on this particular new target, at 0.0194 radians, by also correcting the old radius estimate. The phase-only edit gives exact preservation of the existing computation, while the joint refit can improve both estimates when the observations support them.
 
+The [hidden geometry study](LATENT_POLAR_GEOMETRY.md) tests whether the same separation survives an unknown stretch, shear, or nonlinear deformation of the observed state.
+
 ## Reproduction
 
 ```powershell

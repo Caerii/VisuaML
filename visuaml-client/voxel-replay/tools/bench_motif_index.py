@@ -13,7 +13,7 @@ from time import perf_counter_ns
 from motif_index import (
     CONTEXT_EDIT_SIGNATURE, DEMONSTRATION_ROUTING_SIGNATURE, EVIDENCE, FACTOR_LEARNING_SIGNATURE,
     JACOBIAN_SIGNATURE,
-    INTERACTION_SIGNATURE, LEARNING_SIGNATURE, OBSERVABLE_SIGNATURE,
+    INTERACTION_SIGNATURE, LATENT_GEOMETRY_SIGNATURE, LEARNING_SIGNATURE, OBSERVABLE_SIGNATURE,
     OPTIMIZER_SIGNATURE, PERIODIC_RECEIPT, PLANAR_SIGNATURE, RECURRENT_POLAR_SIGNATURE,
     RING_LEARNING_SIGNATURE, RING_SCOPE_SIGNATURE,
     TENSOR_FACTOR_SIGNATURE,
@@ -287,6 +287,12 @@ def main():
         assert len(recurrent) == 3
         real_queries["recurrent-polar-dynamics"] = {
             "signature": RECURRENT_POLAR_SIGNATURE, "operation": "rotation-probe", "tags": ("refuted:true",)}
+    geometry = index.find(signature=LATENT_GEOMETRY_SIGNATURE)
+    if geometry:
+        assert len(geometry) == 3
+        real_queries["latent-polar-geometry"] = {
+            "signature": LATENT_GEOMETRY_SIGNATURE, "operation": "held-out-chart-validation",
+            "tags": ("chart:quadratic",)}
     # Starting from a witnessed row makes the typed multi-selector query a hit.
     rows = fixture(args.size)
     anchor = rows[len(rows)//2]
