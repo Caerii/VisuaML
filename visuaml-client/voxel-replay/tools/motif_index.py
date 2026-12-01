@@ -66,6 +66,9 @@ QUERY_RELATIVE_ABLATION_RECEIPT = "local-query-routing-relative-ablation.json"
 QUERY_INSTRUCTION_PROBE_RECEIPT = "local-query-instruction-probe.json"
 QUERY_INSTRUCTION_DEPTH_RECEIPT = "local-query-instruction-depth.json"
 QUERY_INSTRUCTION_POSITION_RECEIPT = "local-query-instruction-position.json"
+QUERY_INSTRUCTION_INTERCHANGE_RECEIPT = "local-query-instruction-interchange.json"
+QUERY_INSTRUCTION_INTERCHANGE_SIGNATURE = ("state:aligned-instruction-residual", "edit:paired-activation-swap",
+                                            "->", "evidence:downstream-instruction-readout")
 QUERY_INSTRUCTION_POSITION_SIGNATURE = ("state:aligned-residual-readout", "probe:answer-quote-contrast",
                                          "->", "evidence:absolute-position-control")
 QUERY_INSTRUCTION_DEPTH_SIGNATURE = ("state:residual-by-depth-and-position", "probe:answer-quote-contrast",
@@ -1539,6 +1542,31 @@ def _query_instruction_position_records(root):
                           ("finite-replay", f"model:{model}"), f"{path}#models/{model}")
 
 
+def _query_instruction_interchange_records(root):
+    path = QUERY_INSTRUCTION_INTERCHANGE_RECEIPT
+    receipt = _read(root, path)
+    if (receipt.get("format") != "visuaml-local-query-instruction-interchange-v1"
+            or set(receipt["models"]) != {"gpt2", "qwen"}):
+        raise ValueError(f"{path}: unsupported instruction interchange evidence")
+    for model, row in receipt["models"].items():
+        if set(row["sites"]) != {"instruction-end", "fragment-end"}:
+            raise ValueError(f"{path}: missing intervention sites")
+        for site, tasks in row["sites"].items():
+            if set(tasks) != {"names", "capitals", "opposites"}:
+                raise ValueError(f"{path}: missing held-out task family")
+            expected = {"0", "3", "9"} if model == "gpt2" else {"0", "6", "18"}
+            for blocks in tasks.values():
+                if (set(blocks) != expected or blocks["0"]["swap"]["movement_rms"] != 0
+                        or any(set(arms) != ({"swap", "random"} if depth != "0"
+                                            and site == "instruction-end" else {"swap"})
+                               for depth, arms in blocks.items())):
+                    raise ValueError(f"{path}: incomplete swap or sham controls")
+        yield MotifRecord(f"local-query-instruction-interchange:{model}", "pretrained-attention-sensitivity",
+                          QUERY_INSTRUCTION_INTERCHANGE_SIGNATURE,
+                          ("activation-interchange", "equal-norm-random-control", "instruction-readout-causality"),
+                          ("finite-replay", f"model:{model}"), f"{path}#models/{model}")
+
+
 def load_catalog(evidence_root=None):
     """Harvest checked records with a pointer to the underlying evidence.
 
@@ -1714,6 +1742,8 @@ def load_catalog(evidence_root=None):
         found.extend(_query_instruction_depth_records(root))
     if (root / QUERY_INSTRUCTION_POSITION_RECEIPT).is_file():
         found.extend(_query_instruction_position_records(root))
+    if (root / QUERY_INSTRUCTION_INTERCHANGE_RECEIPT).is_file():
+        found.extend(_query_instruction_interchange_records(root))
     if (root / GPT2_QUERY_CORRECTION_RECEIPT).is_file():
         found.extend(_gpt2_query_correction_records(root))
     if (root / GPT2_QUERY_COVERAGE_RECEIPT).is_file():

@@ -38,3 +38,5 @@ lean +leanprover/lean4:v4.35.0 visuaml-client/voxel-replay/proofs/SingleTokenAtt
 ```
 
 [Aligned and native readout evidence](../visuaml-client/voxel-replay/evidence/local-query-instruction-position.json)
+
+The [activation interchange experiment](LOCAL_QUERY_INSTRUCTION_INTERCHANGE.md) swaps aligned activations to test which sites affect the later instruction readout.

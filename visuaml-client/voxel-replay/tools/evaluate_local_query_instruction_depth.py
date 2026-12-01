@@ -39,7 +39,7 @@ def trials(fragments, styles):
 
 
 @torch.no_grad()
-def states(probe, texts, layers, *, paired=True, alignment=None):
+def states(probe, texts, layers, *, paired=True, alignment=None, interchange=None):
     pieces = []
     token_ids = set()
     for start in range(0, len(texts), BATCH):
@@ -81,6 +81,33 @@ def states(probe, texts, layers, *, paired=True, alignment=None):
             return save
 
         with ExitStack() as scope:
+            if interchange is not None:
+                layer, kind = interchange
+                assert paired and alignment in READOUTS and len(group) % 2 == 0
+                donor = batch ^ 1
+
+                def patch(_, args):
+                    hidden = args[0]
+                    selected = hidden[batch, target]
+                    assert torch.equal(
+                        rows["input_ids"][batch, target],
+                        rows["input_ids"][donor, target[donor]],
+                    )
+                    replacement = selected[donor]
+                    if kind == "random":
+                        generator = torch.Generator().manual_seed(321 + start)
+                        noise = F.normalize(
+                            torch.randn(selected.shape, generator=generator), dim=-1
+                        )
+                        replacement = selected + noise * (replacement - selected).norm(
+                            dim=-1, keepdim=True
+                        )
+                    edited = hidden.clone()
+                    edited[batch, target] = replacement
+                    return (edited, *args[1:])
+
+                hook = probe.blocks[layer].register_forward_pre_hook(patch)
+                scope.callback(hook.remove)
             for layer in layers:
                 hook = probe.blocks[layer].register_forward_pre_hook(callback(layer))
                 scope.callback(hook.remove)
