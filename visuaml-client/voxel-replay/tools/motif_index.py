@@ -45,6 +45,9 @@ BINDING_INTERACTION_SIGNATURE = ("prompt:matched-name-quartet", "intervention:la
 BINDING_GRADIENT_RECEIPT = "local-binding-gradients.json"
 BINDING_GRADIENT_SIGNATURE = ("prompt:matched-name-quartet", "probe:fixed-prefix-score-gradient",
                               "->", "evidence:context-dependent-intervention")
+QWEN_TOKEN_RELAYS_RECEIPT = "local-qwen-token-relays.json"
+QWEN_TOKEN_RELAYS_SIGNATURE = ("state:qwen-token-local-gate-edits", "probe:conditional-attention-cut",
+                               "->", "evidence:cross-token-score-relay")
 QWEN_GATE_QUADRATURE_RECEIPT = "local-qwen-gate-quadrature.json"
 QWEN_GATE_QUADRATURE_SIGNATURE = ("state:qwen-mixed-gate-input", "probe:integrated-directional-derivatives",
                                   "->", "evidence:finite-gate-prediction")
@@ -1036,6 +1039,23 @@ def _qwen_gate_quadrature_records(root):
                       ("finite-replay", "model:qwen", f"blocks:{layers}"), f"{path}#trials")
 
 
+def _qwen_token_relays_records(root):
+    path = QWEN_TOKEN_RELAYS_RECEIPT
+    receipt = _read(root, path)
+    if receipt.get("format") != "visuaml-local-qwen-token-relays-v1" or not receipt["full_model_match"]:
+        raise ValueError(f"{path}: unverified token relay receipt")
+    rows = len(receipt["distances"])
+    arms = receipt["arms"]
+    if any(arm["rows"] != rows or len(arm["triple_name_effect"]) != rows for arm in arms.values()):
+        raise ValueError(f"{path}: incomplete relay measurement")
+    if arms["future"]["max_all_a_effect"] or arms["clamp_both"]["max_all_a_effect"]:
+        raise ValueError(f"{path}: nonzero negative control")
+    yield MotifRecord("local-qwen-token-relays", "pretrained-gate-edit-composition",
+                      QWEN_TOKEN_RELAYS_SIGNATURE,
+                      ("position-conditioned-attention-cut", "causal-future-check", "three-gate-relay"),
+                      ("finite-replay", "model:qwen", "readout-local-clamp"), f"{path}#arms")
+
+
 def load_catalog(evidence_root=None):
     """Harvest checked records with a pointer to the underlying evidence.
 
@@ -1176,6 +1196,9 @@ def load_catalog(evidence_root=None):
 
     if (root / CONTEXT_EDIT_RECEIPT).is_file():
         found.extend(_context_edit_records(root))
+
+    if (root / QWEN_TOKEN_RELAYS_RECEIPT).is_file():
+        found.extend(_qwen_token_relays_records(root))
 
     if (root / QWEN_GATE_QUADRATURE_RECEIPT).is_file():
         found.extend(_qwen_gate_quadrature_records(root))

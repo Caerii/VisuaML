@@ -48,3 +48,5 @@ lean +leanprover/lean4:v4.35.0 visuaml-client/voxel-replay/proofs/GateQuadrature
 ```
 
 [Raw score predictions and error measurements](../visuaml-client/voxel-replay/evidence/local-qwen-gate-quadrature.json)
+
+[The token relay experiment](LOCAL_QWEN_TOKEN_RELAYS.md) moves the first edit off the readout token and checks which attention computations carry the response.

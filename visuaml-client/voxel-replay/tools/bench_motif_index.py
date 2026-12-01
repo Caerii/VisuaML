@@ -23,6 +23,7 @@ from motif_index import (
     JACOBIAN_SIGNATURE,
     INTERACTION_SIGNATURE, LATENT_GEOMETRY_SIGNATURE, LEARNING_SIGNATURE, OBSERVABLE_SIGNATURE,
     MOTIF_PROBE_SIGNATURE, OPTIMIZER_SIGNATURE, PERIODIC_RECEIPT, PLANAR_SIGNATURE, RECURRENT_POLAR_SIGNATURE,
+    QWEN_TOKEN_RELAYS_SIGNATURE,
     QWEN_GATE_QUADRATURE_SIGNATURE,
     QWEN_THREE_GATE_SIGNATURE,
     QWEN_EDIT_COMPOSITION_SIGNATURE,
@@ -388,6 +389,11 @@ def main():
         assert len(gate_quadrature) == 1
         real_queries["local-qwen-gate-quadrature"] = {
             "signature": QWEN_GATE_QUADRATURE_SIGNATURE, "operation": "midpoint-path-integration"}
+    token_relays = index.find(signature=QWEN_TOKEN_RELAYS_SIGNATURE)
+    if token_relays:
+        assert len(token_relays) == 1
+        real_queries["local-qwen-token-relays"] = {
+            "signature": QWEN_TOKEN_RELAYS_SIGNATURE, "operation": "position-conditioned-attention-cut"}
     # Starting from a witnessed row makes the typed multi-selector query a hit.
     rows = fixture(args.size)
     anchor = rows[len(rows)//2]
