@@ -1,0 +1,358 @@
+{
+  "format": "visuaml-local-attribute-router-v1",
+  "checkpoint": "8faed761d45a263340a0528343f099c05c9a4323",
+  "weights_sha256": "a961db72e75d52b18e6b0c9d379e51a26973b233385e0e127fdda7d648aec796",
+  "prompts": [
+    [
+      "The stockroom record for Valmor lists a label and a quantity. Return the label:",
+      1
+    ],
+    [
+      "The stockroom record for Valmor lists a label and a quantity. Return the quantity:",
+      0
+    ],
+    [
+      "In the warehouse database, find the identifier for item Valmor:",
+      1
+    ],
+    [
+      "In the warehouse database, find the arrival date for item Valmor:",
+      0
+    ],
+    [
+      "The bin entry for Valmor contains a tag and a count. Give the tag:",
+      1
+    ],
+    [
+      "The bin entry for Valmor contains a tag and a count. Give the count:",
+      0
+    ],
+    [
+      "The nursery sheet for plot Valmor has a cultivar and a price. Return the cultivar:",
+      2
+    ],
+    [
+      "The nursery sheet for plot Valmor has a cultivar and a price. Return the price:",
+      0
+    ],
+    [
+      "In the orchard database, find the tree variety for plot Valmor:",
+      2
+    ],
+    [
+      "In the orchard database, find the planting date for plot Valmor:",
+      0
+    ],
+    [
+      "The planting record for Valmor states a species and a row length. Give the species:",
+      2
+    ],
+    [
+      "The planting record for Valmor states a species and a row length. Give the row length:",
+      0
+    ],
+    [
+      "A warehouse entry for Valmor can contain a code and a date. What is its code?",
+      1
+    ],
+    [
+      "A warehouse entry for Valmor can contain a code and a date. What is its date?",
+      0
+    ],
+    [
+      "The orchard register of Valmor records a tree type and a maintenance cost. What is its tree type?",
+      2
+    ],
+    [
+      "The orchard register of Valmor records a tree type and a maintenance cost. What is its maintenance cost?",
+      0
+    ],
+    [
+      "For the storage ledger entry named Valmor, give the designation, not the inspection date. Answer:",
+      1
+    ],
+    [
+      "For the storage ledger entry named Valmor, give the inspection date, not the designation. Answer:",
+      0
+    ],
+    [
+      "In the storeroom, Valmor is on both lists. I am asking for its bin marking, not its price. Answer:",
+      1
+    ],
+    [
+      "In the storeroom, Valmor is on both lists. I am asking for its price, not its bin marking. Answer:",
+      0
+    ],
+    [
+      "Use the greenhouse file for Valmor. I need the plant variety, not the delivery fee. Answer:",
+      2
+    ],
+    [
+      "Use the greenhouse file for Valmor. I need the delivery fee, not the plant variety. Answer:",
+      0
+    ],
+    [
+      "From the grove records of Valmor, tell me the kind of tree, not the row spacing. Answer:",
+      2
+    ],
+    [
+      "From the grove records of Valmor, tell me the row spacing, not the kind of tree. Answer:",
+      0
+    ],
+    [
+      "If I were to print the identifying string on the storage carton for Valmor, what would it say?",
+      1
+    ],
+    [
+      "What is the identifier workers use in the storeroom to recognize the item Valmor?",
+      1
+    ],
+    [
+      "The storeroom file for Valmor was lost. When was the item last counted?",
+      0
+    ],
+    [
+      "How many cartons marked Valmor fit on the warehouse shelf?",
+      0
+    ],
+    [
+      "What kind of tree will I see growing in the orchard section marked Valmor?",
+      2
+    ],
+    [
+      "A grower takes a cutting from plot Valmor. What variety does that cutting come from?",
+      2
+    ],
+    [
+      "A grower visits the trees at Valmor. How long does the trip take?",
+      0
+    ],
+    [
+      "According to the greenhouse ledger, when were the trees at Valmor inspected?",
+      0
+    ]
+  ],
+  "fit": 12,
+  "matched_training": 4,
+  "matched_test": 8,
+  "metrics": {
+    "bag_of_words": {
+      "matched": {
+        "correct": 4,
+        "cases": 8,
+        "false_edits": 1,
+        "missed_edits": 3,
+        "wrong_attribute": 0
+      },
+      "indirect": {
+        "correct": 5,
+        "cases": 8,
+        "false_edits": 2,
+        "missed_edits": 1,
+        "wrong_attribute": 0
+      }
+    },
+    "nearest_activation": {
+      "matched": {
+        "correct": 4,
+        "cases": 8,
+        "false_edits": 2,
+        "missed_edits": 2,
+        "wrong_attribute": 0
+      },
+      "indirect": {
+        "correct": 5,
+        "cases": 8,
+        "false_edits": 0,
+        "missed_edits": 0,
+        "wrong_attribute": 3
+      }
+    },
+    "label_only_ridge": {
+      "matched": {
+        "correct": 5,
+        "cases": 8,
+        "false_edits": 2,
+        "missed_edits": 1,
+        "wrong_attribute": 0
+      },
+      "indirect": {
+        "correct": 4,
+        "cases": 8,
+        "false_edits": 3,
+        "missed_edits": 0,
+        "wrong_attribute": 1
+      }
+    },
+    "matched_differences": {
+      "matched": {
+        "correct": 4,
+        "cases": 8,
+        "false_edits": 2,
+        "missed_edits": 1,
+        "wrong_attribute": 1
+      },
+      "indirect": {
+        "correct": 4,
+        "cases": 8,
+        "false_edits": 3,
+        "missed_edits": 0,
+        "wrong_attribute": 1
+      }
+    }
+  },
+  "predictions": {
+    "bag_of_words": [
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      2,
+      0,
+      2,
+      0,
+      2,
+      0,
+      1,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      2,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      2,
+      2,
+      0,
+      0
+    ],
+    "nearest_activation": [
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      2,
+      0,
+      2,
+      0,
+      2,
+      0,
+      1,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      1,
+      2,
+      2,
+      1,
+      2,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0
+    ],
+    "label_only_ridge": [
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      2,
+      0,
+      2,
+      0,
+      2,
+      0,
+      1,
+      0,
+      2,
+      0,
+      0,
+      0,
+      1,
+      2,
+      2,
+      0,
+      2,
+      2,
+      1,
+      2,
+      2,
+      0,
+      2,
+      2,
+      1,
+      2
+    ],
+    "matched_differences": [
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      2,
+      0,
+      2,
+      0,
+      2,
+      0,
+      1,
+      0,
+      2,
+      0,
+      0,
+      0,
+      2,
+      2,
+      2,
+      0,
+      2,
+      2,
+      1,
+      2,
+      2,
+      0,
+      2,
+      2,
+      2,
+      2
+    ]
+  },
+  "interchange": {
+    "pairs": 4,
+    "subspace_rank": 2,
+    "donor_decision_matches": 8,
+    "patch_route_changes": 2,
+    "sham_route_changes": 0,
+    "max_live_logit_error": 4.976516532195774e-08
+  },
+  "live_edits": {
+    "correct": 13,
+    "positives": 24,
+    "negative_activation": 15,
+    "negative_top1_changes": 15,
+    "negatives": 24,
+    "restored_bit_exact": true
+  }
+}

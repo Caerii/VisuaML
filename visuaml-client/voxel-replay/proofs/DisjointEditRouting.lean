@@ -24,3 +24,18 @@ theorem disjoint_route_updates_commute
   · simp [left]
 
 end VisuaML
+
+namespace VisuaML
+
+/-- Any deterministic router using only a feature representation fails on at
+    least one of two inputs with identical features and different targets. -/
+theorem feature_collision_prevents_perfect_routing
+    {Prompt : Type u} {Feature : Type v} {Label : Type w}
+    (features : Prompt → Feature) (route : Feature → Label)
+    (a b : Prompt) (desiredA desiredB : Label)
+    (collision : features a = features b) (different : desiredA ≠ desiredB) :
+    ¬ (route (features a) = desiredA ∧ route (features b) = desiredB) := by
+  rintro ⟨correctA, correctB⟩
+  exact different (correctA.symm.trans ((congrArg route collision).trans correctB))
+
+end VisuaML
