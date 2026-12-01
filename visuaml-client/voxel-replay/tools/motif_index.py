@@ -64,6 +64,9 @@ QUERY_ROUTING_SUPPORT_RECEIPT = "local-query-routing-support.json"
 QUERY_PARAPHRASE_SUPPORT_RECEIPT = "local-query-routing-paraphrase-support.json"
 QUERY_RELATIVE_ABLATION_RECEIPT = "local-query-routing-relative-ablation.json"
 QUERY_INSTRUCTION_PROBE_RECEIPT = "local-query-instruction-probe.json"
+QUERY_INSTRUCTION_DEPTH_RECEIPT = "local-query-instruction-depth.json"
+QUERY_INSTRUCTION_DEPTH_SIGNATURE = ("state:residual-by-depth-and-position", "probe:answer-quote-contrast",
+                                      "->", "evidence:held-out-instruction-readability")
 QUERY_INSTRUCTION_PROBE_SIGNATURE = ("state:pre-edit-residual", "probe:paired-instruction-contrast",
                                       "->", "evidence:cross-task-operation-routing")
 QUERY_RELATIVE_ABLATION_SIGNATURE = ("state:pre-edit-residual", "guard:relative-task-evidence",
@@ -1492,6 +1495,29 @@ def _query_instruction_probe_records(root):
                           ("finite-replay", f"model:{model}"), f"{path}#models/{model}")
 
 
+def _query_instruction_depth_records(root):
+    path = QUERY_INSTRUCTION_DEPTH_RECEIPT
+    receipt = _read(root, path)
+    models = receipt["models"]
+    if (receipt.get("format") != "visuaml-local-query-instruction-depth-v1"
+            or set(models) != {"gpt2", "qwen"}):
+        raise ValueError(f"{path}: unsupported instruction-depth evidence")
+    for model, row in models.items():
+        expected = {"0", "3", "6", "9", "11"} if model == "gpt2" else {"0", "6", "12", "18", "23"}
+        if set(row["layers"]) != expected or row["delimiter_token_id"] < 0:
+            raise ValueError(f"{path}: incomplete sampled layers or delimiter")
+        for layers in row["layers"].values():
+            if (set(layers) != {"instruction-end", "fragment-end"}
+                    or any(set(p) != {"names", "capitals", "opposites"} for p in layers.values())
+                    or any(not 0 <= t["correct_pairs"] <= t["ordered_pairs"] <= 12
+                           for p in layers.values() for t in p.values())):
+                raise ValueError(f"{path}: incomplete instruction readout metrics")
+        yield MotifRecord(f"local-query-instruction-depth:{model}", "pretrained-attention-sensitivity",
+                          QUERY_INSTRUCTION_DEPTH_SIGNATURE,
+                          ("position-specific-probe", "depth-resolved-readout", "threshold-free-pair-order"),
+                          ("finite-replay", f"model:{model}"), f"{path}#models/{model}")
+
+
 def load_catalog(evidence_root=None):
     """Harvest checked records with a pointer to the underlying evidence.
 
@@ -1663,6 +1689,8 @@ def load_catalog(evidence_root=None):
         found.extend(_query_relative_ablation_records(root))
     if (root / QUERY_INSTRUCTION_PROBE_RECEIPT).is_file():
         found.extend(_query_instruction_probe_records(root))
+    if (root / QUERY_INSTRUCTION_DEPTH_RECEIPT).is_file():
+        found.extend(_query_instruction_depth_records(root))
     if (root / GPT2_QUERY_CORRECTION_RECEIPT).is_file():
         found.extend(_gpt2_query_correction_records(root))
     if (root / GPT2_QUERY_COVERAGE_RECEIPT).is_file():

@@ -38,3 +38,5 @@ python visuaml-client/voxel-replay/tools/evaluate_local_query_instruction_probe.
 ```
 
 [Held-out pairs and native measurements](../visuaml-client/voxel-replay/evidence/local-query-instruction-probe.json)
+
+The [depth and position trace](LOCAL_QUERY_INSTRUCTION_DEPTH.md) separates a probe's ordering of answer and quote examples from its ability to transfer a fixed threshold.
