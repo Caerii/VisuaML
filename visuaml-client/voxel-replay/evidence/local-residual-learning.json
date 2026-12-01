@@ -1,0 +1,604 @@
+{
+  "model": "Qwen2.5-0.5B",
+  "revision": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+  "weights_sha256": "88c142557820ccad55bb59756bfcfcf891de9cc6202816bd346445188a0ed342",
+  "tasks": [
+    [
+      "Norven",
+      " maple"
+    ],
+    [
+      "Norvic",
+      " cedar"
+    ],
+    [
+      "Norell",
+      " oak"
+    ]
+  ],
+  "static_distractors": [
+    " code",
+    " label",
+    " tag"
+  ],
+  "train_templates": [
+    "The stockroom label for {} is",
+    "According to the inventory sheet, the label for {} is",
+    "Inventory codebook: the {} tag reads"
+  ],
+  "test_templates": [
+    "The warehouse tag for {} says",
+    "In the stock catalogue, {} has the code",
+    "The clerk checked the ledger: {} is marked",
+    "The inventory label assigned to {} is"
+  ],
+  "anchor_prompts": [
+    "The capital of France is",
+    "Water freezes at zero degrees",
+    "An example of a common tree is",
+    "The sky on a clear day is",
+    "The shipment was delivered to",
+    "The weather on Monday will be",
+    "To solve the equation, first",
+    "She opened the book and read the",
+    "The recipe calls for two cups of",
+    "The train arrived at the",
+    "The capital of Italy is",
+    "The largest planet in our solar system is"
+  ],
+  "baseline": {
+    "tasks": [
+      {
+        "train": {
+          "top1": 0,
+          "count": 3,
+          "ranks": [
+            9522,
+            8444,
+            10662
+          ],
+          "mean_logit_change": 0.0
+        },
+        "unseen_templates": {
+          "top1": 0,
+          "count": 4,
+          "ranks": [
+            14137,
+            15600,
+            8590,
+            17188
+          ],
+          "mean_logit_change": 0.0
+        }
+      },
+      {
+        "train": {
+          "top1": 0,
+          "count": 3,
+          "ranks": [
+            8253,
+            9519,
+            39397
+          ],
+          "mean_logit_change": 0.0
+        },
+        "unseen_templates": {
+          "top1": 0,
+          "count": 4,
+          "ranks": [
+            5812,
+            33024,
+            16350,
+            8849
+          ],
+          "mean_logit_change": 0.0
+        }
+      },
+      {
+        "train": {
+          "top1": 0,
+          "count": 3,
+          "ranks": [
+            1355,
+            1868,
+            5708
+          ],
+          "mean_logit_change": 0.0
+        },
+        "unseen_templates": {
+          "top1": 0,
+          "count": 4,
+          "ranks": [
+            6396,
+            25010,
+            3431,
+            2846
+          ],
+          "mean_logit_change": 0.0
+        }
+      }
+    ],
+    "anchor_kl_mean": 0.0,
+    "anchor_kl_max": 0.0,
+    "anchor_top1_changes": 0
+  },
+  "arms": {
+    "unconstrained": [
+      {
+        "tasks": [
+          {
+            "train": {
+              "top1": 3,
+              "count": 3,
+              "ranks": [
+                1,
+                1,
+                1
+              ],
+              "mean_logit_change": 14.000000953674316
+            },
+            "unseen_templates": {
+              "top1": 4,
+              "count": 4,
+              "ranks": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "mean_logit_change": 13.534664293145914
+            }
+          },
+          {
+            "train": {
+              "top1": 0,
+              "count": 3,
+              "ranks": [
+                846,
+                1063,
+                8822
+              ],
+              "mean_logit_change": 3.9638062777253484
+            },
+            "unseen_templates": {
+              "top1": 0,
+              "count": 4,
+              "ranks": [
+                277,
+                7729,
+                3349,
+                1082
+              ],
+              "mean_logit_change": 3.8527046027387066
+            }
+          },
+          {
+            "train": {
+              "top1": 0,
+              "count": 3,
+              "ranks": [
+                75,
+                107,
+                313
+              ],
+              "mean_logit_change": 3.7668916691208616
+            },
+            "unseen_templates": {
+              "top1": 0,
+              "count": 4,
+              "ranks": [
+                437,
+                7408,
+                388,
+                223
+              ],
+              "mean_logit_change": 3.5685523045909946
+            }
+          }
+        ],
+        "anchor_kl_mean": 0.3077422677795956,
+        "anchor_kl_max": 0.6821992956949615,
+        "anchor_top1_changes": 3,
+        "new_task": "Norven",
+        "evaluated_with_live_hook": false
+      },
+      {
+        "tasks": [
+          {
+            "train": {
+              "top1": 1,
+              "count": 3,
+              "ranks": [
+                2,
+                2,
+                1
+              ],
+              "mean_logit_change": 16.993419633985535
+            },
+            "unseen_templates": {
+              "top1": 1,
+              "count": 4,
+              "ranks": [
+                2,
+                1,
+                2,
+                2
+              ],
+              "mean_logit_change": 16.42003927658115
+            }
+          },
+          {
+            "train": {
+              "top1": 2,
+              "count": 3,
+              "ranks": [
+                1,
+                1,
+                2
+              ],
+              "mean_logit_change": 17.963804370376714
+            },
+            "unseen_templates": {
+              "top1": 3,
+              "count": 4,
+              "ranks": [
+                1,
+                2,
+                1,
+                1
+              ],
+              "mean_logit_change": 17.319127259369797
+            }
+          },
+          {
+            "train": {
+              "top1": 0,
+              "count": 3,
+              "ranks": [
+                5,
+                7,
+                14
+              ],
+              "mean_logit_change": 7.96913863033991
+            },
+            "unseen_templates": {
+              "top1": 0,
+              "count": 4,
+              "ranks": [
+                19,
+                1165,
+                23,
+                11
+              ],
+              "mean_logit_change": 7.507233718299748
+            }
+          }
+        ],
+        "anchor_kl_mean": 1.28821344835041,
+        "anchor_kl_max": 3.24413111739397,
+        "anchor_top1_changes": 5,
+        "new_task": "Norvic",
+        "evaluated_with_live_hook": false
+      },
+      {
+        "tasks": [
+          {
+            "train": {
+              "top1": 0,
+              "count": 3,
+              "ranks": [
+                3,
+                3,
+                3
+              ],
+              "mean_logit_change": 20.884211778640747
+            },
+            "unseen_templates": {
+              "top1": 0,
+              "count": 4,
+              "ranks": [
+                3,
+                2,
+                3,
+                3
+              ],
+              "mean_logit_change": 20.167732417583466
+            }
+          },
+          {
+            "train": {
+              "top1": 0,
+              "count": 3,
+              "ranks": [
+                2,
+                2,
+                2
+              ],
+              "mean_logit_change": 23.45509394009908
+            },
+            "unseen_templates": {
+              "top1": 3,
+              "count": 4,
+              "ranks": [
+                1,
+                1,
+                2,
+                1
+              ],
+              "mean_logit_change": 22.588926434516907
+            }
+          },
+          {
+            "train": {
+              "top1": 3,
+              "count": 3,
+              "ranks": [
+                1,
+                1,
+                1
+              ],
+              "mean_logit_change": 21.969136079152424
+            },
+            "unseen_templates": {
+              "top1": 2,
+              "count": 4,
+              "ranks": [
+                2,
+                2,
+                1,
+                1
+              ],
+              "mean_logit_change": 20.56056386232376
+            }
+          }
+        ],
+        "anchor_kl_mean": 3.310770736543539,
+        "anchor_kl_max": 8.294377571274346,
+        "anchor_top1_changes": 8,
+        "new_task": "Norell",
+        "evaluated_with_live_hook": true,
+        "readout_prediction_max_error": 2.1321619182890217e-05
+      }
+    ],
+    "protected": [
+      {
+        "tasks": [
+          {
+            "train": {
+              "top1": 3,
+              "count": 3,
+              "ranks": [
+                1,
+                1,
+                1
+              ],
+              "mean_logit_change": 14.000000953674318
+            },
+            "unseen_templates": {
+              "top1": 4,
+              "count": 4,
+              "ranks": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "mean_logit_change": 12.660006943684554
+            }
+          },
+          {
+            "train": {
+              "top1": 0,
+              "count": 3,
+              "ranks": [
+                826,
+                1120,
+                9070
+              ],
+              "mean_logit_change": 3.925918276807954
+            },
+            "unseen_templates": {
+              "top1": 0,
+              "count": 4,
+              "ranks": [
+                393,
+                8555,
+                3641,
+                915
+              ],
+              "mean_logit_change": 3.7207137319040307
+            }
+          },
+          {
+            "train": {
+              "top1": 0,
+              "count": 3,
+              "ranks": [
+                75,
+                117,
+                460
+              ],
+              "mean_logit_change": 3.615586600538942
+            },
+            "unseen_templates": {
+              "top1": 0,
+              "count": 4,
+              "ranks": [
+                601,
+                8517,
+                467,
+                196
+              ],
+              "mean_logit_change": 3.371614690855068
+            }
+          }
+        ],
+        "anchor_kl_mean": 0.05322402818424127,
+        "anchor_kl_max": 0.2768285400526608,
+        "anchor_top1_changes": 1,
+        "new_task": "Norven",
+        "evaluated_with_live_hook": false
+      },
+      {
+        "tasks": [
+          {
+            "train": {
+              "top1": 3,
+              "count": 3,
+              "ranks": [
+                1,
+                1,
+                1
+              ],
+              "mean_logit_change": 14.000000953674329
+            },
+            "unseen_templates": {
+              "top1": 3,
+              "count": 4,
+              "ranks": [
+                1,
+                1,
+                108,
+                1
+              ],
+              "mean_logit_change": 12.018578235669048
+            }
+          },
+          {
+            "train": {
+              "top1": 2,
+              "count": 3,
+              "ranks": [
+                1,
+                1,
+                2
+              ],
+              "mean_logit_change": 17.92591636945935
+            },
+            "unseen_templates": {
+              "top1": 1,
+              "count": 4,
+              "ranks": [
+                2,
+                2140,
+                151920,
+                1
+              ],
+              "mean_logit_change": 5.309927623171978
+            }
+          },
+          {
+            "train": {
+              "top1": 0,
+              "count": 3,
+              "ranks": [
+                24,
+                30,
+                14
+              ],
+              "mean_logit_change": 6.4969837417810865
+            },
+            "unseen_templates": {
+              "top1": 0,
+              "count": 4,
+              "ranks": [
+                433,
+                3673,
+                9363,
+                18
+              ],
+              "mean_logit_change": 3.2988694398415603
+            }
+          }
+        ],
+        "anchor_kl_mean": 0.3486506127627288,
+        "anchor_kl_max": 1.2218726427939384,
+        "anchor_top1_changes": 4,
+        "new_task": "Norvic",
+        "evaluated_with_live_hook": false,
+        "protected_prior_training_rows_max_change": 6.800115099386798e-14
+      },
+      {
+        "tasks": [
+          {
+            "train": {
+              "top1": 3,
+              "count": 3,
+              "ranks": [
+                1,
+                1,
+                1
+              ],
+              "mean_logit_change": 14.000002463658651
+            },
+            "unseen_templates": {
+              "top1": 3,
+              "count": 4,
+              "ranks": [
+                1,
+                1,
+                4,
+                1
+              ],
+              "mean_logit_change": 12.892681062221527
+            }
+          },
+          {
+            "train": {
+              "top1": 2,
+              "count": 3,
+              "ranks": [
+                1,
+                1,
+                2
+              ],
+              "mean_logit_change": 17.925915956497192
+            },
+            "unseen_templates": {
+              "top1": 1,
+              "count": 4,
+              "ranks": [
+                2,
+                4185,
+                151113,
+                1
+              ],
+              "mean_logit_change": 5.849464058876038
+            }
+          },
+          {
+            "train": {
+              "top1": 2,
+              "count": 3,
+              "ranks": [
+                1,
+                1,
+                2
+              ],
+              "mean_logit_change": 20.496981461842854
+            },
+            "unseen_templates": {
+              "top1": 1,
+              "count": 4,
+              "ranks": [
+                2,
+                31,
+                1,
+                3
+              ],
+              "mean_logit_change": 15.074430525302887
+            }
+          }
+        ],
+        "anchor_kl_mean": 1.7328469809609635,
+        "anchor_kl_max": 7.686167489215384,
+        "anchor_top1_changes": 5,
+        "new_task": "Norell",
+        "evaluated_with_live_hook": true,
+        "readout_prediction_max_error": 2.328988283206712e-05,
+        "protected_prior_training_rows_max_change": 5.809241976351132e-14
+      }
+    ]
+  },
+  "restoration_bit_exact": true
+}
