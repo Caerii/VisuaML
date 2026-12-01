@@ -45,6 +45,9 @@ BINDING_INTERACTION_SIGNATURE = ("prompt:matched-name-quartet", "intervention:la
 BINDING_GRADIENT_RECEIPT = "local-binding-gradients.json"
 BINDING_GRADIENT_SIGNATURE = ("prompt:matched-name-quartet", "probe:fixed-prefix-score-gradient",
                               "->", "evidence:context-dependent-intervention")
+BINDING_FORWARD_RECEIPT = "local-binding-forward-probes.json"
+BINDING_FORWARD_SIGNATURE = ("prompt:matched-name-quartet", "probe:finite-score-response",
+                             "->", "evidence:constrained-activation-edit")
 BINDING_ADJOINT_RECEIPT = "local-binding-adjoint.json"
 BINDING_ADJOINT_SIGNATURE = ("prompt:matched-name-quartet", "features:normalization-gradient",
                              "->", "evidence:donor-free-score-edit")
@@ -669,6 +672,22 @@ def _binding_adjoint_records(root):
                           f"{path}#models:{alias}")
 
 
+def _binding_forward_records(root):
+    path = BINDING_FORWARD_RECEIPT
+    receipt = _read(root, path)
+    if receipt.get("format") != "visuaml-local-binding-forward-probes-v1":
+        raise ValueError(f"{path}: unsupported receipt format")
+    for alias, row in sorted(receipt["models"].items()):
+        count = row["test_rows"]
+        if (len(row["clean_scores"]) != count or not row["full_hook_guarded_match"]
+                or any(len(arm["scores"]) != count for arm in row["results"].values())):
+            raise ValueError(f"{path}: inconsistent forward replay")
+        yield MotifRecord(f"local-binding-forward:{alias}", "forward-binding-edit", BINDING_FORWARD_SIGNATURE,
+                          ("symmetric-forward-probes", "protected-score-nullspace"),
+                          ("finite-replay", f"model:{alias}", f"probe-dimension:{receipt['dimensions']}"),
+                          f"{path}#models:{alias}")
+
+
 def load_catalog(evidence_root=None):
     """Harvest checked records with a pointer to the underlying evidence.
 
@@ -804,6 +823,8 @@ def load_catalog(evidence_root=None):
 
     if (root / BINDING_ADJOINT_RECEIPT).is_file():
         found.extend(_binding_adjoint_records(root))
+    if (root / BINDING_FORWARD_RECEIPT).is_file():
+        found.extend(_binding_forward_records(root))
 
     if (root / CONTEXT_EDIT_RECEIPT).is_file():
         found.extend(_context_edit_records(root))
