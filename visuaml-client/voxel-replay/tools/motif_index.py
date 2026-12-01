@@ -57,6 +57,9 @@ GPT2_QUERY_MOMENTS_RECEIPT = "local-gpt2-query-moments.json"
 GPT2_QUERY_LEARNING_RECEIPT = "local-gpt2-query-learning.json"
 GPT2_QUERY_PROTECTION_RECEIPT = "local-gpt2-query-protection.json"
 GPT2_QUERY_SEQUENCE_RECEIPT = "local-gpt2-query-sequence.json"
+GPT2_QUERY_CORRECTION_RECEIPT = "local-gpt2-query-correction.json"
+QUERY_CORRECTION_SIGNATURE = ("state:cumulative-query-edits", "guard:previous-task-margin-residuals",
+                              "->", "evidence:finite-sequential-correction")
 QUERY_SEQUENCE_SIGNATURE = ("state:cumulative-query-edits", "guard:previous-task-margin-jacobians",
                             "->", "evidence:held-out-task-retention")
 QUERY_PROTECTION_SIGNATURE = ("task:two-name-margin", "guard:unrelated-next-token-distribution",
@@ -1244,6 +1247,31 @@ def _gpt2_query_sequence_records(root):
                       ("finite-replay", "model:gpt2", "block:11"), f"{path}#orders")
 
 
+def _gpt2_query_correction_records(root):
+    path = GPT2_QUERY_CORRECTION_RECEIPT
+    receipt = _read(root, path)
+    orders = receipt["orders"]
+    if (receipt.get("format") != "visuaml-local-gpt2-query-correction-v1"
+            or set(orders) != {"names/capitals/opposites", "opposites/capitals/names"}
+            or receipt["chunks"] <= 0):
+        raise ValueError(f"{path}: incomplete GPT-2 correction experiment")
+    for order, policies in orders.items():
+        if set(policies) != {"refresh-within-task", "correct-within-task"}:
+            raise ValueError(f"{path}: missing finite correction comparison")
+        for policy, stages in policies.items():
+            if [stage["trained"] for stage in stages] != order.split("/"):
+                raise ValueError(f"{path}: incomplete sequential correction measurements")
+            for position, stage in enumerate(stages):
+                expected = receipt["chunks"] if position and policy == "correct-within-task" else 0
+                if (len(stage["repairs"]) != expected
+                        or any(r["after_rms"] > r["before_rms"] for r in stage["repairs"])):
+                    raise ValueError(f"{path}: incomplete or invalid repair traces")
+    yield MotifRecord("local-gpt2-query-correction", "pretrained-attention-sensitivity",
+                      QUERY_CORRECTION_SIGNATURE,
+                      ("within-task-jacobian-refresh", "finite-margin-repair", "held-out-task-retention"),
+                      ("finite-replay", "model:gpt2", "block:11"), f"{path}#orders")
+
+
 def load_catalog(evidence_root=None):
     """Harvest checked records with a pointer to the underlying evidence.
 
@@ -1401,6 +1429,8 @@ def load_catalog(evidence_root=None):
         found.extend(_gpt2_query_protection_records(root))
     if (root / GPT2_QUERY_SEQUENCE_RECEIPT).is_file():
         found.extend(_gpt2_query_sequence_records(root))
+    if (root / GPT2_QUERY_CORRECTION_RECEIPT).is_file():
+        found.extend(_gpt2_query_correction_records(root))
 
     if (root / QWEN_TOKEN_RELAYS_RECEIPT).is_file():
         found.extend(_qwen_token_relays_records(root))

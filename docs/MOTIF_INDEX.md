@@ -117,6 +117,8 @@ Query `QUERY_PROTECTION_SIGNATURE` and operation `full-vocabulary-preservation` 
 
 Query `QUERY_SEQUENCE_SIGNATURE` and operation `held-out-task-retention` for sequential updates in GPT-2. The record includes live results in both task orders and comparisons with frozen and refreshed task protection. [Sequential query learning](LOCAL_GPT2_QUERY_SEQUENCE.md)
 
+Query `QUERY_CORRECTION_SIGNATURE` and operation `finite-margin-repair` for the within-task correction and refresh comparison. The evidence includes the error before and after each repair and the held-out results. [Margin correction study](LOCAL_GPT2_QUERY_CORRECTION.md)
+
 The planar receipts are checked when loaded. Query `PLANAR_SIGNATURE` with the tag `necessary-obstruction` to retrieve the three examples. The type signature names a product of placed binary wires, a planar shared label, and a proof of obstruction to local restriction. The namespace keeps this result distinct from an execution trace or a compatible attention architecture. [Planar tensor-price filter](PLANAR_TENSOR_PRICE.md)
 
 The local Jacobian records are measured float64 fingerprints at the origin. Their type signature keeps them separate from geometric price obstructions and all-time transfer certificates. A query by that signature, width 96, and orthogonal directions returned six rows in 13.15 µs versus 90.47 µs for the scan. [Spectral composition experiment](SPECTRAL_COMPOSITION.md)

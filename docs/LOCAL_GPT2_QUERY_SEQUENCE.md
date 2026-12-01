@@ -45,3 +45,5 @@ python visuaml-client/voxel-replay/tools/evaluate_local_gpt2_query_sequence.py -
 ```
 
 [Raw stages, retention, and full-vocabulary movement](../visuaml-client/voxel-replay/evidence/local-gpt2-query-sequence.json)
+
+The [within-task correction study](LOCAL_GPT2_QUERY_CORRECTION.md) tests whether reducing finite drift on the protected examples improves held-out retention.

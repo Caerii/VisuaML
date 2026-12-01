@@ -29,6 +29,7 @@ from motif_index import (
     QUERY_LEARNING_SIGNATURE,
     QUERY_PROTECTION_SIGNATURE,
     QUERY_SEQUENCE_SIGNATURE,
+    QUERY_CORRECTION_SIGNATURE,
     QWEN_ONE_TOKEN_ATTENTION_SIGNATURE,
     QWEN_TOKEN_RELAYS_SIGNATURE,
     QWEN_GATE_QUADRATURE_SIGNATURE,
@@ -440,6 +441,11 @@ def main():
         assert len(query_sequence) == 1
         real_queries["local-gpt2-query-sequence"] = {
             "signature": QUERY_SEQUENCE_SIGNATURE, "operation": "held-out-task-retention"}
+    query_correction = index.find(signature=QUERY_CORRECTION_SIGNATURE)
+    if query_correction:
+        assert len(query_correction) == 1
+        real_queries["local-gpt2-query-correction"] = {
+            "signature": QUERY_CORRECTION_SIGNATURE, "operation": "finite-margin-repair"}
     # Starting from a witnessed row makes the typed multi-selector query a hit.
     rows = fixture(args.size)
     anchor = rows[len(rows)//2]
