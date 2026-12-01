@@ -13,6 +13,9 @@ PLANAR_RECEIPT = "planar-tensor-price.json"
 SPECTRAL_RECEIPT = "spectral-composition.json"
 LEARNING_RECEIPT = "learning-motif-transport.json"
 OPTIMIZER_RECEIPT = "optimizer-basis-transport.json"
+CONTEXT_EDIT_RECEIPT = "local-context-gated-edits.json"
+CONTEXT_EDIT_SIGNATURE = ("prompt:registered-entity", "scope:frozen-latent-classifier",
+                          "->", "edit:optional-residual")
 OPTIMIZER_SIGNATURE = ("parameters:channel-factors", "optimizer:stateful-checkpoint",
                        "->", "evidence:finite-learning-trace")
 LEARNING_SIGNATURE = ("parameters:channel-factors", "optimizer:full-batch-gradient-descent",
@@ -327,6 +330,20 @@ def _optimizer_transport_records(root):
                           f"{OPTIMIZER_RECEIPT}#summary:diagonal_migration")
 
 
+def _context_edit_records(root):
+    receipt = _read(root, CONTEXT_EDIT_RECEIPT)
+    if receipt.get("format") != "visuaml-context-gated-edits-v1" or receipt["restored_bit_exact"] is not True:
+        raise ValueError(f"{CONTEXT_EDIT_RECEIPT}: unsupported or unverified receipt")
+    for arm, threshold in (("name_and_learned_context", "nearest-prototype"),
+                           ("calibrated_abstention", "calibrated-margin")):
+        report = receipt["arms"][arm][-1]
+        if report["live_residual_error"] < 1e-6:
+            yield MotifRecord(f"local-edit:{arm}", "context-gated-learning", CONTEXT_EDIT_SIGNATURE,
+                              ("route-by-name", "classify-context", "patch-final-residual"),
+                              ("qwen2.5-0.5b", "frozen-backbone", "finite-local-evidence", threshold),
+                              f"{CONTEXT_EDIT_RECEIPT}#arms:{arm}")
+
+
 def load_catalog(evidence_root=None):
     """Harvest checked records with a pointer to the underlying evidence.
 
@@ -426,6 +443,9 @@ def load_catalog(evidence_root=None):
 
     if (root / OPTIMIZER_RECEIPT).is_file():
         found.extend(_optimizer_transport_records(root))
+
+    if (root / CONTEXT_EDIT_RECEIPT).is_file():
+        found.extend(_context_edit_records(root))
 
     architecture = root / "motif-architecture-search.json"
     if architecture.is_file():

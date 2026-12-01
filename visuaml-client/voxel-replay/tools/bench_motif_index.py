@@ -11,7 +11,7 @@ from statistics import median
 from time import perf_counter_ns
 
 from motif_index import (
-    EVIDENCE, JACOBIAN_SIGNATURE, LEARNING_SIGNATURE, OPTIMIZER_SIGNATURE, PERIODIC_RECEIPT, PLANAR_SIGNATURE,
+    CONTEXT_EDIT_SIGNATURE, EVIDENCE, JACOBIAN_SIGNATURE, LEARNING_SIGNATURE, OPTIMIZER_SIGNATURE, PERIODIC_RECEIPT, PLANAR_SIGNATURE,
     SWITCH_SIGNATURE, MotifIndex, MotifRecord, load_catalog,
 )
 
@@ -234,6 +234,10 @@ def main():
         assert len(index.find(signature=OPTIMIZER_SIGNATURE, operation="diagonal-moment-migration",
                               tags=("dense-basis",))) == 0
         real_queries["optimizer-checkpoint-transport"] = {"signature": OPTIMIZER_SIGNATURE, "operation": "adam"}
+    gates = index.find(signature=CONTEXT_EDIT_SIGNATURE, operation="patch-final-residual")
+    if gates:
+        assert len(gates) == 2 and all(gate.transfer is None for gate in gates)
+        real_queries["scoped-local-edits"] = {"signature": CONTEXT_EDIT_SIGNATURE, "operation": "patch-final-residual"}
     # Starting from a witnessed row makes the typed multi-selector query a hit.
     rows = fixture(args.size)
     anchor = rows[len(rows)//2]

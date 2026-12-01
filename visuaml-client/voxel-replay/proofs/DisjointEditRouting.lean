@@ -1,0 +1,26 @@
+import Lean
+
+namespace VisuaML
+
+/-- Installing an edit leaves every other fixed route unchanged. -/
+theorem update_different_route
+    {Key : Type u} {Value : Type v} [DecidableEq Key]
+    (bank : Key → Value) (key queried : Key) (value : Value)
+    (different : queried ≠ key) :
+    (if queried = key then value else bank queried) = bank queried := by
+  simp [different]
+
+/-- A frozen classifier picks at most one route. Distinct edits commute
+    at the lookup layer even when their payloads conflict. -/
+theorem disjoint_route_updates_commute
+    {Key : Type u} {Value : Type v} [DecidableEq Key]
+    (bank : Key → Value) (a b queried : Key) (p q : Value)
+    (different : a ≠ b) :
+    (if queried = a then p else if queried = b then q else bank queried) =
+      (if queried = b then q else if queried = a then p else bank queried) := by
+  by_cases left : queried = a
+  · subst queried
+    simp [different]
+  · simp [left]
+
+end VisuaML
