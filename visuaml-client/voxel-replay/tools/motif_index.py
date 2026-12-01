@@ -51,6 +51,9 @@ QWEN_HEAD_RELAY_SIGNATURE = ("state:qwen-readout-attention-heads", "probe:indepe
 QWEN_ONE_TOKEN_ATTENTION_RECEIPT = "local-qwen-one-token-attention.json"
 QWEN_ONE_TOKEN_ATTENTION_SIGNATURE = ("state:fixed-query-softmax-attention", "edit:affine-single-token",
                                      "->", "evidence:finite-attention-replay")
+QWEN_ATTENTION_COMPOSITION_RECEIPT = "local-qwen-attention-composition.json"
+QWEN_ATTENTION_COMPOSITION_SIGNATURE = ("state:fixed-query-softmax-attention", "edit:independent-affine-token-edits",
+                                       "->", "evidence:shared-normalization-interactions")
 QWEN_TOKEN_RELAYS_RECEIPT = "local-qwen-token-relays.json"
 QWEN_TOKEN_RELAYS_SIGNATURE = ("state:qwen-token-local-gate-edits", "probe:conditional-attention-cut",
                                "->", "evidence:cross-token-score-relay")
@@ -1100,6 +1103,26 @@ def _qwen_one_token_attention_records(root):
                       ("finite-replay", "model:qwen", "block:22"), f"{path}#trials")
 
 
+def _qwen_attention_composition_records(root):
+    path = QWEN_ATTENTION_COMPOSITION_RECEIPT
+    receipt = _read(root, path)
+    if receipt.get("format") != "visuaml-local-qwen-attention-composition-v1":
+        raise ValueError(f"{path}: unsupported attention composition")
+    trials = receipt["trials"]
+    count = receipt["rows"]
+    if (count <= 0 or len(trials) != 10
+            or set(receipt["head_interactions"]) != {"1+2", "1+3", "2+3", "1+2+3"}
+            or any(len(trial["strengths"]) != 3 or not {"compact", "additive"} <= trial.keys()
+                   for trial in trials)
+            or any(len(trial.get("actual_name_margins", ())) != count
+                   for trial in trials if all(trial["strengths"]))):
+        raise ValueError(f"{path}: incomplete attention composition trials")
+    yield MotifRecord("local-qwen-attention-composition", "pretrained-gate-edit-composition",
+                      QWEN_ATTENTION_COMPOSITION_SIGNATURE,
+                      ("shared-softmax-normalization", "finite-source-interactions"),
+                      ("finite-replay", "model:qwen", "block:22"), f"{path}#head_interactions")
+
+
 def load_catalog(evidence_root=None):
     """Harvest checked records with a pointer to the underlying evidence.
 
@@ -1245,6 +1268,8 @@ def load_catalog(evidence_root=None):
         found.extend(_qwen_head_relay_records(root))
     if (root / QWEN_ONE_TOKEN_ATTENTION_RECEIPT).is_file():
         found.extend(_qwen_one_token_attention_records(root))
+    if (root / QWEN_ATTENTION_COMPOSITION_RECEIPT).is_file():
+        found.extend(_qwen_attention_composition_records(root))
 
     if (root / QWEN_TOKEN_RELAYS_RECEIPT).is_file():
         found.extend(_qwen_token_relays_records(root))

@@ -39,3 +39,5 @@ lean +leanprover/lean4:v4.35.0 visuaml-client/voxel-replay/proofs/SingleTokenAtt
 ```
 
 Lean checks the polynomial expansion and the mixture identity after clearing its denominator. The recorded model comparison measures the behavior of the floating-point implementation. [Measurements](../visuaml-client/voxel-replay/evidence/local-qwen-one-token-attention.json) · [Lean identities](../visuaml-client/voxel-replay/proofs/SingleTokenAttentionLaw.lean)
+
+The [multi-token experiment](LOCAL_QWEN_ATTENTION_COMPOSITION.md) extends the replay to three earlier tokens and measures the error from simply adding their effects.

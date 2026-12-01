@@ -41,7 +41,7 @@ class Relay:
     source_probability: torch.Tensor
     other_value: torch.Tensor
 
-    def predict(self, strength):
+    def source_terms(self, strength):
         constant, linear, quadratic = self.rms_terms
         sigma = (constant + strength * (linear + strength * quadratic)).sqrt()
         values = (
@@ -52,6 +52,10 @@ class Relay:
         score_change = (
             self.logit_numerator - strength * self.logit_direction
         ) / sigma - self.logit_numerator / constant.sqrt()
+        return values, score_change
+
+    def predict(self, strength):
+        values, score_change = self.source_terms(strength)
         chance = torch.sigmoid(torch.logit(self.source_probability) + score_change)
         update = self.other_value + chance[:, :, None] * (values - self.other_value)
         return update, chance
