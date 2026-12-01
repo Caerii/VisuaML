@@ -49,3 +49,5 @@ lean +leanprover/lean4:v4.35.0 visuaml-client/voxel-replay/proofs/GatedMidpoint.
 ```
 
 [Raw component scores and channel interventions](../visuaml-client/voxel-replay/evidence/local-qwen-mlp-midpoint.json)
+
+[The cross-check on Gemma](LOCAL_GATED_MODEL_TRANSFER.md) tests the same gate mechanism in a checkpoint with GELU and an additional output normalization.

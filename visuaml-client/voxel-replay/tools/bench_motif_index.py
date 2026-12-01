@@ -18,6 +18,7 @@ from motif_index import (
     COUPLED_GRAMMAR_SIGNATURE,
     EXPANDED_GRAMMAR_SIGNATURE,
     FACTOR_LEARNING_SIGNATURE,
+    GATED_MODEL_TRANSFER_SIGNATURE,
     GATE_LEARNING_SIGNATURE,
     JACOBIAN_SIGNATURE,
     INTERACTION_SIGNATURE, LATENT_GEOMETRY_SIGNATURE, LEARNING_SIGNATURE, OBSERVABLE_SIGNATURE,
@@ -363,6 +364,11 @@ def main():
         assert len(mlp_midpoint) == 1
         real_queries["local-qwen-mlp-midpoint"] = {
             "signature": QWEN_MLP_MIDPOINT_SIGNATURE, "operation": "finite-component-removal"}
+    gate_transfer = index.find(signature=GATED_MODEL_TRANSFER_SIGNATURE)
+    if gate_transfer:
+        assert len(gate_transfer) == 2
+        real_queries["local-gated-model-transfer"] = {
+            "signature": GATED_MODEL_TRANSFER_SIGNATURE, "operation": "finite-component-removal"}
     # Starting from a witnessed row makes the typed multi-selector query a hit.
     rows = fixture(args.size)
     anchor = rows[len(rows)//2]

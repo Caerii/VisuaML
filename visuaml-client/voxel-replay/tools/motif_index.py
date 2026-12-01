@@ -45,6 +45,9 @@ BINDING_INTERACTION_SIGNATURE = ("prompt:matched-name-quartet", "intervention:la
 BINDING_GRADIENT_RECEIPT = "local-binding-gradients.json"
 BINDING_GRADIENT_SIGNATURE = ("prompt:matched-name-quartet", "probe:fixed-prefix-score-gradient",
                               "->", "evidence:context-dependent-intervention")
+GATED_MODEL_TRANSFER_RECEIPT = "local-gated-model-transfer.json"
+GATED_MODEL_TRANSFER_SIGNATURE = ("state:pretrained-gated-feedforward", "probe:finite-midpoint-allocation",
+                                 "->", "evidence:cross-architecture-gate-transport")
 QWEN_MLP_MIDPOINT_RECEIPT = "local-qwen-mlp-midpoint.json"
 QWEN_MLP_MIDPOINT_SIGNATURE = ("state:qwen-gated-mlp-midpoint", "probe:remove-product-component",
                                 "->", "evidence:score-and-channel-transport")
@@ -941,6 +944,27 @@ def _qwen_mlp_midpoint_records(root):
                        f"destination-block:{receipt['destination']}"), f"{path}#finite_component_rms")
 
 
+def _gated_model_transfer_records(root):
+    path = GATED_MODEL_TRANSFER_RECEIPT
+    receipt = _read(root, path)
+    if receipt.get("format") != "visuaml-local-gated-model-transfer-v1":
+        raise ValueError(f"{path}: unsupported receipt format")
+    for row in receipt["models"]:
+        if not row["live_first_batch_match"] or len(row["rms_finite_parts"]) != len(receipt["parts"]):
+            raise ValueError(f"{path}: missing full-model or component check")
+        for batch in row["batches"]:
+            if (len(batch["stage_change"]) != len(batch["finite_parts"])
+                    or batch["wrapped_reconstruction_relative_error"] >= .003
+                    or any(len(parts) != len(receipt["parts"]) for parts in batch["finite_parts"])):
+                raise ValueError(f"{path}: inconsistent finite product allocation")
+        post_norm = row["batches"][0]["after_norm_present"]
+        yield MotifRecord(f"local-gated-transfer:{row['model']}", "pretrained-gate-transfer",
+                          GATED_MODEL_TRANSFER_SIGNATURE,
+                          ("weighted-midpoint-product", "finite-component-removal"),
+                          ("finite-replay", f"model:{row['model']}", f"post-rmsnorm:{str(post_norm).lower()}"),
+                          f"{path}#models:{row['model']}")
+
+
 def load_catalog(evidence_root=None):
     """Harvest checked records with a pointer to the underlying evidence.
 
@@ -1081,6 +1105,9 @@ def load_catalog(evidence_root=None):
 
     if (root / CONTEXT_EDIT_RECEIPT).is_file():
         found.extend(_context_edit_records(root))
+
+    if (root / GATED_MODEL_TRANSFER_RECEIPT).is_file():
+        found.extend(_gated_model_transfer_records(root))
 
     if (root / QWEN_MLP_MIDPOINT_RECEIPT).is_file():
         found.extend(_qwen_mlp_midpoint_records(root))
