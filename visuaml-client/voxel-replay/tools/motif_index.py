@@ -60,6 +60,9 @@ GPT2_QUERY_SEQUENCE_RECEIPT = "local-gpt2-query-sequence.json"
 QWEN_QUERY_SEQUENCE_RECEIPT = "local-qwen-query-sequence.json"
 QUERY_ROUTING_RECEIPT = "local-query-routing.json"
 INCREMENTAL_QUERY_ROUTING_RECEIPT = "local-query-routing-incremental.json"
+QUERY_ROUTING_SUPPORT_RECEIPT = "local-query-routing-support.json"
+QUERY_ROUTING_SUPPORT_SIGNATURE = ("state:pre-edit-residual", "guard:class-conditional-reference-support",
+                                   "->", "evidence:open-set-routing-rejection")
 INCREMENTAL_QUERY_ROUTING_SIGNATURE = ("state:fixed-residual-feature-map", "edit:append-task-route",
                                       "->", "evidence:incremental-routing-and-retention")
 QUERY_ROUTING_SIGNATURE = ("state:pre-edit-residual", "edit:task-specific-query-bank",
@@ -1385,6 +1388,29 @@ def _incremental_query_routing_records(root):
                           ("finite-replay", f"model:{model}"), f"{path}#models/{model}")
 
 
+def _query_routing_support_records(root):
+    path = QUERY_ROUTING_SUPPORT_RECEIPT
+    receipt = _read(root, path)
+    models = receipt["models"]
+    if (receipt.get("format") != "visuaml-local-query-routing-support-v1"
+            or set(models) != {"gpt2", "qwen"} or receipt["audited_policy"] != "support:0:0.2"):
+        raise ValueError(f"{path}: unsupported task support evidence")
+    for model, row in models.items():
+        if (set(row["orders"]) != {"names/capitals/opposites", "opposites/capitals/names"}
+                or set(row["live"]) != {"opposites-only", "final"}):
+            raise ValueError(f"{path}: incomplete open-set routing runs")
+        for order, stages in row["orders"].items():
+            if ([s["installed"] for s in stages] != order.split("/")
+                    or any(set(s["arms"]) != {"ridge-gap", *(
+                        f"support:{fold}:{level}" for fold in range(3) for level in (0.2, 0.4))}
+                           for s in stages)):
+                raise ValueError(f"{path}: missing threshold or calibration-split comparison")
+        yield MotifRecord(f"local-query-routing-support:{model}", "pretrained-attention-sensitivity",
+                          QUERY_ROUTING_SUPPORT_SIGNATURE,
+                          ("class-conditional-support", "open-set-veto", "live-false-activation-audit"),
+                          ("finite-replay", f"model:{model}"), f"{path}#models/{model}")
+
+
 def load_catalog(evidence_root=None):
     """Harvest checked records with a pointer to the underlying evidence.
 
@@ -1548,6 +1574,8 @@ def load_catalog(evidence_root=None):
         found.extend(_query_routing_records(root))
     if (root / INCREMENTAL_QUERY_ROUTING_RECEIPT).is_file():
         found.extend(_incremental_query_routing_records(root))
+    if (root / QUERY_ROUTING_SUPPORT_RECEIPT).is_file():
+        found.extend(_query_routing_support_records(root))
     if (root / GPT2_QUERY_CORRECTION_RECEIPT).is_file():
         found.extend(_gpt2_query_correction_records(root))
     if (root / GPT2_QUERY_COVERAGE_RECEIPT).is_file():

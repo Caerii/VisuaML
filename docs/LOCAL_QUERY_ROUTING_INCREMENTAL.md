@@ -45,3 +45,5 @@ lean +leanprover/lean4:v4.35.0 visuaml-client/voxel-replay/proofs/RidgeTaskStati
 ```
 
 [Per-stage route changes and live model results](../visuaml-client/voxel-replay/evidence/local-query-routing-incremental.json)
+
+The [support-veto experiment](LOCAL_QUERY_ROUTING_SUPPORT.md) tests whether requiring similarity to a winning task's reference bank can limit false activation.
