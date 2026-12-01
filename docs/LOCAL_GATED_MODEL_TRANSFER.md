@@ -38,3 +38,5 @@ python visuaml-client/voxel-replay/tools/evaluate_local_gated_model_transfer.py 
 ```
 
 [Raw model scores and allocation checks](../visuaml-client/voxel-replay/evidence/local-gated-model-transfer.json)
+
+[The composed-edit study](LOCAL_QWEN_EDIT_COMPOSITION.md) returns to Qwen and tests how the signal created by one edited gate changes the effect of editing a second gate.

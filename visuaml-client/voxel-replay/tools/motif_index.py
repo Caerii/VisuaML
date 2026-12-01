@@ -45,6 +45,9 @@ BINDING_INTERACTION_SIGNATURE = ("prompt:matched-name-quartet", "intervention:la
 BINDING_GRADIENT_RECEIPT = "local-binding-gradients.json"
 BINDING_GRADIENT_SIGNATURE = ("prompt:matched-name-quartet", "probe:fixed-prefix-score-gradient",
                               "->", "evidence:context-dependent-intervention")
+QWEN_EDIT_COMPOSITION_RECEIPT = "local-qwen-edit-composition.json"
+QWEN_EDIT_COMPOSITION_SIGNATURE = ("state:qwen-staged-gate-edits", "probe:frozen-and-recomputed-edit",
+                                    "->", "evidence:cross-layer-edit-composition")
 GATED_MODEL_TRANSFER_RECEIPT = "local-gated-model-transfer.json"
 GATED_MODEL_TRANSFER_SIGNATURE = ("state:pretrained-gated-feedforward", "probe:finite-midpoint-allocation",
                                  "->", "evidence:cross-architecture-gate-transport")
@@ -965,6 +968,29 @@ def _gated_model_transfer_records(root):
                           f"{path}#models:{row['model']}")
 
 
+def _qwen_edit_composition_records(root):
+    path = QWEN_EDIT_COMPOSITION_RECEIPT
+    receipt = _read(root, path)
+    if receipt.get("format") != "visuaml-local-qwen-edit-composition-v1":
+        raise ValueError(f"{path}: unsupported receipt format")
+    if not receipt["full_hook_match"] or len(receipt["anchor_token_ids"]) != 16:
+        raise ValueError(f"{path}: missing live validation or token audit")
+    for run in receipt["scales"]:
+        count = run["held_out_rows"]
+        data = run["data"]
+        if any(len(values) != count for values in data.values()):
+            raise ValueError(f"{path}: inconsistent edit trajectories")
+        for mixed, reroute, tail in zip(data["interaction"], data["gate_rerouting"],
+                                        data["tail_interaction"], strict=True):
+            if abs(mixed - (reroute + tail)) > 1e-12:
+                raise ValueError(f"{path}: inconsistent interaction decomposition")
+    a, b = receipt["blocks"]
+    yield MotifRecord(f"local-qwen-edit-composition:{a}-{b}", "pretrained-gate-edit-composition",
+                      QWEN_EDIT_COMPOSITION_SIGNATURE,
+                      ("frozen-downstream-edit", "local-product-jvp", "gate-effect-compensation"),
+                      ("finite-replay", "model:qwen", f"blocks:{a},{b}"), f"{path}#scales")
+
+
 def load_catalog(evidence_root=None):
     """Harvest checked records with a pointer to the underlying evidence.
 
@@ -1105,6 +1131,9 @@ def load_catalog(evidence_root=None):
 
     if (root / CONTEXT_EDIT_RECEIPT).is_file():
         found.extend(_context_edit_records(root))
+
+    if (root / QWEN_EDIT_COMPOSITION_RECEIPT).is_file():
+        found.extend(_qwen_edit_composition_records(root))
 
     if (root / GATED_MODEL_TRANSFER_RECEIPT).is_file():
         found.extend(_gated_model_transfer_records(root))

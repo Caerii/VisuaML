@@ -23,6 +23,7 @@ from motif_index import (
     JACOBIAN_SIGNATURE,
     INTERACTION_SIGNATURE, LATENT_GEOMETRY_SIGNATURE, LEARNING_SIGNATURE, OBSERVABLE_SIGNATURE,
     MOTIF_PROBE_SIGNATURE, OPTIMIZER_SIGNATURE, PERIODIC_RECEIPT, PLANAR_SIGNATURE, RECURRENT_POLAR_SIGNATURE,
+    QWEN_EDIT_COMPOSITION_SIGNATURE,
     QWEN_CURVATURE_SIGNATURE, QWEN_GATE_TRANSPORT_SIGNATURE, QWEN_MLP_MIDPOINT_SIGNATURE,
     RING_LEARNING_SIGNATURE, RING_SCOPE_SIGNATURE,
     TENSOR_FACTOR_SIGNATURE,
@@ -369,6 +370,12 @@ def main():
         assert len(gate_transfer) == 2
         real_queries["local-gated-model-transfer"] = {
             "signature": GATED_MODEL_TRANSFER_SIGNATURE, "operation": "finite-component-removal"}
+    gate_composition = index.find(signature=QWEN_EDIT_COMPOSITION_SIGNATURE)
+    if gate_composition:
+        assert len(gate_composition) == 1
+        real_queries["local-qwen-edit-composition"] = {
+            "signature": QWEN_EDIT_COMPOSITION_SIGNATURE,
+            "operation": "gate-effect-compensation"}
     # Starting from a witnessed row makes the typed multi-selector query a hit.
     rows = fixture(args.size)
     anchor = rows[len(rows)//2]
