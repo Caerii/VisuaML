@@ -31,6 +31,9 @@ INTERACTION_SIGNATURE = ("intervention:anchored-subsets", "noise:pointwise-bound
 TENSOR_FACTOR_RECEIPT = "tensor-factor-transfer.json"
 TENSOR_FACTOR_SIGNATURE = ("f64:left-port[-1,1]", "f64:right-port[-1,1]",
                            "->", "features:separable-factor-spaces")
+FACTOR_LEARNING_RECEIPT = "factor-learning-bias.json"
+FACTOR_LEARNING_SIGNATURE = ("f64[point,coordinate:2]", "probe:anchored-response-spectrum",
+                             "->", "evidence:coordinate-sensitive-learning")
 CONTEXT_EDIT_RECEIPT = "local-context-gated-edits.json"
 CONTEXT_EDIT_SIGNATURE = ("prompt:registered-entity", "scope:frozen-latent-classifier",
                           "->", "edit:optional-residual")
@@ -521,6 +524,30 @@ def _tensor_factor_records(root):
                               f"{path}#runs:{row['family']}:{row['seed']}")
 
 
+def _factor_learning_records(root):
+    path = FACTOR_LEARNING_RECEIPT
+    receipt = _read(root, path)
+    if receipt.get("format") != "visuaml-factor-learning-bias-v1":
+        raise ValueError(f"{path}: unsupported receipt format")
+    groups = defaultdict(list)
+    for row in receipt["cases"]:
+        ranks = {}
+        for frame, probe in row["probe"].items():
+            ranks[frame] = sum(value > probe["noise_bound"] for value in probe["singular_values"])
+            if ranks[frame] != probe["rank_floor"]:
+                raise ValueError(f"{path}: inconsistent spectral rank evidence")
+        preferred = min(ranks, key=lambda frame: (ranks[frame], frame))
+        expected = "factor-" + preferred if ranks[preferred] <= 2 else "dense"
+        if row["chosen_model"] != expected:
+            raise ValueError(f"{path}: inconsistent architecture decision")
+        groups[row["family"], expected].append(row["seed"])
+    for (family, model), seeds in sorted(groups.items()):
+        yield MotifRecord(f"factor-learning:{family}:{model}", "coordinate-sensitive-factor-learning",
+                          FACTOR_LEARNING_SIGNATURE, ("anchored-spectral-probe", "matched-training-budget"),
+                          ("finite-replay", f"choice:{model}", f"seeds:{len(seeds)}"),
+                          f"{path}#summary:{family}")
+
+
 def load_catalog(evidence_root=None):
     """Harvest checked records with a pointer to the underlying evidence.
 
@@ -638,6 +665,9 @@ def load_catalog(evidence_root=None):
 
     if (root / TENSOR_FACTOR_RECEIPT).is_file():
         found.extend(_tensor_factor_records(root))
+
+    if (root / FACTOR_LEARNING_RECEIPT).is_file():
+        found.extend(_factor_learning_records(root))
 
     if (root / CONTEXT_EDIT_RECEIPT).is_file():
         found.extend(_context_edit_records(root))

@@ -29,6 +29,8 @@ The full grid uses 1,681 raw response evaluations. The source probes used about 
 
 A curved-phase control had pilot rank at least four in every run and could not be reproduced well by the capped three-factor approximation. We also trained three generic neural networks against two-factor teachers and probed the learned functions. Their anchored responses had pilot rank lower bounds of 8, 8, and 7. The three-factor approximation had median held-out MSE of 0.011 against the networks, while the networks themselves had median anchored-response MSE of 0.015 against their teachers. Accurate task prediction and preservation of low separation rank are distinct empirical properties.
 
+The [coordinate study](FACTOR_LEARNING_BIAS.md) follows up by exhibiting a rotation that makes the curved phase separable and testing whether the resulting architecture learns it.
+
 ## Reproduction
 
 ```powershell
