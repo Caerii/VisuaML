@@ -11,7 +11,8 @@ from statistics import median
 from time import perf_counter_ns
 
 from motif_index import (
-    CONTEXT_EDIT_SIGNATURE, DEMONSTRATION_ROUTING_SIGNATURE, EVIDENCE, FACTOR_LEARNING_SIGNATURE,
+    BINDING_INTERACTION_SIGNATURE, CONTEXT_EDIT_SIGNATURE, DEMONSTRATION_ROUTING_SIGNATURE, EVIDENCE,
+    FACTOR_LEARNING_SIGNATURE,
     JACOBIAN_SIGNATURE,
     INTERACTION_SIGNATURE, LATENT_GEOMETRY_SIGNATURE, LEARNING_SIGNATURE, OBSERVABLE_SIGNATURE,
     OPTIMIZER_SIGNATURE, PERIODIC_RECEIPT, PLANAR_SIGNATURE, RECURRENT_POLAR_SIGNATURE,
@@ -293,6 +294,11 @@ def main():
         real_queries["latent-polar-geometry"] = {
             "signature": LATENT_GEOMETRY_SIGNATURE, "operation": "held-out-chart-validation",
             "tags": ("chart:quadratic",)}
+    binding = index.find(signature=BINDING_INTERACTION_SIGNATURE)
+    if binding:
+        assert len(binding) == 2
+        real_queries["local-binding-interaction"] = {
+            "signature": BINDING_INTERACTION_SIGNATURE, "operation": "mixed-contrast"}
     # Starting from a witnessed row makes the typed multi-selector query a hit.
     rows = fixture(args.size)
     anchor = rows[len(rows)//2]

@@ -39,6 +39,9 @@ RECURRENT_POLAR_SIGNATURE = ("f64[state:plane]", "f64:control", "->", "evidence:
 LATENT_GEOMETRY_RECEIPT = "latent-polar-geometry.json"
 LATENT_GEOMETRY_SIGNATURE = ("f64[latent:plane]", "probe:origin-jacobian",
                              "->", "evidence:validated-polar-chart")
+BINDING_INTERACTION_RECEIPT = "local-binding-interactions.json"
+BINDING_INTERACTION_SIGNATURE = ("prompt:matched-name-quartet", "intervention:last-token-residual",
+                                 "->", "evidence:paired-name-logit-margin")
 CONTEXT_EDIT_RECEIPT = "local-context-gated-edits.json"
 CONTEXT_EDIT_SIGNATURE = ("prompt:registered-entity", "scope:frozen-latent-classifier",
                           "->", "edit:optional-residual")
@@ -604,6 +607,26 @@ def _latent_geometry_records(root):
                           f"{path}#summary:{family}")
 
 
+def _binding_interaction_records(root):
+    path = BINDING_INTERACTION_RECEIPT
+    receipt = _read(root, path)
+    if receipt.get("format") != "visuaml-local-binding-interactions-v1":
+        raise ValueError(f"{path}: unsupported receipt format")
+    for alias, row in sorted(receipt["models"].items()):
+        mixed = row["mixed"]
+        arms = mixed["arm_margins"]
+        computed = [(joint - first) - (second - sham)
+                    for sham, first, second, joint in zip(*(arms[k] for k in ("sham", "order", "repeat", "joint")),
+                                                          strict=True)]
+        if (row["held_out_rows"] != 4 * len(computed) or computed != mixed["live_contrasts"]
+                or not row["clean_readout_restored_bitwise"]):
+            raise ValueError(f"{path}: inconsistent matched activation replay")
+        yield MotifRecord(f"local-binding-interaction:{alias}", "local-binding-interaction",
+                          BINDING_INTERACTION_SIGNATURE, ("matched-activation-patch", "mixed-contrast"),
+                          ("finite-replay", f"model:{alias}", f"projection-rank:{receipt['rank']}"),
+                          f"{path}#models:{alias}")
+
+
 def load_catalog(evidence_root=None):
     """Harvest checked records with a pointer to the underlying evidence.
 
@@ -730,6 +753,9 @@ def load_catalog(evidence_root=None):
 
     if (root / LATENT_GEOMETRY_RECEIPT).is_file():
         found.extend(_latent_geometry_records(root))
+
+    if (root / BINDING_INTERACTION_RECEIPT).is_file():
+        found.extend(_binding_interaction_records(root))
 
     if (root / CONTEXT_EDIT_RECEIPT).is_file():
         found.extend(_context_edit_records(root))
