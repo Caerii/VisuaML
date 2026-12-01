@@ -58,6 +58,9 @@ GPT2_QUERY_LEARNING_RECEIPT = "local-gpt2-query-learning.json"
 GPT2_QUERY_PROTECTION_RECEIPT = "local-gpt2-query-protection.json"
 GPT2_QUERY_SEQUENCE_RECEIPT = "local-gpt2-query-sequence.json"
 QWEN_QUERY_SEQUENCE_RECEIPT = "local-qwen-query-sequence.json"
+QUERY_ROUTING_RECEIPT = "local-query-routing.json"
+QUERY_ROUTING_SIGNATURE = ("state:pre-edit-residual", "edit:task-specific-query-bank",
+                           "->", "evidence:held-out-routing-and-false-activation")
 GPT2_QUERY_CORRECTION_RECEIPT = "local-gpt2-query-correction.json"
 GPT2_QUERY_COVERAGE_RECEIPT = "local-gpt2-query-coverage.json"
 GPT2_QUERY_ALIGNMENT_RECEIPT = "local-gpt2-query-alignment.json"
@@ -1337,6 +1340,26 @@ def _gpt2_query_alignment_records(root):
                       ("finite-replay", "model:gpt2", "block:11"), f"{path}#orders")
 
 
+def _query_routing_records(root):
+    path = QUERY_ROUTING_RECEIPT
+    receipt = _read(root, path)
+    models = receipt["models"]
+    if receipt.get("format") != "visuaml-local-query-routing-v1" or set(models) != {"gpt2", "qwen"}:
+        raise ValueError(f"{path}: unsupported task-routing evidence")
+    for model, row in models.items():
+        if (set(row["tasks"]) != {"names", "capitals", "opposites"}
+                or set(row["audits"]) != {"standard", "keyword"}):
+            raise ValueError(f"{path}: incomplete routing outcomes")
+        if any(sum(route["route_counts"].values()) != measured["rows"]
+               for measured in (*row["tasks"].values(), *row["audits"].values())
+               for route in measured["routing"].values()):
+            raise ValueError(f"{path}: incomplete routing counts")
+        yield MotifRecord(f"local-query-routing:{model}", "pretrained-attention-sensitivity",
+                          QUERY_ROUTING_SIGNATURE,
+                          ("residual-conditioned-query-routing", "selective-query-update", "false-activation-audit"),
+                          ("finite-replay", f"model:{model}"), f"{path}#models/{model}")
+
+
 def load_catalog(evidence_root=None):
     """Harvest checked records with a pointer to the underlying evidence.
 
@@ -1496,6 +1519,8 @@ def load_catalog(evidence_root=None):
         found.extend(_query_sequence_records(root, GPT2_QUERY_SEQUENCE_RECEIPT, "gpt2", 11))
     if (root / QWEN_QUERY_SEQUENCE_RECEIPT).is_file():
         found.extend(_query_sequence_records(root, QWEN_QUERY_SEQUENCE_RECEIPT, "qwen", 23))
+    if (root / QUERY_ROUTING_RECEIPT).is_file():
+        found.extend(_query_routing_records(root))
     if (root / GPT2_QUERY_CORRECTION_RECEIPT).is_file():
         found.extend(_gpt2_query_correction_records(root))
     if (root / GPT2_QUERY_COVERAGE_RECEIPT).is_file():

@@ -35,3 +35,5 @@ lean +leanprover/lean4:v4.35.0 visuaml-client/voxel-replay/proofs/SingleTokenAtt
 ```
 
 [Qwen stages and measurements](../visuaml-client/voxel-replay/evidence/local-qwen-query-sequence.json) · [GPT-2 stages and measurements](../visuaml-client/voxel-replay/evidence/local-gpt2-query-sequence.json)
+
+The [routing experiment](LOCAL_QUERY_ROUTING.md) uses separate query updates for the three tasks and tests whether a learned router can keep unrelated prompts unedited.

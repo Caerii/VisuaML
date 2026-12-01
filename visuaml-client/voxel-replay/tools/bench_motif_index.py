@@ -29,6 +29,7 @@ from motif_index import (
     QUERY_LEARNING_SIGNATURE,
     QUERY_PROTECTION_SIGNATURE,
     QUERY_SEQUENCE_SIGNATURE,
+    QUERY_ROUTING_SIGNATURE,
     QUERY_CORRECTION_SIGNATURE,
     QUERY_COVERAGE_SIGNATURE,
     QUERY_ALIGNMENT_SIGNATURE,
@@ -445,6 +446,11 @@ def main():
         if query_sequence:
             assert len(query_sequence) == 1
             real_queries[f"local-{model}-query-sequence"] = sequence_query
+    query_routing = index.find(signature=QUERY_ROUTING_SIGNATURE)
+    if query_routing:
+        assert len(query_routing) == 2
+        real_queries["local-query-routing"] = {
+            "signature": QUERY_ROUTING_SIGNATURE, "operation": "false-activation-audit"}
     query_correction = index.find(signature=QUERY_CORRECTION_SIGNATURE)
     if query_correction:
         assert len(query_correction) == 1

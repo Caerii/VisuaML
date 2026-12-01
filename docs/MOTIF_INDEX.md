@@ -117,6 +117,8 @@ Query `QUERY_PROTECTION_SIGNATURE` and operation `full-vocabulary-preservation` 
 
 Query `QUERY_SEQUENCE_SIGNATURE` and operation `held-out-task-retention` for sequential updates in GPT-2 and Qwen. The records include both task orders with unrestricted, generic, and refreshed protection. Filter with `model:gpt2` or `model:qwen`. [GPT-2 study](LOCAL_GPT2_QUERY_SEQUENCE.md) · [Qwen replication](LOCAL_QWEN_QUERY_SEQUENCE.md)
 
+Query `QUERY_ROUTING_SIGNATURE` and operation `false-activation-audit` for the task-specific query bank in both pretrained models. The evidence includes routing errors, comparisons to oracle and global updates, and full-vocabulary drift on unrelated prompts. [Query routing study](LOCAL_QUERY_ROUTING.md)
+
 Query `QUERY_CORRECTION_SIGNATURE` and operation `finite-margin-repair` for the within-task correction and refresh comparison. The evidence includes the error before and after each repair and the held-out results. [Margin correction study](LOCAL_GPT2_QUERY_CORRECTION.md)
 
 Query `QUERY_COVERAGE_SIGNATURE` and operation `held-out-gradient-coverage` for the comparison of original calibration prompts, random paraphrases, and prompts selected for gradient diversity. [Calibration coverage study](LOCAL_GPT2_QUERY_COVERAGE.md)

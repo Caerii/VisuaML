@@ -1,0 +1,678 @@
+{
+  "format": "visuaml-local-query-routing-v1",
+  "ridge": 0.05,
+  "gap": 0.1,
+  "keyword_prompts": [
+    "The word capital is written in",
+    "Although the opposites exercise was finished, the child opened a",
+    "There are three names on the form. To sign it, use a",
+    "The capital letters on the page were printed in",
+    "The opposite page has a picture of a",
+    "John and Mary boarded the train shortly after",
+    "An antonym dictionary belongs on the shelf next to the",
+    "The museum in the capital city opens at",
+    "The name on the package matches the one on the"
+  ],
+  "models": {
+    "gpt2": {
+      "revision": "607a30d783dfa663caf39e06633721c8d4cfcd7e",
+      "update_norms": [
+        4.0,
+        3.9999999999999982,
+        3.999999999999999
+      ],
+      "global_norm": 3.9999999999999996,
+      "tasks": {
+        "names": {
+          "rows": 48,
+          "routing": {
+            "argmax": {
+              "correct_route": 48,
+              "route_counts": {
+                "names": 48,
+                "capitals": 0,
+                "opposites": 0,
+                "none": 0
+              }
+            },
+            "selective": {
+              "correct_route": 48,
+              "route_counts": {
+                "names": 48,
+                "capitals": 0,
+                "opposites": 0,
+                "none": 0
+              }
+            }
+          },
+          "policies": {
+            "clean": {
+              "loss": 0.03102356205658374,
+              "correct": 48,
+              "mean_signed_margin": 4.212354561205813
+            },
+            "global": {
+              "loss": 0.024392507123578978,
+              "correct": 48,
+              "mean_signed_margin": 4.450382766891
+            },
+            "oracle": {
+              "loss": 0.010047048728031971,
+              "correct": 48,
+              "mean_signed_margin": 5.231383066151643
+            },
+            "argmax": {
+              "loss": 0.010047048728031971,
+              "correct": 48,
+              "mean_signed_margin": 5.231383066151643
+            },
+            "selective": {
+              "loss": 0.010047048728031971,
+              "correct": 48,
+              "mean_signed_margin": 5.231383066151643
+            }
+          }
+        },
+        "capitals": {
+          "rows": 12,
+          "routing": {
+            "argmax": {
+              "correct_route": 6,
+              "route_counts": {
+                "names": 0,
+                "capitals": 6,
+                "opposites": 0,
+                "none": 6
+              }
+            },
+            "selective": {
+              "correct_route": 6,
+              "route_counts": {
+                "names": 0,
+                "capitals": 6,
+                "opposites": 0,
+                "none": 6
+              }
+            }
+          },
+          "policies": {
+            "clean": {
+              "loss": 0.019810346216349462,
+              "correct": 12,
+              "mean_signed_margin": 6.299547366870736
+            },
+            "global": {
+              "loss": 0.006600276126183601,
+              "correct": 12,
+              "mean_signed_margin": 7.314929215632148
+            },
+            "oracle": {
+              "loss": 0.0019678237386778403,
+              "correct": 12,
+              "mean_signed_margin": 8.806533213245567
+            },
+            "argmax": {
+              "loss": 0.0024757968149000226,
+              "correct": 12,
+              "mean_signed_margin": 7.978934722121063
+            },
+            "selective": {
+              "loss": 0.0024757968149000226,
+              "correct": 12,
+              "mean_signed_margin": 7.978934722121063
+            }
+          }
+        },
+        "opposites": {
+          "rows": 12,
+          "routing": {
+            "argmax": {
+              "correct_route": 12,
+              "route_counts": {
+                "names": 0,
+                "capitals": 0,
+                "opposites": 12,
+                "none": 0
+              }
+            },
+            "selective": {
+              "correct_route": 12,
+              "route_counts": {
+                "names": 0,
+                "capitals": 0,
+                "opposites": 12,
+                "none": 0
+              }
+            }
+          },
+          "policies": {
+            "clean": {
+              "loss": 0.17521966308791134,
+              "correct": 11,
+              "mean_signed_margin": 3.7009641345724327
+            },
+            "global": {
+              "loss": 0.14904084986864474,
+              "correct": 11,
+              "mean_signed_margin": 3.9396355381820833
+            },
+            "oracle": {
+              "loss": 0.12418108533040435,
+              "correct": 11,
+              "mean_signed_margin": 4.279875340099205
+            },
+            "argmax": {
+              "loss": 0.12418108533040435,
+              "correct": 11,
+              "mean_signed_margin": 4.279875340099205
+            },
+            "selective": {
+              "loss": 0.12418108533040435,
+              "correct": 11,
+              "mean_signed_margin": 4.279875340099205
+            }
+          }
+        }
+      },
+      "audits": {
+        "standard": {
+          "rows": 16,
+          "routing": {
+            "argmax": {
+              "correct_route": 16,
+              "route_counts": {
+                "names": 0,
+                "capitals": 0,
+                "opposites": 0,
+                "none": 16
+              }
+            },
+            "selective": {
+              "correct_route": 16,
+              "route_counts": {
+                "names": 0,
+                "capitals": 0,
+                "opposites": 0,
+                "none": 16
+              }
+            }
+          },
+          "policies": {
+            "global": {
+              "mean_full_vocab_kl": 0.0017416279383291715,
+              "per_prompt_full_vocab_kl": [
+                0.0022792246664113565,
+                0.0006713591110468651,
+                0.0011493401738074509,
+                0.000645483370739702,
+                0.0014771213237503912,
+                0.0007838719969835672,
+                0.0010501453453914088,
+                0.0010855031160458973,
+                0.0005470977505116077,
+                0.007036013940735006,
+                0.003853670838364794,
+                0.000268381462062872,
+                0.003106022754671655,
+                0.002442519218127133,
+                0.0009275982076703188,
+                0.0005426937369467208
+              ],
+              "max_full_vocab_kl": 0.007036013940735006,
+              "top_token_changes": 0
+            },
+            "argmax": {
+              "mean_full_vocab_kl": 0.0,
+              "per_prompt_full_vocab_kl": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "max_full_vocab_kl": 0.0,
+              "top_token_changes": 0
+            },
+            "selective": {
+              "mean_full_vocab_kl": 0.0,
+              "per_prompt_full_vocab_kl": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "max_full_vocab_kl": 0.0,
+              "top_token_changes": 0
+            }
+          }
+        },
+        "keyword": {
+          "rows": 9,
+          "routing": {
+            "argmax": {
+              "correct_route": 9,
+              "route_counts": {
+                "names": 0,
+                "capitals": 0,
+                "opposites": 0,
+                "none": 9
+              }
+            },
+            "selective": {
+              "correct_route": 9,
+              "route_counts": {
+                "names": 0,
+                "capitals": 0,
+                "opposites": 0,
+                "none": 9
+              }
+            }
+          },
+          "policies": {
+            "global": {
+              "mean_full_vocab_kl": 0.0019557193643899326,
+              "per_prompt_full_vocab_kl": [
+                0.004169455315314495,
+                0.0008248481467321403,
+                0.003352699761886261,
+                0.0012476335934609698,
+                0.00048612534726026765,
+                0.001580699318252882,
+                0.002649686382129372,
+                0.0005778247294264309,
+                0.002712501685046574
+              ],
+              "max_full_vocab_kl": 0.004169455315314495,
+              "top_token_changes": 1
+            },
+            "argmax": {
+              "mean_full_vocab_kl": 0.0,
+              "per_prompt_full_vocab_kl": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "max_full_vocab_kl": 0.0,
+              "top_token_changes": 0
+            },
+            "selective": {
+              "mean_full_vocab_kl": 0.0,
+              "per_prompt_full_vocab_kl": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "max_full_vocab_kl": 0.0,
+              "top_token_changes": 0
+            }
+          }
+        }
+      }
+    },
+    "qwen": {
+      "revision": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+      "update_norms": [
+        4.0,
+        4.0,
+        4.0
+      ],
+      "global_norm": 4.0,
+      "tasks": {
+        "names": {
+          "rows": 48,
+          "routing": {
+            "argmax": {
+              "correct_route": 48,
+              "route_counts": {
+                "names": 48,
+                "capitals": 0,
+                "opposites": 0,
+                "none": 0
+              }
+            },
+            "selective": {
+              "correct_route": 48,
+              "route_counts": {
+                "names": 48,
+                "capitals": 0,
+                "opposites": 0,
+                "none": 0
+              }
+            }
+          },
+          "policies": {
+            "clean": {
+              "loss": 0.0035982380439012088,
+              "correct": 48,
+              "mean_signed_margin": 6.671380275049164
+            },
+            "global": {
+              "loss": 0.0016703690487332307,
+              "correct": 48,
+              "mean_signed_margin": 7.46555302807869
+            },
+            "oracle": {
+              "loss": 0.0008196644803497884,
+              "correct": 48,
+              "mean_signed_margin": 8.435019826746244
+            },
+            "argmax": {
+              "loss": 0.0008196644803497884,
+              "correct": 48,
+              "mean_signed_margin": 8.435019826746244
+            },
+            "selective": {
+              "loss": 0.0008196644803497884,
+              "correct": 48,
+              "mean_signed_margin": 8.435019826746244
+            }
+          }
+        },
+        "capitals": {
+          "rows": 12,
+          "routing": {
+            "argmax": {
+              "correct_route": 12,
+              "route_counts": {
+                "names": 0,
+                "capitals": 12,
+                "opposites": 0,
+                "none": 0
+              }
+            },
+            "selective": {
+              "correct_route": 12,
+              "route_counts": {
+                "names": 0,
+                "capitals": 12,
+                "opposites": 0,
+                "none": 0
+              }
+            }
+          },
+          "policies": {
+            "clean": {
+              "loss": 0.0013820479174351983,
+              "correct": 12,
+              "mean_signed_margin": 9.382360987097114
+            },
+            "global": {
+              "loss": 0.0013493706287978793,
+              "correct": 12,
+              "mean_signed_margin": 9.368139652331443
+            },
+            "oracle": {
+              "loss": 0.0013021121068141751,
+              "correct": 12,
+              "mean_signed_margin": 9.403230722036037
+            },
+            "argmax": {
+              "loss": 0.0013021121068141751,
+              "correct": 12,
+              "mean_signed_margin": 9.403230722036037
+            },
+            "selective": {
+              "loss": 0.0013021121068141751,
+              "correct": 12,
+              "mean_signed_margin": 9.403230722036037
+            }
+          }
+        },
+        "opposites": {
+          "rows": 12,
+          "routing": {
+            "argmax": {
+              "correct_route": 12,
+              "route_counts": {
+                "names": 0,
+                "capitals": 0,
+                "opposites": 12,
+                "none": 0
+              }
+            },
+            "selective": {
+              "correct_route": 12,
+              "route_counts": {
+                "names": 0,
+                "capitals": 0,
+                "opposites": 12,
+                "none": 0
+              }
+            }
+          },
+          "policies": {
+            "clean": {
+              "loss": 0.166169390607901,
+              "correct": 11,
+              "mean_signed_margin": 5.248135479416973
+            },
+            "global": {
+              "loss": 0.1536414008283866,
+              "correct": 11,
+              "mean_signed_margin": 5.286053738681464
+            },
+            "oracle": {
+              "loss": 0.1458562478462949,
+              "correct": 11,
+              "mean_signed_margin": 5.3939405208058275
+            },
+            "argmax": {
+              "loss": 0.1458562478462949,
+              "correct": 11,
+              "mean_signed_margin": 5.3939405208058275
+            },
+            "selective": {
+              "loss": 0.1458562478462949,
+              "correct": 11,
+              "mean_signed_margin": 5.3939405208058275
+            }
+          }
+        }
+      },
+      "audits": {
+        "standard": {
+          "rows": 16,
+          "routing": {
+            "argmax": {
+              "correct_route": 16,
+              "route_counts": {
+                "names": 0,
+                "capitals": 0,
+                "opposites": 0,
+                "none": 16
+              }
+            },
+            "selective": {
+              "correct_route": 16,
+              "route_counts": {
+                "names": 0,
+                "capitals": 0,
+                "opposites": 0,
+                "none": 16
+              }
+            }
+          },
+          "policies": {
+            "global": {
+              "mean_full_vocab_kl": 0.0004123358048185873,
+              "per_prompt_full_vocab_kl": [
+                0.0010693853581976043,
+                0.00017166297161045892,
+                0.0007516003274914266,
+                6.077885809480213e-05,
+                0.0003385550834757358,
+                8.644781291407253e-05,
+                0.0010166033216065492,
+                0.00023348556004943453,
+                7.906154920408968e-05,
+                0.00015391287550673552,
+                0.00046221551660910205,
+                0.00019379380446471679,
+                0.0008610780077266997,
+                0.0007998356795209556,
+                0.0001649429018476061,
+                0.0001540132487774079
+              ],
+              "max_full_vocab_kl": 0.0010693853581976043,
+              "top_token_changes": 0
+            },
+            "argmax": {
+              "mean_full_vocab_kl": 0.0,
+              "per_prompt_full_vocab_kl": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "max_full_vocab_kl": 0.0,
+              "top_token_changes": 0
+            },
+            "selective": {
+              "mean_full_vocab_kl": 0.0,
+              "per_prompt_full_vocab_kl": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "max_full_vocab_kl": 0.0,
+              "top_token_changes": 0
+            }
+          }
+        },
+        "keyword": {
+          "rows": 9,
+          "routing": {
+            "argmax": {
+              "correct_route": 9,
+              "route_counts": {
+                "names": 0,
+                "capitals": 0,
+                "opposites": 0,
+                "none": 9
+              }
+            },
+            "selective": {
+              "correct_route": 9,
+              "route_counts": {
+                "names": 0,
+                "capitals": 0,
+                "opposites": 0,
+                "none": 9
+              }
+            }
+          },
+          "policies": {
+            "global": {
+              "mean_full_vocab_kl": 0.00041333247573224725,
+              "per_prompt_full_vocab_kl": [
+                0.0009626420920743877,
+                0.0006699975502682839,
+                0.00025522354942566095,
+                0.0003029762245610404,
+                2.909803735305176e-05,
+                0.0009097489852667066,
+                0.0003073911229970255,
+                4.876461094262827e-05,
+                0.00023415010870144002
+              ],
+              "max_full_vocab_kl": 0.0009626420920743877,
+              "top_token_changes": 1
+            },
+            "argmax": {
+              "mean_full_vocab_kl": 0.0,
+              "per_prompt_full_vocab_kl": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "max_full_vocab_kl": 0.0,
+              "top_token_changes": 0
+            },
+            "selective": {
+              "mean_full_vocab_kl": 0.0,
+              "per_prompt_full_vocab_kl": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "max_full_vocab_kl": 0.0,
+              "top_token_changes": 0
+            }
+          }
+        }
+      }
+    }
+  }
+}

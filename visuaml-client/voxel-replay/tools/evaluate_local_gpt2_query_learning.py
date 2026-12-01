@@ -197,7 +197,7 @@ def live_hidden(probe, sample, shift):
 
     def edit(_, _args, output):
         next_value = output.clone()
-        next_value[loc[0], loc[1], :width] += shift.flatten().float()
+        next_value[loc[0], loc[1], :width] += shift.flatten(start_dim=-2).float()
         return next_value
 
     with ExitStack() as scope:
