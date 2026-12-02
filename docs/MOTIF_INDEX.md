@@ -127,6 +127,14 @@ Query `QUERY_PARAPHRASE_SUPPORT_SIGNATURE` and operation `template-subspace-proj
 
 Query `QUERY_RELATIVE_ABLATION_SIGNATURE` and operation `matched-suffix-audit` for the complete projection and background comparison and the quoted prompt pairs. [Relative-support ablation](LOCAL_QUERY_RELATIVE_ABLATION.md)
 
+Query `SEMANTIC_COMPILATION_SIGNATURE` and operation `scope-tree-decoding` for the nested-scope parser comparison and fresh forced-edit controls. [Semantic compilation results](SEMANTIC_COMPILATION_RESULTS.md)
+
+Query `CROSSED_EDIT_DIAGNOSIS_SIGNATURE` and operation `historical-forced-failure-replay` for the archived native failures, gain changes, oracle code signal and output-only control. [Historical diagnosis](SEMANTIC_COMPILATION_RESULTS.md#diagnosis-of-the-archived-crossed-bank-failures)
+
+Query `REFINEMENT_REPAIR_SIGNATURE` and operation `selective-repair` for wrong-value and wrong-type fault traces. [Repair and verification](SEMANTIC_COMPILATION_RESULTS.md#refinement-and-selective-repair)
+
+Query `ROUTING_ALIGNMENT_SIGNATURE` and operation `causal-noise-alignment` for the fixed-spectrum Gaussian geometry control. [Alignment experiment](SEMANTIC_COMPILATION_RESULTS.md#controlled-spectral-alignment)
+
 Query `COMPUTATIONAL_ADDRESSING_SIGNATURE` and operation `oracle-addressing` for the separate action, applicability and identity tests, the crossed confirmation and forecasts across policy banks. [Computational addressing results](COMPUTATIONAL_ADDRESSING_RESULTS.md)
 
 Query `TYPED_WORKFLOW_SIGNATURE` and operation `typed-schedule-search` for bounded automatic chaining, learned goal binding, and the intermediate-token checks. [Typed workflow results](COMPUTATIONAL_ADDRESSING_RESULTS.md#typed-workflow-planning)

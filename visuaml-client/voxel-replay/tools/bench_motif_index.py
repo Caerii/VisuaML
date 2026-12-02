@@ -39,6 +39,10 @@ from motif_index import (
     FACTOR_CONTINUAL_SIGNATURE,
     CONTINUAL_SCALE_SIGNATURE,
     COMPUTATIONAL_ADDRESSING_SIGNATURE,
+    SEMANTIC_COMPILATION_SIGNATURE,
+    CROSSED_EDIT_DIAGNOSIS_SIGNATURE,
+    REFINEMENT_REPAIR_SIGNATURE,
+    ROUTING_ALIGNMENT_SIGNATURE,
     TYPED_WORKFLOW_SIGNATURE,
     CONTINUAL_COMPOSITION_SIGNATURE,
     CONTINUAL_ORDER_SIGNATURE,
@@ -490,6 +494,16 @@ def main():
         assert len(relative_ablation) == 2
         real_queries["local-query-relative-ablation"] = {
             "signature": QUERY_RELATIVE_ABLATION_SIGNATURE, "operation": "matched-suffix-audit"}
+    for name, signature, operation, expected in (
+        ("semantic-compilation", SEMANTIC_COMPILATION_SIGNATURE, "scope-tree-decoding", 2),
+        ("crossed-edit-diagnosis", CROSSED_EDIT_DIAGNOSIS_SIGNATURE, "historical-forced-failure-replay", 2),
+        ("refinement-repair", REFINEMENT_REPAIR_SIGNATURE, "selective-repair", 2),
+        ("routing-alignment", ROUTING_ALIGNMENT_SIGNATURE, "causal-noise-alignment", 1),
+    ):
+        matches = index.find(signature=signature)
+        if matches:
+            assert len(matches) == expected
+            real_queries[name] = {"signature": signature, "operation": operation}
     for name, signature, operation in (
         ("computational-addressing", COMPUTATIONAL_ADDRESSING_SIGNATURE, "oracle-addressing"),
         ("continual-typed-workflow", TYPED_WORKFLOW_SIGNATURE, "typed-schedule-search"),

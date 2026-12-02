@@ -63,6 +63,10 @@ INCREMENTAL_QUERY_ROUTING_RECEIPT = "local-query-routing-incremental.json"
 QUERY_ROUTING_SUPPORT_RECEIPT = "local-query-routing-support.json"
 QUERY_PARAPHRASE_SUPPORT_RECEIPT = "local-query-routing-paraphrase-support.json"
 QUERY_RELATIVE_ABLATION_RECEIPT = "local-query-routing-relative-ablation.json"
+SEMANTIC_COMPILATION_RECEIPT = "local-semantic-compilation.json"
+CROSSED_EDIT_DIAGNOSIS_RECEIPT = "local-crossed-edit-diagnosis.json"
+REFINEMENT_REPAIR_RECEIPT = "local-refinement-repair.json"
+ROUTING_ALIGNMENT_RECEIPT = "local-routing-alignment.json"
 COMPUTATIONAL_ADDRESSING_RECEIPT = "local-computational-addressing-crossed.json"
 TYPED_WORKFLOW_RECEIPT = "local-continual-typed-workflow.json"
 CONTINUAL_SCALE_RECEIPT = "local-continual-enrollment-scale.json"
@@ -90,6 +94,14 @@ QUERY_INSTRUCTION_POSITION_SIGNATURE = ("state:aligned-residual-readout", "probe
                                          "->", "evidence:absolute-position-control")
 QUERY_INSTRUCTION_DEPTH_SIGNATURE = ("state:residual-by-depth-and-position", "probe:answer-quote-contrast",
                                       "->", "evidence:held-out-instruction-readability")
+SEMANTIC_COMPILATION_SIGNATURE = ("scope:nested-execution-tree", "control:frozen-grammar",
+                                  "audit:native-edit-localization")
+CROSSED_EDIT_DIAGNOSIS_SIGNATURE = ("evidence:immutable-crossed-confirmation", "control:forced-native-token",
+                                    "audit:output-competition")
+REFINEMENT_REPAIR_SIGNATURE = ("contract:declared-input-output-relation", "fault:same-type-or-incompatible",
+                               "execution:verified-local-repair")
+ROUTING_ALIGNMENT_SIGNATURE = ("state:gaussian-nearest-prototype", "control:equal-covariance-spectrum",
+                               "edit:noise-axis-alignment")
 COMPUTATIONAL_ADDRESSING_SIGNATURE = ("state:layer-specific-policy-prototypes", "control:oracle-action-and-identity",
                                      "audit:selective-native-execution")
 TYPED_WORKFLOW_SIGNATURE = ("interface:typed-native-tokens", "plan:bounded-unique-chain",
@@ -1513,6 +1525,48 @@ def _query_relative_ablation_records(root):
                           ("finite-replay", f"model:{model}"), f"{path}#models/{model}")
 
 
+def _semantic_refinement_records(root):
+    studies = (
+        (SEMANTIC_COMPILATION_RECEIPT, "visuaml-semantic-compilation-v1", SEMANTIC_COMPILATION_SIGNATURE,
+         ("scope-tree-decoding", "selective-authorization", "native-intervention-controls")),
+        (CROSSED_EDIT_DIAGNOSIS_RECEIPT, "visuaml-crossed-edit-diagnosis-v1", CROSSED_EDIT_DIAGNOSIS_SIGNATURE,
+         ("historical-forced-failure-replay", "gain-perturbation", "off-target-vocabulary-control")),
+        (REFINEMENT_REPAIR_RECEIPT, "visuaml-refinement-repair-v1", REFINEMENT_REPAIR_SIGNATURE,
+         ("semantic-postcondition", "typed-fault-injection", "selective-repair")),
+    )
+    for path, format_name, signature, operations in studies:
+        if not (root / path).is_file():
+            continue
+        receipt = _read(root, path)
+        models = receipt["models"]
+        if receipt.get("format") != format_name or set(models) != {"gpt2", "qwen"}:
+            raise ValueError(f"{path}: unsupported semantic execution evidence")
+        for model, row in models.items():
+            if path == SEMANTIC_COMPILATION_RECEIPT:
+                if len(row["fixtures"]) != 216 or len(row["diagnosis"]["targets"]) != 54:
+                    raise ValueError(f"{path}: incomplete semantic fixture")
+            elif path == CROSSED_EDIT_DIAGNOSIS_RECEIPT:
+                if len(row["banks"]) != 2 or not receipt.get("sha256"):
+                    raise ValueError(f"{path}: incomplete frozen failure audit")
+            elif len(row["cases"]) != 54 or any(
+                    set(entry["arms"]) != {
+                        "type-only", "contract-stop", "selective-repair", "full-restart"}
+                    for entry in row["cases"]):
+                raise ValueError(f"{path}: incomplete repair controls")
+            yield MotifRecord(f"{path.removesuffix('.json')}:{model}", "pretrained-output-adaptation",
+                              signature, operations, ("finite-replay", f"model:{model}"),
+                              f"{path}#models/{model}")
+    path = ROUTING_ALIGNMENT_RECEIPT
+    if (root / path).is_file():
+        receipt = _read(root, path)
+        if receipt.get("format") != "visuaml-routing-alignment-v1" or [
+                x["classes"] for x in receipt["results"]] != [2, 6, 12, 18]:
+            raise ValueError(f"{path}: incomplete Gaussian alignment study")
+        yield MotifRecord("local-routing-alignment:gaussian", "routing-geometry",
+                          ROUTING_ALIGNMENT_SIGNATURE, ("matched-spectra", "causal-noise-alignment"),
+                          ("controlled-simulation",), path)
+
+
 def _continual_roadmap_records(root):
     studies = (
         (COMPUTATIONAL_ADDRESSING_RECEIPT, "visuaml-computational-addressing-v1",
@@ -1969,6 +2023,7 @@ def load_catalog(evidence_root=None):
         found.extend(_query_paraphrase_support_records(root))
     if (root / QUERY_RELATIVE_ABLATION_RECEIPT).is_file():
         found.extend(_query_relative_ablation_records(root))
+    found.extend(_semantic_refinement_records(root))
     found.extend(_continual_roadmap_records(root))
     if (root / FACTOR_CONTINUAL_RECEIPT).is_file():
         found.extend(_factor_continual_records(root))
