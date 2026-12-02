@@ -10,7 +10,9 @@ All 10,256 display words agree. The package has 848,768 nonmissing RT entries. O
 
 ## Effect on model comparisons
 
-The official packaged DistilGPT-2 result from the public API is 0.35291977 raw Pearson, 0.85804302 ceiling and 0.41130777 normalized. Preserve these numbers in any comparison. Matching only positions eligible in three RT alignments, we also score identical clean model predictors on the published corrected alignment, the unmodified package and a corrected-next-word sensitivity. These are leave-one-story-out log-millisecond regressions, not official scores.
+The official packaged DistilGPT-2 result from the public API is 0.35291976 raw Pearson, 0.85804302 ceiling and 0.41130777 normalized. An unchanged replay reproduced it. We captured the predictions from that exact public benchmark call and recomputed raw Pearson on the same **803,599 trials, 9,765 words and 179 readers**. The correlation was **0.3566** with packaged times, **0.2746** with corrected same-word times and **0.3639** with corrected next-word times. This sensitivity comparison uses the intersection of eligible trials and applies no ceiling normalization. It estimates the effect of alignment with the predictions, participating readers, word coverage and scoring rule held fixed. [Official replay receipt](../../visuaml-client/voxel-replay/evidence/local-h1-official-alignment-rescore.json)
+
+Separately, we regress held-out log milliseconds on clean Qwen and GPT-2 predictions under each of the three alignments. This analysis quantifies how the shift changes the apparent contributions of current and lagged surprisal in models with lexical and participant controls.
 
 The original pilot contributes 640 words, 52,467 common trials and 176 readers. Mean gains below are equal-story reductions in held-out MSE versus lexical controls.
 

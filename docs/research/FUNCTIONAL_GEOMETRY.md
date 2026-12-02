@@ -20,6 +20,12 @@ The clean strongest competitor can make the prediction task degenerate when the 
 
 Principal angles summarize subspace overlap. If \(U\) and \(V\) are orthonormal bases, the singular values of \(U^\top V\) are the cosines of those angles. Two spaces can overlap strongly in one direction and differ in the particular task gradients that matter. For composition, \(\lVert J_B J_A\rVert_2\le\lVert J_B\rVert_2\lVert J_A\rVert_2\), but the singular vectors at the interface govern how close the actual gain is to the bound. The Natural Stories output-aware direction uses model-only symmetric donor-KL gradients, which is distinct from the scalar rival derivative in this study.
 
+## Results
+
+The affine solver verified 51 of 96 targets as reachable at a margin of 0.02 within the imposed coefficient box. Every other case produced a positive-separation infeasibility witness. The auditor independently checked feasible witness residuals, the returned active constraints, and the coefficient-box support bound for the dual residual. The two checkpoints and two prompt templates share vocabulary and task structure, so the cases measure coverage under this design.
+
+The strongest-rival assay contained no positive examples at the held-out strengths. Its near-zero Brier scores offer little discrimination between predictors. In the declared-rival assay, there were 19 and 20 positive comparisons among 144 observations for GPT-2 and DistilGPT-2 respectively. Geometry reduced mean family-held-out Brier loss from 0.2680 to 0.2025 on GPT-2 and from 0.2132 to 0.1661 on DistilGPT-2. The latter predictor was trained on GPT-2, with the same exclusion of the test family. Across both assays, the full-vocabulary target won zero times at the held-out nonlinear strengths. The affine witnesses use different intervention locations and feasible sets. Their success therefore establishes a property of the allowed terminal edits.
+
 ## Claims and tests
 
 | Claim | Evidence and comparator | Assumptions and transfer limit |
