@@ -9,3 +9,7 @@
 ## Dependency depth and bounded recovery
 
 A second independent fixture builds sum trees at depths 2, 4 and 6. Every leaf has a source vector and each internal certificate states the sum of its actual dependencies. Inject a leaf corruption, a two-leaf corruption whose errors cancel at the root, or a wrong cached internal value. A separate auditor detects bad local certificates from their stored inputs. Compare exact full recomputation with recomputing only the invalid nodes and their descendants in dependency order, including both with a fixed node budget. Report audit reads separately from recomputation. An attack that preserves the final aggregate can still invalidate constituent evidence.
+
+## Retrieval and acquisition budgets
+
+A separate transfer fixture uses two new seeds. Freeze the typed-workflow and refinement-repair source receipts and retrieve their records by signature and operation before generating the data. A declared adapter turns the retrieved contract evidence into the scoped architecture prior. Empty-catalogue and irrelevant-scope controls retain the matched training budgets. Compare 192, 768 and 1,536 unique training rows at 320 optimizer updates per arm. Require at least 10% valid held-out proposals and 95% genuine authorization with zero protected authorizations to claim a measured budget to criterion. Retrieval here selects a hand-implemented structural adapter. It is not automatic extraction of training code or weights from a receipt.
