@@ -1,6 +1,10 @@
 
 """Minimum-norm response steps and low-rank address bases for recurrent edits."""
+from __future__ import annotations
+
 from operator import index
+from types import MappingProxyType
+from typing import Any, Callable, Mapping, Tuple
 
 import numpy as np
 
@@ -76,3 +80,147 @@ def bounded_step(target_jacobian, target_margin, guard_jacobian, guard_change, g
     if norm > radius:
         step *= radius / norm
     return step, residual
+
+
+def _as_vector(values: Any, name: str, size: int | None = None) -> np.ndarray:
+    vector = np.asarray(values, dtype=np.float64)
+    if vector.ndim == 0 and size is not None:
+        vector = np.full(int(size), float(vector))
+    if vector.ndim != 1 or not np.isfinite(vector).all():
+        raise ValueError(f"{name} must be a finite one-dimensional vector.")
+    if size is not None and vector.shape[0] != int(size):
+        raise ValueError(f"{name} must report {int(size)} entries.")
+    return vector
+
+
+def _jacobian(gradients: Callable[[np.ndarray], Any], point: np.ndarray, name: str, rows: int) -> np.ndarray:
+    matrix = _finite_rows(gradients(point), name).astype(np.float64, copy=False)
+    if matrix.shape != (int(rows), int(point.shape[0])):
+        raise ValueError(f"{name} must be shaped ({int(rows)}, {int(point.shape[0])}).")
+    return matrix
+
+
+def constrained_edit(
+    target_margins: Callable[[np.ndarray], Any],
+    target_gradients: Callable[[np.ndarray], Any],
+    guard_margins: Callable[[np.ndarray], Any],
+    guard_gradients: Callable[[np.ndarray], Any],
+    start: Any,
+    goal: Any = 0.0,
+    guard_floor: Any = 0.0,
+    norm_cap: float = 1.0,
+    step_radius: float = 0.25,
+    max_iterations: int = 32,
+    shrink: float = 0.5,
+    line_search_steps: int = 12,
+    tol: float = 1e-9,
+) -> Tuple[np.ndarray, Mapping[str, Any]]:
+    """Drive exact margins to their goals under a fixed norm cap.
+
+    The margin callables report exact full-vocabulary values and decide every
+    acceptance; the gradient callables supply the separately smoothed rows that
+    only propose a direction. Targets already meeting their goal stay in the
+    linear system, so competing targets are preserved rather than traded away.
+    Displacement from the start is capped at norm_cap, each proposal is capped
+    at step_radius, and a backtracking line search accepts only exact merit
+    decreases. Evidence reports rank and infeasibility readings together with
+    immutable per-iteration receipts.
+    """
+    origin = _as_vector(start, "start")
+    if not all(np.isfinite(value) for value in (norm_cap, step_radius, shrink, tol)):
+        raise ValueError("Norm cap, step radius, shrink, and tolerance must be finite.")
+    if norm_cap < 0 or step_radius <= 0 or not 0 < shrink < 1 or tol < 0:
+        raise ValueError("Norm cap must be nonnegative, step radius positive, and shrink inside the unit interval.")
+    rounds = index(max_iterations)
+    probes = index(line_search_steps)
+    if rounds < 0 or probes < 1:
+        raise ValueError("Iteration budget must be nonnegative and the line search needs at least one probe.")
+    exact_targets = _as_vector(target_margins(origin), "target margins")
+    exact_guards = _as_vector(guard_margins(origin), "guard margins")
+    goals = _as_vector(goal, "goal", exact_targets.shape[0])
+    floors = _as_vector(guard_floor, "guard floor", exact_guards.shape[0])
+
+    def merit(targets: np.ndarray, guards: np.ndarray) -> float:
+        return float(np.sum(np.maximum(goals - targets, 0.0)) + np.sum(np.maximum(floors - guards, 0.0)))
+
+    point: np.ndarray = origin.copy()
+    score: float = merit(exact_targets, exact_guards)
+    receipts: list[Mapping[str, Any]] = []
+    reason: str = "converged" if score <= tol else "iteration budget"
+    rank: int = 0
+    residual: float = 0.0
+    requested: float = 0.0
+    for round_index in range(rounds):
+        if score <= tol:
+            reason = "converged"
+            break
+        target_rows = _jacobian(target_gradients, point, "target gradients", exact_targets.shape[0])
+        guard_rows = _jacobian(guard_gradients, point, "guard gradients", exact_guards.shape[0])
+        demand = np.maximum(floors - exact_guards, 0.0)
+        step, residual = bounded_step(target_rows, exact_targets, guard_rows, -demand, goals, step_radius)
+        stacked = np.concatenate([target_rows, guard_rows], axis=0)
+        rank = int(np.linalg.matrix_rank(stacked)) if stacked.size else 0
+        requested = float(np.linalg.norm(np.concatenate([np.maximum(goals - exact_targets, 0.0), demand])))
+        step_norm = float(np.linalg.norm(step))
+        accepted, applied_norm = 0.0, 0.0
+        if step_norm > tol:
+            scale = 1.0
+            for _ in range(probes):
+                offset = (point + scale * step) - origin
+                reach = float(np.linalg.norm(offset))
+                if reach > norm_cap and reach > 0.0:
+                    offset = offset * (norm_cap / reach)
+                candidate = origin + offset
+                trial_targets = _as_vector(target_margins(candidate), "target margins", exact_targets.shape[0])
+                trial_guards = _as_vector(guard_margins(candidate), "guard margins", exact_guards.shape[0])
+                trial = merit(trial_targets, trial_guards)
+                preserves_targets = np.all(trial_targets + tol >= np.minimum(exact_targets, goals))
+                preserves_guards = np.all(trial_guards + tol >= np.minimum(exact_guards, floors))
+                if trial < score - tol and preserves_targets and preserves_guards:
+                    applied_norm = float(np.linalg.norm(candidate - point))
+                    point, exact_targets, exact_guards = candidate, trial_targets, trial_guards
+                    score, accepted = trial, scale
+                    break
+                scale *= shrink
+        receipts.append(MappingProxyType({
+            "iteration": int(round_index),
+            "step_norm": step_norm,
+            "accepted_scale": accepted,
+            "applied_step_norm": applied_norm,
+            "merit": score,
+            "residual": residual,
+            "requested_change": requested,
+            "rank": rank,
+            "cap_reach": float(np.linalg.norm(point - origin)),
+            "worst_target_deficit": (
+                float(np.max(np.maximum(goals - exact_targets, 0.0))) if goals.size else 0.0
+            ),
+            "worst_guard_violation": (
+                float(np.max(np.maximum(floors - exact_guards, 0.0))) if floors.size else 0.0
+            ),
+        }))
+        if accepted == 0.0:
+            reason = "stationary" if step_norm <= tol else "line search stalled"
+            break
+    else:
+        reason = "converged" if score <= tol else "iteration budget"
+    reach = float(np.linalg.norm(point - origin))
+    evidence: Mapping[str, Any] = MappingProxyType({
+        "stop_reason": reason,
+        "feasible": bool(score <= tol),
+        "merit": score,
+        "iterations": len(receipts),
+        "rank": rank,
+        "residual": residual,
+        "requested_change": requested,
+        "unexplained_fraction": float(residual / requested) if requested > 0.0 else 0.0,
+        "linearized_demand_unmatched": bool(reason != "converged" and residual > tol),
+        "norm_cap": float(norm_cap),
+        "step_radius": float(step_radius),
+        "cap_reach": reach,
+        "cap_active": bool(reach >= norm_cap - tol),
+        "target_margins": tuple(exact_targets.tolist()),
+        "guard_margins": tuple(exact_guards.tolist()),
+        "receipts": tuple(receipts),
+    })
+    return point, evidence
