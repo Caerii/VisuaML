@@ -44,10 +44,10 @@ def replay_audit(directory, replay, alias):
     }
 
 
-def rescore(directory, alias, report):
+def rescore(directory, alias, report, suffix=""):
     modes = {}
     for mode in ("primary", "untrimmed", "strict"):
-        losses = read(directory / f"private-loss-{alias}-{mode}.json.gz")
+        losses = read(directory / f"private-loss-{alias}-{mode}{suffix}.json.gz")
         contrast = []
         for fold, receipt in zip(losses, report["human"][mode]["stories"], strict=True):
             n = sum(fold["count"])

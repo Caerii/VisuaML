@@ -27,6 +27,8 @@ The original pilot contributes 640 words, 52,467 common trials and 176 readers. 
 
 The package-minus-corrected difference for the current-word gain is +0.0001207 on Qwen (95% story interval −0.0000141 to +0.0002556) and +0.0001554 on GPT-2 (−0.0000225 to +0.0003333). Both estimates are imprecise, but the direction of the change is similar to assigning the following word's RT explicitly. The results do not adjudicate every benchmark setting and do not establish which regression terms caused the original aggregate compatibility score.
 
+The full-coverage regression intersected 8,224 eligible words and 674,939 common trials from 177 readers. Current-word gain changed from **0.0000223 corrected to 0.0000910 packaged** on Qwen and **0.0000344 to 0.0001247** on GPT-2. The next-word condition increased those gains further to 0.0001205 and 0.0001605. The two package-minus-corrected intervals still crossed zero across stories. The receipt preserves lexical-only, current-only, lag-only and joint held-out losses for all conditions. [Full confirmation receipt](../../visuaml-client/voxel-replay/evidence/local-h1-confirmation.json)
+
 ## Minimal reproduction
 
 Run from `visuaml-client/voxel-replay`, using the existing [locked Natural Stories environments](../NATURAL_STORIES_RESULTS.md). `DATA/run` denotes a completed pilot prediction directory.

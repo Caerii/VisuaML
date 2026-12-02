@@ -3,10 +3,11 @@
 from argparse import ArgumentParser
 from pathlib import Path
 
-from .common import CHECKPOINTS, digest, read, save
+from .audit import rescore
+from .common import ATOL, CHECKPOINTS, DRAWS, digest, read, save
 
 
-def summarize(path):
+def summarize(path, suffix=""):
     record = read(path)
     return {
         alias: {
@@ -19,6 +20,7 @@ def summarize(path):
             "held_out": m["human"],
             "gates": m["gates"],
             "outcome": m["outcome"],
+            "independent_loss_sum_audit": rescore(path.parent, alias, m, suffix),
         }
         for alias, m in record["models"].items()
     }
@@ -39,12 +41,29 @@ def aggregate(run, pilot, impact, scope):
     measurements = read(impact)
     assert measurements["manifest_sha256"] == digest(manifest)
     full_score = summarize(run / "results.json")
-    novel = summarize(run / "results-excluded.json")
+    novel = summarize(run / "results-excluded.json", "-excluded")
     assert set(full_score) == set(novel) == set(CHECKPOINTS)
     for alias, row in full_score.items():
         assert row["runtime_checks"]["cleanup"] == len(full)
         assert row["prediction_sha256"] == novel[alias]["prediction_sha256"]
         assert row["matched_words"] - novel[alias]["matched_words"] <= len(used)
+        path = run / f"native-{alias}.json.gz"
+        native = read(path)
+        assert row["prediction_sha256"] == digest(path)
+        assert a["manifest_sha256"] == native["manifest_sha256"]
+        assert set(full) == {v["id"] for v in native["rows"]}
+        for observation in native["rows"]:
+            assert all(
+                full[k]["story"] != observation["story"]
+                for k in observation["structured_sources"]
+            )
+            assert all(
+                len(observation["arms"][arm]["bits"]) == DRAWS
+                for arm in ("isotropic", "structured")
+            )
+            if observation["matched"]:
+                norms = observation["norms"]
+                assert abs(norms["output"] - norms["svd"]) < ATOL
     return {
         "protocol_commit": scope,
         "full_manifest_sha256": digest(manifest),
