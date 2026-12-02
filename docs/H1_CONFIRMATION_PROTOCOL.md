@@ -1,0 +1,5 @@
+# H1 frozen confirmation plan
+
+Run all mutually eligible Natural Stories items using the same checkpoints, blocks, donor window, 16 draws per matched control, rank, held-out folds, trial bounds, uncertainty and practical threshold as the original protocol. Never choose based on reading times. The full estimate includes the pilot items, so it is a coverage confirmation rather than an independent replication. Report a sensitivity on words absent from the pilot, holding the native intervention fits fixed. In a separate alignment audit use identical stimulus intersections, folds and predictor columns for packaged, corrected and corrected-one-word-ahead times. Report lexical-only, current-only, lag-only and current-plus-lag held-out loss. Preserve the published compatibility result separately.
+
+The preregistered human success rule remains the positive clean gain, both native control contrasts and both reading-time contrasts, including the 10%-of-clean-gain threshold. Brain-Score stays on its own packaged black-box compatibility path.

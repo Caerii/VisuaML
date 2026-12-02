@@ -149,7 +149,7 @@ def features(word):
     ]
 
 
-def prepare(repo, output):
+def prepare(repo, output, full=False):
     if (
         subprocess.check_output(
             ["git", "-C", str(repo), "rev-parse", "HEAD"], text=True
@@ -177,10 +177,10 @@ def prepare(repo, output):
                 for states, _, _ in split.values()
             ):
                 candidate.append(zone)
-        selected = sorted(
+        selected = candidate if full else sorted(
             sorted(candidate, key=lambda z: key("sample", story, z))[:PER_STORY]
         )
-        if len(selected) != PER_STORY:
+        if len(selected) < PER_STORY:
             raise ValueError(f"Too few paired words in story {story}.")
         report[int(story)] = {
             "displayed": len(names),
@@ -244,6 +244,7 @@ def prepare(repo, output):
         },
         "display_table_sha256": digest(rt_dir / "all_stories.tok"),
         "selection_blind_to_rt": True,
+        **({"coverage": "all mutually eligible words"} if full else {}),
     }
     save(output / "manifest.json.gz", manifest)
     counts, trials, trial_exclusions = reading_times(rt_dir, words)
@@ -290,6 +291,7 @@ if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("corpus", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--full", action="store_true")
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
-    prepare(args.corpus, args.output)
+    prepare(args.corpus, args.output, full=args.full)
