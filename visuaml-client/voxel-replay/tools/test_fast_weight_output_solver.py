@@ -38,6 +38,23 @@ class OutputSolverTest(unittest.TestCase):
         self.assertAlmostEqual(residual, np.sqrt(8))
         self.assertAlmostEqual(np.linalg.norm(step), 0.75)
 
+    def test_zero_rank_and_zero_parameters_have_distinct_evidence(self):
+        basis, evidence = address_basis(np.eye(2), np.eye(2), 0)
+        self.assertEqual(basis.shape, (2, 0))
+        self.assertEqual(evidence["guard_basis_max_abs"], 0.)
+        step, residual = bounded_step(np.empty((1, 0)), [-1.], np.empty((0, 0)), [], .5, 1.)
+        self.assertEqual(step.size, 0)
+        self.assertEqual(residual, 1.5)
+
+    def test_rejects_malformed_constraints(self):
+        jacobian = np.eye(2)
+        with self.assertRaisesRegex(ValueError, "Trust radius"):
+            bounded_step(jacobian, [-1., -1.], jacobian[:0], [], .5, -1.)
+        with self.assertRaisesRegex(ValueError, "share a parameter space"):
+            bounded_step(jacobian, [-1., -1.], jacobian[:0, :1], [], .5, 1.)
+        with self.assertRaisesRegex(ValueError, "finite two-dimensional matrix"):
+            address_basis([[np.nan, 0.]], jacobian, 1)
+
     def test_capacity_sweep_exposes_collisions(self):
         result = run(70213)
         self.assertAlmostEqual(result["conflicting_repeated_key_residual"], np.sqrt(2))
