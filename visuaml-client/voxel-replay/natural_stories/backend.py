@@ -72,7 +72,7 @@ class Backend:
         }
 
     @torch.no_grad()
-    def capture(self, ids, count):
+    def capture(self, ids, count, token_index=WINDOW - 1):
         records = []
         hidden = None
 
@@ -87,7 +87,7 @@ class Backend:
                 hook = block.register_forward_pre_hook(record, with_kwargs=True)
                 scope.callback(hook.remove)
             original = self.model(**self.encoding(ids)).last_hidden_state
-        tape = Suffix(self, hidden, records, WINDOW - 1, count)
+        tape = Suffix(self, hidden, records, token_index, count)
         replay = tape.states()
         torch.testing.assert_close(original, replay, atol=ATOL, rtol=0)
         return tape, original

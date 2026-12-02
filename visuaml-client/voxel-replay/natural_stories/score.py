@@ -185,7 +185,7 @@ def reader_sensitivity(stories, alias, mode):
     return {k: np.quantile(v, [0.025, 0.975]).tolist() for k, v in samples.items()}
 
 
-def model_score(directory, alias, manifest, trials):
+def model_score(directory, alias, manifest, trials, exclude=()):
     path = directory / f"native-{alias}.json.gz"
     native = read(path)
     if native["manifest_sha256"] != digest(directory / "manifest.json.gz"):
@@ -194,7 +194,7 @@ def model_score(directory, alias, manifest, trials):
         len({r["id"] for r in native["rows"]}) == len(manifest) == len(native["rows"])
     )
     assert {r["id"] for r in native["rows"]} == manifest.keys()
-    rows = [r for r in native["rows"] if r["matched"]]
+    rows = [r for r in native["rows"] if r["matched"] and r["id"] not in exclude]
     locations = pd.DataFrame(
         [{"id": r["id"], "story": r["story"], "row": i} for i, r in enumerate(rows)]
     )
@@ -238,7 +238,8 @@ def model_score(directory, alias, manifest, trials):
             "joint_story_reader_ci95": reader_sensitivity(parts, alias, label),
         }
         save(
-            directory / f"private-loss-{alias}-{label}.json.gz",
+            directory
+            / f"private-loss-{alias}-{label}{'-excluded' if exclude else ''}.json.gz",
             [r["subjects"] for r in parts],
         )
     primary = outcomes["primary"]["contrasts"]
@@ -277,19 +278,35 @@ if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
     parser.add_argument("--alias", choices=CHECKPOINTS, action="append")
+    parser.add_argument("--exclude-manifest", type=Path)
     args = parser.parse_args()
     m = {r["id"]: r for r in read(args.directory / "manifest.json.gz")["rows"]}
     trials = pd.read_csv(args.directory / "private-trials.csv.gz")
+    exclude = set()
+    if args.exclude_manifest:
+        exclude = {r["id"] for r in read(args.exclude_manifest)["rows"]}
+        if not exclude or not exclude <= m.keys():
+            raise ValueError(
+                "Exclusion manifest must name a nonempty subset of registered items."
+            )
     models = {
-        a: model_score(args.directory, a, m, trials)
+        a: model_score(args.directory, a, m, trials, exclude)
         for a in (args.alias or list(CHECKPOINTS))
     }
     save(
-        args.directory / "results.json",
+        args.directory / ("results-excluded.json" if exclude else "results.json"),
         {
             "format": "visuaml-natural-stories-v1",
             "primary_checkpoint": "qwen",
             "effect_threshold_clean_gain_fraction": 0.1,
+            **(
+                {
+                    "excluded_manifest_sha256": digest(args.exclude_manifest),
+                    "excluded_words": len(exclude),
+                }
+                if exclude
+                else {}
+            ),
             "models": models,
         },
     )
