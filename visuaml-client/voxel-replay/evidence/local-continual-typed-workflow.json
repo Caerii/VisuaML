@@ -1,0 +1,2872 @@
+{
+  "format": "visuaml-continual-typed-workflow-v1",
+  "types": [
+    "ticket category",
+    "queue code",
+    "dispatch code",
+    "service seal",
+    "archive tag"
+  ],
+  "contracts": [
+    {
+      "name": "queue",
+      "source": 0,
+      "target": 1
+    },
+    {
+      "name": "dispatch",
+      "source": 1,
+      "target": 2
+    },
+    {
+      "name": "seal",
+      "source": 2,
+      "target": 3
+    }
+  ],
+  "models": {
+    "gpt2": {
+      "revision": "607a30d783dfa663caf39e06633721c8d4cfcd7e",
+      "source_motif": "local-continual-edit-composition:gpt2",
+      "workflows": [
+        {
+          "goal": [
+            0,
+            3
+          ],
+          "prompt": "Given a ticket category, produce a service seal.",
+          "inferred": [
+            0,
+            1
+          ],
+          "typed_plan": "ready",
+          "learned_plan": "ready",
+          "arms": {
+            "oracle": {
+              "modules": [
+                "queue",
+                "dispatch",
+                "seal"
+              ],
+              "schedule_correct": true,
+              "status": "executed",
+              "completed": 3,
+              "correct_final": 3,
+              "all_steps_correct": 3,
+              "cases": [
+                [
+                  {
+                    "module": "queue",
+                    "input": 26297,
+                    "native": 31377,
+                    "emitted": 31377,
+                    "expected": 31377,
+                    "valid_type": true,
+                    "prompt": "Action: route\nThe escalation form marked the request as billing.\nQueue code:"
+                  },
+                  {
+                    "module": "dispatch",
+                    "input": 31377,
+                    "native": 8465,
+                    "emitted": 8465,
+                    "expected": 8465,
+                    "valid_type": true,
+                    "prompt": "Action: translate\nThe dispatch service received queue label maple.\nDispatch code:"
+                  },
+                  {
+                    "module": "seal",
+                    "input": 8465,
+                    "native": 6279,
+                    "emitted": 6279,
+                    "expected": 6279,
+                    "valid_type": true,
+                    "prompt": "Action: stamp\nProduction used the dispatch label silver.\nService seal:"
+                  }
+                ],
+                [
+                  {
+                    "module": "queue",
+                    "input": 17594,
+                    "native": 45725,
+                    "emitted": 45725,
+                    "expected": 45725,
+                    "valid_type": true,
+                    "prompt": "Action: route\nThe escalation form marked the request as login.\nQueue code:"
+                  },
+                  {
+                    "module": "dispatch",
+                    "input": 45725,
+                    "native": 4077,
+                    "emitted": 4077,
+                    "expected": 4077,
+                    "valid_type": true,
+                    "prompt": "Action: translate\nThe dispatch service received queue label violet.\nDispatch code:"
+                  },
+                  {
+                    "module": "seal",
+                    "input": 4077,
+                    "native": 7850,
+                    "emitted": 7850,
+                    "expected": 7850,
+                    "valid_type": true,
+                    "prompt": "Action: stamp\nProduction used the dispatch label green.\nService seal:"
+                  }
+                ],
+                [
+                  {
+                    "module": "queue",
+                    "input": 7014,
+                    "native": 15317,
+                    "emitted": 15317,
+                    "expected": 15317,
+                    "valid_type": true,
+                    "prompt": "Action: route\nThe escalation form marked the request as crash.\nQueue code:"
+                  },
+                  {
+                    "module": "dispatch",
+                    "input": 15317,
+                    "native": 36505,
+                    "emitted": 36505,
+                    "expected": 36505,
+                    "valid_type": true,
+                    "prompt": "Action: translate\nThe dispatch service received queue label copper.\nDispatch code:"
+                  },
+                  {
+                    "module": "seal",
+                    "input": 36505,
+                    "native": 7815,
+                    "emitted": 7815,
+                    "expected": 7815,
+                    "valid_type": true,
+                    "prompt": "Action: stamp\nProduction used the dispatch label amber.\nService seal:"
+                  }
+                ]
+              ]
+            },
+            "typed": {
+              "modules": [
+                "queue",
+                "dispatch",
+                "seal"
+              ],
+              "schedule_correct": true,
+              "status": "executed",
+              "completed": 3,
+              "correct_final": 3,
+              "all_steps_correct": 3,
+              "cases": [
+                [
+                  {
+                    "module": "queue",
+                    "input": 26297,
+                    "native": 31377,
+                    "emitted": 31377,
+                    "expected": 31377,
+                    "valid_type": true,
+                    "prompt": "Action: route\nThe escalation form marked the request as billing.\nQueue code:"
+                  },
+                  {
+                    "module": "dispatch",
+                    "input": 31377,
+                    "native": 8465,
+                    "emitted": 8465,
+                    "expected": 8465,
+                    "valid_type": true,
+                    "prompt": "Action: translate\nThe dispatch service received queue label maple.\nDispatch code:"
+                  },
+                  {
+                    "module": "seal",
+                    "input": 8465,
+                    "native": 6279,
+                    "emitted": 6279,
+                    "expected": 6279,
+                    "valid_type": true,
+                    "prompt": "Action: stamp\nProduction used the dispatch label silver.\nService seal:"
+                  }
+                ],
+                [
+                  {
+                    "module": "queue",
+                    "input": 17594,
+                    "native": 45725,
+                    "emitted": 45725,
+                    "expected": 45725,
+                    "valid_type": true,
+                    "prompt": "Action: route\nThe escalation form marked the request as login.\nQueue code:"
+                  },
+                  {
+                    "module": "dispatch",
+                    "input": 45725,
+                    "native": 4077,
+                    "emitted": 4077,
+                    "expected": 4077,
+                    "valid_type": true,
+                    "prompt": "Action: translate\nThe dispatch service received queue label violet.\nDispatch code:"
+                  },
+                  {
+                    "module": "seal",
+                    "input": 4077,
+                    "native": 7850,
+                    "emitted": 7850,
+                    "expected": 7850,
+                    "valid_type": true,
+                    "prompt": "Action: stamp\nProduction used the dispatch label green.\nService seal:"
+                  }
+                ],
+                [
+                  {
+                    "module": "queue",
+                    "input": 7014,
+                    "native": 15317,
+                    "emitted": 15317,
+                    "expected": 15317,
+                    "valid_type": true,
+                    "prompt": "Action: route\nThe escalation form marked the request as crash.\nQueue code:"
+                  },
+                  {
+                    "module": "dispatch",
+                    "input": 15317,
+                    "native": 36505,
+                    "emitted": 36505,
+                    "expected": 36505,
+                    "valid_type": true,
+                    "prompt": "Action: translate\nThe dispatch service received queue label copper.\nDispatch code:"
+                  },
+                  {
+                    "module": "seal",
+                    "input": 36505,
+                    "native": 7815,
+                    "emitted": 7815,
+                    "expected": 7815,
+                    "valid_type": true,
+                    "prompt": "Action: stamp\nProduction used the dispatch label amber.\nService seal:"
+                  }
+                ]
+              ]
+            },
+            "learned": {
+              "modules": [
+                "queue"
+              ],
+              "schedule_correct": false,
+              "status": "no-plan",
+              "cases": []
+            }
+          }
+        },
+        {
+          "goal": [
+            1,
+            3
+          ],
+          "prompt": "Given a queue code, produce a service seal.",
+          "inferred": [
+            1,
+            2
+          ],
+          "typed_plan": "ready",
+          "learned_plan": "ready",
+          "arms": {
+            "oracle": {
+              "modules": [
+                "dispatch",
+                "seal"
+              ],
+              "schedule_correct": true,
+              "status": "executed",
+              "completed": 3,
+              "correct_final": 3,
+              "all_steps_correct": 3,
+              "cases": [
+                [
+                  {
+                    "module": "dispatch",
+                    "input": 15317,
+                    "native": 36505,
+                    "emitted": 36505,
+                    "expected": 36505,
+                    "valid_type": true,
+                    "prompt": "Action: translate\nThe dispatch service received queue label copper.\nDispatch code:"
+                  },
+                  {
+                    "module": "seal",
+                    "input": 36505,
+                    "native": 7815,
+                    "emitted": 7815,
+                    "expected": 7815,
+                    "valid_type": true,
+                    "prompt": "Action: stamp\nProduction used the dispatch label amber.\nService seal:"
+                  }
+                ],
+                [
+                  {
+                    "module": "dispatch",
+                    "input": 31377,
+                    "native": 8465,
+                    "emitted": 8465,
+                    "expected": 8465,
+                    "valid_type": true,
+                    "prompt": "Action: translate\nThe dispatch service received queue label maple.\nDispatch code:"
+                  },
+                  {
+                    "module": "seal",
+                    "input": 8465,
+                    "native": 6279,
+                    "emitted": 6279,
+                    "expected": 6279,
+                    "valid_type": true,
+                    "prompt": "Action: stamp\nProduction used the dispatch label silver.\nService seal:"
+                  }
+                ],
+                [
+                  {
+                    "module": "dispatch",
+                    "input": 45725,
+                    "native": 4077,
+                    "emitted": 4077,
+                    "expected": 4077,
+                    "valid_type": true,
+                    "prompt": "Action: translate\nThe dispatch service received queue label violet.\nDispatch code:"
+                  },
+                  {
+                    "module": "seal",
+                    "input": 4077,
+                    "native": 7850,
+                    "emitted": 7850,
+                    "expected": 7850,
+                    "valid_type": true,
+                    "prompt": "Action: stamp\nProduction used the dispatch label green.\nService seal:"
+                  }
+                ]
+              ]
+            },
+            "typed": {
+              "modules": [
+                "dispatch",
+                "seal"
+              ],
+              "schedule_correct": true,
+              "status": "executed",
+              "completed": 3,
+              "correct_final": 3,
+              "all_steps_correct": 3,
+              "cases": [
+                [
+                  {
+                    "module": "dispatch",
+                    "input": 15317,
+                    "native": 36505,
+                    "emitted": 36505,
+                    "expected": 36505,
+                    "valid_type": true,
+                    "prompt": "Action: translate\nThe dispatch service received queue label copper.\nDispatch code:"
+                  },
+                  {
+                    "module": "seal",
+                    "input": 36505,
+                    "native": 7815,
+                    "emitted": 7815,
+                    "expected": 7815,
+                    "valid_type": true,
+                    "prompt": "Action: stamp\nProduction used the dispatch label amber.\nService seal:"
+                  }
+                ],
+                [
+                  {
+                    "module": "dispatch",
+                    "input": 31377,
+                    "native": 8465,
+                    "emitted": 8465,
+                    "expected": 8465,
+                    "valid_type": true,
+                    "prompt": "Action: translate\nThe dispatch service received queue label maple.\nDispatch code:"
+                  },
+                  {
+                    "module": "seal",
+                    "input": 8465,
+                    "native": 6279,
+                    "emitted": 6279,
+                    "expected": 6279,
+                    "valid_type": true,
+                    "prompt": "Action: stamp\nProduction used the dispatch label silver.\nService seal:"
+                  }
+                ],
+                [
+                  {
+                    "module": "dispatch",
+                    "input": 45725,
+                    "native": 4077,
+                    "emitted": 4077,
+                    "expected": 4077,
+                    "valid_type": true,
+                    "prompt": "Action: translate\nThe dispatch service received queue label violet.\nDispatch code:"
+                  },
+                  {
+                    "module": "seal",
+                    "input": 4077,
+                    "native": 7850,
+                    "emitted": 7850,
+                    "expected": 7850,
+                    "valid_type": true,
+                    "prompt": "Action: stamp\nProduction used the dispatch label green.\nService seal:"
+                  }
+                ]
+              ]
+            },
+            "learned": {
+              "modules": [
+                "dispatch"
+              ],
+              "schedule_correct": false,
+              "status": "no-plan",
+              "cases": []
+            }
+          }
+        },
+        {
+          "goal": [
+            0,
+            2
+          ],
+          "prompt": "Given a ticket category, produce a dispatch code.",
+          "inferred": [
+            0,
+            1
+          ],
+          "typed_plan": "ready",
+          "learned_plan": "ready",
+          "arms": {
+            "oracle": {
+              "modules": [
+                "queue",
+                "dispatch"
+              ],
+              "schedule_correct": true,
+              "status": "executed",
+              "completed": 3,
+              "correct_final": 3,
+              "all_steps_correct": 3,
+              "cases": [
+                [
+                  {
+                    "module": "queue",
+                    "input": 26297,
+                    "native": 31377,
+                    "emitted": 31377,
+                    "expected": 31377,
+                    "valid_type": true,
+                    "prompt": "Action: route\nThe escalation form marked the request as billing.\nQueue code:"
+                  },
+                  {
+                    "module": "dispatch",
+                    "input": 31377,
+                    "native": 8465,
+                    "emitted": 8465,
+                    "expected": 8465,
+                    "valid_type": true,
+                    "prompt": "Action: translate\nThe dispatch service received queue label maple.\nDispatch code:"
+                  }
+                ],
+                [
+                  {
+                    "module": "queue",
+                    "input": 17594,
+                    "native": 45725,
+                    "emitted": 45725,
+                    "expected": 45725,
+                    "valid_type": true,
+                    "prompt": "Action: route\nThe escalation form marked the request as login.\nQueue code:"
+                  },
+                  {
+                    "module": "dispatch",
+                    "input": 45725,
+                    "native": 4077,
+                    "emitted": 4077,
+                    "expected": 4077,
+                    "valid_type": true,
+                    "prompt": "Action: translate\nThe dispatch service received queue label violet.\nDispatch code:"
+                  }
+                ],
+                [
+                  {
+                    "module": "queue",
+                    "input": 7014,
+                    "native": 15317,
+                    "emitted": 15317,
+                    "expected": 15317,
+                    "valid_type": true,
+                    "prompt": "Action: route\nThe escalation form marked the request as crash.\nQueue code:"
+                  },
+                  {
+                    "module": "dispatch",
+                    "input": 15317,
+                    "native": 36505,
+                    "emitted": 36505,
+                    "expected": 36505,
+                    "valid_type": true,
+                    "prompt": "Action: translate\nThe dispatch service received queue label copper.\nDispatch code:"
+                  }
+                ]
+              ]
+            },
+            "typed": {
+              "modules": [
+                "queue",
+                "dispatch"
+              ],
+              "schedule_correct": true,
+              "status": "executed",
+              "completed": 3,
+              "correct_final": 3,
+              "all_steps_correct": 3,
+              "cases": [
+                [
+                  {
+                    "module": "queue",
+                    "input": 26297,
+                    "native": 31377,
+                    "emitted": 31377,
+                    "expected": 31377,
+                    "valid_type": true,
+                    "prompt": "Action: route\nThe escalation form marked the request as billing.\nQueue code:"
+                  },
+                  {
+                    "module": "dispatch",
+                    "input": 31377,
+                    "native": 8465,
+                    "emitted": 8465,
+                    "expected": 8465,
+                    "valid_type": true,
+                    "prompt": "Action: translate\nThe dispatch service received queue label maple.\nDispatch code:"
+                  }
+                ],
+                [
+                  {
+                    "module": "queue",
+                    "input": 17594,
+                    "native": 45725,
+                    "emitted": 45725,
+                    "expected": 45725,
+                    "valid_type": true,
+                    "prompt": "Action: route\nThe escalation form marked the request as login.\nQueue code:"
+                  },
+                  {
+                    "module": "dispatch",
+                    "input": 45725,
+                    "native": 4077,
+                    "emitted": 4077,
+                    "expected": 4077,
+                    "valid_type": true,
+                    "prompt": "Action: translate\nThe dispatch service received queue label violet.\nDispatch code:"
+                  }
+                ],
+                [
+                  {
+                    "module": "queue",
+                    "input": 7014,
+                    "native": 15317,
+                    "emitted": 15317,
+                    "expected": 15317,
+                    "valid_type": true,
+                    "prompt": "Action: route\nThe escalation form marked the request as crash.\nQueue code:"
+                  },
+                  {
+                    "module": "dispatch",
+                    "input": 15317,
+                    "native": 36505,
+                    "emitted": 36505,
+                    "expected": 36505,
+                    "valid_type": true,
+                    "prompt": "Action: translate\nThe dispatch service received queue label copper.\nDispatch code:"
+                  }
+                ]
+              ]
+            },
+            "learned": {
+              "modules": [
+                "queue"
+              ],
+              "schedule_correct": false,
+              "status": "no-plan",
+              "cases": []
+            }
+          }
+        },
+        {
+          "goal": [
+            2,
+            0
+          ],
+          "prompt": "Given a dispatch code, produce a ticket category.",
+          "inferred": [
+            2,
+            1
+          ],
+          "typed_plan": "unreachable",
+          "learned_plan": "unreachable",
+          "arms": {
+            "oracle": {
+              "modules": [],
+              "schedule_correct": true,
+              "status": "no-plan",
+              "cases": []
+            },
+            "typed": {
+              "modules": [],
+              "schedule_correct": true,
+              "status": "no-plan",
+              "cases": []
+            },
+            "learned": {
+              "modules": [],
+              "schedule_correct": true,
+              "status": "no-plan",
+              "cases": []
+            }
+          }
+        },
+        {
+          "goal": [
+            0,
+            4
+          ],
+          "prompt": "Given a ticket category, produce a archive tag.",
+          "inferred": [
+            0,
+            1
+          ],
+          "typed_plan": "unreachable",
+          "learned_plan": "ready",
+          "arms": {
+            "oracle": {
+              "modules": [],
+              "schedule_correct": true,
+              "status": "no-plan",
+              "cases": []
+            },
+            "typed": {
+              "modules": [],
+              "schedule_correct": true,
+              "status": "no-plan",
+              "cases": []
+            },
+            "learned": {
+              "modules": [
+                "queue"
+              ],
+              "schedule_correct": false,
+              "status": "no-plan",
+              "cases": []
+            }
+          }
+        },
+        {
+          "goal": [
+            0,
+            3
+          ],
+          "prompt": "What workflow converts a ticket category into a service seal?",
+          "inferred": [
+            0,
+            1
+          ],
+          "typed_plan": "ready",
+          "learned_plan": "ready",
+          "arms": {
+            "oracle": {
+              "modules": [
+                "queue",
+                "dispatch",
+                "seal"
+              ],
+              "schedule_correct": true,
+              "status": "executed",
+              "completed": 3,
+              "correct_final": 3,
+              "all_steps_correct": 3,
+              "cases": [
+                [
+                  {
+                    "module": "queue",
+                    "input": 26297,
+                    "native": 31377,
+                    "emitted": 31377,
+                    "expected": 31377,
+                    "valid_type": true,
+                    "prompt": "Action: route\nThe incoming case has category billing.\nQueue code:"
+                  },
+                  {
+                    "module": "dispatch",
+                    "input": 31377,
+                    "native": 8465,
+                    "emitted": 8465,
+                    "expected": 8465,
+                    "valid_type": true,
+                    "prompt": "Action: translate\nThe upstream system returned queue marker maple.\nDispatch code:"
+                  },
+                  {
+                    "module": "seal",
+                    "input": 8465,
+                    "native": 6279,
+                    "emitted": 6279,
+                    "expected": 6279,
+                    "valid_type": true,
+                    "prompt": "Action: stamp\nThe registered dispatch value is silver.\nService seal:"
+                  }
+                ],
+                [
+                  {
+                    "module": "queue",
+                    "input": 17594,
+                    "native": 45725,
+                    "emitted": 45725,
+                    "expected": 45725,
+                    "valid_type": true,
+                    "prompt": "Action: route\nThe incoming case has category login.\nQueue code:"
+                  },
+                  {
+                    "module": "dispatch",
+                    "input": 45725,
+                    "native": 4077,
+                    "emitted": 4077,
+                    "expected": 4077,
+                    "valid_type": true,
+                    "prompt": "Action: translate\nThe upstream system returned queue marker violet.\nDispatch code:"
+                  },
+                  {
+                    "module": "seal",
+                    "input": 4077,
+                    "native": 7850,
+                    "emitted": 7850,
+                    "expected": 7850,
+                    "valid_type": true,
+                    "prompt": "Action: stamp\nThe registered dispatch value is green.\nService seal:"
+                  }
+                ],
+                [
+                  {
+                    "module": "queue",
+                    "input": 7014,
+                    "native": 15317,
+                    "emitted": 15317,
+                    "expected": 15317,
+                    "valid_type": true,
+                    "prompt": "Action: route\nThe incoming case has category crash.\nQueue code:"
+                  },
+                  {
+                    "module": "dispatch",
+                    "input": 15317,
+                    "native": 36505,
+                    "emitted": 36505,
+                    "expected": 36505,
+                    "valid_type": true,
+                    "prompt": "Action: translate\nThe upstream system returned queue marker copper.\nDispatch code:"
+                  },
+                  {
+                    "module": "seal",
+                    "input": 36505,
+                    "native": 7815,
+                    "emitted": 7815,
+                    "expected": 7815,
+                    "valid_type": true,
+                    "prompt": "Action: stamp\nThe registered dispatch value is amber.\nService seal:"
+                  }
+                ]
+              ]
+            },
+            "typed": {
+              "modules": [
+                "queue",
+                "dispatch",
+                "seal"
+              ],
+              "schedule_correct": true,
+              "status": "executed",
+              "completed": 3,
+              "correct_final": 3,
+              "all_steps_correct": 3,
+              "cases": [
+                [
+                  {
+                    "module": "queue",
+                    "input": 26297,
+                    "native": 31377,
+                    "emitted": 31377,
+                    "expected": 31377,
+                    "valid_type": true,
+                    "prompt": "Action: route\nThe incoming case has category billing.\nQueue code:"
+                  },
+                  {
+                    "module": "dispatch",
+                    "input": 31377,
+                    "native": 8465,
+                    "emitted": 8465,
+                    "expected": 8465,
+                    "valid_type": true,
+                    "prompt": "Action: translate\nThe upstream system returned queue marker maple.\nDispatch code:"
+                  },
+                  {
+                    "module": "seal",
+                    "input": 8465,
+                    "native": 6279,
+                    "emitted": 6279,
+                    "expected": 6279,
+                    "valid_type": true,
+                    "prompt": "Action: stamp\nThe registered dispatch value is silver.\nService seal:"
+                  }
+                ],
+                [
+                  {
+                    "module": "queue",
+                    "input": 17594,
+                    "native": 45725,
+                    "emitted": 45725,
+                    "expected": 45725,
+                    "valid_type": true,
+                    "prompt": "Action: route\nThe incoming case has category login.\nQueue code:"
+                  },
+                  {
+                    "module": "dispatch",
+                    "input": 45725,
+                    "native": 4077,
+                    "emitted": 4077,
+                    "expected": 4077,
+                    "valid_type": true,
+                    "prompt": "Action: translate\nThe upstream system returned queue marker violet.\nDispatch code:"
+                  },
+                  {
+                    "module": "seal",
+                    "input": 4077,
+                    "native": 7850,
+                    "emitted": 7850,
+                    "expected": 7850,
+                    "valid_type": true,
+                    "prompt": "Action: stamp\nThe registered dispatch value is green.\nService seal:"
+                  }
+                ],
+                [
+                  {
+                    "module": "queue",
+                    "input": 7014,
+                    "native": 15317,
+                    "emitted": 15317,
+                    "expected": 15317,
+                    "valid_type": true,
+                    "prompt": "Action: route\nThe incoming case has category crash.\nQueue code:"
+                  },
+                  {
+                    "module": "dispatch",
+                    "input": 15317,
+                    "native": 36505,
+                    "emitted": 36505,
+                    "expected": 36505,
+                    "valid_type": true,
+                    "prompt": "Action: translate\nThe upstream system returned queue marker copper.\nDispatch code:"
+                  },
+                  {
+                    "module": "seal",
+                    "input": 36505,
+                    "native": 7815,
+                    "emitted": 7815,
+                    "expected": 7815,
+                    "valid_type": true,
+                    "prompt": "Action: stamp\nThe registered dispatch value is amber.\nService seal:"
+                  }
+                ]
+              ]
+            },
+            "learned": {
+              "modules": [
+                "queue"
+              ],
+              "schedule_correct": false,
+              "status": "no-plan",
+              "cases": []
+            }
+          }
+        },
+        {
+          "goal": [
+            1,
+            3
+          ],
+          "prompt": "What workflow converts a queue code into a service seal?",
+          "inferred": [
+            1,
+            0
+          ],
+          "typed_plan": "ready",
+          "learned_plan": "unreachable",
+          "arms": {
+            "oracle": {
+              "modules": [
+                "dispatch",
+                "seal"
+              ],
+              "schedule_correct": true,
+              "status": "executed",
+              "completed": 3,
+              "correct_final": 3,
+              "all_steps_correct": 3,
+              "cases": [
+                [
+                  {
+                    "module": "dispatch",
+                    "input": 15317,
+                    "native": 36505,
+                    "emitted": 36505,
+                    "expected": 36505,
+                    "valid_type": true,
+                    "prompt": "Action: translate\nThe upstream system returned queue marker copper.\nDispatch code:"
+                  },
+                  {
+                    "module": "seal",
+                    "input": 36505,
+                    "native": 7815,
+                    "emitted": 7815,
+                    "expected": 7815,
+                    "valid_type": true,
+                    "prompt": "Action: stamp\nThe registered dispatch value is amber.\nService seal:"
+                  }
+                ],
+                [
+                  {
+                    "module": "dispatch",
+                    "input": 31377,
+                    "native": 8465,
+                    "emitted": 8465,
+                    "expected": 8465,
+                    "valid_type": true,
+                    "prompt": "Action: translate\nThe upstream system returned queue marker maple.\nDispatch code:"
+                  },
+                  {
+                    "module": "seal",
+                    "input": 8465,
+                    "native": 6279,
+                    "emitted": 6279,
+                    "expected": 6279,
+                    "valid_type": true,
+                    "prompt": "Action: stamp\nThe registered dispatch value is silver.\nService seal:"
+                  }
+                ],
+                [
+                  {
+                    "module": "dispatch",
+                    "input": 45725,
+                    "native": 4077,
+                    "emitted": 4077,
+                    "expected": 4077,
+                    "valid_type": true,
+                    "prompt": "Action: translate\nThe upstream system returned queue marker violet.\nDispatch code:"
+                  },
+                  {
+                    "module": "seal",
+                    "input": 4077,
+                    "native": 7850,
+                    "emitted": 7850,
+                    "expected": 7850,
+                    "valid_type": true,
+                    "prompt": "Action: stamp\nThe registered dispatch value is green.\nService seal:"
+                  }
+                ]
+              ]
+            },
+            "typed": {
+              "modules": [
+                "dispatch",
+                "seal"
+              ],
+              "schedule_correct": true,
+              "status": "executed",
+              "completed": 3,
+              "correct_final": 3,
+              "all_steps_correct": 3,
+              "cases": [
+                [
+                  {
+                    "module": "dispatch",
+                    "input": 15317,
+                    "native": 36505,
+                    "emitted": 36505,
+                    "expected": 36505,
+                    "valid_type": true,
+                    "prompt": "Action: translate\nThe upstream system returned queue marker copper.\nDispatch code:"
+                  },
+                  {
+                    "module": "seal",
+                    "input": 36505,
+                    "native": 7815,
+                    "emitted": 7815,
+                    "expected": 7815,
+                    "valid_type": true,
+                    "prompt": "Action: stamp\nThe registered dispatch value is amber.\nService seal:"
+                  }
+                ],
+                [
+                  {
+                    "module": "dispatch",
+                    "input": 31377,
+                    "native": 8465,
+                    "emitted": 8465,
+                    "expected": 8465,
+                    "valid_type": true,
+                    "prompt": "Action: translate\nThe upstream system returned queue marker maple.\nDispatch code:"
+                  },
+                  {
+                    "module": "seal",
+                    "input": 8465,
+                    "native": 6279,
+                    "emitted": 6279,
+                    "expected": 6279,
+                    "valid_type": true,
+                    "prompt": "Action: stamp\nThe registered dispatch value is silver.\nService seal:"
+                  }
+                ],
+                [
+                  {
+                    "module": "dispatch",
+                    "input": 45725,
+                    "native": 4077,
+                    "emitted": 4077,
+                    "expected": 4077,
+                    "valid_type": true,
+                    "prompt": "Action: translate\nThe upstream system returned queue marker violet.\nDispatch code:"
+                  },
+                  {
+                    "module": "seal",
+                    "input": 4077,
+                    "native": 7850,
+                    "emitted": 7850,
+                    "expected": 7850,
+                    "valid_type": true,
+                    "prompt": "Action: stamp\nThe registered dispatch value is green.\nService seal:"
+                  }
+                ]
+              ]
+            },
+            "learned": {
+              "modules": [],
+              "schedule_correct": false,
+              "status": "no-plan",
+              "cases": []
+            }
+          }
+        },
+        {
+          "goal": [
+            0,
+            2
+          ],
+          "prompt": "What workflow converts a ticket category into a dispatch code?",
+          "inferred": [
+            0,
+            1
+          ],
+          "typed_plan": "ready",
+          "learned_plan": "ready",
+          "arms": {
+            "oracle": {
+              "modules": [
+                "queue",
+                "dispatch"
+              ],
+              "schedule_correct": true,
+              "status": "executed",
+              "completed": 3,
+              "correct_final": 3,
+              "all_steps_correct": 3,
+              "cases": [
+                [
+                  {
+                    "module": "queue",
+                    "input": 26297,
+                    "native": 31377,
+                    "emitted": 31377,
+                    "expected": 31377,
+                    "valid_type": true,
+                    "prompt": "Action: route\nThe incoming case has category billing.\nQueue code:"
+                  },
+                  {
+                    "module": "dispatch",
+                    "input": 31377,
+                    "native": 8465,
+                    "emitted": 8465,
+                    "expected": 8465,
+                    "valid_type": true,
+                    "prompt": "Action: translate\nThe upstream system returned queue marker maple.\nDispatch code:"
+                  }
+                ],
+                [
+                  {
+                    "module": "queue",
+                    "input": 17594,
+                    "native": 45725,
+                    "emitted": 45725,
+                    "expected": 45725,
+                    "valid_type": true,
+                    "prompt": "Action: route\nThe incoming case has category login.\nQueue code:"
+                  },
+                  {
+                    "module": "dispatch",
+                    "input": 45725,
+                    "native": 4077,
+                    "emitted": 4077,
+                    "expected": 4077,
+                    "valid_type": true,
+                    "prompt": "Action: translate\nThe upstream system returned queue marker violet.\nDispatch code:"
+                  }
+                ],
+                [
+                  {
+                    "module": "queue",
+                    "input": 7014,
+                    "native": 15317,
+                    "emitted": 15317,
+                    "expected": 15317,
+                    "valid_type": true,
+                    "prompt": "Action: route\nThe incoming case has category crash.\nQueue code:"
+                  },
+                  {
+                    "module": "dispatch",
+                    "input": 15317,
+                    "native": 36505,
+                    "emitted": 36505,
+                    "expected": 36505,
+                    "valid_type": true,
+                    "prompt": "Action: translate\nThe upstream system returned queue marker copper.\nDispatch code:"
+                  }
+                ]
+              ]
+            },
+            "typed": {
+              "modules": [
+                "queue",
+                "dispatch"
+              ],
+              "schedule_correct": true,
+              "status": "executed",
+              "completed": 3,
+              "correct_final": 3,
+              "all_steps_correct": 3,
+              "cases": [
+                [
+                  {
+                    "module": "queue",
+                    "input": 26297,
+                    "native": 31377,
+                    "emitted": 31377,
+                    "expected": 31377,
+                    "valid_type": true,
+                    "prompt": "Action: route\nThe incoming case has category billing.\nQueue code:"
+                  },
+                  {
+                    "module": "dispatch",
+                    "input": 31377,
+                    "native": 8465,
+                    "emitted": 8465,
+                    "expected": 8465,
+                    "valid_type": true,
+                    "prompt": "Action: translate\nThe upstream system returned queue marker maple.\nDispatch code:"
+                  }
+                ],
+                [
+                  {
+                    "module": "queue",
+                    "input": 17594,
+                    "native": 45725,
+                    "emitted": 45725,
+                    "expected": 45725,
+                    "valid_type": true,
+                    "prompt": "Action: route\nThe incoming case has category login.\nQueue code:"
+                  },
+                  {
+                    "module": "dispatch",
+                    "input": 45725,
+                    "native": 4077,
+                    "emitted": 4077,
+                    "expected": 4077,
+                    "valid_type": true,
+                    "prompt": "Action: translate\nThe upstream system returned queue marker violet.\nDispatch code:"
+                  }
+                ],
+                [
+                  {
+                    "module": "queue",
+                    "input": 7014,
+                    "native": 15317,
+                    "emitted": 15317,
+                    "expected": 15317,
+                    "valid_type": true,
+                    "prompt": "Action: route\nThe incoming case has category crash.\nQueue code:"
+                  },
+                  {
+                    "module": "dispatch",
+                    "input": 15317,
+                    "native": 36505,
+                    "emitted": 36505,
+                    "expected": 36505,
+                    "valid_type": true,
+                    "prompt": "Action: translate\nThe upstream system returned queue marker copper.\nDispatch code:"
+                  }
+                ]
+              ]
+            },
+            "learned": {
+              "modules": [
+                "queue"
+              ],
+              "schedule_correct": false,
+              "status": "no-plan",
+              "cases": []
+            }
+          }
+        },
+        {
+          "goal": [
+            2,
+            0
+          ],
+          "prompt": "What workflow converts a dispatch code into a ticket category?",
+          "inferred": [
+            2,
+            1
+          ],
+          "typed_plan": "unreachable",
+          "learned_plan": "unreachable",
+          "arms": {
+            "oracle": {
+              "modules": [],
+              "schedule_correct": true,
+              "status": "no-plan",
+              "cases": []
+            },
+            "typed": {
+              "modules": [],
+              "schedule_correct": true,
+              "status": "no-plan",
+              "cases": []
+            },
+            "learned": {
+              "modules": [],
+              "schedule_correct": true,
+              "status": "no-plan",
+              "cases": []
+            }
+          }
+        },
+        {
+          "goal": [
+            0,
+            4
+          ],
+          "prompt": "What workflow converts a ticket category into a archive tag?",
+          "inferred": [
+            0,
+            1
+          ],
+          "typed_plan": "unreachable",
+          "learned_plan": "ready",
+          "arms": {
+            "oracle": {
+              "modules": [],
+              "schedule_correct": true,
+              "status": "no-plan",
+              "cases": []
+            },
+            "typed": {
+              "modules": [],
+              "schedule_correct": true,
+              "status": "no-plan",
+              "cases": []
+            },
+            "learned": {
+              "modules": [
+                "queue"
+              ],
+              "schedule_correct": false,
+              "status": "no-plan",
+              "cases": []
+            }
+          }
+        }
+      ],
+      "controls": {
+        "empty": "unreachable",
+        "new_only": "unreachable",
+        "ambiguous": "ambiguous",
+        "reverse_order_admitted": false,
+        "invalid_intermediate": {
+          "status": "executed",
+          "completed": 0,
+          "correct_final": 0,
+          "all_steps_correct": 0,
+          "cases": [
+            [
+              {
+                "module": "queue",
+                "input": 26297,
+                "native": 31377,
+                "emitted": 26297,
+                "expected": 31377,
+                "valid_type": false,
+                "prompt": "Action: route\nThe escalation form marked the request as billing.\nQueue code:"
+              }
+            ],
+            [
+              {
+                "module": "queue",
+                "input": 17594,
+                "native": 45725,
+                "emitted": 26297,
+                "expected": 45725,
+                "valid_type": false,
+                "prompt": "Action: route\nThe escalation form marked the request as login.\nQueue code:"
+              }
+            ],
+            [
+              {
+                "module": "queue",
+                "input": 7014,
+                "native": 15317,
+                "emitted": 26297,
+                "expected": 15317,
+                "valid_type": false,
+                "prompt": "Action: route\nThe escalation form marked the request as crash.\nQueue code:"
+              }
+            ]
+          ]
+        }
+      }
+    },
+    "qwen": {
+      "revision": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+      "source_motif": "local-continual-edit-composition:qwen",
+      "workflows": [
+        {
+          "goal": [
+            0,
+            3
+          ],
+          "prompt": "Given a ticket category, produce a service seal.",
+          "inferred": [
+            0,
+            0
+          ],
+          "typed_plan": "ready",
+          "learned_plan": "unreachable",
+          "arms": {
+            "oracle": {
+              "modules": [
+                "queue",
+                "dispatch",
+                "seal"
+              ],
+              "schedule_correct": true,
+              "status": "executed",
+              "completed": 3,
+              "correct_final": 3,
+              "all_steps_correct": 3,
+              "cases": [
+                [
+                  {
+                    "module": "queue",
+                    "input": 33531,
+                    "native": 54380,
+                    "emitted": 54380,
+                    "expected": 54380,
+                    "valid_type": true,
+                    "prompt": "Action: route\nThe escalation form marked the request as billing.\nQueue code:"
+                  },
+                  {
+                    "module": "dispatch",
+                    "input": 54380,
+                    "native": 14961,
+                    "emitted": 14961,
+                    "expected": 14961,
+                    "valid_type": true,
+                    "prompt": "Action: translate\nThe dispatch service received queue label maple.\nDispatch code:"
+                  },
+                  {
+                    "module": "seal",
+                    "input": 14961,
+                    "native": 9437,
+                    "emitted": 9437,
+                    "expected": 9437,
+                    "valid_type": true,
+                    "prompt": "Action: stamp\nProduction used the dispatch label silver.\nService seal:"
+                  }
+                ],
+                [
+                  {
+                    "module": "queue",
+                    "input": 5858,
+                    "native": 79736,
+                    "emitted": 79736,
+                    "expected": 79736,
+                    "valid_type": true,
+                    "prompt": "Action: route\nThe escalation form marked the request as login.\nQueue code:"
+                  },
+                  {
+                    "module": "dispatch",
+                    "input": 79736,
+                    "native": 6176,
+                    "emitted": 6176,
+                    "expected": 6176,
+                    "valid_type": true,
+                    "prompt": "Action: translate\nThe dispatch service received queue label violet.\nDispatch code:"
+                  },
+                  {
+                    "module": "seal",
+                    "input": 6176,
+                    "native": 14796,
+                    "emitted": 14796,
+                    "expected": 14796,
+                    "valid_type": true,
+                    "prompt": "Action: stamp\nProduction used the dispatch label green.\nService seal:"
+                  }
+                ],
+                [
+                  {
+                    "module": "queue",
+                    "input": 9920,
+                    "native": 23285,
+                    "emitted": 23285,
+                    "expected": 23285,
+                    "valid_type": true,
+                    "prompt": "Action: route\nThe escalation form marked the request as crash.\nQueue code:"
+                  },
+                  {
+                    "module": "dispatch",
+                    "input": 23285,
+                    "native": 67605,
+                    "emitted": 67605,
+                    "expected": 67605,
+                    "valid_type": true,
+                    "prompt": "Action: translate\nThe dispatch service received queue label copper.\nDispatch code:"
+                  },
+                  {
+                    "module": "seal",
+                    "input": 67605,
+                    "native": 9798,
+                    "emitted": 9798,
+                    "expected": 9798,
+                    "valid_type": true,
+                    "prompt": "Action: stamp\nProduction used the dispatch label amber.\nService seal:"
+                  }
+                ]
+              ]
+            },
+            "typed": {
+              "modules": [
+                "queue",
+                "dispatch",
+                "seal"
+              ],
+              "schedule_correct": true,
+              "status": "executed",
+              "completed": 3,
+              "correct_final": 3,
+              "all_steps_correct": 3,
+              "cases": [
+                [
+                  {
+                    "module": "queue",
+                    "input": 33531,
+                    "native": 54380,
+                    "emitted": 54380,
+                    "expected": 54380,
+                    "valid_type": true,
+                    "prompt": "Action: route\nThe escalation form marked the request as billing.\nQueue code:"
+                  },
+                  {
+                    "module": "dispatch",
+                    "input": 54380,
+                    "native": 14961,
+                    "emitted": 14961,
+                    "expected": 14961,
+                    "valid_type": true,
+                    "prompt": "Action: translate\nThe dispatch service received queue label maple.\nDispatch code:"
+                  },
+                  {
+                    "module": "seal",
+                    "input": 14961,
+                    "native": 9437,
+                    "emitted": 9437,
+                    "expected": 9437,
+                    "valid_type": true,
+                    "prompt": "Action: stamp\nProduction used the dispatch label silver.\nService seal:"
+                  }
+                ],
+                [
+                  {
+                    "module": "queue",
+                    "input": 5858,
+                    "native": 79736,
+                    "emitted": 79736,
+                    "expected": 79736,
+                    "valid_type": true,
+                    "prompt": "Action: route\nThe escalation form marked the request as login.\nQueue code:"
+                  },
+                  {
+                    "module": "dispatch",
+                    "input": 79736,
+                    "native": 6176,
+                    "emitted": 6176,
+                    "expected": 6176,
+                    "valid_type": true,
+                    "prompt": "Action: translate\nThe dispatch service received queue label violet.\nDispatch code:"
+                  },
+                  {
+                    "module": "seal",
+                    "input": 6176,
+                    "native": 14796,
+                    "emitted": 14796,
+                    "expected": 14796,
+                    "valid_type": true,
+                    "prompt": "Action: stamp\nProduction used the dispatch label green.\nService seal:"
+                  }
+                ],
+                [
+                  {
+                    "module": "queue",
+                    "input": 9920,
+                    "native": 23285,
+                    "emitted": 23285,
+                    "expected": 23285,
+                    "valid_type": true,
+                    "prompt": "Action: route\nThe escalation form marked the request as crash.\nQueue code:"
+                  },
+                  {
+                    "module": "dispatch",
+                    "input": 23285,
+                    "native": 67605,
+                    "emitted": 67605,
+                    "expected": 67605,
+                    "valid_type": true,
+                    "prompt": "Action: translate\nThe dispatch service received queue label copper.\nDispatch code:"
+                  },
+                  {
+                    "module": "seal",
+                    "input": 67605,
+                    "native": 9798,
+                    "emitted": 9798,
+                    "expected": 9798,
+                    "valid_type": true,
+                    "prompt": "Action: stamp\nProduction used the dispatch label amber.\nService seal:"
+                  }
+                ]
+              ]
+            },
+            "learned": {
+              "modules": [],
+              "schedule_correct": false,
+              "status": "no-plan",
+              "cases": []
+            }
+          }
+        },
+        {
+          "goal": [
+            1,
+            3
+          ],
+          "prompt": "Given a queue code, produce a service seal.",
+          "inferred": [
+            1,
+            0
+          ],
+          "typed_plan": "ready",
+          "learned_plan": "unreachable",
+          "arms": {
+            "oracle": {
+              "modules": [
+                "dispatch",
+                "seal"
+              ],
+              "schedule_correct": true,
+              "status": "executed",
+              "completed": 3,
+              "correct_final": 3,
+              "all_steps_correct": 3,
+              "cases": [
+                [
+                  {
+                    "module": "dispatch",
+                    "input": 23285,
+                    "native": 67605,
+                    "emitted": 67605,
+                    "expected": 67605,
+                    "valid_type": true,
+                    "prompt": "Action: translate\nThe dispatch service received queue label copper.\nDispatch code:"
+                  },
+                  {
+                    "module": "seal",
+                    "input": 67605,
+                    "native": 9798,
+                    "emitted": 9798,
+                    "expected": 9798,
+                    "valid_type": true,
+                    "prompt": "Action: stamp\nProduction used the dispatch label amber.\nService seal:"
+                  }
+                ],
+                [
+                  {
+                    "module": "dispatch",
+                    "input": 54380,
+                    "native": 14961,
+                    "emitted": 14961,
+                    "expected": 14961,
+                    "valid_type": true,
+                    "prompt": "Action: translate\nThe dispatch service received queue label maple.\nDispatch code:"
+                  },
+                  {
+                    "module": "seal",
+                    "input": 14961,
+                    "native": 9437,
+                    "emitted": 9437,
+                    "expected": 9437,
+                    "valid_type": true,
+                    "prompt": "Action: stamp\nProduction used the dispatch label silver.\nService seal:"
+                  }
+                ],
+                [
+                  {
+                    "module": "dispatch",
+                    "input": 79736,
+                    "native": 6176,
+                    "emitted": 6176,
+                    "expected": 6176,
+                    "valid_type": true,
+                    "prompt": "Action: translate\nThe dispatch service received queue label violet.\nDispatch code:"
+                  },
+                  {
+                    "module": "seal",
+                    "input": 6176,
+                    "native": 14796,
+                    "emitted": 14796,
+                    "expected": 14796,
+                    "valid_type": true,
+                    "prompt": "Action: stamp\nProduction used the dispatch label green.\nService seal:"
+                  }
+                ]
+              ]
+            },
+            "typed": {
+              "modules": [
+                "dispatch",
+                "seal"
+              ],
+              "schedule_correct": true,
+              "status": "executed",
+              "completed": 3,
+              "correct_final": 3,
+              "all_steps_correct": 3,
+              "cases": [
+                [
+                  {
+                    "module": "dispatch",
+                    "input": 23285,
+                    "native": 67605,
+                    "emitted": 67605,
+                    "expected": 67605,
+                    "valid_type": true,
+                    "prompt": "Action: translate\nThe dispatch service received queue label copper.\nDispatch code:"
+                  },
+                  {
+                    "module": "seal",
+                    "input": 67605,
+                    "native": 9798,
+                    "emitted": 9798,
+                    "expected": 9798,
+                    "valid_type": true,
+                    "prompt": "Action: stamp\nProduction used the dispatch label amber.\nService seal:"
+                  }
+                ],
+                [
+                  {
+                    "module": "dispatch",
+                    "input": 54380,
+                    "native": 14961,
+                    "emitted": 14961,
+                    "expected": 14961,
+                    "valid_type": true,
+                    "prompt": "Action: translate\nThe dispatch service received queue label maple.\nDispatch code:"
+                  },
+                  {
+                    "module": "seal",
+                    "input": 14961,
+                    "native": 9437,
+                    "emitted": 9437,
+                    "expected": 9437,
+                    "valid_type": true,
+                    "prompt": "Action: stamp\nProduction used the dispatch label silver.\nService seal:"
+                  }
+                ],
+                [
+                  {
+                    "module": "dispatch",
+                    "input": 79736,
+                    "native": 6176,
+                    "emitted": 6176,
+                    "expected": 6176,
+                    "valid_type": true,
+                    "prompt": "Action: translate\nThe dispatch service received queue label violet.\nDispatch code:"
+                  },
+                  {
+                    "module": "seal",
+                    "input": 6176,
+                    "native": 14796,
+                    "emitted": 14796,
+                    "expected": 14796,
+                    "valid_type": true,
+                    "prompt": "Action: stamp\nProduction used the dispatch label green.\nService seal:"
+                  }
+                ]
+              ]
+            },
+            "learned": {
+              "modules": [],
+              "schedule_correct": false,
+              "status": "no-plan",
+              "cases": []
+            }
+          }
+        },
+        {
+          "goal": [
+            0,
+            2
+          ],
+          "prompt": "Given a ticket category, produce a dispatch code.",
+          "inferred": [
+            0,
+            1
+          ],
+          "typed_plan": "ready",
+          "learned_plan": "ready",
+          "arms": {
+            "oracle": {
+              "modules": [
+                "queue",
+                "dispatch"
+              ],
+              "schedule_correct": true,
+              "status": "executed",
+              "completed": 3,
+              "correct_final": 3,
+              "all_steps_correct": 3,
+              "cases": [
+                [
+                  {
+                    "module": "queue",
+                    "input": 33531,
+                    "native": 54380,
+                    "emitted": 54380,
+                    "expected": 54380,
+                    "valid_type": true,
+                    "prompt": "Action: route\nThe escalation form marked the request as billing.\nQueue code:"
+                  },
+                  {
+                    "module": "dispatch",
+                    "input": 54380,
+                    "native": 14961,
+                    "emitted": 14961,
+                    "expected": 14961,
+                    "valid_type": true,
+                    "prompt": "Action: translate\nThe dispatch service received queue label maple.\nDispatch code:"
+                  }
+                ],
+                [
+                  {
+                    "module": "queue",
+                    "input": 5858,
+                    "native": 79736,
+                    "emitted": 79736,
+                    "expected": 79736,
+                    "valid_type": true,
+                    "prompt": "Action: route\nThe escalation form marked the request as login.\nQueue code:"
+                  },
+                  {
+                    "module": "dispatch",
+                    "input": 79736,
+                    "native": 6176,
+                    "emitted": 6176,
+                    "expected": 6176,
+                    "valid_type": true,
+                    "prompt": "Action: translate\nThe dispatch service received queue label violet.\nDispatch code:"
+                  }
+                ],
+                [
+                  {
+                    "module": "queue",
+                    "input": 9920,
+                    "native": 23285,
+                    "emitted": 23285,
+                    "expected": 23285,
+                    "valid_type": true,
+                    "prompt": "Action: route\nThe escalation form marked the request as crash.\nQueue code:"
+                  },
+                  {
+                    "module": "dispatch",
+                    "input": 23285,
+                    "native": 67605,
+                    "emitted": 67605,
+                    "expected": 67605,
+                    "valid_type": true,
+                    "prompt": "Action: translate\nThe dispatch service received queue label copper.\nDispatch code:"
+                  }
+                ]
+              ]
+            },
+            "typed": {
+              "modules": [
+                "queue",
+                "dispatch"
+              ],
+              "schedule_correct": true,
+              "status": "executed",
+              "completed": 3,
+              "correct_final": 3,
+              "all_steps_correct": 3,
+              "cases": [
+                [
+                  {
+                    "module": "queue",
+                    "input": 33531,
+                    "native": 54380,
+                    "emitted": 54380,
+                    "expected": 54380,
+                    "valid_type": true,
+                    "prompt": "Action: route\nThe escalation form marked the request as billing.\nQueue code:"
+                  },
+                  {
+                    "module": "dispatch",
+                    "input": 54380,
+                    "native": 14961,
+                    "emitted": 14961,
+                    "expected": 14961,
+                    "valid_type": true,
+                    "prompt": "Action: translate\nThe dispatch service received queue label maple.\nDispatch code:"
+                  }
+                ],
+                [
+                  {
+                    "module": "queue",
+                    "input": 5858,
+                    "native": 79736,
+                    "emitted": 79736,
+                    "expected": 79736,
+                    "valid_type": true,
+                    "prompt": "Action: route\nThe escalation form marked the request as login.\nQueue code:"
+                  },
+                  {
+                    "module": "dispatch",
+                    "input": 79736,
+                    "native": 6176,
+                    "emitted": 6176,
+                    "expected": 6176,
+                    "valid_type": true,
+                    "prompt": "Action: translate\nThe dispatch service received queue label violet.\nDispatch code:"
+                  }
+                ],
+                [
+                  {
+                    "module": "queue",
+                    "input": 9920,
+                    "native": 23285,
+                    "emitted": 23285,
+                    "expected": 23285,
+                    "valid_type": true,
+                    "prompt": "Action: route\nThe escalation form marked the request as crash.\nQueue code:"
+                  },
+                  {
+                    "module": "dispatch",
+                    "input": 23285,
+                    "native": 67605,
+                    "emitted": 67605,
+                    "expected": 67605,
+                    "valid_type": true,
+                    "prompt": "Action: translate\nThe dispatch service received queue label copper.\nDispatch code:"
+                  }
+                ]
+              ]
+            },
+            "learned": {
+              "modules": [
+                "queue"
+              ],
+              "schedule_correct": false,
+              "status": "no-plan",
+              "cases": []
+            }
+          }
+        },
+        {
+          "goal": [
+            2,
+            0
+          ],
+          "prompt": "Given a dispatch code, produce a ticket category.",
+          "inferred": [
+            2,
+            0
+          ],
+          "typed_plan": "unreachable",
+          "learned_plan": "unreachable",
+          "arms": {
+            "oracle": {
+              "modules": [],
+              "schedule_correct": true,
+              "status": "no-plan",
+              "cases": []
+            },
+            "typed": {
+              "modules": [],
+              "schedule_correct": true,
+              "status": "no-plan",
+              "cases": []
+            },
+            "learned": {
+              "modules": [],
+              "schedule_correct": true,
+              "status": "no-plan",
+              "cases": []
+            }
+          }
+        },
+        {
+          "goal": [
+            0,
+            4
+          ],
+          "prompt": "Given a ticket category, produce a archive tag.",
+          "inferred": [
+            0,
+            0
+          ],
+          "typed_plan": "unreachable",
+          "learned_plan": "unreachable",
+          "arms": {
+            "oracle": {
+              "modules": [],
+              "schedule_correct": true,
+              "status": "no-plan",
+              "cases": []
+            },
+            "typed": {
+              "modules": [],
+              "schedule_correct": true,
+              "status": "no-plan",
+              "cases": []
+            },
+            "learned": {
+              "modules": [],
+              "schedule_correct": true,
+              "status": "no-plan",
+              "cases": []
+            }
+          }
+        },
+        {
+          "goal": [
+            0,
+            3
+          ],
+          "prompt": "What workflow converts a ticket category into a service seal?",
+          "inferred": [
+            0,
+            3
+          ],
+          "typed_plan": "ready",
+          "learned_plan": "ready",
+          "arms": {
+            "oracle": {
+              "modules": [
+                "queue",
+                "dispatch",
+                "seal"
+              ],
+              "schedule_correct": true,
+              "status": "executed",
+              "completed": 3,
+              "correct_final": 3,
+              "all_steps_correct": 3,
+              "cases": [
+                [
+                  {
+                    "module": "queue",
+                    "input": 33531,
+                    "native": 54380,
+                    "emitted": 54380,
+                    "expected": 54380,
+                    "valid_type": true,
+                    "prompt": "Action: route\nThe incoming case has category billing.\nQueue code:"
+                  },
+                  {
+                    "module": "dispatch",
+                    "input": 54380,
+                    "native": 14961,
+                    "emitted": 14961,
+                    "expected": 14961,
+                    "valid_type": true,
+                    "prompt": "Action: translate\nThe upstream system returned queue marker maple.\nDispatch code:"
+                  },
+                  {
+                    "module": "seal",
+                    "input": 14961,
+                    "native": 9437,
+                    "emitted": 9437,
+                    "expected": 9437,
+                    "valid_type": true,
+                    "prompt": "Action: stamp\nThe registered dispatch value is silver.\nService seal:"
+                  }
+                ],
+                [
+                  {
+                    "module": "queue",
+                    "input": 5858,
+                    "native": 79736,
+                    "emitted": 79736,
+                    "expected": 79736,
+                    "valid_type": true,
+                    "prompt": "Action: route\nThe incoming case has category login.\nQueue code:"
+                  },
+                  {
+                    "module": "dispatch",
+                    "input": 79736,
+                    "native": 6176,
+                    "emitted": 6176,
+                    "expected": 6176,
+                    "valid_type": true,
+                    "prompt": "Action: translate\nThe upstream system returned queue marker violet.\nDispatch code:"
+                  },
+                  {
+                    "module": "seal",
+                    "input": 6176,
+                    "native": 14796,
+                    "emitted": 14796,
+                    "expected": 14796,
+                    "valid_type": true,
+                    "prompt": "Action: stamp\nThe registered dispatch value is green.\nService seal:"
+                  }
+                ],
+                [
+                  {
+                    "module": "queue",
+                    "input": 9920,
+                    "native": 23285,
+                    "emitted": 23285,
+                    "expected": 23285,
+                    "valid_type": true,
+                    "prompt": "Action: route\nThe incoming case has category crash.\nQueue code:"
+                  },
+                  {
+                    "module": "dispatch",
+                    "input": 23285,
+                    "native": 67605,
+                    "emitted": 67605,
+                    "expected": 67605,
+                    "valid_type": true,
+                    "prompt": "Action: translate\nThe upstream system returned queue marker copper.\nDispatch code:"
+                  },
+                  {
+                    "module": "seal",
+                    "input": 67605,
+                    "native": 9798,
+                    "emitted": 9798,
+                    "expected": 9798,
+                    "valid_type": true,
+                    "prompt": "Action: stamp\nThe registered dispatch value is amber.\nService seal:"
+                  }
+                ]
+              ]
+            },
+            "typed": {
+              "modules": [
+                "queue",
+                "dispatch",
+                "seal"
+              ],
+              "schedule_correct": true,
+              "status": "executed",
+              "completed": 3,
+              "correct_final": 3,
+              "all_steps_correct": 3,
+              "cases": [
+                [
+                  {
+                    "module": "queue",
+                    "input": 33531,
+                    "native": 54380,
+                    "emitted": 54380,
+                    "expected": 54380,
+                    "valid_type": true,
+                    "prompt": "Action: route\nThe incoming case has category billing.\nQueue code:"
+                  },
+                  {
+                    "module": "dispatch",
+                    "input": 54380,
+                    "native": 14961,
+                    "emitted": 14961,
+                    "expected": 14961,
+                    "valid_type": true,
+                    "prompt": "Action: translate\nThe upstream system returned queue marker maple.\nDispatch code:"
+                  },
+                  {
+                    "module": "seal",
+                    "input": 14961,
+                    "native": 9437,
+                    "emitted": 9437,
+                    "expected": 9437,
+                    "valid_type": true,
+                    "prompt": "Action: stamp\nThe registered dispatch value is silver.\nService seal:"
+                  }
+                ],
+                [
+                  {
+                    "module": "queue",
+                    "input": 5858,
+                    "native": 79736,
+                    "emitted": 79736,
+                    "expected": 79736,
+                    "valid_type": true,
+                    "prompt": "Action: route\nThe incoming case has category login.\nQueue code:"
+                  },
+                  {
+                    "module": "dispatch",
+                    "input": 79736,
+                    "native": 6176,
+                    "emitted": 6176,
+                    "expected": 6176,
+                    "valid_type": true,
+                    "prompt": "Action: translate\nThe upstream system returned queue marker violet.\nDispatch code:"
+                  },
+                  {
+                    "module": "seal",
+                    "input": 6176,
+                    "native": 14796,
+                    "emitted": 14796,
+                    "expected": 14796,
+                    "valid_type": true,
+                    "prompt": "Action: stamp\nThe registered dispatch value is green.\nService seal:"
+                  }
+                ],
+                [
+                  {
+                    "module": "queue",
+                    "input": 9920,
+                    "native": 23285,
+                    "emitted": 23285,
+                    "expected": 23285,
+                    "valid_type": true,
+                    "prompt": "Action: route\nThe incoming case has category crash.\nQueue code:"
+                  },
+                  {
+                    "module": "dispatch",
+                    "input": 23285,
+                    "native": 67605,
+                    "emitted": 67605,
+                    "expected": 67605,
+                    "valid_type": true,
+                    "prompt": "Action: translate\nThe upstream system returned queue marker copper.\nDispatch code:"
+                  },
+                  {
+                    "module": "seal",
+                    "input": 67605,
+                    "native": 9798,
+                    "emitted": 9798,
+                    "expected": 9798,
+                    "valid_type": true,
+                    "prompt": "Action: stamp\nThe registered dispatch value is amber.\nService seal:"
+                  }
+                ]
+              ]
+            },
+            "learned": {
+              "modules": [
+                "queue",
+                "dispatch",
+                "seal"
+              ],
+              "schedule_correct": true,
+              "status": "executed",
+              "completed": 3,
+              "correct_final": 3,
+              "all_steps_correct": 3,
+              "cases": [
+                [
+                  {
+                    "module": "queue",
+                    "input": 33531,
+                    "native": 54380,
+                    "emitted": 54380,
+                    "expected": 54380,
+                    "valid_type": true,
+                    "prompt": "Action: route\nThe incoming case has category billing.\nQueue code:"
+                  },
+                  {
+                    "module": "dispatch",
+                    "input": 54380,
+                    "native": 14961,
+                    "emitted": 14961,
+                    "expected": 14961,
+                    "valid_type": true,
+                    "prompt": "Action: translate\nThe upstream system returned queue marker maple.\nDispatch code:"
+                  },
+                  {
+                    "module": "seal",
+                    "input": 14961,
+                    "native": 9437,
+                    "emitted": 9437,
+                    "expected": 9437,
+                    "valid_type": true,
+                    "prompt": "Action: stamp\nThe registered dispatch value is silver.\nService seal:"
+                  }
+                ],
+                [
+                  {
+                    "module": "queue",
+                    "input": 5858,
+                    "native": 79736,
+                    "emitted": 79736,
+                    "expected": 79736,
+                    "valid_type": true,
+                    "prompt": "Action: route\nThe incoming case has category login.\nQueue code:"
+                  },
+                  {
+                    "module": "dispatch",
+                    "input": 79736,
+                    "native": 6176,
+                    "emitted": 6176,
+                    "expected": 6176,
+                    "valid_type": true,
+                    "prompt": "Action: translate\nThe upstream system returned queue marker violet.\nDispatch code:"
+                  },
+                  {
+                    "module": "seal",
+                    "input": 6176,
+                    "native": 14796,
+                    "emitted": 14796,
+                    "expected": 14796,
+                    "valid_type": true,
+                    "prompt": "Action: stamp\nThe registered dispatch value is green.\nService seal:"
+                  }
+                ],
+                [
+                  {
+                    "module": "queue",
+                    "input": 9920,
+                    "native": 23285,
+                    "emitted": 23285,
+                    "expected": 23285,
+                    "valid_type": true,
+                    "prompt": "Action: route\nThe incoming case has category crash.\nQueue code:"
+                  },
+                  {
+                    "module": "dispatch",
+                    "input": 23285,
+                    "native": 67605,
+                    "emitted": 67605,
+                    "expected": 67605,
+                    "valid_type": true,
+                    "prompt": "Action: translate\nThe upstream system returned queue marker copper.\nDispatch code:"
+                  },
+                  {
+                    "module": "seal",
+                    "input": 67605,
+                    "native": 9798,
+                    "emitted": 9798,
+                    "expected": 9798,
+                    "valid_type": true,
+                    "prompt": "Action: stamp\nThe registered dispatch value is amber.\nService seal:"
+                  }
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "goal": [
+            1,
+            3
+          ],
+          "prompt": "What workflow converts a queue code into a service seal?",
+          "inferred": [
+            1,
+            3
+          ],
+          "typed_plan": "ready",
+          "learned_plan": "ready",
+          "arms": {
+            "oracle": {
+              "modules": [
+                "dispatch",
+                "seal"
+              ],
+              "schedule_correct": true,
+              "status": "executed",
+              "completed": 3,
+              "correct_final": 3,
+              "all_steps_correct": 3,
+              "cases": [
+                [
+                  {
+                    "module": "dispatch",
+                    "input": 23285,
+                    "native": 67605,
+                    "emitted": 67605,
+                    "expected": 67605,
+                    "valid_type": true,
+                    "prompt": "Action: translate\nThe upstream system returned queue marker copper.\nDispatch code:"
+                  },
+                  {
+                    "module": "seal",
+                    "input": 67605,
+                    "native": 9798,
+                    "emitted": 9798,
+                    "expected": 9798,
+                    "valid_type": true,
+                    "prompt": "Action: stamp\nThe registered dispatch value is amber.\nService seal:"
+                  }
+                ],
+                [
+                  {
+                    "module": "dispatch",
+                    "input": 54380,
+                    "native": 14961,
+                    "emitted": 14961,
+                    "expected": 14961,
+                    "valid_type": true,
+                    "prompt": "Action: translate\nThe upstream system returned queue marker maple.\nDispatch code:"
+                  },
+                  {
+                    "module": "seal",
+                    "input": 14961,
+                    "native": 9437,
+                    "emitted": 9437,
+                    "expected": 9437,
+                    "valid_type": true,
+                    "prompt": "Action: stamp\nThe registered dispatch value is silver.\nService seal:"
+                  }
+                ],
+                [
+                  {
+                    "module": "dispatch",
+                    "input": 79736,
+                    "native": 6176,
+                    "emitted": 6176,
+                    "expected": 6176,
+                    "valid_type": true,
+                    "prompt": "Action: translate\nThe upstream system returned queue marker violet.\nDispatch code:"
+                  },
+                  {
+                    "module": "seal",
+                    "input": 6176,
+                    "native": 14796,
+                    "emitted": 14796,
+                    "expected": 14796,
+                    "valid_type": true,
+                    "prompt": "Action: stamp\nThe registered dispatch value is green.\nService seal:"
+                  }
+                ]
+              ]
+            },
+            "typed": {
+              "modules": [
+                "dispatch",
+                "seal"
+              ],
+              "schedule_correct": true,
+              "status": "executed",
+              "completed": 3,
+              "correct_final": 3,
+              "all_steps_correct": 3,
+              "cases": [
+                [
+                  {
+                    "module": "dispatch",
+                    "input": 23285,
+                    "native": 67605,
+                    "emitted": 67605,
+                    "expected": 67605,
+                    "valid_type": true,
+                    "prompt": "Action: translate\nThe upstream system returned queue marker copper.\nDispatch code:"
+                  },
+                  {
+                    "module": "seal",
+                    "input": 67605,
+                    "native": 9798,
+                    "emitted": 9798,
+                    "expected": 9798,
+                    "valid_type": true,
+                    "prompt": "Action: stamp\nThe registered dispatch value is amber.\nService seal:"
+                  }
+                ],
+                [
+                  {
+                    "module": "dispatch",
+                    "input": 54380,
+                    "native": 14961,
+                    "emitted": 14961,
+                    "expected": 14961,
+                    "valid_type": true,
+                    "prompt": "Action: translate\nThe upstream system returned queue marker maple.\nDispatch code:"
+                  },
+                  {
+                    "module": "seal",
+                    "input": 14961,
+                    "native": 9437,
+                    "emitted": 9437,
+                    "expected": 9437,
+                    "valid_type": true,
+                    "prompt": "Action: stamp\nThe registered dispatch value is silver.\nService seal:"
+                  }
+                ],
+                [
+                  {
+                    "module": "dispatch",
+                    "input": 79736,
+                    "native": 6176,
+                    "emitted": 6176,
+                    "expected": 6176,
+                    "valid_type": true,
+                    "prompt": "Action: translate\nThe upstream system returned queue marker violet.\nDispatch code:"
+                  },
+                  {
+                    "module": "seal",
+                    "input": 6176,
+                    "native": 14796,
+                    "emitted": 14796,
+                    "expected": 14796,
+                    "valid_type": true,
+                    "prompt": "Action: stamp\nThe registered dispatch value is green.\nService seal:"
+                  }
+                ]
+              ]
+            },
+            "learned": {
+              "modules": [
+                "dispatch",
+                "seal"
+              ],
+              "schedule_correct": true,
+              "status": "executed",
+              "completed": 3,
+              "correct_final": 3,
+              "all_steps_correct": 3,
+              "cases": [
+                [
+                  {
+                    "module": "dispatch",
+                    "input": 23285,
+                    "native": 67605,
+                    "emitted": 67605,
+                    "expected": 67605,
+                    "valid_type": true,
+                    "prompt": "Action: translate\nThe upstream system returned queue marker copper.\nDispatch code:"
+                  },
+                  {
+                    "module": "seal",
+                    "input": 67605,
+                    "native": 9798,
+                    "emitted": 9798,
+                    "expected": 9798,
+                    "valid_type": true,
+                    "prompt": "Action: stamp\nThe registered dispatch value is amber.\nService seal:"
+                  }
+                ],
+                [
+                  {
+                    "module": "dispatch",
+                    "input": 54380,
+                    "native": 14961,
+                    "emitted": 14961,
+                    "expected": 14961,
+                    "valid_type": true,
+                    "prompt": "Action: translate\nThe upstream system returned queue marker maple.\nDispatch code:"
+                  },
+                  {
+                    "module": "seal",
+                    "input": 14961,
+                    "native": 9437,
+                    "emitted": 9437,
+                    "expected": 9437,
+                    "valid_type": true,
+                    "prompt": "Action: stamp\nThe registered dispatch value is silver.\nService seal:"
+                  }
+                ],
+                [
+                  {
+                    "module": "dispatch",
+                    "input": 79736,
+                    "native": 6176,
+                    "emitted": 6176,
+                    "expected": 6176,
+                    "valid_type": true,
+                    "prompt": "Action: translate\nThe upstream system returned queue marker violet.\nDispatch code:"
+                  },
+                  {
+                    "module": "seal",
+                    "input": 6176,
+                    "native": 14796,
+                    "emitted": 14796,
+                    "expected": 14796,
+                    "valid_type": true,
+                    "prompt": "Action: stamp\nThe registered dispatch value is green.\nService seal:"
+                  }
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "goal": [
+            0,
+            2
+          ],
+          "prompt": "What workflow converts a ticket category into a dispatch code?",
+          "inferred": [
+            0,
+            2
+          ],
+          "typed_plan": "ready",
+          "learned_plan": "ready",
+          "arms": {
+            "oracle": {
+              "modules": [
+                "queue",
+                "dispatch"
+              ],
+              "schedule_correct": true,
+              "status": "executed",
+              "completed": 3,
+              "correct_final": 3,
+              "all_steps_correct": 3,
+              "cases": [
+                [
+                  {
+                    "module": "queue",
+                    "input": 33531,
+                    "native": 54380,
+                    "emitted": 54380,
+                    "expected": 54380,
+                    "valid_type": true,
+                    "prompt": "Action: route\nThe incoming case has category billing.\nQueue code:"
+                  },
+                  {
+                    "module": "dispatch",
+                    "input": 54380,
+                    "native": 14961,
+                    "emitted": 14961,
+                    "expected": 14961,
+                    "valid_type": true,
+                    "prompt": "Action: translate\nThe upstream system returned queue marker maple.\nDispatch code:"
+                  }
+                ],
+                [
+                  {
+                    "module": "queue",
+                    "input": 5858,
+                    "native": 79736,
+                    "emitted": 79736,
+                    "expected": 79736,
+                    "valid_type": true,
+                    "prompt": "Action: route\nThe incoming case has category login.\nQueue code:"
+                  },
+                  {
+                    "module": "dispatch",
+                    "input": 79736,
+                    "native": 6176,
+                    "emitted": 6176,
+                    "expected": 6176,
+                    "valid_type": true,
+                    "prompt": "Action: translate\nThe upstream system returned queue marker violet.\nDispatch code:"
+                  }
+                ],
+                [
+                  {
+                    "module": "queue",
+                    "input": 9920,
+                    "native": 23285,
+                    "emitted": 23285,
+                    "expected": 23285,
+                    "valid_type": true,
+                    "prompt": "Action: route\nThe incoming case has category crash.\nQueue code:"
+                  },
+                  {
+                    "module": "dispatch",
+                    "input": 23285,
+                    "native": 67605,
+                    "emitted": 67605,
+                    "expected": 67605,
+                    "valid_type": true,
+                    "prompt": "Action: translate\nThe upstream system returned queue marker copper.\nDispatch code:"
+                  }
+                ]
+              ]
+            },
+            "typed": {
+              "modules": [
+                "queue",
+                "dispatch"
+              ],
+              "schedule_correct": true,
+              "status": "executed",
+              "completed": 3,
+              "correct_final": 3,
+              "all_steps_correct": 3,
+              "cases": [
+                [
+                  {
+                    "module": "queue",
+                    "input": 33531,
+                    "native": 54380,
+                    "emitted": 54380,
+                    "expected": 54380,
+                    "valid_type": true,
+                    "prompt": "Action: route\nThe incoming case has category billing.\nQueue code:"
+                  },
+                  {
+                    "module": "dispatch",
+                    "input": 54380,
+                    "native": 14961,
+                    "emitted": 14961,
+                    "expected": 14961,
+                    "valid_type": true,
+                    "prompt": "Action: translate\nThe upstream system returned queue marker maple.\nDispatch code:"
+                  }
+                ],
+                [
+                  {
+                    "module": "queue",
+                    "input": 5858,
+                    "native": 79736,
+                    "emitted": 79736,
+                    "expected": 79736,
+                    "valid_type": true,
+                    "prompt": "Action: route\nThe incoming case has category login.\nQueue code:"
+                  },
+                  {
+                    "module": "dispatch",
+                    "input": 79736,
+                    "native": 6176,
+                    "emitted": 6176,
+                    "expected": 6176,
+                    "valid_type": true,
+                    "prompt": "Action: translate\nThe upstream system returned queue marker violet.\nDispatch code:"
+                  }
+                ],
+                [
+                  {
+                    "module": "queue",
+                    "input": 9920,
+                    "native": 23285,
+                    "emitted": 23285,
+                    "expected": 23285,
+                    "valid_type": true,
+                    "prompt": "Action: route\nThe incoming case has category crash.\nQueue code:"
+                  },
+                  {
+                    "module": "dispatch",
+                    "input": 23285,
+                    "native": 67605,
+                    "emitted": 67605,
+                    "expected": 67605,
+                    "valid_type": true,
+                    "prompt": "Action: translate\nThe upstream system returned queue marker copper.\nDispatch code:"
+                  }
+                ]
+              ]
+            },
+            "learned": {
+              "modules": [
+                "queue",
+                "dispatch"
+              ],
+              "schedule_correct": true,
+              "status": "executed",
+              "completed": 3,
+              "correct_final": 3,
+              "all_steps_correct": 3,
+              "cases": [
+                [
+                  {
+                    "module": "queue",
+                    "input": 33531,
+                    "native": 54380,
+                    "emitted": 54380,
+                    "expected": 54380,
+                    "valid_type": true,
+                    "prompt": "Action: route\nThe incoming case has category billing.\nQueue code:"
+                  },
+                  {
+                    "module": "dispatch",
+                    "input": 54380,
+                    "native": 14961,
+                    "emitted": 14961,
+                    "expected": 14961,
+                    "valid_type": true,
+                    "prompt": "Action: translate\nThe upstream system returned queue marker maple.\nDispatch code:"
+                  }
+                ],
+                [
+                  {
+                    "module": "queue",
+                    "input": 5858,
+                    "native": 79736,
+                    "emitted": 79736,
+                    "expected": 79736,
+                    "valid_type": true,
+                    "prompt": "Action: route\nThe incoming case has category login.\nQueue code:"
+                  },
+                  {
+                    "module": "dispatch",
+                    "input": 79736,
+                    "native": 6176,
+                    "emitted": 6176,
+                    "expected": 6176,
+                    "valid_type": true,
+                    "prompt": "Action: translate\nThe upstream system returned queue marker violet.\nDispatch code:"
+                  }
+                ],
+                [
+                  {
+                    "module": "queue",
+                    "input": 9920,
+                    "native": 23285,
+                    "emitted": 23285,
+                    "expected": 23285,
+                    "valid_type": true,
+                    "prompt": "Action: route\nThe incoming case has category crash.\nQueue code:"
+                  },
+                  {
+                    "module": "dispatch",
+                    "input": 23285,
+                    "native": 67605,
+                    "emitted": 67605,
+                    "expected": 67605,
+                    "valid_type": true,
+                    "prompt": "Action: translate\nThe upstream system returned queue marker copper.\nDispatch code:"
+                  }
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "goal": [
+            2,
+            0
+          ],
+          "prompt": "What workflow converts a dispatch code into a ticket category?",
+          "inferred": [
+            2,
+            0
+          ],
+          "typed_plan": "unreachable",
+          "learned_plan": "unreachable",
+          "arms": {
+            "oracle": {
+              "modules": [],
+              "schedule_correct": true,
+              "status": "no-plan",
+              "cases": []
+            },
+            "typed": {
+              "modules": [],
+              "schedule_correct": true,
+              "status": "no-plan",
+              "cases": []
+            },
+            "learned": {
+              "modules": [],
+              "schedule_correct": true,
+              "status": "no-plan",
+              "cases": []
+            }
+          }
+        },
+        {
+          "goal": [
+            0,
+            4
+          ],
+          "prompt": "What workflow converts a ticket category into a archive tag?",
+          "inferred": [
+            0,
+            0
+          ],
+          "typed_plan": "unreachable",
+          "learned_plan": "unreachable",
+          "arms": {
+            "oracle": {
+              "modules": [],
+              "schedule_correct": true,
+              "status": "no-plan",
+              "cases": []
+            },
+            "typed": {
+              "modules": [],
+              "schedule_correct": true,
+              "status": "no-plan",
+              "cases": []
+            },
+            "learned": {
+              "modules": [],
+              "schedule_correct": true,
+              "status": "no-plan",
+              "cases": []
+            }
+          }
+        }
+      ],
+      "controls": {
+        "empty": "unreachable",
+        "new_only": "unreachable",
+        "ambiguous": "ambiguous",
+        "reverse_order_admitted": false,
+        "invalid_intermediate": {
+          "status": "executed",
+          "completed": 0,
+          "correct_final": 0,
+          "all_steps_correct": 0,
+          "cases": [
+            [
+              {
+                "module": "queue",
+                "input": 33531,
+                "native": 54380,
+                "emitted": 33531,
+                "expected": 54380,
+                "valid_type": false,
+                "prompt": "Action: route\nThe escalation form marked the request as billing.\nQueue code:"
+              }
+            ],
+            [
+              {
+                "module": "queue",
+                "input": 5858,
+                "native": 79736,
+                "emitted": 33531,
+                "expected": 79736,
+                "valid_type": false,
+                "prompt": "Action: route\nThe escalation form marked the request as login.\nQueue code:"
+              }
+            ],
+            [
+              {
+                "module": "queue",
+                "input": 9920,
+                "native": 23285,
+                "emitted": 33531,
+                "expected": 23285,
+                "valid_type": false,
+                "prompt": "Action: route\nThe escalation form marked the request as crash.\nQueue code:"
+              }
+            ]
+          ]
+        }
+      }
+    }
+  }
+}

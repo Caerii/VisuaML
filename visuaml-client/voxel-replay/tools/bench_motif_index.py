@@ -38,6 +38,8 @@ from motif_index import (
     OUTPUT_AWARE_CONTINUAL_SIGNATURE,
     FACTOR_CONTINUAL_SIGNATURE,
     CONTINUAL_SCALE_SIGNATURE,
+    COMPUTATIONAL_ADDRESSING_SIGNATURE,
+    TYPED_WORKFLOW_SIGNATURE,
     CONTINUAL_COMPOSITION_SIGNATURE,
     CONTINUAL_ORDER_SIGNATURE,
     QUERY_INSTRUCTION_PROBE_SIGNATURE,
@@ -489,6 +491,8 @@ def main():
         real_queries["local-query-relative-ablation"] = {
             "signature": QUERY_RELATIVE_ABLATION_SIGNATURE, "operation": "matched-suffix-audit"}
     for name, signature, operation in (
+        ("computational-addressing", COMPUTATIONAL_ADDRESSING_SIGNATURE, "oracle-addressing"),
+        ("continual-typed-workflow", TYPED_WORKFLOW_SIGNATURE, "typed-schedule-search"),
         ("continual-enrollment-scale", CONTINUAL_SCALE_SIGNATURE, "sequential-enrollment"),
         ("continual-edit-composition", CONTINUAL_COMPOSITION_SIGNATURE, "serial-native-token-composition"),
         ("continual-routing-word-order", CONTINUAL_ORDER_SIGNATURE, "token-multiset-collision"),

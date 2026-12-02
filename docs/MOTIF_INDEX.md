@@ -127,6 +127,10 @@ Query `QUERY_PARAPHRASE_SUPPORT_SIGNATURE` and operation `template-subspace-proj
 
 Query `QUERY_RELATIVE_ABLATION_SIGNATURE` and operation `matched-suffix-audit` for the complete projection and background comparison and the quoted prompt pairs. [Relative-support ablation](LOCAL_QUERY_RELATIVE_ABLATION.md)
 
+Query `COMPUTATIONAL_ADDRESSING_SIGNATURE` and operation `oracle-addressing` for the separate action, applicability and identity tests, the crossed confirmation and forecasts across policy banks. [Computational addressing results](COMPUTATIONAL_ADDRESSING_RESULTS.md)
+
+Query `TYPED_WORKFLOW_SIGNATURE` and operation `typed-schedule-search` for bounded automatic chaining, learned goal binding, and the intermediate-token checks. [Typed workflow results](COMPUTATIONAL_ADDRESSING_RESULTS.md#typed-workflow-planning)
+
 Query `CONTINUAL_SCALE_SIGNATURE` and operation `sequential-enrollment` for the 100-policy comparison of a frozen action motif, scratch, an irrelevant motif, and a lexical rule. [Scale and retention results](CONTINUAL_ENROLLMENT_RESULTS.md#sequential-enrollment-and-motif-reuse)
 
 Query `CONTINUAL_COMPOSITION_SIGNATURE` and operation `serial-native-token-composition` for two independently enrolled modules linked by a generated token and the rank sweep. [Composition results](CONTINUAL_ENROLLMENT_RESULTS.md#serial-composition-and-rank)

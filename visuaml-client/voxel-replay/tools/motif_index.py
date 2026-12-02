@@ -63,6 +63,8 @@ INCREMENTAL_QUERY_ROUTING_RECEIPT = "local-query-routing-incremental.json"
 QUERY_ROUTING_SUPPORT_RECEIPT = "local-query-routing-support.json"
 QUERY_PARAPHRASE_SUPPORT_RECEIPT = "local-query-routing-paraphrase-support.json"
 QUERY_RELATIVE_ABLATION_RECEIPT = "local-query-routing-relative-ablation.json"
+COMPUTATIONAL_ADDRESSING_RECEIPT = "local-computational-addressing-crossed.json"
+TYPED_WORKFLOW_RECEIPT = "local-continual-typed-workflow.json"
 CONTINUAL_SCALE_RECEIPT = "local-continual-enrollment-scale.json"
 CONTINUAL_COMPOSITION_RECEIPT = "local-continual-edit-composition.json"
 CONTINUAL_ORDER_RECEIPT = "local-continual-routing-word-order.json"
@@ -88,6 +90,10 @@ QUERY_INSTRUCTION_POSITION_SIGNATURE = ("state:aligned-residual-readout", "probe
                                          "->", "evidence:absolute-position-control")
 QUERY_INSTRUCTION_DEPTH_SIGNATURE = ("state:residual-by-depth-and-position", "probe:answer-quote-contrast",
                                       "->", "evidence:held-out-instruction-readability")
+COMPUTATIONAL_ADDRESSING_SIGNATURE = ("state:layer-specific-policy-prototypes", "control:oracle-action-and-identity",
+                                     "audit:selective-native-execution")
+TYPED_WORKFLOW_SIGNATURE = ("interface:typed-native-tokens", "plan:bounded-unique-chain",
+                            "audit:intermediate-type-check")
 CONTINUAL_SCALE_SIGNATURE = ("state:frozen-edit-bank", "audit:sequential-enrollment",
                              "control:target-scratch-and-irrelevant-motif")
 CONTINUAL_COMPOSITION_SIGNATURE = ("edit:independent-readout-maps", "interface:native-generated-token",
@@ -1509,6 +1515,12 @@ def _query_relative_ablation_records(root):
 
 def _continual_roadmap_records(root):
     studies = (
+        (COMPUTATIONAL_ADDRESSING_RECEIPT, "visuaml-computational-addressing-v1",
+         COMPUTATIONAL_ADDRESSING_SIGNATURE,
+         ("oracle-addressing", "selective-abstention", "out-of-bank-spectral-prediction")),
+        (TYPED_WORKFLOW_RECEIPT, "visuaml-continual-typed-workflow-v1",
+         TYPED_WORKFLOW_SIGNATURE,
+         ("typed-schedule-search", "native-three-step-workflow", "learned-goal-binding")),
         (CONTINUAL_SCALE_RECEIPT, "visuaml-continual-enrollment-scale-v1", CONTINUAL_SCALE_SIGNATURE,
          ("sequential-enrollment", "same-budget-action-fit", "native-first-token-retention")),
         (CONTINUAL_COMPOSITION_RECEIPT, "visuaml-local-continual-edit-composition-v1",
@@ -1534,6 +1546,20 @@ def _continual_roadmap_records(root):
                     "clean", "first-only", "second-only", "both", "oracle-intermediate"}
                    for row in models.values()):
                 raise ValueError(f"{path}: incomplete composition controls")
+        elif path == COMPUTATIONAL_ADDRESSING_RECEIPT:
+            if receipt.get("confirmation") != "crossed-new-action-wording" or any(
+                    len(row["banks"]) != 2 or any(
+                        len(bank["policies"]) != 18 or bank["oracle"]["genuine"] != 162
+                        or set(bank["integrated"]) != {
+                            "lexical", "learned", "hybrid", "hybrid-reuse", "registered-reuse"}
+                        for bank in row["banks"]) for row in models.values()):
+                raise ValueError(f"{path}: incomplete independent addressing study")
+        elif path == TYPED_WORKFLOW_RECEIPT:
+            if len(receipt["contracts"]) != 3 or any(
+                    len(row["workflows"]) != 10 or row["controls"]["ambiguous"] != "ambiguous"
+                    or row["controls"]["invalid_intermediate"]["completed"] != 0
+                    for row in models.values()):
+                raise ValueError(f"{path}: incomplete typed workflow audit")
         elif any(row["selected_depth"] not in {layer["depth"] for layer in row["layers"]}
                  for row in models.values()):
             raise ValueError(f"{path}: missing development-selected depth")
