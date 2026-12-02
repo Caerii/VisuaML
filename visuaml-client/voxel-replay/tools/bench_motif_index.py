@@ -39,6 +39,7 @@ from motif_index import (
     FACTOR_CONTINUAL_SIGNATURE,
     CONTINUAL_SCALE_SIGNATURE,
     COMPUTATIONAL_ADDRESSING_SIGNATURE,
+    NATURAL_STORIES_SIGNATURE,
     FUNCTIONAL_GEOMETRY_SIGNATURE,
     ALIGNMENT_REPLICATION_SIGNATURE,
     VERIFIED_PROPOSALS_SIGNATURE,
@@ -500,6 +501,7 @@ def main():
         real_queries["local-query-relative-ablation"] = {
             "signature": QUERY_RELATIVE_ABLATION_SIGNATURE, "operation": "matched-suffix-audit"}
     for name, signature, operation, expected in (
+        ("natural-stories-reading", NATURAL_STORIES_SIGNATURE, "held-out-log-rt", 2),
         ("functional-geometry", FUNCTIONAL_GEOMETRY_SIGNATURE, "affine-response-interval", 2),
         ("alignment-replication", ALIGNMENT_REPLICATION_SIGNATURE, "matched-spectrum-replication", 1),
         ("verified-proposals", VERIFIED_PROPOSALS_SIGNATURE, "independent-witness-verification", 1),

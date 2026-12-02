@@ -127,6 +127,8 @@ Query `QUERY_PARAPHRASE_SUPPORT_SIGNATURE` and operation `template-subspace-proj
 
 Query `QUERY_RELATIVE_ABLATION_SIGNATURE` and operation `matched-suffix-audit` for the complete projection and background comparison and the quoted prompt pairs. [Relative-support ablation](LOCAL_QUERY_RELATIVE_ABLATION.md)
 
+Query `NATURAL_STORIES_SIGNATURE` for the corrected-corpus, whole-word context intervention and the held-out human prediction result. The official packaged compatibility score is reported separately. [Natural Stories results](NATURAL_STORIES_RESULTS.md)
+
 Query `FUNCTIONAL_GEOMETRY_SIGNATURE` for the native response curves, matched perturbations and fresh scope tests. The companion records cover the Gaussian replication, independent proposal verification, bounded certificate repair and frozen-catalogue acquisition. [Functional motif results](FUNCTIONAL_MOTIF_PHASES_RESULTS.md)
 
 Query `SEMANTIC_COMPILATION_SIGNATURE` and operation `scope-tree-decoding` for the nested-scope parser comparison and fresh forced-edit controls. [Semantic compilation results](SEMANTIC_COMPILATION_RESULTS.md)

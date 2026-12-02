@@ -63,6 +63,7 @@ INCREMENTAL_QUERY_ROUTING_RECEIPT = "local-query-routing-incremental.json"
 QUERY_ROUTING_SUPPORT_RECEIPT = "local-query-routing-support.json"
 QUERY_PARAPHRASE_SUPPORT_RECEIPT = "local-query-routing-paraphrase-support.json"
 QUERY_RELATIVE_ABLATION_RECEIPT = "local-query-routing-relative-ablation.json"
+NATURAL_STORIES_RECEIPT = "local-natural-stories-reading.json"
 FUNCTIONAL_GEOMETRY_RECEIPT = "local-functional-geometry.json"
 ALIGNMENT_REPLICATION_RECEIPT = "local-alignment-replication.json"
 VERIFIED_PROPOSALS_RECEIPT = "local-verified-proposals.json"
@@ -99,6 +100,8 @@ QUERY_INSTRUCTION_POSITION_SIGNATURE = ("state:aligned-residual-readout", "probe
                                          "->", "evidence:absolute-position-control")
 QUERY_INSTRUCTION_DEPTH_SIGNATURE = ("state:residual-by-depth-and-position", "probe:answer-quote-contrast",
                                       "->", "evidence:held-out-instruction-readability")
+NATURAL_STORIES_SIGNATURE = ("stimulus:corrected-natural-stories", "edit:context-residual",
+                             "audit:held-out-reading-time")
 FUNCTIONAL_GEOMETRY_SIGNATURE = ("port:local-neural-intervention", "audit:affine-gain-interval",
                                  "control:matched-rank-one-alignment")
 ALIGNMENT_REPLICATION_SIGNATURE = ("model:gaussian-routing", "control:matched-spectrum",
@@ -1540,6 +1543,21 @@ def _query_relative_ablation_records(root):
                           ("finite-replay", f"model:{model}"), f"{path}#models/{model}")
 
 
+def _natural_stories_records(root):
+    path = NATURAL_STORIES_RECEIPT
+    if not (root / path).is_file():
+        return
+    receipt = _read(root, path)
+    if receipt.get("format") != "visuaml-natural-stories-v1" or set(receipt["models"]) != {"gpt2", "qwen"}:
+        raise ValueError(f"{path}: unsupported reading-time evidence")
+    for model, row in receipt["models"].items():
+        if len(row["native_by_story"]) != 10 or len(row["human"]["primary"]["stories"]) != 10:
+            raise ValueError(f"{path}: incomplete story folds")
+        yield MotifRecord(f"local-natural-stories-reading:{model}", "pretrained-output-adaptation",
+                          NATURAL_STORIES_SIGNATURE, ("teacher-forced-word-surprisal", "held-out-log-rt"),
+                          ("finite-replay", f"model:{model}"), f"{path}#models/{model}")
+
+
 def _functional_motif_records(root):
     path = FUNCTIONAL_GEOMETRY_RECEIPT
     if (root / path).is_file():
@@ -2072,6 +2090,7 @@ def load_catalog(evidence_root=None):
         found.extend(_query_paraphrase_support_records(root))
     if (root / QUERY_RELATIVE_ABLATION_RECEIPT).is_file():
         found.extend(_query_relative_ablation_records(root))
+    found.extend(_natural_stories_records(root))
     found.extend(_functional_motif_records(root))
     found.extend(_semantic_refinement_records(root))
     found.extend(_continual_roadmap_records(root))
