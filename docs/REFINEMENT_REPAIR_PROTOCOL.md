@@ -1,0 +1,7 @@
+# Refinement contracts and local repair protocol
+
+Use the immutable typed workflow receipt from commit `ec23f23`. Replay measured native token transitions for each of the two prompt forms, preserving model identity. This experiment counts replayed model steps as logical calls. It does not measure live retry latency. Trusted postconditions are finite declared maps for the three modules. Their token domains come from the receipt's input and expected-label fields, separately from the native outputs under test.
+
+Inject an incompatible token or a wrong token of the correct type at each possible stage, plus two-stage failures and a persistent native failure. Compare type checking, refinement with immediate stop, refinement with one local retry and a declared fallback, and bounded full restart. Verify that a repaired output satisfies the same relation, count reused validated prefix steps, and save per-attempt provenance. Prior configurations and source evidence stay frozen.
+
+The trusted map also serves as the fallback implementation. Success here tests localization and repair with a declared executable relation. It leaves open how to obtain a trustworthy specification for ambiguous tasks or retry a non-deterministic model safely. Lean will check that an accepted step satisfies its supplied Boolean postcondition, and that validating a repaired result gives the same property as validating the original result.
