@@ -1,7 +1,9 @@
 // Thin C ABI for the pinned Prism llama.cpp build used by probe_bonsai_memory.py.
 #include "llama.h"
+#include "prism_gdn_capture.h"
 #include <windows.h>
 #include <algorithm>
+#include <cstdlib>
 #include <string>
 
 #define BRIDGE extern "C" __declspec(dllexport)
@@ -20,11 +22,13 @@ LLAMA_APIS(DECLARE)
 llama_model * model = nullptr;
 llama_context * context = nullptr;
 const llama_vocab * vocab = nullptr;
+PrismGdnCapture capture;
 }
 
 BRIDGE void prism_close() {
     if (context) fn_llama_free(context);
     if (model) fn_llama_model_free(model);
+    capture.close();
     context = nullptr;
     model = nullptr;
     vocab = nullptr;
@@ -59,6 +63,17 @@ BRIDGE int prism_open(const wchar_t * runtime, const char * model_path) {
     cp.n_rs_seq = 0;
     cp.n_seq_max = 1;
     cp.flash_attn_type = LLAMA_FLASH_ATTN_TYPE_ENABLED;
+    if (const char * trace_path = std::getenv("VISUAML_PRISM_GDN_CAPTURE")) {
+        const HMODULE base = GetModuleHandleW(L"ggml-base.dll");
+        capture.get = reinterpret_cast<decltype(capture.get)>(GetProcAddress(base, "ggml_backend_tensor_get"));
+        capture.file = std::fopen(trace_path, "wb");
+        if (!capture.get || !capture.file) {
+            prism_close();
+            return -8;
+        }
+        cp.cb_eval = PrismGdnCapture::observe;
+        cp.cb_eval_user_data = &capture;
+    }
     context = fn_llama_init_from_model(model, cp);
     if (!context) {
         prism_close();
