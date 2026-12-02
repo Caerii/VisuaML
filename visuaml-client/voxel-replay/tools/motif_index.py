@@ -63,6 +63,11 @@ INCREMENTAL_QUERY_ROUTING_RECEIPT = "local-query-routing-incremental.json"
 QUERY_ROUTING_SUPPORT_RECEIPT = "local-query-routing-support.json"
 QUERY_PARAPHRASE_SUPPORT_RECEIPT = "local-query-routing-paraphrase-support.json"
 QUERY_RELATIVE_ABLATION_RECEIPT = "local-query-routing-relative-ablation.json"
+FUNCTIONAL_GEOMETRY_RECEIPT = "local-functional-geometry.json"
+ALIGNMENT_REPLICATION_RECEIPT = "local-alignment-replication.json"
+VERIFIED_PROPOSALS_RECEIPT = "local-verified-proposals.json"
+DEPENDENCY_REPAIR_RECEIPT = "local-certificate-dependency-repair.json"
+CATALOGUE_ACQUISITION_RECEIPT = "local-catalogue-acquisition.json"
 SEMANTIC_COMPILATION_RECEIPT = "local-semantic-compilation.json"
 CROSSED_EDIT_DIAGNOSIS_RECEIPT = "local-crossed-edit-diagnosis.json"
 REFINEMENT_REPAIR_RECEIPT = "local-refinement-repair.json"
@@ -94,6 +99,16 @@ QUERY_INSTRUCTION_POSITION_SIGNATURE = ("state:aligned-residual-readout", "probe
                                          "->", "evidence:absolute-position-control")
 QUERY_INSTRUCTION_DEPTH_SIGNATURE = ("state:residual-by-depth-and-position", "probe:answer-quote-contrast",
                                       "->", "evidence:held-out-instruction-readability")
+FUNCTIONAL_GEOMETRY_SIGNATURE = ("port:local-neural-intervention", "audit:affine-gain-interval",
+                                 "control:matched-rank-one-alignment")
+ALIGNMENT_REPLICATION_SIGNATURE = ("model:gaussian-routing", "control:matched-spectrum",
+                                    "audit:multi-seed-class-prior-replication")
+VERIFIED_PROPOSALS_SIGNATURE = ("proposal:trained-subset-mask", "verifier:independent-integer-sum",
+                                "fallback:complete-search")
+DEPENDENCY_REPAIR_SIGNATURE = ("state:checked-dependency-graph", "fault:cached-certificate",
+                               "recovery:bounded-descendant-repair")
+CATALOGUE_ACQUISITION_SIGNATURE = ("source:frozen-typed-and-repair-motifs", "control:matched-training",
+                                   "audit:held-out-acquisition-budget")
 SEMANTIC_COMPILATION_SIGNATURE = ("scope:nested-execution-tree", "control:frozen-grammar",
                                   "audit:native-edit-localization")
 CROSSED_EDIT_DIAGNOSIS_SIGNATURE = ("evidence:immutable-crossed-confirmation", "control:forced-native-token",
@@ -1525,6 +1540,40 @@ def _query_relative_ablation_records(root):
                           ("finite-replay", f"model:{model}"), f"{path}#models/{model}")
 
 
+def _functional_motif_records(root):
+    path = FUNCTIONAL_GEOMETRY_RECEIPT
+    if (root / path).is_file():
+        data = _read(root, path)
+        models = data["models"]
+        if data.get("format") != "visuaml-functional-geometry-v1" or set(models) != {"gpt2", "qwen"}:
+            raise ValueError(f"{path}: unsupported functional geometry evidence")
+        for model, row in models.items():
+            if len(row["responses"]["archived"]) != 2 or len(row["compiler"]["fixtures"]) != 216:
+                raise ValueError(f"{path}: incomplete native response and scope coverage")
+            yield MotifRecord(f"local-functional-geometry:{model}", "pretrained-output-adaptation",
+                              FUNCTIONAL_GEOMETRY_SIGNATURE,
+                              ("affine-response-interval", "rank-one-geometry-control", "scoped-execution"),
+                              ("finite-replay", f"model:{model}"), f"{path}#models/{model}")
+    studies = (
+        (ALIGNMENT_REPLICATION_RECEIPT, "visuaml-alignment-replication-v1",
+         ALIGNMENT_REPLICATION_SIGNATURE, "matched-spectrum-replication"),
+        (VERIFIED_PROPOSALS_RECEIPT, "visuaml-verified-proposals-v1",
+         VERIFIED_PROPOSALS_SIGNATURE, "independent-witness-verification"),
+        (DEPENDENCY_REPAIR_RECEIPT, "visuaml-certificate-dependency-repair-v1",
+         DEPENDENCY_REPAIR_SIGNATURE, "bounded-dependent-recomputation"),
+        (CATALOGUE_ACQUISITION_RECEIPT, "visuaml-catalogue-acquisition-v1",
+         CATALOGUE_ACQUISITION_SIGNATURE, "acquisition-budget-ablation"),
+    )
+    for path, format_name, signature, operation in studies:
+        if not (root / path).is_file():
+            continue
+        data = _read(root, path)
+        if data.get("format") != format_name:
+            raise ValueError(f"{path}: unsupported functional motif study")
+        yield MotifRecord(path.removesuffix(".json"), "functional-motif-validation",
+                          signature, (operation,), ("controlled-study",), path)
+
+
 def _semantic_refinement_records(root):
     studies = (
         (SEMANTIC_COMPILATION_RECEIPT, "visuaml-semantic-compilation-v1", SEMANTIC_COMPILATION_SIGNATURE,
@@ -2023,6 +2072,7 @@ def load_catalog(evidence_root=None):
         found.extend(_query_paraphrase_support_records(root))
     if (root / QUERY_RELATIVE_ABLATION_RECEIPT).is_file():
         found.extend(_query_relative_ablation_records(root))
+    found.extend(_functional_motif_records(root))
     found.extend(_semantic_refinement_records(root))
     found.extend(_continual_roadmap_records(root))
     if (root / FACTOR_CONTINUAL_RECEIPT).is_file():

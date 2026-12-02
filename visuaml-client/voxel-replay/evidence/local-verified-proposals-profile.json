@@ -1,0 +1,69 @@
+{
+  "scope": "local CPU, Python allocation peaks exclude tensor allocator",
+  "runs": {
+    "7301": {
+      "dense": {
+        "train_seconds": 1.5718039000057615,
+        "inference_seconds": 0.0011921999976038933
+      },
+      "scoped": {
+        "train_seconds": 1.8148778000031598,
+        "inference_seconds": 0.001072700004442595
+      },
+      "workflow": {
+        "exact": {
+          "seconds_with_allocation_tracing": 0.13813690000097267,
+          "python_peak_bytes": 240855
+        },
+        "rule-hybrid": {
+          "seconds_with_allocation_tracing": 0.12811689999944065,
+          "python_peak_bytes": 275504
+        },
+        "neural-local": {
+          "seconds_with_allocation_tracing": 0.1154093999939505,
+          "python_peak_bytes": 304552
+        },
+        "neural-restart": {
+          "seconds_with_allocation_tracing": 0.10113539999292698,
+          "python_peak_bytes": 307072
+        },
+        "incomplete": {
+          "seconds_with_allocation_tracing": 0.014467600005446002,
+          "python_peak_bytes": 200156
+        }
+      },
+      "irrelevant": {
+        "train_seconds": 1.4043947000027401,
+        "inference_seconds": 0.0008521999989170581
+      }
+    },
+    "8129": {
+      "dense": {
+        "train_seconds": 1.775461000012001,
+        "inference_seconds": 0.0038889999996172264
+      },
+      "scoped": {
+        "train_seconds": 2.630545500011067,
+        "inference_seconds": 0.0012855999957537279
+      },
+      "irrelevant": {
+        "train_seconds": 2.2479014999989886,
+        "inference_seconds": 0.0015469000063603744
+      }
+    },
+    "9413": {
+      "dense": {
+        "train_seconds": 1.870464700012235,
+        "inference_seconds": 0.000734600005671382
+      },
+      "scoped": {
+        "train_seconds": 1.7192031999875326,
+        "inference_seconds": 0.00104750000173226
+      },
+      "irrelevant": {
+        "train_seconds": 1.7312225999921793,
+        "inference_seconds": 0.0013170999882277101
+      }
+    }
+  }
+}

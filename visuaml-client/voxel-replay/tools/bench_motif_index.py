@@ -39,6 +39,11 @@ from motif_index import (
     FACTOR_CONTINUAL_SIGNATURE,
     CONTINUAL_SCALE_SIGNATURE,
     COMPUTATIONAL_ADDRESSING_SIGNATURE,
+    FUNCTIONAL_GEOMETRY_SIGNATURE,
+    ALIGNMENT_REPLICATION_SIGNATURE,
+    VERIFIED_PROPOSALS_SIGNATURE,
+    DEPENDENCY_REPAIR_SIGNATURE,
+    CATALOGUE_ACQUISITION_SIGNATURE,
     SEMANTIC_COMPILATION_SIGNATURE,
     CROSSED_EDIT_DIAGNOSIS_SIGNATURE,
     REFINEMENT_REPAIR_SIGNATURE,
@@ -495,6 +500,11 @@ def main():
         real_queries["local-query-relative-ablation"] = {
             "signature": QUERY_RELATIVE_ABLATION_SIGNATURE, "operation": "matched-suffix-audit"}
     for name, signature, operation, expected in (
+        ("functional-geometry", FUNCTIONAL_GEOMETRY_SIGNATURE, "affine-response-interval", 2),
+        ("alignment-replication", ALIGNMENT_REPLICATION_SIGNATURE, "matched-spectrum-replication", 1),
+        ("verified-proposals", VERIFIED_PROPOSALS_SIGNATURE, "independent-witness-verification", 1),
+        ("dependency-repair", DEPENDENCY_REPAIR_SIGNATURE, "bounded-dependent-recomputation", 1),
+        ("catalogue-acquisition", CATALOGUE_ACQUISITION_SIGNATURE, "acquisition-budget-ablation", 1),
         ("semantic-compilation", SEMANTIC_COMPILATION_SIGNATURE, "scope-tree-decoding", 2),
         ("crossed-edit-diagnosis", CROSSED_EDIT_DIAGNOSIS_SIGNATURE, "historical-forced-failure-replay", 2),
         ("refinement-repair", REFINEMENT_REPAIR_SIGNATURE, "selective-repair", 2),
