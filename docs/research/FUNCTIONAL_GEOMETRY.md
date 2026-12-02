@@ -28,12 +28,19 @@ The strongest-rival assay contained no positive examples at the held-out strengt
 
 ## Claims and tests
 
+### I-phase bounded nonlinear certificates
+
+At the last normalization input, let \(v\) be the edit coefficients and \(q(v)\) the variance or mean squared norm with epsilon. The margin against a specific rival reduces to \(a+b^\top v+d\sqrt{q(v)}\) after multiplying by the positive denominator. For \(q(v)=[1;v]^\top G[1;v]\), the second derivative of its square root in direction \(u\) is \(u^\top G_{vv}u/\sqrt q - [u^\top (G_{v0}+G_{vv}v)]^2/q^{3/2}\). An interval lower bound on \(q\) yields an upper bound on the absolute Taylor remainder. The checker uses rational arithmetic for the supplied binary64 coefficients and rational lower and upper square-root brackets. It intersects the resulting envelope with direct interval bounds. This can rule out a box when any active competitor fails throughout the box. The union of the split children covers exactly the root region. A separate optimizer supplies coefficient witnesses and the native model recomputes every logit at those witnesses.
+
+CROWN-family verifiers use more general bound propagation and branch-and-bound. This experiment compares interval-only bisection and the normalization-specific Taylor envelope under the same search budget, with differential evolution as the numerical search baseline. The exported formula covers the final normalization and head at a specified residual port. Earlier attention and MLP paths remain outside this certificate. [β-CROWN](https://arxiv.org/abs/2103.06624) · [I-phase comparison](I_RESULTS.md)
+
 | Claim | Evidence and comparator | Assumptions and transfer limit |
 | --- | --- | --- |
 | A supplied output can be certified reachable or excluded under a declared edit family | Positive-margin full-vocabulary verification, Farkas witnesses, exact affine tie proof | Terminal linear head, fixed target, fixed rank-three coefficient box. Another box or subspace may reverse the answer. |
 | Local directional response can be measured and checked | Autograd versus centered differences at two block positions | Empirical agreement on these smooth local paths. The discrepancy from a finite edit can grow with dose. |
 | Geometry can aid a prospective prediction | Compare Brier loss against margin, confidence, norm and layer across held-out families and gain values | Binary rival ambiguity, sample balance and model scope determine what the test can measure. Full-vocabulary behavioral transfer requires its own evidence. |
 | Geometry could inform architecture synthesis | Feasibility witnesses expose specific unsatisfied constraints | No architecture search speedup or general learning-capability theorem follows from the certificates. |
+| Bounded nonlinear final normalization can be verified | 11 rational export certificates, five native witnesses, interval-only and differential-evolution baselines | Both edit directions, radius and margin are fixed. Coefficient-export rounding is outside the exact arithmetic certificate, and the Taylor envelope provided no extra coverage. |
 
 ## Reproduction
 

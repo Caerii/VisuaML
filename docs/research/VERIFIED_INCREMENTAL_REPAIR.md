@@ -30,11 +30,20 @@ For the learner, direct scope supervision had the strongest average held-out com
 
 ## Claims and tests
 
+### I-phase authenticated persistence
+
+The persistent pilot measures initial construction, transaction commits and connection finalization. A workload-level predictor estimates each runtime from topology and expected updates before timing. Report performance both with and without the planner's measured feature cost. Authenticated incremental modes share a prior root and verify every directly consumed cached boundary entry. The rebuild starts from authoritative inputs. That assumption matters because rebuilding from an untrusted cache would require a different validation contract.
+
+Dynamic dependence graphs and selective memoization are established approaches. The new comparison adds durable neural values, shared Merkle authentication, an early break-even forecast and an abrupt-writer test in one fixture. It leaves distributed durability, hostile rollback and production authority for trusted roots open. The shared proof recomputes only the union of leaf-to-root paths; unrelated subtrees reuse their stored hashes. [Self-adjusting computation](https://www.philinelabs.net/~ktangwon/papers/toplas09.pdf) · [Compact Merkle multiproofs](https://arxiv.org/abs/2002.07648) · [I-phase benchmarks](I_RESULTS.md)
+
 | Claim | Evidence and comparator | Boundary |
 | --- | --- | --- |
 | Point-update reverse closure reuses valid work | All values compared to repeated full recomputation, also compare to a conventional memoized dirty scan | Fixed DAG, pure evaluators, trusted changed input. |
 | Verification can offset its own cost in some workloads | Initial-plus-update timing against full and unverified modes, stage costs, corruption rejection | Authentication overhead grows with impact and cached input fan-in. Single machine and fixture cost distribution. |
 | Scope supervision improves some compositional errors | Three seeds, held wrapper combinations, deeper nesting, altered reference distribution, symbolic baseline | Small typed language and explicit training labels. Natural-language scope remains open. |
 | Factorization makes this proposal fixture learnable | Joint versus factored models, independent exact checker, architecture-free symbolic comparator | Held-out triples reuse some constituent pairs. Generalization to new arithmetic, unknown syntax or proposal families remains open. |
+| A workload predictor can choose durable repair modes | Forecasts frozen before 18 held-out workloads, timed SQLite commits and closes, strong rebuild and memoization controls | Generated graph family, trusted authoritative inputs, and one local SQLite instance. Forecast training is a separate preparation cost. |
+| Cached execution applies to a trained scope checkpoint | 84 changed requests checked against the untouched native forward and full rebuild | Fixed two-branch model with independent request caches and generated inputs. |
+| Motif-informed screening can improve held-out selection | Two prospective candidate cohorts and same-shortlist random and validation controls | Restricted shared generator, seven seeds, and common candidate warmup. |
 
 The [H-phase report](H_RESULTS.md) links longitudinal and workload receipts. Run `python tools/evaluate_dynamic_repairs.py RESULT.json` and `python tools/evaluate_scope_development.py RESULT.json CHECKPOINT_DIRECTORY` from the replay directory. Earlier formally checked composition and certificate premises are documented in [G1–G7](../PREDICTIVE_LAW_RESULTS.md).

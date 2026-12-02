@@ -24,6 +24,8 @@ On Pereira, the 8,031 complete voxels came from six participants across the 243 
 
 ## Claim-to-evidence matrix
 
+The follow-on alignment study compares three checkpoints on the same readers and words across seven offsets and recomputes ceilings separately. The corrected same-word scores are lower without an observed rank change. This index-shift result concerns stimulus-to-measurement mapping. It does not explain which aspects of model computation humans share. Functional redundancy, differences in behavioral sensitivity and mismatch between the measured readout and the affected representation remain compatible with the interventions. [Alignment and lag analysis](NATURAL_STORIES_ALIGNMENT_NOTE.md)
+
 | Claim | Required evidence | Strong alternative or boundary |
 | --- | --- | --- |
 | The edit targets useful model context | Whole-word surprise increases over both equal-dose arms under an effective donor manipulation | Broad model damage, donor seams and task/rival dependence |
@@ -31,5 +33,6 @@ On Pereira, the 8,031 complete voxels came from six participants across the 243 
 | The behavioral result transfers | Concordant held-out first-pass effects on Provo, conditional on independent clean and native checks | Self-paced reading and fixations measure different processes. Conditioning on fixation changes the trial population. |
 | The same model computation contributes to neural predictivity | Clean feature improves held-out fMRI prediction beyond lexical and word-prediction controls, followed by stronger targeted degradation than both matched controls | Different neural encoding model, terminal-feature projection, subject-level uncertainty and short-sentence context |
 | Humans implement the same mechanism | Requires separate biological evidence | This design observes human responses and only intervenes in the artificial model |
+| Stimulus alignment materially affects the packaged prediction comparison | Pinned artifact and corrected release, same trial panel, lag curve and condition-specific split-half ceilings | Three checkpoints, two related model families, and ten story units. Observed rankings stayed stable. |
 
 The original Natural Stories sample supported the computational comparison for GPT-2 and left the human endpoint inconclusive for both checkpoints. The additional studies include two different changes in measurement and context, so their estimates are reported separately. See the [H-phase report](H_RESULTS.md), [alignment note](NATURAL_STORIES_ALIGNMENT_NOTE.md) and [original results](../NATURAL_STORIES_RESULTS.md) for exact receipts and reproduction.

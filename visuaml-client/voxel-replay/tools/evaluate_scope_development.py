@@ -75,7 +75,7 @@ class Control(nn.Module):
     def forward(self, x, activation_edit=None):
         emb = self.embedding(x)
         scope = self.scope(emb[:, :DEPTH].flatten(1)).tanh()
-        reference = self.reference(emb[:, DEPTH:].flatten(1)).tanh()
+        reference = self.reference_features(emb[:, DEPTH:].flatten(1)).tanh()
         state = self.scope_probe(scope)
         binding = self.binding(reference)
         if activation_edit is not None:
@@ -95,6 +95,9 @@ class Control(nn.Module):
                 1,
             )
         return free, state, binding, scope
+
+    def reference_features(self, x):
+        return self.reference(x)
 
 
 @torch.no_grad()
