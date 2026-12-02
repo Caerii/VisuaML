@@ -63,6 +63,9 @@ INCREMENTAL_QUERY_ROUTING_RECEIPT = "local-query-routing-incremental.json"
 QUERY_ROUTING_SUPPORT_RECEIPT = "local-query-routing-support.json"
 QUERY_PARAPHRASE_SUPPORT_RECEIPT = "local-query-routing-paraphrase-support.json"
 QUERY_RELATIVE_ABLATION_RECEIPT = "local-query-routing-relative-ablation.json"
+CONTINUAL_SCALE_RECEIPT = "local-continual-enrollment-scale.json"
+CONTINUAL_COMPOSITION_RECEIPT = "local-continual-edit-composition.json"
+CONTINUAL_ORDER_RECEIPT = "local-continual-routing-word-order.json"
 FACTOR_CONTINUAL_RECEIPT = "local-factorized-continual.json"
 OUTPUT_AWARE_CONTINUAL_RECEIPT = "local-output-aware-continual.json"
 MOTIF_CONTINUAL_RECEIPT = "local-motif-continual-learning.json"
@@ -85,6 +88,12 @@ QUERY_INSTRUCTION_POSITION_SIGNATURE = ("state:aligned-residual-readout", "probe
                                          "->", "evidence:absolute-position-control")
 QUERY_INSTRUCTION_DEPTH_SIGNATURE = ("state:residual-by-depth-and-position", "probe:answer-quote-contrast",
                                       "->", "evidence:held-out-instruction-readability")
+CONTINUAL_SCALE_SIGNATURE = ("state:frozen-edit-bank", "audit:sequential-enrollment",
+                             "control:target-scratch-and-irrelevant-motif")
+CONTINUAL_COMPOSITION_SIGNATURE = ("edit:independent-readout-maps", "interface:native-generated-token",
+                                   "audit:serial-composition")
+CONTINUAL_ORDER_SIGNATURE = ("state:contextual-residual-by-depth", "control:identical-token-multiset",
+                             "audit:order-sensitive-routing")
 FACTOR_CONTINUAL_SIGNATURE = ("state:frozen-input-embeddings", "probe:matched-intent-and-policy-contrasts",
                               "edit:append-frozen-code-payload", "audit:prospective-generation")
 OUTPUT_AWARE_CONTINUAL_SIGNATURE = ("state:final-hidden-activation", "edit:code-readout-span",
@@ -1498,6 +1507,42 @@ def _query_relative_ablation_records(root):
                           ("finite-replay", f"model:{model}"), f"{path}#models/{model}")
 
 
+def _continual_roadmap_records(root):
+    studies = (
+        (CONTINUAL_SCALE_RECEIPT, "visuaml-continual-enrollment-scale-v1", CONTINUAL_SCALE_SIGNATURE,
+         ("sequential-enrollment", "same-budget-action-fit", "native-first-token-retention")),
+        (CONTINUAL_COMPOSITION_RECEIPT, "visuaml-local-continual-edit-composition-v1",
+         CONTINUAL_COMPOSITION_SIGNATURE,
+         ("serial-native-token-composition", "readout-rank-sweep", "independent-edit-control")),
+        (CONTINUAL_ORDER_RECEIPT, "visuaml-continual-routing-word-order-v1", CONTINUAL_ORDER_SIGNATURE,
+         ("token-multiset-collision", "development-depth-selection", "held-out-action-pairs")),
+    )
+    for path, format_name, signature, operations in studies:
+        if not (root / path).is_file():
+            continue
+        receipt = _read(root, path)
+        models = receipt["models"]
+        if receipt.get("format") != format_name or set(models) != {"gpt2", "qwen"}:
+            raise ValueError(f"{path}: unsupported continual-learning study")
+        if path == CONTINUAL_SCALE_RECEIPT:
+            if receipt["milestones"] != [2, 5, 10, 25, 100] or any(
+                    [s["enrolled"] for s in row["stages"]] != list(range(1, 101))
+                    for row in models.values()):
+                raise ValueError(f"{path}: incomplete sequential audit")
+        elif path == CONTINUAL_COMPOSITION_RECEIPT:
+            if any(set(row["sweep"]) != {"1", "2"} or set(row["composition"]) != {
+                    "clean", "first-only", "second-only", "both", "oracle-intermediate"}
+                   for row in models.values()):
+                raise ValueError(f"{path}: incomplete composition controls")
+        elif any(row["selected_depth"] not in {layer["depth"] for layer in row["layers"]}
+                 for row in models.values()):
+            raise ValueError(f"{path}: missing development-selected depth")
+        for model in models:
+            yield MotifRecord(f"{path.removesuffix('.json')}:{model}", "pretrained-output-adaptation",
+                              signature, operations, ("finite-replay", f"model:{model}"),
+                              f"{path}#models/{model}")
+
+
 def _factor_continual_records(root):
     path = FACTOR_CONTINUAL_RECEIPT
     receipt = _read(root, path)
@@ -1898,6 +1943,7 @@ def load_catalog(evidence_root=None):
         found.extend(_query_paraphrase_support_records(root))
     if (root / QUERY_RELATIVE_ABLATION_RECEIPT).is_file():
         found.extend(_query_relative_ablation_records(root))
+    found.extend(_continual_roadmap_records(root))
     if (root / FACTOR_CONTINUAL_RECEIPT).is_file():
         found.extend(_factor_continual_records(root))
     if (root / OUTPUT_AWARE_CONTINUAL_RECEIPT).is_file():

@@ -37,6 +37,9 @@ from motif_index import (
     MOTIF_CONTINUAL_SIGNATURE,
     OUTPUT_AWARE_CONTINUAL_SIGNATURE,
     FACTOR_CONTINUAL_SIGNATURE,
+    CONTINUAL_SCALE_SIGNATURE,
+    CONTINUAL_COMPOSITION_SIGNATURE,
+    CONTINUAL_ORDER_SIGNATURE,
     QUERY_INSTRUCTION_PROBE_SIGNATURE,
     QUERY_INSTRUCTION_DEPTH_SIGNATURE,
     QUERY_INSTRUCTION_POSITION_SIGNATURE,
@@ -485,6 +488,15 @@ def main():
         assert len(relative_ablation) == 2
         real_queries["local-query-relative-ablation"] = {
             "signature": QUERY_RELATIVE_ABLATION_SIGNATURE, "operation": "matched-suffix-audit"}
+    for name, signature, operation in (
+        ("continual-enrollment-scale", CONTINUAL_SCALE_SIGNATURE, "sequential-enrollment"),
+        ("continual-edit-composition", CONTINUAL_COMPOSITION_SIGNATURE, "serial-native-token-composition"),
+        ("continual-routing-word-order", CONTINUAL_ORDER_SIGNATURE, "token-multiset-collision"),
+    ):
+        matches = index.find(signature=signature)
+        if matches:
+            assert len(matches) == 2
+            real_queries[name] = {"signature": signature, "operation": operation}
     factor_continual = index.find(signature=FACTOR_CONTINUAL_SIGNATURE)
     if factor_continual:
         assert len(factor_continual) == 2

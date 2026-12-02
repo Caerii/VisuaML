@@ -1,0 +1,52 @@
+{
+  "format": "visuaml-continual-routing-scope-ablation-v1",
+  "kind": "post-hoc same-fixture diagnostic",
+  "models": {
+    "gpt2": {
+      "revision": "607a30d783dfa663caf39e06633721c8d4cfcd7e",
+      "identity_only_correct": 6,
+      "literal_scope": {
+        "reuse": {
+          "action_only_accepts": 297,
+          "correct_named_routes": 297,
+          "correct_first_tokens": 287,
+          "protected_activations": {}
+        },
+        "scratch": {
+          "action_only_accepts": 298,
+          "correct_named_routes": 298,
+          "correct_first_tokens": 288,
+          "protected_activations": {}
+        }
+      }
+    },
+    "qwen": {
+      "revision": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+      "identity_only_correct": 56,
+      "literal_scope": {
+        "reuse": {
+          "action_only_accepts": 600,
+          "correct_named_routes": 600,
+          "correct_first_tokens": 556,
+          "protected_activations": {
+            "negation": 100,
+            "hypothetical": 100,
+            "description": 100,
+            "quote": 3
+          }
+        },
+        "scratch": {
+          "action_only_accepts": 600,
+          "correct_named_routes": 600,
+          "correct_first_tokens": 556,
+          "protected_activations": {
+            "negation": 100,
+            "hypothetical": 100,
+            "description": 100,
+            "quote": 13
+          }
+        }
+      }
+    }
+  }
+}
