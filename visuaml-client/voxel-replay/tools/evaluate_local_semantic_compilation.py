@@ -306,14 +306,14 @@ def parser_study(probe):
 
 
 @torch.no_grad()
-def intervention(probe, rows, states):
+def intervention(probe, rows, states, policies=POLICIES):
     take = [i for i, r in enumerate(rows) if not r.wrappers]
     rows = [rows[i] for i in take]
     ids = torch.tensor(token_ids(probe, CODES))
     if len(ids) != 3:
         raise ValueError("The codebook must use three distinct one-token responses.")
-    maps = [p.codes for p in POLICIES]
-    edits = make_payloads(probe, [p.name for p in POLICIES], maps, ids, Counter())
+    maps = [p.codes for p in policies]
+    edits = make_payloads(probe, [p.name for p in policies], maps, ids, Counter())
     center, x = states["hidden"][take], states["payload"][take]
     base, predicted, in_codes, wrong_token, oracle_lift, head_only, prompted = (
         [] for _ in range(7)
@@ -321,6 +321,11 @@ def intervention(probe, rows, states):
     learned_scores, gaps = [], []
     gains = {str(g): [] for g in GAINS}
     gold = [maps[r.policy][r.category] for r in rows]
+    roles = tuple(ROLES)
+    slots = {(p.region, p.role): i for i, p in enumerate(policies)}
+    sibling = [
+        slots[p.region, roles[(roles.index(p.role) + 1) % len(roles)]] for p in policies
+    ]
 
     def choose(scores):
         return scores.argmax(-1).tolist()
@@ -350,7 +355,7 @@ def intervention(probe, rows, states):
         )
         for factor in GAINS:
             gains[str(factor)].extend(choose((h + factor * delta) @ embeds))
-        foils = [(r.policy // 3) * 3 + (r.policy + 1) % 3 for r in group]
+        foils = [sibling[r.policy] for r in group]
         for r, other in zip(group, foils, strict=True):
             assert maps[r.policy][r.category] != maps[other][r.category]
         patches = torch.cat(
@@ -372,7 +377,7 @@ def intervention(probe, rows, states):
                 for k, v in zip(ITEMS, maps[row.policy], strict=True)
             )
             ref.append(
-                f"Policy {POLICIES[row.policy].name} has this codebook: {pairs}.\n{row.text}"
+                f"Policy {policies[row.policy].name} has this codebook: {pairs}.\n{row.text}"
             )
         control = encode(probe, ref)
         prompted.extend(choose(control.hidden @ embeds))
