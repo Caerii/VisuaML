@@ -10,10 +10,21 @@ from time import perf_counter
 from urllib.request import Request, urlopen
 
 
-def invoke(*args):
-    return subprocess.run(
-        args, capture_output=True, text=True, encoding="utf8", errors="replace"
-    )
+def invoke(*args, timeout=75):
+    try:
+        return subprocess.run(
+            args,
+            stdin=subprocess.DEVNULL,
+            capture_output=True,
+            text=True,
+            encoding="utf8",
+            errors="replace",
+            timeout=timeout,
+        )
+    except subprocess.TimeoutExpired:
+        return subprocess.CompletedProcess(
+            args, 124, "", f"command timed out after {timeout} seconds"
+        )
 
 
 def json_output(*args):
@@ -83,7 +94,8 @@ def lmstudio_models(root, calibration):
         raise RuntimeError("An unrelated model is already loaded in LM Studio")
     inventory = json_output("lms", "ls", "--json")
     write(root / "lmstudio-inventory.json", inventory)
-    started_server = "not running" in invoke("lms", "server", "status").stdout
+    server = invoke("lms", "server", "status")
+    started_server = "not running" in (server.stdout + server.stderr)
     if started_server:
         result = invoke(
             "lms", "server", "start", "--port", "1234", "--bind", "127.0.0.1"
@@ -118,8 +130,16 @@ def lmstudio_models(root, calibration):
             if model["sizeBytes"] / 2**20 > free:
                 write(runtime, {**info, "status": "skipped_gpu_memory"})
                 continue
-            common = ("lms", "load", key, "--gpu", "max", "--context-length", "3072")
-            estimate = invoke(*common, "--estimate-only")
+            common = (
+                "lms",
+                "load",
+                model["modelKey"],
+                "--gpu",
+                "max",
+                "--context-length",
+                "3072",
+            )
+            estimate = invoke(*common, "--estimate-only", "-y", timeout=20)
             info["estimate"] = estimate.stdout + estimate.stderr
             predicted = re.search(
                 r"Estimated GPU Memory:\s+([\d.]+) GiB", info["estimate"]
@@ -159,6 +179,10 @@ if __name__ == "__main__":
     # The primary run has already been saved before this suite starts.
     if not args.calibration.with_name("results.json").exists():
         raise ValueError("finish the primary Qwen run before starting the model suite")
+    write(
+        args.directory / "ollama-inventory.json",
+        {"models": invoke("ollama", "list").stdout},
+    )
     unload_ollama("qwen3:4b")
     ollama_models(args.directory, args.calibration)
     lmstudio_models(args.directory, args.calibration)

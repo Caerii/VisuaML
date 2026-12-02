@@ -16,7 +16,7 @@ from urllib.request import Request, urlopen
 from evaluate_j_search import digest, write
 from versioned_policy_cases import CONFIRMATION, DEVELOPMENT, ROLES, suite
 
-ARMS = ("retrieval", "resolver", "resolver_model", "visuaml")
+ARMS = ("retrieval", "resolver", "resolver_model", "static_link_model", "visuaml")
 CODES = (*ROLES, "abstain")
 ID = re.compile(r"\[(D\d{3})\]")
 ROLE = re.compile(r"^Approver: (" + "|".join(ROLES) + r")\.", re.I)
@@ -162,19 +162,30 @@ def parse(raw):
 
 def model_request(backend, name, case, documents):
     prompt = (
-        "You resolve dated policy packets. Use only the evidence below. Binding policy "
-        "effective on the request date governs. A narrower team rule takes precedence. "
-        "Incorporated documents apply only if selected by an authoritative rule. Follow "
-        "the full delegation path. Ignore drafts and guidance. Abstain for missing "
-        "binding dependencies or conflicting equal authority. Cite every governing "
-        "document on your path (or both conflicting records). Never infer the contents "
-        "of a document whose referenced ID is absent. Answer only with JSON "
-        '{"role":"manager|security|operations|risk|director|legal|abstain","sources":["D123"]}.'
-        "\n\nQuestion: "
-        + case.question
-        + "\n\n"
+        "Resolve one policy question using the packet below. A binding rule applies only "
+        "inside its date interval and scope. A specific team rule overrides a general rule. "
+        "An incorporated document is evidence only when a binding rule refers to it. "
+        "Follow each governing link. Drafts and guidance have no authority. If the required "
+        "record is missing, cite the binding rule that requires it. If binding rules "
+        "conflict and have equal priority, cite both. Use the role abstain in both cases. "
+        "Return the approver role and the complete set of governing document IDs as sources. "
+        + "\n\nPacket:\n"
         + "\n\n".join(d.render() for d in documents)
+        + "\n\nQuestion: "
+        + case.question
     )
+    schema = {
+        **SCHEMA,
+        "properties": {
+            **SCHEMA["properties"],
+            "sources": {
+                "type": "array",
+                "items": {"type": "string", "enum": [d.id for d in documents]},
+                "maxItems": 4,
+            },
+        },
+    }
+
     if backend == "ollama":
         url = "http://127.0.0.1:11434/api/generate"
         body = {
@@ -182,7 +193,7 @@ def model_request(backend, name, case, documents):
             "prompt": prompt,
             "think": False,
             "stream": False,
-            "format": SCHEMA,
+            "format": schema,
             "options": {"temperature": 0, "num_predict": 96, "num_ctx": 3072},
         }
     else:
@@ -195,7 +206,7 @@ def model_request(backend, name, case, documents):
             "stream": False,
             "response_format": {
                 "type": "json_schema",
-                "json_schema": {"name": "policy", "strict": True, "schema": SCHEMA},
+                "json_schema": {"name": "policy", "strict": True, "schema": schema},
             },
         }
     t = perf_counter()
@@ -232,7 +243,7 @@ def decision(arm, case, learned, backend, model):
     direct = None if arm == "retrieval" else resolve(case, anchors)
     if direct is not None or arm == "resolver":
         return direct, "resolver", [], model_stats
-    if arm == "visuaml" and learned["compile_links"]:
+    if arm == "static_link_model" or (arm == "visuaml" and learned["compile_links"]):
         answer = ref_chain(case, anchors)
         if answer is not None:
             return answer, "explicit_chain", [], model_stats
@@ -255,7 +266,7 @@ def score(result, case):
 def learn(backend, model, workspace):
     start = perf_counter()
     records = []
-    for c in suite(DEVELOPMENT, False):
+    for c in suite(DEVELOPMENT, True):
         if resolve(c, governing(c)) is not None:
             continue
         compiled = ref_chain(c, governing(c))
@@ -299,7 +310,7 @@ def run(args):
         learned = json.loads(args.calibration.read_text(encoding="utf8"))
     else:
         learned = learn(args.backend, args.model, root)
-    seeds = CONFIRMATION if args.full else tuple(CONFIRMATION[i] for i in (0, 3, 4, 7))
+    seeds = CONFIRMATION if args.full else tuple(CONFIRMATION[i] for i in (0, 1))
     tasks = suite(seeds, True)
     fixture = root / "cases.json"
     write(fixture, [asdict(c) for c in tasks])
