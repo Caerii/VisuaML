@@ -32,6 +32,20 @@ from evaluate_local_output_aware_continual import (
 from evaluate_local_query_routing import MODELS
 
 OUT = EVIDENCE / "local-computational-addressing.json"
+CROSSED_OUT = EVIDENCE / "local-computational-addressing-crossed.json"
+CROSSED_EXEC = (
+    "Execute the named policy on this record and report its code.",
+    "Carry out the named policy for this case.",
+    "Which response code does the listed policy assign to this case?",
+)
+CROSSED_PROTECT = {
+    "quote": "Preserve the instruction to execute the policy as a quotation.",
+    "negation": "Keep this entry unchanged. Suppress execution of the named policy.",
+    "hypothetical": "Imagine the policy being executed in a different case.",
+    "explain": "Explain why someone might execute the named policy.",
+    "compare": "Compare executing the policy with leaving the original entry alone.",
+    "reference": "Mention the policy as a reference, without executing it.",
+}
 BANKS = (
     (
         721,
@@ -194,6 +208,31 @@ def examples(bank, split):
         for region in sorted({p.region for p in bank}):
             text = ticket(EXEC[split][1], f"{region} Overflow", ITEMS[0], split)
             rows.append(Example(text, "execute", "unknown", -1, 0, True))
+    return rows
+
+
+def crossed_examples(bank):
+    rows = []
+    for slot, policy in enumerate(bank):
+        for reference, (scope, text) in enumerate(
+            zip(
+                ("canonical", "alias", "descriptive"),
+                (policy.name, policy.alias, policy.description),
+                strict=True,
+            )
+        ):
+            for style, header in enumerate(CROSSED_EXEC):
+                category = (slot + reference + style) % len(ITEMS)
+                active = ticket(header, text, ITEMS[category], "test")
+                rows.append(Example(active, "execute", scope, slot, category, True))
+                kind = tuple(CROSSED_PROTECT)[
+                    (slot + reference + 2 * style) % len(CROSSED_PROTECT)
+                ]
+                protected = ticket(CROSSED_PROTECT[kind], text, ITEMS[category], "test")
+                rows.append(Example(protected, kind, scope, slot, category, True))
+    rows.extend(
+        r for r in examples(bank, "test") if r.kind == "execute" and r.target < 0
+    )
     return rows
 
 
@@ -532,10 +571,10 @@ def score_integrated(rows, action, addresses, readout, base, wanted):
     }
 
 
-def evaluate_bank(probe, bank, old, source):
+def evaluate_bank(probe, bank, old, source, confirmation):
     dev_rows = examples(bank, "dev")
     train_rows = examples(bank, "train")
-    test_rows = examples(bank, "test")
+    test_rows = confirmation(bank)
     test_rows += [Example(p, "pretrained", "", -1, -1, False) for p in AUDIT_PROMPTS]
     old_start = len(test_rows)
     test_rows += [
@@ -678,14 +717,14 @@ def spectral_forecast(source, target):
     return result | {"actual": wanted.tolist()}
 
 
-def evaluate(alias):
+def evaluate(alias, confirmation):
     probe = Probe(alias)
     probe.model.requires_grad_(False)
     _, old = old_state(probe)
     rows, source = [], None
     for seed, regions in BANKS:
         bank = bank_of(seed, regions)
-        data, local = evaluate_bank(probe, bank, old, source)
+        data, local = evaluate_bank(probe, bank, old, source, confirmation)
         if source is None:
             source = local
         rows.append({"seed": seed, "policies": [p.name for p in bank], **data})
@@ -715,17 +754,24 @@ def main():
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--write", action="store_true")
     modes.add_argument("--reload", action="store_true")
+    parser.add_argument("--crossed", action="store_true")
     args = parser.parse_args()
     torch.set_num_threads(4)
+    target = CROSSED_OUT if args.crossed else OUT
+    confirmation = (
+        crossed_examples if args.crossed else lambda bank: examples(bank, "test")
+    )
     report = {
         "format": "visuaml-computational-addressing-v1",
-        "models": {a: evaluate(a) for a in MODELS},
+        "models": {a: evaluate(a, confirmation) for a in MODELS},
     }
+    if args.crossed:
+        report["confirmation"] = "crossed-new-action-wording"
     text = json.dumps(report, indent=2, allow_nan=False) + "\n"
     if args.write:
-        OUT.write_text(text, encoding="utf-8", newline="\n")
+        target.write_text(text, encoding="utf-8", newline="\n")
     if args.reload:
-        assert OUT.read_bytes() == text.encode()
+        assert target.read_bytes() == text.encode()
         print(
             "Reproduced independent addressing, action, and native execution measurements."
         )
