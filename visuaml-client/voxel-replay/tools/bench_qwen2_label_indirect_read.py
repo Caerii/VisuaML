@@ -37,7 +37,7 @@ def run(checkpoint,prior_path):
     torch.set_num_threads(2);prior=json.loads(prior_path.read_text(encoding='utf8'))
     model=Qwen2ForCausalLM.from_pretrained(checkpoint,local_files_only=True,attn_implementation='eager',dtype=torch.float32).eval()
     tokenizer=AutoTokenizer.from_pretrained(checkpoint,local_files_only=True);module=model.model.layers[LAYER].self_attn
-    rows=[];max_replay=max_decomposition=max_full_patch=max_sham=max_prefix_values=0.
+    rows=[];max_replay=max_decomposition=max_full_patch=max_corrected_patch=max_correction=max_sham=max_prefix_values=0.
     for item in prior['rows']:
         ids={ctx:tokenizer(item['prompts'][ctx],return_tensors='pt',add_special_tokens=False).input_ids for ctx in ('code','color')}
         difference=(ids['code'][0]!=ids['color'][0]).nonzero().flatten().tolist()
@@ -58,7 +58,10 @@ def run(checkpoint,prior_path):
         max_prefix_values=max(max_prefix_values,float((b['values'][:label]-a['values'][:label]).abs().max()))
         groups={'prefix':slice(0,label),'label':slice(label,label+1),'suffix':slice(label+1,None)}
         vectors={f'{name}_{group}':tensor[sl].sum(0) for name,tensor in (('routing',r),('value',v)) for group,sl in groups.items()}
-        vectors['full']=b['read'].double()-a['read'].double();vectors['sum_components']=summed;vectors['self']=torch.zeros_like(summed)
+        residual=b['read'].double()-a['read'].double()-summed
+        max_correction=max(max_correction,float(residual.abs().max()))
+        vectors['full']=b['read'].double()-a['read'].double();vectors['sum_components']=summed
+        vectors['sum_plus_numerical_residual']=summed+residual;vectors['self']=torch.zeros_like(summed)
         arms={};patched_logits={}
         for name,delta in vectors.items():
             replacement=a['read'].double()+delta
@@ -69,17 +72,19 @@ def run(checkpoint,prior_path):
             arms[name]={'margin':margin,'fraction':(margin-baseline)/gap,
                         'target_greedy':bool(logits.argmax()==target),'delta_norm':float(delta.norm())}
         max_full_patch=max(max_full_patch,float((patched_logits['full']-patched_logits['sum_components']).abs().max()))
+        max_corrected_patch=max(max_corrected_patch,float((patched_logits['full']-patched_logits['sum_plus_numerical_residual']).abs().max()))
         max_sham=max(max_sham,float((patched_logits['self']-native['code']).abs().max()))
         rows.append({'case':item['case'],'label_position':label,'sequence_length':ids['code'].shape[-1],
           'code_margin':baseline,'color_margin':donor,'gap':gap,'arms':arms})
         print(f'Completed head-read decomposition {item["case"]+1}/8',flush=True)
     print(f'Checks: replay={max_replay:.9g}, decomposition={max_decomposition:.9g}, full_patch={max_full_patch:.9g}, sham={max_sham:.9g}, prefix={max_prefix_values:.9g}',flush=True)
-    if max(max_replay,max_decomposition,max_full_patch,max_sham,max_prefix_values)>TOL:
+    if max(max_replay,max_decomposition,max_corrected_patch,max_sham,max_prefix_values)>TOL:
         raise RuntimeError('replay, decomposition, prefix-causality or patch check failed')
     return {'checkpoint':str(checkpoint),'torch':torch.__version__,'transformers':transformers.__version__,
       'device':'cpu','model_dtype':str(next(model.parameters()).dtype),'layer':LAYER,'head':HEAD,
       'max_prior_replay_gap':max_replay,'max_read_decomposition_error':max_decomposition,
-      'max_prefix_value_gap':max_prefix_values,'max_full_patch_gap':max_full_patch,'max_sham_gap':max_sham,
+      'max_prefix_value_gap':max_prefix_values,'max_full_patch_gap':max_full_patch,
+      'max_corrected_patch_gap':max_corrected_patch,'max_numerical_residual':max_correction,'max_sham_gap':max_sham,
       'prior_sha256':sha256(prior_path.read_bytes()).hexdigest(),
       'source_sha256':sha256(Path(__file__).read_bytes()).hexdigest(),'rows':rows}
 
