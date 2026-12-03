@@ -19,6 +19,7 @@ def run():
     other = F.normalize(other - (other * axis).sum(-1, keepdim=True) * axis, dim=-1)
     baseline_noise = F.normalize(torch.randn(trials, 16, 2, width, generator=g), dim=-1)
     update_noise = F.normalize(torch.randn(trials, 16, 2, width, generator=g), dim=-1)
+    shared_noise = F.normalize(torch.randn(trials, 1, 1, width, generator=g), dim=-1)
     signs = torch.tensor([1., -1.])[None, None, :, None]
     outcomes, calibrated, noise_shift, noise_aware = {}, {}, {}, {}
     for pairs in (2, 4, 8, 16):
@@ -45,6 +46,13 @@ def run():
                 calibrated[f"{pairs}:threshold"] = threshold
                 adaptive_threshold = float(torch.quantile(scores[:trials // 2], .95))
                 noise_aware[f"{pairs}:threshold"] = adaptive_threshold
+                for magnitude in (.1, .25, .5):
+                    # A common signed-direction bias is shared within the new
+                    # batch. Its variance cannot be estimated within the batch.
+                    biased = ((axis[:, None, None, :] * signs + .5 * update_noise) * signs
+                              + magnitude * shared_noise)[:, :pairs].reshape(trials, -1, width)
+                    noise_aware[f"{pairs}:shared_{magnitude}"] = int(
+                        (standardized(biased)[trials // 2:] > adaptive_threshold).sum())
                 for magnitude in (.25, .75, 1.0):
                     noisy = F.normalize(((axis[:, None, None, :] * signs + magnitude * update_noise) * signs)
                                         [:, :pairs].mean((1, 2)), dim=-1)
