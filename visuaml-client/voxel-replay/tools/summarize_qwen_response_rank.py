@@ -18,7 +18,8 @@ def summarize(receipt):
     scores = {}
     passes = {}
     for arm in rows[0]["outcomes"]:
-        score = dict(admission=0, hidden_target=0, hidden_joint=0, country_lost=0,
+        score = dict(admission=0, admission_with_fit_archive=0, fit_archive_lost=0,
+                     hidden_target=0, hidden_joint=0, country_lost=0,
                      hidden_guard_lost=0, hidden_guard_eligible=0, corrected_hidden_eligible=0,
                      joint_among_hidden_eligible=0, charged_seconds=0.)
         errors = []
@@ -30,11 +31,14 @@ def summarize(receipt):
             country_lost = old["country"]["exact"] and not reads["country"]["exact"]
             guard_lost = old["hidden_guard"]["exact"] and not reads["hidden_guard"]["exact"]
             admission = reads["completion"]["exact"] and reads["question"]["exact"] and not country_lost
+            archive_lost = old["fit_guard"]["exact"] and not reads["fit_guard"]["exact"]
             hidden_joint = admission and reads["hidden_target"]["exact"] and not guard_lost
             if hidden_joint:
                 passes[arm].add(row["entity"])
             eligible = corrected["hidden_target"]["exact"] and old["hidden_guard"]["exact"]
             score["admission"] += admission
+            score["admission_with_fit_archive"] += admission and not archive_lost
+            score["fit_archive_lost"] += archive_lost
             score["hidden_target"] += reads["hidden_target"]["exact"]
             score["hidden_joint"] += hidden_joint
             score["country_lost"] += country_lost

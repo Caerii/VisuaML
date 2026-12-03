@@ -60,7 +60,14 @@ problem for a supplied orthonormal basis. It does not optimize the basis
 itself. The guard term is a soft penalty. Native finite-edit verification
 is still required.
 
-The first native trial should separate these five probe sets in its
+The [rank-two native comparison](QWEN_RESPONSE_RANK_RESULTS.md) measures a
+donor-derived four-coordinate subspace and an equal-norm reconstruction
+control. The [linear guard limit](LINEAR_GUARD_RESPONSE.md) measures how
+much target gain is available before that local model changes the fitted
+guard. The next port test varies whether the archive and old notebook
+share a code and whether the two margins share a token pair.
+
+A confirmatory native trial should separate these five probe sets in its
 manifest. Only the first two may enter the editor or acceptance decision.
 
 | Set | Use |

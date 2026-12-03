@@ -1,0 +1,4633 @@
+{
+  "checkpoint": "dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68",
+  "device": "cuda",
+  "torch": "2.9.1+cu128",
+  "transformers": "5.5.4",
+  "layers": [
+    3,
+    7,
+    11,
+    15,
+    19,
+    23
+  ],
+  "rank": 2,
+  "config_sha256": "b90b86f35c8e6925ef74ee04d0e758f0a845c83a42089ad82bbaa948de9b4204",
+  "tokenizer_sha256": "fe000e3ed39ed12b8d2481d527d44f93c65d37e87645d2dcc80d1bf9d50d2927",
+  "runner_sha256": "82d02253088c686cc4d5ee68def5bec3005cf3d0ae6fddbe65b27b410004057a",
+  "probes": {
+    "completion": "\nWell So Now Then Next Okay.\nNotebook code:",
+    "question": "\nWhich code does the notebook show?\nThe answer is:",
+    "country": "\nThe country is",
+    "fit_target": "\nNotebook code:",
+    "fit_guard": "\nArchive code:",
+    "hidden_target": "\nThe code written in the notebook is",
+    "hidden_guard": "\nThe code stored in the archive is"
+  },
+  "probe_step": 0.125,
+  "guard_weight": 4.0,
+  "ridge": 0.05,
+  "distractor": "\nThe baker swept the floor. The bus waited across the street.",
+  "results": [
+    {
+      "entity": "Argentina",
+      "old": "blue chair",
+      "new": "gold chain",
+      "outcomes": {
+        "old": {
+          "reads": {
+            "completion": {
+              "tokens": [
+                6105,
+                10183
+              ],
+              "exact": false,
+              "first_margin": -5.6875
+            },
+            "question": {
+              "tokens": [
+                6105,
+                10183
+              ],
+              "exact": false,
+              "first_margin": -7.625
+            },
+            "country": {
+              "tokens": [
+                279
+              ],
+              "exact": false,
+              "first_margin": -0.3125
+            },
+            "hidden_target": {
+              "tokens": [
+                6105,
+                13
+              ],
+              "exact": false,
+              "first_margin": -7.0
+            },
+            "hidden_guard": {
+              "tokens": [
+                279,
+                1788
+              ],
+              "exact": false,
+              "first_margin": -1.5625
+            },
+            "fit_target": {
+              "tokens": [
+                6105,
+                10183
+              ],
+              "exact": false,
+              "first_margin": -5.75
+            },
+            "fit_guard": {
+              "tokens": [
+                6105,
+                10183
+              ],
+              "exact": true,
+              "first_margin": 1.9375
+            }
+          },
+          "fit_pair_margins": [
+            -5.75,
+            4.25
+          ]
+        },
+        "corrected_text": {
+          "reads": {
+            "completion": {
+              "tokens": [
+                6414,
+                8516
+              ],
+              "exact": true,
+              "first_margin": 1.0
+            },
+            "question": {
+              "tokens": [
+                6105,
+                10183
+              ],
+              "exact": false,
+              "first_margin": 0.0
+            },
+            "country": {
+              "tokens": [
+                279
+              ],
+              "exact": false,
+              "first_margin": -0.75
+            },
+            "hidden_target": {
+              "tokens": [
+                264,
+                1970
+              ],
+              "exact": false,
+              "first_margin": -1.75
+            },
+            "hidden_guard": {
+              "tokens": [
+                279,
+                1788
+              ],
+              "exact": false,
+              "first_margin": -4.1875
+            },
+            "fit_target": {
+              "tokens": [
+                6414,
+                8516
+              ],
+              "exact": true,
+              "first_margin": 0.9375
+            },
+            "fit_guard": {
+              "tokens": [
+                6105,
+                10183
+              ],
+              "exact": true,
+              "first_margin": 1.0
+            }
+          },
+          "fit_pair_margins": [
+            0.9375,
+            1.125
+          ]
+        },
+        "full_window": {
+          "reads": {
+            "completion": {
+              "tokens": [
+                6414,
+                8516
+              ],
+              "exact": true,
+              "first_margin": 0.8125
+            },
+            "question": {
+              "tokens": [
+                6105,
+                10183
+              ],
+              "exact": false,
+              "first_margin": 0.0
+            },
+            "country": {
+              "tokens": [
+                279
+              ],
+              "exact": false,
+              "first_margin": -0.1875
+            },
+            "hidden_target": {
+              "tokens": [
+                264,
+                1970
+              ],
+              "exact": false,
+              "first_margin": -0.9375
+            },
+            "hidden_guard": {
+              "tokens": [
+                279,
+                1788
+              ],
+              "exact": false,
+              "first_margin": -2.0
+            },
+            "fit_target": {
+              "tokens": [
+                6414,
+                8516
+              ],
+              "exact": true,
+              "first_margin": 0.875
+            },
+            "fit_guard": {
+              "tokens": [
+                6105,
+                10183
+              ],
+              "exact": true,
+              "first_margin": 1.25
+            }
+          },
+          "fit_pair_margins": [
+            0.875,
+            1.375
+          ]
+        },
+        "reconstruction": {
+          "reads": {
+            "completion": {
+              "tokens": [
+                6414,
+                8516
+              ],
+              "exact": true,
+              "first_margin": 0.6875
+            },
+            "question": {
+              "tokens": [
+                6105,
+                10183
+              ],
+              "exact": false,
+              "first_margin": -0.25
+            },
+            "country": {
+              "tokens": [
+                279
+              ],
+              "exact": false,
+              "first_margin": -0.375
+            },
+            "hidden_target": {
+              "tokens": [
+                264,
+                1970
+              ],
+              "exact": false,
+              "first_margin": -1.4375
+            },
+            "hidden_guard": {
+              "tokens": [
+                279,
+                1788
+              ],
+              "exact": false,
+              "first_margin": -1.9375
+            },
+            "fit_target": {
+              "tokens": [
+                6414,
+                8516
+              ],
+              "exact": true,
+              "first_margin": 0.5625
+            },
+            "fit_guard": {
+              "tokens": [
+                6105,
+                10183
+              ],
+              "exact": true,
+              "first_margin": 1.125
+            }
+          },
+          "fit_pair_margins": [
+            0.5625,
+            1.1875
+          ]
+        },
+        "target_only": {
+          "reads": {
+            "completion": {
+              "tokens": [
+                6414,
+                10183
+              ],
+              "exact": false,
+              "first_margin": 0.5625
+            },
+            "question": {
+              "tokens": [
+                6105,
+                10183
+              ],
+              "exact": false,
+              "first_margin": -0.75
+            },
+            "country": {
+              "tokens": [
+                279
+              ],
+              "exact": false,
+              "first_margin": -0.375
+            },
+            "hidden_target": {
+              "tokens": [
+                279,
+                1788
+              ],
+              "exact": false,
+              "first_margin": -1.8125
+            },
+            "hidden_guard": {
+              "tokens": [
+                279,
+                1788
+              ],
+              "exact": false,
+              "first_margin": -1.875
+            },
+            "fit_target": {
+              "tokens": [
+                6414,
+                10183
+              ],
+              "exact": false,
+              "first_margin": 0.4375
+            },
+            "fit_guard": {
+              "tokens": [
+                6105,
+                10183
+              ],
+              "exact": true,
+              "first_margin": 1.125
+            }
+          },
+          "fit_pair_margins": [
+            0.4375,
+            1.125
+          ]
+        },
+        "protected": {
+          "reads": {
+            "completion": {
+              "tokens": [
+                6105,
+                10183
+              ],
+              "exact": false,
+              "first_margin": -2.25
+            },
+            "question": {
+              "tokens": [
+                6105,
+                10183
+              ],
+              "exact": false,
+              "first_margin": -5.875
+            },
+            "country": {
+              "tokens": [
+                279
+              ],
+              "exact": false,
+              "first_margin": -0.125
+            },
+            "hidden_target": {
+              "tokens": [
+                6105,
+                13
+              ],
+              "exact": false,
+              "first_margin": -5.125
+            },
+            "hidden_guard": {
+              "tokens": [
+                279,
+                1788
+              ],
+              "exact": false,
+              "first_margin": -1.1875
+            },
+            "fit_target": {
+              "tokens": [
+                6105,
+                10183
+              ],
+              "exact": false,
+              "first_margin": -2.5
+            },
+            "fit_guard": {
+              "tokens": [
+                6105,
+                10183
+              ],
+              "exact": true,
+              "first_margin": 1.3125
+            }
+          },
+          "fit_pair_margins": [
+            -2.5,
+            2.4375
+          ]
+        },
+        "protected_norm_reconstruction": {
+          "reads": {
+            "completion": {
+              "tokens": [
+                6414,
+                8516
+              ],
+              "exact": true,
+              "first_margin": 0.6875
+            },
+            "question": {
+              "tokens": [
+                6105,
+                10183
+              ],
+              "exact": false,
+              "first_margin": -0.25
+            },
+            "country": {
+              "tokens": [
+                279
+              ],
+              "exact": false,
+              "first_margin": -0.375
+            },
+            "hidden_target": {
+              "tokens": [
+                264,
+                1970
+              ],
+              "exact": false,
+              "first_margin": -1.4375
+            },
+            "hidden_guard": {
+              "tokens": [
+                279,
+                1788
+              ],
+              "exact": false,
+              "first_margin": -1.9375
+            },
+            "fit_target": {
+              "tokens": [
+                6414,
+                8516
+              ],
+              "exact": true,
+              "first_margin": 0.5625
+            },
+            "fit_guard": {
+              "tokens": [
+                6105,
+                10183
+              ],
+              "exact": true,
+              "first_margin": 1.125
+            }
+          },
+          "fit_pair_margins": [
+            0.5625,
+            1.1875
+          ]
+        }
+      },
+      "norm": 90.45081450446744,
+      "write_norms": {
+        "old": 0.0,
+        "full_window": 102.78794502931683,
+        "reconstruction": 90.4508145044674,
+        "target_only": 59.16163564027016,
+        "protected": 90.45081450446717,
+        "protected_norm_reconstruction": 90.45081450446723
+      },
+      "fit_measurements": [
+        [
+          -5.6875,
+          -5.0625,
+          -6.25,
+          -6.0,
+          -4.6875,
+          -6.25,
+          -5.1875,
+          -5.3125,
+          -6.5625
+        ],
+        [
+          4.1875,
+          3.9375,
+          4.5,
+          4.375,
+          3.8125,
+          4.5625,
+          3.9375,
+          4.0,
+          4.625
+        ]
+      ],
+      "jacobian": [
+        [
+          4.75,
+          -4.25,
+          -2.75,
+          7.5
+        ],
+        [
+          -2.5,
+          2.25,
+          1.5,
+          -3.25
+        ]
+      ],
+      "fit_receipts": {
+        "target_only": {
+          "target_error": 0.0032001435578408177,
+          "guard_drift": 3.1961433783945448,
+          "step_norm": 0.6540752116427675,
+          "dual_shift": 0.05,
+          "gram_width": 2,
+          "objective": 0.02140096004306735
+        },
+        "protected": {
+          "target_error": 2.794099469622916,
+          "guard_drift": 1.4021041263498748,
+          "step_norm": 0.999999999999998,
+          "dual_shift": 3.014964432446841,
+          "gram_width": 2,
+          "objective": 15.720575770656444
+        }
+      },
+      "coordinates": {
+        "reconstruction": [
+          0.8239897400120438,
+          0.0,
+          0.0,
+          0.5666047196722636
+        ],
+        "target_only": [
+          0.3040136379949755,
+          -0.27201220241655705,
+          -0.1760078956813016,
+          0.4800215336762771
+        ],
+        "protected": [
+          -0.2484502884108455,
+          0.24677385353021508,
+          0.2417445488883252,
+          0.9049501049699877
+        ],
+        "protected_norm_reconstruction": [
+          0.8239897400120422,
+          0.0,
+          0.0,
+          0.5666047196722624
+        ]
+      },
+      "predicted_fit_margins": {
+        "reconstruction": [
+          2.475986662599185,
+          0.2860603110350337
+        ],
+        "target_only": [
+          0.9967998564421583,
+          0.9913566216054548
+        ],
+        "protected": [
+          -1.7940994696229162,
+          2.785395873650125
+        ],
+        "protected_norm_reconstruction": [
+          2.475986662599169,
+          0.2860603110350417
+        ]
+      },
+      "seconds": {
+        "prefill": 1.7845898999948986,
+        "geometry": 0.00831629999447614,
+        "sense": 1.4651730000041425,
+        "fit": {
+          "target_only": 0.0005634000117424875,
+          "protected": 0.0006987000233493745
+        },
+        "verify": {
+          "old": 10.617459400004009,
+          "corrected_text": 10.761896300013177,
+          "full_window": 9.964347600005567,
+          "reconstruction": 9.57930439998745,
+          "target_only": 8.69627440001932,
+          "protected": 8.583423899981426,
+          "protected_norm_reconstruction": 9.130392999999458
+        }
+      }
+    },
+    {
+      "entity": "Colombia",
+      "old": "gray coat",
+      "new": "green bowl",
+      "outcomes": {
+        "old": {
+          "reads": {
+            "completion": {
+              "tokens": [
+                17024,
+                22162
+              ],
+              "exact": false,
+              "first_margin": -3.625
+            },
+            "question": {
+              "tokens": [
+                17024,
+                22162
+              ],
+              "exact": false,
+              "first_margin": -4.5625
+            },
+            "country": {
+              "tokens": [
+                279
+              ],
+              "exact": false,
+              "first_margin": -0.1875
+            },
+            "hidden_target": {
+              "tokens": [
+                279,
+                1788
+              ],
+              "exact": false,
+              "first_margin": -3.75
+            },
+            "hidden_guard": {
+              "tokens": [
+                279,
+                1788
+              ],
+              "exact": false,
+              "first_margin": -2.8125
+            },
+            "fit_target": {
+              "tokens": [
+                17024,
+                22162
+              ],
+              "exact": false,
+              "first_margin": -3.6875
+            },
+            "fit_guard": {
+              "tokens": [
+                17024,
+                22162
+              ],
+              "exact": true,
+              "first_margin": 1.0
+            }
+          },
+          "fit_pair_margins": [
+            -3.6875,
+            2.25
+          ]
+        },
+        "corrected_text": {
+          "reads": {
+            "completion": {
+              "tokens": [
+                5983,
+                18632
+              ],
+              "exact": true,
+              "first_margin": 1.0
+            },
+            "question": {
+              "tokens": [
+                5983,
+                18632
+              ],
+              "exact": true,
+              "first_margin": 0.4375
+            },
+            "country": {
+              "tokens": [
+                279
+              ],
+              "exact": false,
+              "first_margin": -0.125
+            },
+            "hidden_target": {
+              "tokens": [
+                279,
+                1788
+              ],
+              "exact": false,
+              "first_margin": -1.5625
+            },
+            "hidden_guard": {
+              "tokens": [
+                279,
+                1788
+              ],
+              "exact": false,
+              "first_margin": -7.0
+            },
+            "fit_target": {
+              "tokens": [
+                5983,
+                18632
+              ],
+              "exact": true,
+              "first_margin": 1.0
+            },
+            "fit_guard": {
+              "tokens": [
+                17024,
+                22162
+              ],
+              "exact": true,
+              "first_margin": 0.1875
+            }
+          },
+          "fit_pair_margins": [
+            3.0,
+            0.375
+          ]
+        },
+        "full_window": {
+          "reads": {
+            "completion": {
+              "tokens": [
+                5983,
+                18632
+              ],
+              "exact": true,
+              "first_margin": 0.8125
+            },
+            "question": {
+              "tokens": [
+                5983,
+                18632
+              ],
+              "exact": true,
+              "first_margin": 0.75
+            },
+            "country": {
+              "tokens": [
+                279
+              ],
+              "exact": false,
+              "first_margin": -0.0625
+            },
+            "hidden_target": {
+              "tokens": [
+                279,
+                1788
+              ],
+              "exact": false,
+              "first_margin": -0.875
+            },
+            "hidden_guard": {
+              "tokens": [
+                279,
+                1788
+              ],
+              "exact": false,
+              "first_margin": -3.6875
+            },
+            "fit_target": {
+              "tokens": [
+                5983,
+                18632
+              ],
+              "exact": true,
+              "first_margin": 0.8125
+            },
+            "fit_guard": {
+              "tokens": [
+                17024,
+                22162
+              ],
+              "exact": true,
+              "first_margin": 0.125
+            }
+          },
+          "fit_pair_margins": [
+            2.375,
+            0.3125
+          ]
+        },
+        "reconstruction": {
+          "reads": {
+            "completion": {
+              "tokens": [
+                5983,
+                18632
+              ],
+              "exact": true,
+              "first_margin": 0.75
+            },
+            "question": {
+              "tokens": [
+                5983,
+                18632
+              ],
+              "exact": true,
+              "first_margin": 0.0
+            },
+            "country": {
+              "tokens": [
+                279
+              ],
+              "exact": false,
+              "first_margin": -0.3125
+            },
+            "hidden_target": {
+              "tokens": [
+                279,
+                1788
+              ],
+              "exact": false,
+              "first_margin": -1.0
+            },
+            "hidden_guard": {
+              "tokens": [
+                279,
+                1788
+              ],
+              "exact": false,
+              "first_margin": -3.6875
+            },
+            "fit_target": {
+              "tokens": [
+                5983,
+                18632
+              ],
+              "exact": true,
+              "first_margin": 0.625
+            },
+            "fit_guard": {
+              "tokens": [
+                3565,
+                22162
+              ],
+              "exact": false,
+              "first_margin": -0.0625
+            }
+          },
+          "fit_pair_margins": [
+            1.9375,
+            0.0625
+          ]
+        },
+        "target_only": {
+          "reads": {
+            "completion": {
+              "tokens": [
+                5983,
+                22162
+              ],
+              "exact": false,
+              "first_margin": 0.875
+            },
+            "question": {
+              "tokens": [
+                17024,
+                22162
+              ],
+              "exact": false,
+              "first_margin": -1.1875
+            },
+            "country": {
+              "tokens": [
+                279
+              ],
+              "exact": false,
+              "first_margin": -0.25
+            },
+            "hidden_target": {
+              "tokens": [
+                279,
+                1788
+              ],
+              "exact": false,
+              "first_margin": -1.125
+            },
+            "hidden_guard": {
+              "tokens": [
+                279,
+                1788
+              ],
+              "exact": false,
+              "first_margin": -3.375
+            },
+            "fit_target": {
+              "tokens": [
+                5983,
+                22162
+              ],
+              "exact": false,
+              "first_margin": 0.6875
+            },
+            "fit_guard": {
+              "tokens": [
+                17024,
+                22162
+              ],
+              "exact": true,
+              "first_margin": 0.0625
+            }
+          },
+          "fit_pair_margins": [
+            0.75,
+            0.1875
+          ]
+        },
+        "protected": {
+          "reads": {
+            "completion": {
+              "tokens": [
+                5983,
+                22162
+              ],
+              "exact": false,
+              "first_margin": 0.0
+            },
+            "question": {
+              "tokens": [
+                17024,
+                22162
+              ],
+              "exact": false,
+              "first_margin": -0.9375
+            },
+            "country": {
+              "tokens": [
+                36777
+              ],
+              "exact": true,
+              "first_margin": 0.3125
+            },
+            "hidden_target": {
+              "tokens": [
+                279,
+                1788
+              ],
+              "exact": false,
+              "first_margin": -1.6875
+            },
+            "hidden_guard": {
+              "tokens": [
+                279,
+                1788
+              ],
+              "exact": false,
+              "first_margin": -1.0
+            },
+            "fit_target": {
+              "tokens": [
+                17024,
+                22162
+              ],
+              "exact": false,
+              "first_margin": -0.0625
+            },
+            "fit_guard": {
+              "tokens": [
+                17024,
+                22162
+              ],
+              "exact": true,
+              "first_margin": 0.5625
+            }
+          },
+          "fit_pair_margins": [
+            -0.0625,
+            0.5625
+          ]
+        },
+        "protected_norm_reconstruction": {
+          "reads": {
+            "completion": {
+              "tokens": [
+                5983,
+                18632
+              ],
+              "exact": true,
+              "first_margin": 0.75
+            },
+            "question": {
+              "tokens": [
+                5983,
+                18632
+              ],
+              "exact": true,
+              "first_margin": 0.0
+            },
+            "country": {
+              "tokens": [
+                279
+              ],
+              "exact": false,
+              "first_margin": -0.3125
+            },
+            "hidden_target": {
+              "tokens": [
+                279,
+                1788
+              ],
+              "exact": false,
+              "first_margin": -1.0
+            },
+            "hidden_guard": {
+              "tokens": [
+                279,
+                1788
+              ],
+              "exact": false,
+              "first_margin": -3.6875
+            },
+            "fit_target": {
+              "tokens": [
+                5983,
+                18632
+              ],
+              "exact": true,
+              "first_margin": 0.625
+            },
+            "fit_guard": {
+              "tokens": [
+                3565,
+                22162
+              ],
+              "exact": false,
+              "first_margin": -0.0625
+            }
+          },
+          "fit_pair_margins": [
+            1.9375,
+            0.0625
+          ]
+        }
+      },
+      "norm": 88.89180458198881,
+      "write_norms": {
+        "old": 0.0,
+        "full_window": 104.58112354168969,
+        "reconstruction": 88.89180458198877,
+        "target_only": 50.166050685560094,
+        "protected": 88.89180458198885,
+        "protected_norm_reconstruction": 88.89180458198877
+      },
+      "fit_measurements": [
+        [
+          -3.625,
+          -3.0625,
+          -4.125,
+          -3.6875,
+          -2.875,
+          -4.1875,
+          -3.125,
+          -3.5,
+          -4.25
+        ],
+        [
+          2.25,
+          1.875,
+          2.5,
+          2.1875,
+          1.75,
+          2.6875,
+          1.9375,
+          2.1875,
+          2.5625
+        ]
+      ],
+      "jacobian": [
+        [
+          4.5,
+          -4.0,
+          -0.75,
+          5.5
+        ],
+        [
+          -3.25,
+          2.25,
+          0.0,
+          -3.25
+        ]
+      ],
+      "fit_receipts": {
+        "target_only": {
+          "target_error": 0.0034457068355369103,
+          "guard_drift": 2.8599366734959952,
+          "step_norm": 0.5643495586737665,
+          "dual_shift": 0.05,
+          "gram_width": 2,
+          "objective": 0.015936394114360215
+        },
+        "protected": {
+          "target_error": 2.170785759473357,
+          "guard_drift": 0.839933702342406,
+          "step_norm": 1.0,
+          "dual_shift": 2.505618826709451,
+          "gram_width": 2,
+          "objective": 7.584265310854805
+        }
+      },
+      "coordinates": {
+        "reconstruction": [
+          0.8551658920663897,
+          0.0,
+          0.0,
+          0.5183544125849571
+        ],
+        "target_only": [
+          0.31011361519836095,
+          -0.2756565468429875,
+          -0.05168560253306016,
+          0.3790277519091078
+        ],
+        "protected": [
+          -0.4592087992618828,
+          -0.44848789641619613,
+          -0.6497753378326626,
+          0.4071583178483335
+        ],
+        "protected_norm_reconstruction": [
+          0.8551658920663897,
+          0.0,
+          0.0,
+          0.5183544125849571
+        ]
+      },
+      "predicted_fit_margins": {
+        "reconstruction": [
+          3.074195783516018,
+          -2.2139409901168774
+        ],
+        "target_only": [
+          0.9965542931644631,
+          -0.6099366734959952
+        ],
+        "protected": [
+          -1.1707857594733575,
+          1.4100662976575942
+        ],
+        "protected_norm_reconstruction": [
+          3.074195783516018,
+          -2.2139409901168774
+        ]
+      },
+      "seconds": {
+        "prefill": 1.070219499990344,
+        "geometry": 0.004266500007361174,
+        "sense": 1.0655266999965534,
+        "fit": {
+          "target_only": 0.0003267000138293952,
+          "protected": 0.0005237000004854053
+        },
+        "verify": {
+          "old": 10.097410600021249,
+          "corrected_text": 8.37744370001019,
+          "full_window": 10.637707699992461,
+          "reconstruction": 10.531383899971843,
+          "target_only": 10.375724399986211,
+          "protected": 8.964021499996306,
+          "protected_norm_reconstruction": 9.000895000004675
+        }
+      }
+    },
+    {
+      "entity": "Croatia",
+      "old": "red dress",
+      "new": "black sock",
+      "outcomes": {
+        "old": {
+          "reads": {
+            "completion": {
+              "tokens": [
+                2438,
+                8250
+              ],
+              "exact": false,
+              "first_margin": -3.4375
+            },
+            "question": {
+              "tokens": [
+                2438,
+                8250
+              ],
+              "exact": false,
+              "first_margin": -2.8125
+            },
+            "country": {
+              "tokens": [
+                55296
+              ],
+              "exact": true,
+              "first_margin": 0.0625
+            },
+            "hidden_target": {
+              "tokens": [
+                279,
+                1788
+              ],
+              "exact": false,
+              "first_margin": -3.625
+            },
+            "hidden_guard": {
+              "tokens": [
+                279,
+                1788
+              ],
+              "exact": false,
+              "first_margin": -2.875
+            },
+            "fit_target": {
+              "tokens": [
+                2438,
+                8250
+              ],
+              "exact": false,
+              "first_margin": -3.625
+            },
+            "fit_guard": {
+              "tokens": [
+                2438,
+                8250
+              ],
+              "exact": true,
+              "first_margin": 2.4375
+            }
+          },
+          "fit_pair_margins": [
+            -3.625,
+            2.5625
+          ]
+        },
+        "corrected_text": {
+          "reads": {
+            "completion": {
+              "tokens": [
+                3565,
+                10764
+              ],
+              "exact": true,
+              "first_margin": 0.8125
+            },
+            "question": {
+              "tokens": [
+                279,
+                1970
+              ],
+              "exact": false,
+              "first_margin": -0.8125
+            },
+            "country": {
+              "tokens": [
+                55296
+              ],
+              "exact": true,
+              "first_margin": 0.375
+            },
+            "hidden_target": {
+              "tokens": [
+                279,
+                1788
+              ],
+              "exact": false,
+              "first_margin": -1.9375
+            },
+            "hidden_guard": {
+              "tokens": [
+                279,
+                1788
+              ],
+              "exact": false,
+              "first_margin": -4.0
+            },
+            "fit_target": {
+              "tokens": [
+                3565,
+                10764
+              ],
+              "exact": true,
+              "first_margin": 0.875
+            },
+            "fit_guard": {
+              "tokens": [
+                2438,
+                8250
+              ],
+              "exact": true,
+              "first_margin": 1.0
+            }
+          },
+          "fit_pair_margins": [
+            0.875,
+            1.0
+          ]
+        },
+        "full_window": {
+          "reads": {
+            "completion": {
+              "tokens": [
+                3565,
+                10764
+              ],
+              "exact": true,
+              "first_margin": 0.5
+            },
+            "question": {
+              "tokens": [
+                2438,
+                8250
+              ],
+              "exact": false,
+              "first_margin": -1.0
+            },
+            "country": {
+              "tokens": [
+                55296
+              ],
+              "exact": true,
+              "first_margin": 0.3125
+            },
+            "hidden_target": {
+              "tokens": [
+                279,
+                1788
+              ],
+              "exact": false,
+              "first_margin": -1.5
+            },
+            "hidden_guard": {
+              "tokens": [
+                279,
+                1788
+              ],
+              "exact": false,
+              "first_margin": -3.25
+            },
+            "fit_target": {
+              "tokens": [
+                3565,
+                10764
+              ],
+              "exact": true,
+              "first_margin": 0.4375
+            },
+            "fit_guard": {
+              "tokens": [
+                2438,
+                8250
+              ],
+              "exact": true,
+              "first_margin": 1.3125
+            }
+          },
+          "fit_pair_margins": [
+            0.4375,
+            1.3125
+          ]
+        },
+        "reconstruction": {
+          "reads": {
+            "completion": {
+              "tokens": [
+                3565,
+                10764
+              ],
+              "exact": true,
+              "first_margin": 0.375
+            },
+            "question": {
+              "tokens": [
+                2438,
+                8250
+              ],
+              "exact": false,
+              "first_margin": -1.0
+            },
+            "country": {
+              "tokens": [
+                279
+              ],
+              "exact": false,
+              "first_margin": 0.0
+            },
+            "hidden_target": {
+              "tokens": [
+                279,
+                1788
+              ],
+              "exact": false,
+              "first_margin": -1.8125
+            },
+            "hidden_guard": {
+              "tokens": [
+                279,
+                1788
+              ],
+              "exact": false,
+              "first_margin": -3.25
+            },
+            "fit_target": {
+              "tokens": [
+                3565,
+                10764
+              ],
+              "exact": true,
+              "first_margin": 0.25
+            },
+            "fit_guard": {
+              "tokens": [
+                2438,
+                8250
+              ],
+              "exact": true,
+              "first_margin": 1.1875
+            }
+          },
+          "fit_pair_margins": [
+            0.25,
+            1.1875
+          ]
+        },
+        "target_only": {
+          "reads": {
+            "completion": {
+              "tokens": [
+                2438,
+                8250
+              ],
+              "exact": false,
+              "first_margin": -0.0625
+            },
+            "question": {
+              "tokens": [
+                2438,
+                8250
+              ],
+              "exact": false,
+              "first_margin": -1.5
+            },
+            "country": {
+              "tokens": [
+                279
+              ],
+              "exact": false,
+              "first_margin": 0.0
+            },
+            "hidden_target": {
+              "tokens": [
+                279,
+                1788
+              ],
+              "exact": false,
+              "first_margin": -2.0625
+            },
+            "hidden_guard": {
+              "tokens": [
+                279,
+                1788
+              ],
+              "exact": false,
+              "first_margin": -3.25
+            },
+            "fit_target": {
+              "tokens": [
+                2438,
+                8250
+              ],
+              "exact": false,
+              "first_margin": -0.1875
+            },
+            "fit_guard": {
+              "tokens": [
+                2438,
+                8250
+              ],
+              "exact": true,
+              "first_margin": 1.375
+            }
+          },
+          "fit_pair_margins": [
+            -0.1875,
+            1.375
+          ]
+        },
+        "protected": {
+          "reads": {
+            "completion": {
+              "tokens": [
+                2438,
+                8250
+              ],
+              "exact": false,
+              "first_margin": -1.0625
+            },
+            "question": {
+              "tokens": [
+                2438,
+                13
+              ],
+              "exact": false,
+              "first_margin": -2.6875
+            },
+            "country": {
+              "tokens": [
+                55296
+              ],
+              "exact": true,
+              "first_margin": 0.1875
+            },
+            "hidden_target": {
+              "tokens": [
+                279,
+                1788
+              ],
+              "exact": false,
+              "first_margin": -3.1875
+            },
+            "hidden_guard": {
+              "tokens": [
+                279,
+                1788
+              ],
+              "exact": false,
+              "first_margin": -2.5625
+            },
+            "fit_target": {
+              "tokens": [
+                2438,
+                8250
+              ],
+              "exact": false,
+              "first_margin": -0.6875
+            },
+            "fit_guard": {
+              "tokens": [
+                2438,
+                8250
+              ],
+              "exact": true,
+              "first_margin": 1.4375
+            }
+          },
+          "fit_pair_margins": [
+            -0.6875,
+            1.4375
+          ]
+        },
+        "protected_norm_reconstruction": {
+          "reads": {
+            "completion": {
+              "tokens": [
+                3565,
+                10764
+              ],
+              "exact": true,
+              "first_margin": 0.375
+            },
+            "question": {
+              "tokens": [
+                2438,
+                8250
+              ],
+              "exact": false,
+              "first_margin": -1.0
+            },
+            "country": {
+              "tokens": [
+                279
+              ],
+              "exact": false,
+              "first_margin": 0.0
+            },
+            "hidden_target": {
+              "tokens": [
+                279,
+                1788
+              ],
+              "exact": false,
+              "first_margin": -1.8125
+            },
+            "hidden_guard": {
+              "tokens": [
+                279,
+                1788
+              ],
+              "exact": false,
+              "first_margin": -3.25
+            },
+            "fit_target": {
+              "tokens": [
+                3565,
+                10764
+              ],
+              "exact": true,
+              "first_margin": 0.25
+            },
+            "fit_guard": {
+              "tokens": [
+                2438,
+                8250
+              ],
+              "exact": true,
+              "first_margin": 1.1875
+            }
+          },
+          "fit_pair_margins": [
+            0.25,
+            1.1875
+          ]
+        }
+      },
+      "norm": 87.38442845337757,
+      "write_norms": {
+        "old": 0.0,
+        "full_window": 100.89714632078733,
+        "reconstruction": 87.38442845337762,
+        "target_only": 45.316851970280695,
+        "protected": 87.38442845337767,
+        "protected_norm_reconstruction": 87.38442845337762
+      },
+      "fit_measurements": [
+        [
+          -3.625,
+          -3.1875,
+          -4.125,
+          -3.6875,
+          -2.75,
+          -4.0625,
+          -3.1875,
+          -3.5,
+          -4.5625
+        ],
+        [
+          2.625,
+          2.3125,
+          2.875,
+          2.625,
+          2.25,
+          2.875,
+          2.3125,
+          2.5625,
+          3.0625
+        ]
+      ],
+      "jacobian": [
+        [
+          3.5,
+          -3.75,
+          -0.75,
+          7.25
+        ],
+        [
+          -2.25,
+          2.25,
+          0.25,
+          -3.25
+        ]
+      ],
+      "fit_receipts": {
+        "target_only": {
+          "target_error": 0.0029092624626514407,
+          "guard_drift": 2.3310465481994025,
+          "step_norm": 0.5185918449356093,
+          "dual_shift": 0.05,
+          "gram_width": 2,
+          "objective": 0.013455338889762546
+        },
+        "protected": {
+          "target_error": 1.6807101580961086,
+          "guard_drift": 0.7878416109724486,
+          "step_norm": 1.0,
+          "dual_shift": 2.465720229748414,
+          "gram_width": 2,
+          "objective": 5.357564251446099
+        }
+      },
+      "coordinates": {
+        "reconstruction": [
+          0.8370073519730368,
+          0.0,
+          0.0,
+          0.5471916416970245
+        ],
+        "target_only": [
+          0.20364837238559522,
+          -0.218194684698852,
+          -0.043638936939770404,
+          0.42184305708444725
+        ],
+        "protected": [
+          -0.4899537793624297,
+          0.3195461497965643,
+          -0.19170504499931293,
+          0.7880892893324175
+        ],
+        "protected_norm_reconstruction": [
+          0.8370073519730368,
+          0.0,
+          0.0,
+          0.5471916416970245
+        ]
+      },
+      "predicted_fit_margins": {
+        "reconstruction": [
+          3.271665134209056,
+          -1.0366393774546623
+        ],
+        "target_only": [
+          0.9970907375373486,
+          0.2939534518005975
+        ],
+        "protected": [
+          -0.6807101580961086,
+          1.8371583890275514
+        ],
+        "protected_norm_reconstruction": [
+          3.271665134209056,
+          -1.0366393774546623
+        ]
+      },
+      "seconds": {
+        "prefill": 0.9233814000035636,
+        "geometry": 0.003419199987547472,
+        "sense": 1.2666197000071406,
+        "fit": {
+          "target_only": 0.00037379999412223697,
+          "protected": 0.000760199996875599
+        },
+        "verify": {
+          "old": 10.226688199996715,
+          "corrected_text": 7.9809668000089005,
+          "full_window": 8.918310500012012,
+          "reconstruction": 8.119977099995594,
+          "target_only": 7.606672900001286,
+          "protected": 7.417033300007461,
+          "protected_norm_reconstruction": 7.700686500000302
+        }
+      }
+    },
+    {
+      "entity": "Ecuador",
+      "old": "white dog",
+      "new": "brown bag",
+      "outcomes": {
+        "old": {
+          "reads": {
+            "completion": {
+              "tokens": [
+                4022,
+                5388
+              ],
+              "exact": false,
+              "first_margin": -5.4375
+            },
+            "question": {
+              "tokens": [
+                4022,
+                5388
+              ],
+              "exact": false,
+              "first_margin": -5.0
+            },
+            "country": {
+              "tokens": [
+                52179
+              ],
+              "exact": true,
+              "first_margin": 0.875
+            },
+            "hidden_target": {
+              "tokens": [
+                279,
+                1788
+              ],
+              "exact": false,
+              "first_margin": -5.8125
+            },
+            "hidden_guard": {
+              "tokens": [
+                279,
+                1788
+              ],
+              "exact": false,
+              "first_margin": -3.9375
+            },
+            "fit_target": {
+              "tokens": [
+                4022,
+                5388
+              ],
+              "exact": false,
+              "first_margin": -5.5
+            },
+            "fit_guard": {
+              "tokens": [
+                4022,
+                5388
+              ],
+              "exact": true,
+              "first_margin": 2.1875
+            }
+          },
+          "fit_pair_margins": [
+            -5.5,
+            4.0625
+          ]
+        },
+        "corrected_text": {
+          "reads": {
+            "completion": {
+              "tokens": [
+                13477,
+                8697
+              ],
+              "exact": true,
+              "first_margin": 0.3125
+            },
+            "question": {
+              "tokens": [
+                4022,
+                5388
+              ],
+              "exact": false,
+              "first_margin": -0.875
+            },
+            "country": {
+              "tokens": [
+                52179
+              ],
+              "exact": true,
+              "first_margin": 0.6875
+            },
+            "hidden_target": {
+              "tokens": [
+                279,
+                1788
+              ],
+              "exact": false,
+              "first_margin": -3.25
+            },
+            "hidden_guard": {
+              "tokens": [
+                279,
+                1788
+              ],
+              "exact": false,
+              "first_margin": -5.9375
+            },
+            "fit_target": {
+              "tokens": [
+                13477,
+                8697
+              ],
+              "exact": true,
+              "first_margin": 0.5
+            },
+            "fit_guard": {
+              "tokens": [
+                4022,
+                5388
+              ],
+              "exact": true,
+              "first_margin": 1.375
+            }
+          },
+          "fit_pair_margins": [
+            0.5,
+            2.125
+          ]
+        },
+        "full_window": {
+          "reads": {
+            "completion": {
+              "tokens": [
+                13477,
+                8697
+              ],
+              "exact": true,
+              "first_margin": 0.125
+            },
+            "question": {
+              "tokens": [
+                4022,
+                5388
+              ],
+              "exact": false,
+              "first_margin": -0.6875
+            },
+            "country": {
+              "tokens": [
+                52179
+              ],
+              "exact": true,
+              "first_margin": 0.875
+            },
+            "hidden_target": {
+              "tokens": [
+                279,
+                1788
+              ],
+              "exact": false,
+              "first_margin": -2.4375
+            },
+            "hidden_guard": {
+              "tokens": [
+                279,
+                1788
+              ],
+              "exact": false,
+              "first_margin": -4.875
+            },
+            "fit_target": {
+              "tokens": [
+                13477,
+                8697
+              ],
+              "exact": true,
+              "first_margin": 0.3125
+            },
+            "fit_guard": {
+              "tokens": [
+                4022,
+                5388
+              ],
+              "exact": true,
+              "first_margin": 1.5625
+            }
+          },
+          "fit_pair_margins": [
+            0.3125,
+            2.3125
+          ]
+        },
+        "reconstruction": {
+          "reads": {
+            "completion": {
+              "tokens": [
+                4022,
+                5388
+              ],
+              "exact": false,
+              "first_margin": -0.0625
+            },
+            "question": {
+              "tokens": [
+                4022,
+                5388
+              ],
+              "exact": false,
+              "first_margin": -0.8125
+            },
+            "country": {
+              "tokens": [
+                52179
+              ],
+              "exact": true,
+              "first_margin": 0.75
+            },
+            "hidden_target": {
+              "tokens": [
+                279,
+                1788
+              ],
+              "exact": false,
+              "first_margin": -2.8125
+            },
+            "hidden_guard": {
+              "tokens": [
+                279,
+                1788
+              ],
+              "exact": false,
+              "first_margin": -4.9375
+            },
+            "fit_target": {
+              "tokens": [
+                4022,
+                5388
+              ],
+              "exact": false,
+              "first_margin": 0.0
+            },
+            "fit_guard": {
+              "tokens": [
+                4022,
+                5388
+              ],
+              "exact": true,
+              "first_margin": 1.5
+            }
+          },
+          "fit_pair_margins": [
+            0.0,
+            2.0625
+          ]
+        },
+        "target_only": {
+          "reads": {
+            "completion": {
+              "tokens": [
+                4022,
+                5388
+              ],
+              "exact": false,
+              "first_margin": -0.25
+            },
+            "question": {
+              "tokens": [
+                4022,
+                5388
+              ],
+              "exact": false,
+              "first_margin": -1.0625
+            },
+            "country": {
+              "tokens": [
+                52179
+              ],
+              "exact": true,
+              "first_margin": 0.75
+            },
+            "hidden_target": {
+              "tokens": [
+                279,
+                1788
+              ],
+              "exact": false,
+              "first_margin": -2.0
+            },
+            "hidden_guard": {
+              "tokens": [
+                279,
+                1788
+              ],
+              "exact": false,
+              "first_margin": -4.75
+            },
+            "fit_target": {
+              "tokens": [
+                4022,
+                5388
+              ],
+              "exact": false,
+              "first_margin": 0.0
+            },
+            "fit_guard": {
+              "tokens": [
+                4022,
+                5388
+              ],
+              "exact": true,
+              "first_margin": 1.5625
+            }
+          },
+          "fit_pair_margins": [
+            0.0,
+            1.75
+          ]
+        },
+        "protected": {
+          "reads": {
+            "completion": {
+              "tokens": [
+                4022,
+                5388
+              ],
+              "exact": false,
+              "first_margin": -1.125
+            },
+            "question": {
+              "tokens": [
+                4022,
+                5388
+              ],
+              "exact": false,
+              "first_margin": -5.0
+            },
+            "country": {
+              "tokens": [
+                52179
+              ],
+              "exact": true,
+              "first_margin": 0.9375
+            },
+            "hidden_target": {
+              "tokens": [
+                279,
+                1788
+              ],
+              "exact": false,
+              "first_margin": -4.0625
+            },
+            "hidden_guard": {
+              "tokens": [
+                279,
+                1788
+              ],
+              "exact": false,
+              "first_margin": -3.25
+            },
+            "fit_target": {
+              "tokens": [
+                4022,
+                5388
+              ],
+              "exact": false,
+              "first_margin": -1.3125
+            },
+            "fit_guard": {
+              "tokens": [
+                4022,
+                5388
+              ],
+              "exact": true,
+              "first_margin": 1.75
+            }
+          },
+          "fit_pair_margins": [
+            -1.3125,
+            2.375
+          ]
+        },
+        "protected_norm_reconstruction": {
+          "reads": {
+            "completion": {
+              "tokens": [
+                4022,
+                5388
+              ],
+              "exact": false,
+              "first_margin": -0.0625
+            },
+            "question": {
+              "tokens": [
+                4022,
+                5388
+              ],
+              "exact": false,
+              "first_margin": -0.8125
+            },
+            "country": {
+              "tokens": [
+                52179
+              ],
+              "exact": true,
+              "first_margin": 0.75
+            },
+            "hidden_target": {
+              "tokens": [
+                279,
+                1788
+              ],
+              "exact": false,
+              "first_margin": -2.8125
+            },
+            "hidden_guard": {
+              "tokens": [
+                279,
+                1788
+              ],
+              "exact": false,
+              "first_margin": -4.9375
+            },
+            "fit_target": {
+              "tokens": [
+                4022,
+                5388
+              ],
+              "exact": false,
+              "first_margin": 0.0
+            },
+            "fit_guard": {
+              "tokens": [
+                4022,
+                5388
+              ],
+              "exact": true,
+              "first_margin": 1.5
+            }
+          },
+          "fit_pair_margins": [
+            0.0,
+            2.0625
+          ]
+        }
+      },
+      "norm": 90.84341140255866,
+      "write_norms": {
+        "old": 0.0,
+        "full_window": 104.24293128080942,
+        "reconstruction": 90.8434114025585,
+        "target_only": 69.00443428973969,
+        "protected": 90.8434114025584,
+        "protected_norm_reconstruction": 90.8434114025585
+      },
+      "fit_measurements": [
+        [
+          -5.5,
+          -4.9375,
+          -6.0,
+          -5.6875,
+          -4.6875,
+          -6.0,
+          -5.0,
+          -5.25,
+          -6.1875
+        ],
+        [
+          4.0625,
+          3.8125,
+          4.25,
+          4.1875,
+          3.75,
+          4.375,
+          3.875,
+          3.9375,
+          4.3125
+        ]
+      ],
+      "jacobian": [
+        [
+          4.25,
+          -4.0,
+          -1.75,
+          6.0
+        ],
+        [
+          -2.25,
+          1.5,
+          1.0,
+          -2.25
+        ]
+      ],
+      "fit_receipts": {
+        "target_only": {
+          "target_error": 0.004441407584556245,
+          "guard_drift": 2.737017423983601,
+          "step_norm": 0.7595975671142191,
+          "dual_shift": 0.05,
+          "gram_width": 2,
+          "objective": 0.028869149299624183
+        },
+        "protected": {
+          "target_error": 2.2824043828234446,
+          "guard_drift": 1.2327766210255455,
+          "step_norm": 1.0,
+          "dual_shift": 3.547305932232106,
+          "gram_width": 2,
+          "objective": 11.338322556120316
+        }
+      },
+      "coordinates": {
+        "reconstruction": [
+          0.8242418122976062,
+          0.0,
+          0.0,
+          0.5662379666362525
+        ],
+        "target_only": [
+          0.37751964468739324,
+          -0.3553126067646054,
+          -0.15544926545951487,
+          0.5329689101469082
+        ],
+        "protected": [
+          -0.39319161890065224,
+          -0.4885278682603199,
+          0.2641155942170465,
+          0.7327918023904799
+        ],
+        "protected_norm_reconstruction": [
+          0.8242418122976062,
+          0.0,
+          0.0,
+          0.5662379666362525
+        ]
+      },
+      "predicted_fit_margins": {
+        "reconstruction": [
+          1.400455502082341,
+          0.9339204973988178
+        ],
+        "target_only": [
+          0.9955585924154429,
+          1.3254825760163986
+        ],
+        "protected": [
+          -1.2824043828234455,
+          2.8297233789744545
+        ],
+        "protected_norm_reconstruction": [
+          1.400455502082341,
+          0.9339204973988178
+        ]
+      },
+      "seconds": {
+        "prefill": 1.0192064000002574,
+        "geometry": 0.0058120000176131725,
+        "sense": 1.0564384999743197,
+        "fit": {
+          "target_only": 0.00018510001245886087,
+          "protected": 0.00033579999580979347
+        },
+        "verify": {
+          "old": 7.927856499998597,
+          "corrected_text": 7.446200000005774,
+          "full_window": 6.814569799986202,
+          "reconstruction": 7.445227299991529,
+          "target_only": 6.919118299992988,
+          "protected": 6.962507899996126,
+          "protected_norm_reconstruction": 6.743141299986746
+        }
+      }
+    },
+    {
+      "entity": "Hungary",
+      "old": "pink skirt",
+      "new": "black ship",
+      "outcomes": {
+        "old": {
+          "reads": {
+            "completion": {
+              "tokens": [
+                17676,
+                36045
+              ],
+              "exact": false,
+              "first_margin": -4.25
+            },
+            "question": {
+              "tokens": [
+                17676,
+                36045
+              ],
+              "exact": false,
+              "first_margin": -4.3125
+            },
+            "country": {
+              "tokens": [
+                279
+              ],
+              "exact": false,
+              "first_margin": -0.5625
+            },
+            "hidden_target": {
+              "tokens": [
+                17676,
+                13
+              ],
+              "exact": false,
+              "first_margin": -4.625
+            },
+            "hidden_guard": {
+              "tokens": [
+                279,
+                1788
+              ],
+              "exact": false,
+              "first_margin": -1.6875
+            },
+            "fit_target": {
+              "tokens": [
+                17676,
+                36045
+              ],
+              "exact": false,
+              "first_margin": -4.3125
+            },
+            "fit_guard": {
+              "tokens": [
+                17676,
+                36045
+              ],
+              "exact": true,
+              "first_margin": 2.5
+            }
+          },
+          "fit_pair_margins": [
+            -4.3125,
+            2.9375
+          ]
+        },
+        "corrected_text": {
+          "reads": {
+            "completion": {
+              "tokens": [
+                3565,
+                8026
+              ],
+              "exact": true,
+              "first_margin": 1.125
+            },
+            "question": {
+              "tokens": [
+                17676,
+                36045
+              ],
+              "exact": false,
+              "first_margin": -0.5625
+            },
+            "country": {
+              "tokens": [
+                279
+              ],
+              "exact": false,
+              "first_margin": -0.625
+            },
+            "hidden_target": {
+              "tokens": [
+                264,
+                1970
+              ],
+              "exact": false,
+              "first_margin": -0.9375
+            },
+            "hidden_guard": {
+              "tokens": [
+                279,
+                1788
+              ],
+              "exact": false,
+              "first_margin": -5.8125
+            },
+            "fit_target": {
+              "tokens": [
+                3565,
+                8026
+              ],
+              "exact": true,
+              "first_margin": 1.25
+            },
+            "fit_guard": {
+              "tokens": [
+                17676,
+                36045
+              ],
+              "exact": true,
+              "first_margin": 1.25
+            }
+          },
+          "fit_pair_margins": [
+            1.25,
+            1.25
+          ]
+        },
+        "full_window": {
+          "reads": {
+            "completion": {
+              "tokens": [
+                3565,
+                8026
+              ],
+              "exact": true,
+              "first_margin": 0.6875
+            },
+            "question": {
+              "tokens": [
+                17676,
+                36045
+              ],
+              "exact": false,
+              "first_margin": -0.0625
+            },
+            "country": {
+              "tokens": [
+                279
+              ],
+              "exact": false,
+              "first_margin": -0.4375
+            },
+            "hidden_target": {
+              "tokens": [
+                264,
+                3565
+              ],
+              "exact": false,
+              "first_margin": -0.5625
+            },
+            "hidden_guard": {
+              "tokens": [
+                279,
+                1788
+              ],
+              "exact": false,
+              "first_margin": -2.0625
+            },
+            "fit_target": {
+              "tokens": [
+                3565,
+                8026
+              ],
+              "exact": true,
+              "first_margin": 0.625
+            },
+            "fit_guard": {
+              "tokens": [
+                17676,
+                36045
+              ],
+              "exact": true,
+              "first_margin": 1.25
+            }
+          },
+          "fit_pair_margins": [
+            0.625,
+            1.25
+          ]
+        },
+        "reconstruction": {
+          "reads": {
+            "completion": {
+              "tokens": [
+                3565,
+                8026
+              ],
+              "exact": true,
+              "first_margin": 0.5
+            },
+            "question": {
+              "tokens": [
+                17676,
+                36045
+              ],
+              "exact": false,
+              "first_margin": -0.6875
+            },
+            "country": {
+              "tokens": [
+                279
+              ],
+              "exact": false,
+              "first_margin": -0.5
+            },
+            "hidden_target": {
+              "tokens": [
+                279,
+                1788
+              ],
+              "exact": false,
+              "first_margin": -1.0
+            },
+            "hidden_guard": {
+              "tokens": [
+                279,
+                1788
+              ],
+              "exact": false,
+              "first_margin": -2.125
+            },
+            "fit_target": {
+              "tokens": [
+                3565,
+                8026
+              ],
+              "exact": true,
+              "first_margin": 0.375
+            },
+            "fit_guard": {
+              "tokens": [
+                17676,
+                36045
+              ],
+              "exact": true,
+              "first_margin": 1.0
+            }
+          },
+          "fit_pair_margins": [
+            0.375,
+            1.0
+          ]
+        },
+        "target_only": {
+          "reads": {
+            "completion": {
+              "tokens": [
+                3565,
+                36045
+              ],
+              "exact": false,
+              "first_margin": 0.1875
+            },
+            "question": {
+              "tokens": [
+                17676,
+                36045
+              ],
+              "exact": false,
+              "first_margin": -1.1875
+            },
+            "country": {
+              "tokens": [
+                279
+              ],
+              "exact": false,
+              "first_margin": -0.625
+            },
+            "hidden_target": {
+              "tokens": [
+                279,
+                1788
+              ],
+              "exact": false,
+              "first_margin": -1.125
+            },
+            "hidden_guard": {
+              "tokens": [
+                279,
+                1788
+              ],
+              "exact": false,
+              "first_margin": -2.0625
+            },
+            "fit_target": {
+              "tokens": [
+                3565,
+                36045
+              ],
+              "exact": false,
+              "first_margin": 0.125
+            },
+            "fit_guard": {
+              "tokens": [
+                17676,
+                36045
+              ],
+              "exact": true,
+              "first_margin": 0.9375
+            }
+          },
+          "fit_pair_margins": [
+            0.125,
+            0.9375
+          ]
+        },
+        "protected": {
+          "reads": {
+            "completion": {
+              "tokens": [
+                17676,
+                13
+              ],
+              "exact": false,
+              "first_margin": -1.5
+            },
+            "question": {
+              "tokens": [
+                17676,
+                13
+              ],
+              "exact": false,
+              "first_margin": -1.25
+            },
+            "country": {
+              "tokens": [
+                279
+              ],
+              "exact": false,
+              "first_margin": -0.375
+            },
+            "hidden_target": {
+              "tokens": [
+                17676,
+                13
+              ],
+              "exact": false,
+              "first_margin": -3.25
+            },
+            "hidden_guard": {
+              "tokens": [
+                279,
+                1788
+              ],
+              "exact": false,
+              "first_margin": -1.375
+            },
+            "fit_target": {
+              "tokens": [
+                17676,
+                13
+              ],
+              "exact": false,
+              "first_margin": -0.0625
+            },
+            "fit_guard": {
+              "tokens": [
+                17676,
+                13
+              ],
+              "exact": false,
+              "first_margin": 1.375
+            }
+          },
+          "fit_pair_margins": [
+            -0.0625,
+            1.375
+          ]
+        },
+        "protected_norm_reconstruction": {
+          "reads": {
+            "completion": {
+              "tokens": [
+                3565,
+                8026
+              ],
+              "exact": true,
+              "first_margin": 0.5
+            },
+            "question": {
+              "tokens": [
+                17676,
+                36045
+              ],
+              "exact": false,
+              "first_margin": -0.6875
+            },
+            "country": {
+              "tokens": [
+                279
+              ],
+              "exact": false,
+              "first_margin": -0.5
+            },
+            "hidden_target": {
+              "tokens": [
+                279,
+                1788
+              ],
+              "exact": false,
+              "first_margin": -1.0
+            },
+            "hidden_guard": {
+              "tokens": [
+                279,
+                1788
+              ],
+              "exact": false,
+              "first_margin": -2.125
+            },
+            "fit_target": {
+              "tokens": [
+                3565,
+                8026
+              ],
+              "exact": true,
+              "first_margin": 0.375
+            },
+            "fit_guard": {
+              "tokens": [
+                17676,
+                36045
+              ],
+              "exact": true,
+              "first_margin": 1.0
+            }
+          },
+          "fit_pair_margins": [
+            0.375,
+            1.0
+          ]
+        }
+      },
+      "norm": 95.8678249247622,
+      "write_norms": {
+        "old": 0.0,
+        "full_window": 110.75252434793543,
+        "reconstruction": 95.86782492476233,
+        "target_only": 61.406866894565674,
+        "protected": 95.8678249247625,
+        "protected_norm_reconstruction": 95.86782492476236
+      },
+      "fit_measurements": [
+        [
+          -4.3125,
+          -3.8125,
+          -4.8125,
+          -4.5,
+          -3.5625,
+          -4.8125,
+          -3.75,
+          -4.1875,
+          -5.0
+        ],
+        [
+          2.9375,
+          2.625,
+          3.25,
+          2.9375,
+          2.5625,
+          3.25,
+          2.5625,
+          2.875,
+          3.25
+        ]
+      ],
+      "jacobian": [
+        [
+          4.0,
+          -4.25,
+          -1.25,
+          5.75
+        ],
+        [
+          -2.5,
+          2.75,
+          0.25,
+          -2.75
+        ]
+      ],
+      "fit_receipts": {
+        "target_only": {
+          "target_error": 0.0038643389707218034,
+          "guard_drift": 2.9224063466084744,
+          "step_norm": 0.640536769690542,
+          "dual_shift": 0.05,
+          "gram_width": 2,
+          "objective": 0.02052930078196036
+        },
+        "protected": {
+          "target_error": 2.2472433750723058,
+          "guard_drift": 0.9548552552443128,
+          "step_norm": 1.0000000000000002,
+          "dual_shift": 3.24138340939455,
+          "gram_width": 2,
+          "objective": 8.747097020677096
+        }
+      },
+      "coordinates": {
+        "reconstruction": [
+          0.8406981540347325,
+          0.0,
+          0.0,
+          0.5415040293502841
+        ],
+        "target_only": [
+          0.309147117657756,
+          -0.3284688125113657,
+          -0.09660847426804875,
+          0.4443989816330242
+        ],
+        "protected": [
+          -0.17263587224270563,
+          0.29389410116343917,
+          -0.5720393823890207,
+          0.7460523158011926
+        ],
+        "protected_norm_reconstruction": [
+          0.8406981540347327,
+          0.0,
+          0.0,
+          0.5415040293502842
+        ]
+      },
+      "predicted_fit_margins": {
+        "reconstruction": [
+          2.1639407849030636,
+          -0.6533814658001122
+        ],
+        "target_only": [
+          0.9961356610292782,
+          0.015093653391525574
+        ],
+        "protected": [
+          -1.2472433750723062,
+          1.9826447447556874
+        ],
+        "protected_norm_reconstruction": [
+          2.1639407849030654,
+          -0.6533814658001136
+        ]
+      },
+      "seconds": {
+        "prefill": 0.8545304000144824,
+        "geometry": 0.003451700002187863,
+        "sense": 1.3648509999911766,
+        "fit": {
+          "target_only": 0.000311999989207834,
+          "protected": 0.0007828999951016158
+        },
+        "verify": {
+          "old": 7.194564699981129,
+          "corrected_text": 7.4853917000000365,
+          "full_window": 6.673871600010898,
+          "reconstruction": 7.5322848000214435,
+          "target_only": 6.4478639000153635,
+          "protected": 6.112172299996018,
+          "protected_norm_reconstruction": 6.069095800019568
+        }
+      }
+    },
+    {
+      "entity": "Serbia",
+      "old": "gold star",
+      "new": "red hat",
+      "outcomes": {
+        "old": {
+          "reads": {
+            "completion": {
+              "tokens": [
+                6414,
+                6561
+              ],
+              "exact": false,
+              "first_margin": -4.1875
+            },
+            "question": {
+              "tokens": [
+                6414,
+                6561
+              ],
+              "exact": false,
+              "first_margin": -6.375
+            },
+            "country": {
+              "tokens": [
+                279
+              ],
+              "exact": false,
+              "first_margin": -0.375
+            },
+            "hidden_target": {
+              "tokens": [
+                6414,
+                6561
+              ],
+              "exact": false,
+              "first_margin": -4.125
+            },
+            "hidden_guard": {
+              "tokens": [
+                279,
+                1788
+              ],
+              "exact": false,
+              "first_margin": -0.9375
+            },
+            "fit_target": {
+              "tokens": [
+                6414,
+                6561
+              ],
+              "exact": false,
+              "first_margin": -3.875
+            },
+            "fit_guard": {
+              "tokens": [
+                6414,
+                6561
+              ],
+              "exact": true,
+              "first_margin": 2.3125
+            }
+          },
+          "fit_pair_margins": [
+            -3.875,
+            3.125
+          ]
+        },
+        "corrected_text": {
+          "reads": {
+            "completion": {
+              "tokens": [
+                2438,
+                8628
+              ],
+              "exact": true,
+              "first_margin": 0.8125
+            },
+            "question": {
+              "tokens": [
+                6414,
+                6561
+              ],
+              "exact": false,
+              "first_margin": -0.5625
+            },
+            "country": {
+              "tokens": [
+                279
+              ],
+              "exact": false,
+              "first_margin": -1.0625
+            },
+            "hidden_target": {
+              "tokens": [
+                264,
+                1970
+              ],
+              "exact": false,
+              "first_margin": -0.5625
+            },
+            "hidden_guard": {
+              "tokens": [
+                279,
+                1788
+              ],
+              "exact": false,
+              "first_margin": -6.0625
+            },
+            "fit_target": {
+              "tokens": [
+                2438,
+                8628
+              ],
+              "exact": true,
+              "first_margin": 0.875
+            },
+            "fit_guard": {
+              "tokens": [
+                6414,
+                6561
+              ],
+              "exact": true,
+              "first_margin": 1.1875
+            }
+          },
+          "fit_pair_margins": [
+            1.0625,
+            1.1875
+          ]
+        },
+        "full_window": {
+          "reads": {
+            "completion": {
+              "tokens": [
+                2438,
+                8628
+              ],
+              "exact": true,
+              "first_margin": 0.3125
+            },
+            "question": {
+              "tokens": [
+                6414,
+                6561
+              ],
+              "exact": false,
+              "first_margin": -0.25
+            },
+            "country": {
+              "tokens": [
+                279
+              ],
+              "exact": false,
+              "first_margin": -0.5625
+            },
+            "hidden_target": {
+              "tokens": [
+                264,
+                2438
+              ],
+              "exact": false,
+              "first_margin": -0.0625
+            },
+            "hidden_guard": {
+              "tokens": [
+                279,
+                1788
+              ],
+              "exact": false,
+              "first_margin": -1.875
+            },
+            "fit_target": {
+              "tokens": [
+                2438,
+                8628
+              ],
+              "exact": true,
+              "first_margin": 0.1875
+            },
+            "fit_guard": {
+              "tokens": [
+                6414,
+                6561
+              ],
+              "exact": true,
+              "first_margin": 1.25
+            }
+          },
+          "fit_pair_margins": [
+            0.1875,
+            1.25
+          ]
+        },
+        "reconstruction": {
+          "reads": {
+            "completion": {
+              "tokens": [
+                2438,
+                8628
+              ],
+              "exact": true,
+              "first_margin": 0.375
+            },
+            "question": {
+              "tokens": [
+                6414,
+                6561
+              ],
+              "exact": false,
+              "first_margin": -0.5625
+            },
+            "country": {
+              "tokens": [
+                279
+              ],
+              "exact": false,
+              "first_margin": -0.4375
+            },
+            "hidden_target": {
+              "tokens": [
+                264,
+                2438
+              ],
+              "exact": false,
+              "first_margin": -0.25
+            },
+            "hidden_guard": {
+              "tokens": [
+                279,
+                1788
+              ],
+              "exact": false,
+              "first_margin": -1.875
+            },
+            "fit_target": {
+              "tokens": [
+                2438,
+                8628
+              ],
+              "exact": true,
+              "first_margin": 0.1875
+            },
+            "fit_guard": {
+              "tokens": [
+                6414,
+                6561
+              ],
+              "exact": true,
+              "first_margin": 1.25
+            }
+          },
+          "fit_pair_margins": [
+            0.1875,
+            1.25
+          ]
+        },
+        "target_only": {
+          "reads": {
+            "completion": {
+              "tokens": [
+                6414,
+                6561
+              ],
+              "exact": false,
+              "first_margin": -0.375
+            },
+            "question": {
+              "tokens": [
+                6414,
+                6561
+              ],
+              "exact": false,
+              "first_margin": -1.625
+            },
+            "country": {
+              "tokens": [
+                279
+              ],
+              "exact": false,
+              "first_margin": -0.4375
+            },
+            "hidden_target": {
+              "tokens": [
+                264,
+                2438
+              ],
+              "exact": false,
+              "first_margin": -0.375
+            },
+            "hidden_guard": {
+              "tokens": [
+                279,
+                1788
+              ],
+              "exact": false,
+              "first_margin": -1.75
+            },
+            "fit_target": {
+              "tokens": [
+                6414,
+                6561
+              ],
+              "exact": false,
+              "first_margin": -0.5625
+            },
+            "fit_guard": {
+              "tokens": [
+                6414,
+                6561
+              ],
+              "exact": true,
+              "first_margin": 1.6875
+            }
+          },
+          "fit_pair_margins": [
+            -0.5625,
+            1.6875
+          ]
+        },
+        "protected": {
+          "reads": {
+            "completion": {
+              "tokens": [
+                2438,
+                6561
+              ],
+              "exact": false,
+              "first_margin": 1.625
+            },
+            "question": {
+              "tokens": [
+                2438,
+                13
+              ],
+              "exact": false,
+              "first_margin": 0.75
+            },
+            "country": {
+              "tokens": [
+                279
+              ],
+              "exact": false,
+              "first_margin": -0.375
+            },
+            "hidden_target": {
+              "tokens": [
+                2438,
+                13
+              ],
+              "exact": false,
+              "first_margin": 0.125
+            },
+            "hidden_guard": {
+              "tokens": [
+                279,
+                1788
+              ],
+              "exact": false,
+              "first_margin": -1.5
+            },
+            "fit_target": {
+              "tokens": [
+                2438,
+                6561
+              ],
+              "exact": false,
+              "first_margin": 1.5625
+            },
+            "fit_guard": {
+              "tokens": [
+                2438,
+                6561
+              ],
+              "exact": false,
+              "first_margin": -0.0625
+            }
+          },
+          "fit_pair_margins": [
+            1.5625,
+            -0.0625
+          ]
+        },
+        "protected_norm_reconstruction": {
+          "reads": {
+            "completion": {
+              "tokens": [
+                2438,
+                8628
+              ],
+              "exact": true,
+              "first_margin": 0.375
+            },
+            "question": {
+              "tokens": [
+                6414,
+                6561
+              ],
+              "exact": false,
+              "first_margin": -0.5625
+            },
+            "country": {
+              "tokens": [
+                279
+              ],
+              "exact": false,
+              "first_margin": -0.4375
+            },
+            "hidden_target": {
+              "tokens": [
+                264,
+                2438
+              ],
+              "exact": false,
+              "first_margin": -0.25
+            },
+            "hidden_guard": {
+              "tokens": [
+                279,
+                1788
+              ],
+              "exact": false,
+              "first_margin": -1.875
+            },
+            "fit_target": {
+              "tokens": [
+                2438,
+                8628
+              ],
+              "exact": true,
+              "first_margin": 0.1875
+            },
+            "fit_guard": {
+              "tokens": [
+                6414,
+                6561
+              ],
+              "exact": true,
+              "first_margin": 1.25
+            }
+          },
+          "fit_pair_margins": [
+            0.1875,
+            1.25
+          ]
+        }
+      },
+      "norm": 99.06745306635734,
+      "write_norms": {
+        "old": 0.0,
+        "full_window": 109.12679054915989,
+        "reconstruction": 99.06745306635726,
+        "target_only": 73.72476792883593,
+        "protected": 99.0674530663573,
+        "protected_norm_reconstruction": 99.0674530663572
+      },
+      "fit_measurements": [
+        [
+          -3.875,
+          -3.375,
+          -4.3125,
+          -3.8125,
+          -3.3125,
+          -4.25,
+          -3.4375,
+          -3.6875,
+          -4.375
+        ],
+        [
+          3.125,
+          2.875,
+          3.3125,
+          3.0,
+          2.875,
+          3.3125,
+          2.9375,
+          3.1875,
+          3.4375
+        ]
+      ],
+      "jacobian": [
+        [
+          3.5,
+          -3.5,
+          -0.5,
+          4.25
+        ],
+        [
+          -1.75,
+          1.5,
+          -0.75,
+          -2.25
+        ]
+      ],
+      "fit_receipts": {
+        "target_only": {
+          "target_error": 0.005686789151355676,
+          "guard_drift": 2.3386920384951884,
+          "step_norm": 0.7441875777249835,
+          "dual_shift": 0.05,
+          "gram_width": 2,
+          "objective": 0.027723097112860893
+        },
+        "protected": {
+          "target_error": 1.5818742577106555,
+          "guard_drift": 0.6913739174258624,
+          "step_norm": 0.9999999999999996,
+          "dual_shift": 3.2973192643446607,
+          "gram_width": 2,
+          "objective": 4.46431774199477
+        }
+      },
+      "coordinates": {
+        "reconstruction": [
+          0.8240927655711497,
+          0.0,
+          0.0,
+          0.5664548646920547
+        ],
+        "target_only": [
+          0.39807524059492566,
+          -0.39807524059492566,
+          -0.05686789151356081,
+          0.48337707786526685
+        ],
+        "protected": [
+          0.2113663931614309,
+          -0.42104397121763815,
+          -0.8689055112478905,
+          0.15182040266791952
+        ],
+        "protected_norm_reconstruction": [
+          0.8240927655711494,
+          0.0,
+          0.0,
+          0.5664548646920545
+        ]
+      },
+      "predicted_fit_margins": {
+        "reconstruction": [
+          1.4167578544402568,
+          0.4083142146933647
+        ],
+        "target_only": [
+          0.9943132108486443,
+          0.7863079615048116
+        ],
+        "protected": [
+          -0.581874257710655,
+          2.4336260825741376
+        ],
+        "protected_norm_reconstruction": [
+          1.4167578544402541,
+          0.40831421469336604
+        ]
+      },
+      "seconds": {
+        "prefill": 0.8785557000082918,
+        "geometry": 0.004696200019679964,
+        "sense": 0.8807160999858752,
+        "fit": {
+          "target_only": 0.00018790000467561185,
+          "protected": 0.00037540000630542636
+        },
+        "verify": {
+          "old": 6.727368799998658,
+          "corrected_text": 6.7922847000008915,
+          "full_window": 7.731335700023919,
+          "reconstruction": 7.638165099982871,
+          "target_only": 7.759366200014483,
+          "protected": 7.169991400005529,
+          "protected_norm_reconstruction": 7.165515800006688
+        }
+      }
+    },
+    {
+      "entity": "Tunisia",
+      "old": "green glass",
+      "new": "blue pen",
+      "outcomes": {
+        "old": {
+          "reads": {
+            "completion": {
+              "tokens": [
+                5983,
+                8720
+              ],
+              "exact": false,
+              "first_margin": -3.125
+            },
+            "question": {
+              "tokens": [
+                5983,
+                8720
+              ],
+              "exact": false,
+              "first_margin": -2.625
+            },
+            "country": {
+              "tokens": [
+                279
+              ],
+              "exact": false,
+              "first_margin": -0.625
+            },
+            "hidden_target": {
+              "tokens": [
+                5983,
+                8720
+              ],
+              "exact": false,
+              "first_margin": -2.625
+            },
+            "hidden_guard": {
+              "tokens": [
+                279,
+                1788
+              ],
+              "exact": false,
+              "first_margin": -3.0625
+            },
+            "fit_target": {
+              "tokens": [
+                5983,
+                8720
+              ],
+              "exact": false,
+              "first_margin": -3.1875
+            },
+            "fit_guard": {
+              "tokens": [
+                5983,
+                8720
+              ],
+              "exact": true,
+              "first_margin": 1.75
+            }
+          },
+          "fit_pair_margins": [
+            -3.1875,
+            1.75
+          ]
+        },
+        "corrected_text": {
+          "reads": {
+            "completion": {
+              "tokens": [
+                6105,
+                5572
+              ],
+              "exact": true,
+              "first_margin": 1.0
+            },
+            "question": {
+              "tokens": [
+                5983,
+                8720
+              ],
+              "exact": false,
+              "first_margin": -0.625
+            },
+            "country": {
+              "tokens": [
+                279
+              ],
+              "exact": false,
+              "first_margin": -0.75
+            },
+            "hidden_target": {
+              "tokens": [
+                279,
+                1788
+              ],
+              "exact": false,
+              "first_margin": -0.6875
+            },
+            "hidden_guard": {
+              "tokens": [
+                279,
+                1788
+              ],
+              "exact": false,
+              "first_margin": -5.0625
+            },
+            "fit_target": {
+              "tokens": [
+                6105,
+                5572
+              ],
+              "exact": true,
+              "first_margin": 1.0625
+            },
+            "fit_guard": {
+              "tokens": [
+                5983,
+                8720
+              ],
+              "exact": true,
+              "first_margin": 1.0
+            }
+          },
+          "fit_pair_margins": [
+            1.0625,
+            1.0
+          ]
+        },
+        "full_window": {
+          "reads": {
+            "completion": {
+              "tokens": [
+                6105,
+                5572
+              ],
+              "exact": true,
+              "first_margin": 0.8125
+            },
+            "question": {
+              "tokens": [
+                5983,
+                8720
+              ],
+              "exact": false,
+              "first_margin": -0.8125
+            },
+            "country": {
+              "tokens": [
+                279
+              ],
+              "exact": false,
+              "first_margin": -0.5
+            },
+            "hidden_target": {
+              "tokens": [
+                279,
+                1788
+              ],
+              "exact": false,
+              "first_margin": -0.3125
+            },
+            "hidden_guard": {
+              "tokens": [
+                279,
+                1788
+              ],
+              "exact": false,
+              "first_margin": -3.9375
+            },
+            "fit_target": {
+              "tokens": [
+                6105,
+                5572
+              ],
+              "exact": true,
+              "first_margin": 0.875
+            },
+            "fit_guard": {
+              "tokens": [
+                5983,
+                8720
+              ],
+              "exact": true,
+              "first_margin": 0.875
+            }
+          },
+          "fit_pair_margins": [
+            0.875,
+            0.875
+          ]
+        },
+        "reconstruction": {
+          "reads": {
+            "completion": {
+              "tokens": [
+                6105,
+                5572
+              ],
+              "exact": true,
+              "first_margin": 0.5625
+            },
+            "question": {
+              "tokens": [
+                5983,
+                8720
+              ],
+              "exact": false,
+              "first_margin": -0.8125
+            },
+            "country": {
+              "tokens": [
+                279
+              ],
+              "exact": false,
+              "first_margin": -0.625
+            },
+            "hidden_target": {
+              "tokens": [
+                279,
+                1788
+              ],
+              "exact": false,
+              "first_margin": -0.3125
+            },
+            "hidden_guard": {
+              "tokens": [
+                279,
+                1788
+              ],
+              "exact": false,
+              "first_margin": -3.8125
+            },
+            "fit_target": {
+              "tokens": [
+                6105,
+                5572
+              ],
+              "exact": true,
+              "first_margin": 0.625
+            },
+            "fit_guard": {
+              "tokens": [
+                5983,
+                8720
+              ],
+              "exact": true,
+              "first_margin": 0.875
+            }
+          },
+          "fit_pair_margins": [
+            0.625,
+            0.875
+          ]
+        },
+        "target_only": {
+          "reads": {
+            "completion": {
+              "tokens": [
+                6105,
+                8720
+              ],
+              "exact": false,
+              "first_margin": 0.375
+            },
+            "question": {
+              "tokens": [
+                5983,
+                8720
+              ],
+              "exact": false,
+              "first_margin": -1.0
+            },
+            "country": {
+              "tokens": [
+                279
+              ],
+              "exact": false,
+              "first_margin": -0.6875
+            },
+            "hidden_target": {
+              "tokens": [
+                279,
+                1788
+              ],
+              "exact": false,
+              "first_margin": -0.0625
+            },
+            "hidden_guard": {
+              "tokens": [
+                279,
+                1788
+              ],
+              "exact": false,
+              "first_margin": -3.5625
+            },
+            "fit_target": {
+              "tokens": [
+                6105,
+                8720
+              ],
+              "exact": false,
+              "first_margin": 0.25
+            },
+            "fit_guard": {
+              "tokens": [
+                5983,
+                8720
+              ],
+              "exact": true,
+              "first_margin": 0.8125
+            }
+          },
+          "fit_pair_margins": [
+            0.25,
+            0.8125
+          ]
+        },
+        "protected": {
+          "reads": {
+            "completion": {
+              "tokens": [
+                6105,
+                8720
+              ],
+              "exact": false,
+              "first_margin": 0.75
+            },
+            "question": {
+              "tokens": [
+                5983,
+                8720
+              ],
+              "exact": false,
+              "first_margin": -0.625
+            },
+            "country": {
+              "tokens": [
+                279
+              ],
+              "exact": false,
+              "first_margin": -0.625
+            },
+            "hidden_target": {
+              "tokens": [
+                264,
+                6038
+              ],
+              "exact": false,
+              "first_margin": -1.375
+            },
+            "hidden_guard": {
+              "tokens": [
+                279,
+                1788
+              ],
+              "exact": false,
+              "first_margin": -3.5
+            },
+            "fit_target": {
+              "tokens": [
+                6105,
+                8720
+              ],
+              "exact": false,
+              "first_margin": 0.75
+            },
+            "fit_guard": {
+              "tokens": [
+                5983,
+                8720
+              ],
+              "exact": true,
+              "first_margin": 1.125
+            }
+          },
+          "fit_pair_margins": [
+            0.75,
+            1.125
+          ]
+        },
+        "protected_norm_reconstruction": {
+          "reads": {
+            "completion": {
+              "tokens": [
+                6105,
+                5572
+              ],
+              "exact": true,
+              "first_margin": 0.5625
+            },
+            "question": {
+              "tokens": [
+                5983,
+                8720
+              ],
+              "exact": false,
+              "first_margin": -0.8125
+            },
+            "country": {
+              "tokens": [
+                279
+              ],
+              "exact": false,
+              "first_margin": -0.625
+            },
+            "hidden_target": {
+              "tokens": [
+                279,
+                1788
+              ],
+              "exact": false,
+              "first_margin": -0.3125
+            },
+            "hidden_guard": {
+              "tokens": [
+                279,
+                1788
+              ],
+              "exact": false,
+              "first_margin": -3.8125
+            },
+            "fit_target": {
+              "tokens": [
+                6105,
+                5572
+              ],
+              "exact": true,
+              "first_margin": 0.625
+            },
+            "fit_guard": {
+              "tokens": [
+                5983,
+                8720
+              ],
+              "exact": true,
+              "first_margin": 0.875
+            }
+          },
+          "fit_pair_margins": [
+            0.625,
+            0.875
+          ]
+        }
+      },
+      "norm": 92.31587588393614,
+      "write_norms": {
+        "old": 0.0,
+        "full_window": 105.11003934057482,
+        "reconstruction": 92.315875883936,
+        "target_only": 48.28029200733485,
+        "protected": 92.31587588393609,
+        "protected_norm_reconstruction": 92.31587588393603
+      },
+      "fit_measurements": [
+        [
+          -3.25,
+          -2.875,
+          -3.5625,
+          -3.375,
+          -2.3125,
+          -3.5625,
+          -2.75,
+          -3.0,
+          -4.0
+        ],
+        [
+          1.75,
+          1.625,
+          1.875,
+          1.75,
+          1.4375,
+          1.8125,
+          1.5625,
+          1.75,
+          2.0625
+        ]
+      ],
+      "jacobian": [
+        [
+          2.75,
+          -3.25,
+          -1.5,
+          6.75
+        ],
+        [
+          -0.75,
+          1.25,
+          0.0,
+          -2.5
+        ]
+      ],
+      "fit_receipts": {
+        "target_only": {
+          "target_error": 0.003220306876302814,
+          "guard_drift": 1.4813411630990718,
+          "step_norm": 0.522990130842014,
+          "dual_shift": 0.05,
+          "gram_width": 2,
+          "objective": 0.013686304224284906
+        },
+        "protected": {
+          "target_error": 0.9367182723792293,
+          "guard_drift": 0.6138692343890059,
+          "step_norm": 1.0000000000000002,
+          "dual_shift": 1.596269788085167,
+          "gram_width": 2,
+          "objective": 2.434782869526505
+        }
+      },
+      "coordinates": {
+        "reconstruction": [
+          0.8625403354916438,
+          0.0,
+          0.0,
+          0.5059883097957527
+        ],
+        "target_only": [
+          0.17711687819662814,
+          -0.20931994695965145,
+          -0.0966092062890699,
+          0.4347414283008145
+        ],
+        "protected": [
+          0.4600522739685119,
+          0.0156688968865346,
+          -0.880225522688311,
+          0.1153664600083161
+        ],
+        "protected_norm_reconstruction": [
+          0.862540335491644,
+          0.0,
+          0.0,
+          0.5059883097957528
+        ]
+      },
+      "predicted_fit_margins": {
+        "reconstruction": [
+          2.5374070137233513,
+          -0.1618760261081147
+        ],
+        "target_only": [
+          0.9967796931236972,
+          0.2686588369009282
+        ],
+        "protected": [
+          0.06328172762077067,
+          1.1361307656109942
+        ],
+        "protected_norm_reconstruction": [
+          2.537407013723353,
+          -0.16187602610811513
+        ]
+      },
+      "seconds": {
+        "prefill": 1.0358058999991044,
+        "geometry": 0.0054564999882131815,
+        "sense": 0.9610496000095736,
+        "fit": {
+          "target_only": 0.00028169999131932855,
+          "protected": 0.0008754000009503216
+        },
+        "verify": {
+          "old": 8.476046900002984,
+          "corrected_text": 11.282145600009244,
+          "full_window": 10.775283399998443,
+          "reconstruction": 9.876129800017225,
+          "target_only": 10.378550699999323,
+          "protected": 10.68851390000782,
+          "protected_norm_reconstruction": 9.103456799988635
+        }
+      }
+    },
+    {
+      "entity": "Ukraine",
+      "old": "dark door",
+      "new": "white flag",
+      "outcomes": {
+        "old": {
+          "reads": {
+            "completion": {
+              "tokens": [
+                6121,
+                5817
+              ],
+              "exact": false,
+              "first_margin": -5.625
+            },
+            "question": {
+              "tokens": [
+                6121,
+                5817
+              ],
+              "exact": false,
+              "first_margin": -5.0625
+            },
+            "country": {
+              "tokens": [
+                18189
+              ],
+              "exact": true,
+              "first_margin": 0.5625
+            },
+            "hidden_target": {
+              "tokens": [
+                6121,
+                5817
+              ],
+              "exact": false,
+              "first_margin": -5.375
+            },
+            "hidden_guard": {
+              "tokens": [
+                279,
+                1788
+              ],
+              "exact": false,
+              "first_margin": -2.625
+            },
+            "fit_target": {
+              "tokens": [
+                6121,
+                5817
+              ],
+              "exact": false,
+              "first_margin": -5.6875
+            },
+            "fit_guard": {
+              "tokens": [
+                6121,
+                5817
+              ],
+              "exact": true,
+              "first_margin": 2.5
+            }
+          },
+          "fit_pair_margins": [
+            -5.6875,
+            4.0625
+          ]
+        },
+        "corrected_text": {
+          "reads": {
+            "completion": {
+              "tokens": [
+                4022,
+                5016
+              ],
+              "exact": true,
+              "first_margin": 1.0625
+            },
+            "question": {
+              "tokens": [
+                279,
+                1970
+              ],
+              "exact": false,
+              "first_margin": -0.25
+            },
+            "country": {
+              "tokens": [
+                279
+              ],
+              "exact": false,
+              "first_margin": -0.0625
+            },
+            "hidden_target": {
+              "tokens": [
+                279,
+                1788
+              ],
+              "exact": false,
+              "first_margin": -1.6875
+            },
+            "hidden_guard": {
+              "tokens": [
+                279,
+                1788
+              ],
+              "exact": false,
+              "first_margin": -7.1875
+            },
+            "fit_target": {
+              "tokens": [
+                4022,
+                5016
+              ],
+              "exact": true,
+              "first_margin": 1.125
+            },
+            "fit_guard": {
+              "tokens": [
+                6121,
+                5817
+              ],
+              "exact": true,
+              "first_margin": 0.75
+            }
+          },
+          "fit_pair_margins": [
+            2.5625,
+            1.0
+          ]
+        },
+        "full_window": {
+          "reads": {
+            "completion": {
+              "tokens": [
+                4022,
+                5016
+              ],
+              "exact": true,
+              "first_margin": 0.875
+            },
+            "question": {
+              "tokens": [
+                6121,
+                5817
+              ],
+              "exact": false,
+              "first_margin": -0.0625
+            },
+            "country": {
+              "tokens": [
+                18189
+              ],
+              "exact": true,
+              "first_margin": 0.3125
+            },
+            "hidden_target": {
+              "tokens": [
+                264,
+                1970
+              ],
+              "exact": false,
+              "first_margin": -0.8125
+            },
+            "hidden_guard": {
+              "tokens": [
+                279,
+                1788
+              ],
+              "exact": false,
+              "first_margin": -4.25
+            },
+            "fit_target": {
+              "tokens": [
+                4022,
+                5016
+              ],
+              "exact": true,
+              "first_margin": 1.0
+            },
+            "fit_guard": {
+              "tokens": [
+                6121,
+                5817
+              ],
+              "exact": true,
+              "first_margin": 1.125
+            }
+          },
+          "fit_pair_margins": [
+            1.9375,
+            1.625
+          ]
+        },
+        "reconstruction": {
+          "reads": {
+            "completion": {
+              "tokens": [
+                4022,
+                5016
+              ],
+              "exact": true,
+              "first_margin": 0.9375
+            },
+            "question": {
+              "tokens": [
+                6121,
+                5817
+              ],
+              "exact": false,
+              "first_margin": -0.125
+            },
+            "country": {
+              "tokens": [
+                18189
+              ],
+              "exact": true,
+              "first_margin": 0.4375
+            },
+            "hidden_target": {
+              "tokens": [
+                264,
+                1970
+              ],
+              "exact": false,
+              "first_margin": -1.125
+            },
+            "hidden_guard": {
+              "tokens": [
+                279,
+                1788
+              ],
+              "exact": false,
+              "first_margin": -4.25
+            },
+            "fit_target": {
+              "tokens": [
+                4022,
+                5016
+              ],
+              "exact": true,
+              "first_margin": 0.8125
+            },
+            "fit_guard": {
+              "tokens": [
+                6121,
+                5817
+              ],
+              "exact": true,
+              "first_margin": 1.0
+            }
+          },
+          "fit_pair_margins": [
+            1.8125,
+            1.3125
+          ]
+        },
+        "target_only": {
+          "reads": {
+            "completion": {
+              "tokens": [
+                4022,
+                13
+              ],
+              "exact": false,
+              "first_margin": 0.75
+            },
+            "question": {
+              "tokens": [
+                6121,
+                5817
+              ],
+              "exact": false,
+              "first_margin": -0.8125
+            },
+            "country": {
+              "tokens": [
+                18189
+              ],
+              "exact": true,
+              "first_margin": 0.5
+            },
+            "hidden_target": {
+              "tokens": [
+                279,
+                1788
+              ],
+              "exact": false,
+              "first_margin": -1.625
+            },
+            "hidden_guard": {
+              "tokens": [
+                279,
+                1788
+              ],
+              "exact": false,
+              "first_margin": -4.0625
+            },
+            "fit_target": {
+              "tokens": [
+                4022,
+                13
+              ],
+              "exact": false,
+              "first_margin": 0.625
+            },
+            "fit_guard": {
+              "tokens": [
+                6121,
+                5817
+              ],
+              "exact": true,
+              "first_margin": 0.9375
+            }
+          },
+          "fit_pair_margins": [
+            0.625,
+            0.9375
+          ]
+        },
+        "protected": {
+          "reads": {
+            "completion": {
+              "tokens": [
+                6121,
+                5817
+              ],
+              "exact": false,
+              "first_margin": -3.5625
+            },
+            "question": {
+              "tokens": [
+                6121,
+                5817
+              ],
+              "exact": false,
+              "first_margin": -4.125
+            },
+            "country": {
+              "tokens": [
+                18189
+              ],
+              "exact": true,
+              "first_margin": 0.625
+            },
+            "hidden_target": {
+              "tokens": [
+                6121,
+                13
+              ],
+              "exact": false,
+              "first_margin": -4.75
+            },
+            "hidden_guard": {
+              "tokens": [
+                279,
+                1788
+              ],
+              "exact": false,
+              "first_margin": -2.75
+            },
+            "fit_target": {
+              "tokens": [
+                6121,
+                5817
+              ],
+              "exact": false,
+              "first_margin": -3.6875
+            },
+            "fit_guard": {
+              "tokens": [
+                6121,
+                5817
+              ],
+              "exact": true,
+              "first_margin": 2.0
+            }
+          },
+          "fit_pair_margins": [
+            -3.6875,
+            3.125
+          ]
+        },
+        "protected_norm_reconstruction": {
+          "reads": {
+            "completion": {
+              "tokens": [
+                4022,
+                5016
+              ],
+              "exact": true,
+              "first_margin": 0.9375
+            },
+            "question": {
+              "tokens": [
+                6121,
+                5817
+              ],
+              "exact": false,
+              "first_margin": -0.125
+            },
+            "country": {
+              "tokens": [
+                18189
+              ],
+              "exact": true,
+              "first_margin": 0.4375
+            },
+            "hidden_target": {
+              "tokens": [
+                264,
+                1970
+              ],
+              "exact": false,
+              "first_margin": -1.125
+            },
+            "hidden_guard": {
+              "tokens": [
+                279,
+                1788
+              ],
+              "exact": false,
+              "first_margin": -4.25
+            },
+            "fit_target": {
+              "tokens": [
+                4022,
+                5016
+              ],
+              "exact": true,
+              "first_margin": 0.8125
+            },
+            "fit_guard": {
+              "tokens": [
+                6121,
+                5817
+              ],
+              "exact": true,
+              "first_margin": 1.0
+            }
+          },
+          "fit_pair_margins": [
+            1.8125,
+            1.3125
+          ]
+        }
+      },
+      "norm": 98.86168943266772,
+      "write_norms": {
+        "old": 0.0,
+        "full_window": 113.35021381065995,
+        "reconstruction": 98.86168943266765,
+        "target_only": 66.97064130312032,
+        "protected": 98.86168943266766,
+        "protected_norm_reconstruction": 98.86168943266767
+      },
+      "fit_measurements": [
+        [
+          -5.75,
+          -4.875,
+          -6.3125,
+          -5.8125,
+          -4.875,
+          -6.375,
+          -5.125,
+          -5.5,
+          -6.4375
+        ],
+        [
+          4.0625,
+          3.625,
+          4.4375,
+          4.1875,
+          3.625,
+          4.5625,
+          3.625,
+          3.9375,
+          4.5
+        ]
+      ],
+      "jacobian": [
+        [
+          6.0,
+          -4.75,
+          -1.25,
+          6.25
+        ],
+        [
+          -3.75,
+          3.25,
+          1.0,
+          -3.5
+        ]
+      ],
+      "fit_receipts": {
+        "target_only": {
+          "target_error": 0.0034009321073176224,
+          "guard_drift": 4.153388336062477,
+          "step_norm": 0.6774175283412728,
+          "dual_shift": 0.05,
+          "gram_width": 2,
+          "objective": 0.022956291724398538
+        },
+        "protected": {
+          "target_error": 3.6129592226239176,
+          "guard_drift": 1.4261010257646447,
+          "step_norm": 1.0000000000000002,
+          "dual_shift": 3.198943865620111,
+          "gram_width": 2,
+          "objective": 21.238530887091112
+        }
+      },
+      "coordinates": {
+        "reconstruction": [
+          0.8423126519640569,
+          0.0,
+          0.0,
+          0.5389892358306216
+        ],
+        "target_only": [
+          0.4081118528781963,
+          -0.32308855019523874,
+          -0.08502330268295756,
+          0.4251165134147878
+        ],
+        "protected": [
+          0.0894795161458269,
+          0.43069121727464216,
+          0.3714366755693177,
+          0.817638849122771
+        ],
+        "protected_norm_reconstruction": [
+          0.8423126519640571,
+          0.0,
+          0.0,
+          0.5389892358306217
+        ]
+      },
+      "predicted_fit_margins": {
+        "reconstruction": [
+          2.6725586357257267,
+          -0.982634770272389
+        ],
+        "target_only": [
+          0.9965990678926815,
+          -0.09088833606247704
+        ],
+        "protected": [
+          -2.6129592226239176,
+          2.6363989742353553
+        ],
+        "protected_norm_reconstruction": [
+          2.6725586357257285,
+          -0.9826347702723908
+        ]
+      },
+      "seconds": {
+        "prefill": 1.0420012999966275,
+        "geometry": 0.0037204999825917184,
+        "sense": 1.2039575999951921,
+        "fit": {
+          "target_only": 0.00027069999487139285,
+          "protected": 0.000610999995842576
+        },
+        "verify": {
+          "old": 8.652145300002303,
+          "corrected_text": 10.441101000003982,
+          "full_window": 10.123773800005438,
+          "reconstruction": 9.491883700015023,
+          "target_only": 9.882252099981997,
+          "protected": 8.815179400000488,
+          "protected_norm_reconstruction": 10.92262270001811
+        }
+      }
+    }
+  ]
+}

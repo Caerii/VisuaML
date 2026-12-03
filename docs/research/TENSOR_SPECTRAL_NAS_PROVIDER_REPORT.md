@@ -225,11 +225,14 @@ three in 169.09 seconds, and the two short screens each missed one. The
 screening policies first paid to prepare every group.
 [Shortlist comparison and native audit](QWEN_RECALL_SHORTLIST_RESULTS.md)
 
-The next experiment measures whether a response-aware low-rank fit can
-avoid that preparation and improve native recall at a matched edit norm.
-Independent prompts will test semantic generalization and old recall.
-A separate prospective experiment will test which probes distinguish
-mechanisms most efficiently. [Scientist-guided protocol](FUNCTIONAL_DISCOVERY_NEXT_PHASE.md)
+In a separate rank-two cache experiment, response-aware fitting passed
+zero of eight cases on each of two Qwen widths. Norm-matched
+reconstruction passed two and one. The fitted target and guard responses
+were nearly opposite in both widths and the new paraphrase failed even
+on corrected text. The next comparison separates the archive's answer
+from the old notebook answer and tests different reader and write
+locations with qualified prompts. [Rank-two CUDA report](QWEN_RESPONSE_RANK_RESULTS.md)
+[Scientist-guided protocol](FUNCTIONAL_DISCOVERY_NEXT_PHASE.md)
 
 The desired end state is a library whose entries earn reuse: a mechanism
 measured in one system predicts a useful, verifiable action in another,

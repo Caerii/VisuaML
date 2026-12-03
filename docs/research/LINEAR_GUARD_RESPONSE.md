@@ -31,6 +31,15 @@ so a noisy estimate near zero can make the strict nullspace diagnostic
 unstable. With a fixed positive tolerance, the guard becomes inactive
 once its maximum possible drift is below that tolerance.
 
+For two orthogonal edit directions, the zero-drift gain per unit norm is
+$|t_1g_2-t_2g_1|/\sqrt{g_1^2+g_2^2}$ when the denominator is nonzero.
+Adding a write direction helps when it changes the target and the guard
+in a different proportion from the existing directions. Adding copies
+of the same target-to-guard response ratio can increase unprotected
+gain while leaving the exactly protected gain at zero. This suggests
+testing independently addressable write and read sites by their joint
+responses, even when one of the sites has a weak target effect on its own.
+
 For many linear target and guard rows, let $P$ project onto the guard
 nullspace. The norm-constrained reachable target changes form the
 ellipsoid given by the image of the radius-$r$ ball under $TP$.
