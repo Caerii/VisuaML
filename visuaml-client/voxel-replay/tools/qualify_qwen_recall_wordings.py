@@ -27,6 +27,7 @@ FOLLOWUP = (
 )
 DISTRACTOR = "\nA gardener locked the shed. The radio played upstairs."
 MIN_DEVELOPMENT = 3
+MIN_HOLDOUT = 3
 
 
 def evaluate(exp, cases, families):
@@ -78,13 +79,16 @@ def run(args):
     if selected:
         held_families[selected] = families[selected]
     holdout = evaluate(exp, FOLLOWUP, held_families)
+    holdout_scores = score(holdout, held_families)
     return {"checkpoint": args.checkpoint.name, "device": str(exp.device),
             "tokenizer_sha256": sha256((args.checkpoint / "tokenizer.json").read_bytes()).hexdigest(),
             "runner_sha256": sha256(Path(__file__).read_bytes()).hexdigest(),
             "torch": torch.__version__, "transformers": transformers.__version__,
             "distractor": DISTRACTOR, "families": families, "selected": selected,
             "development_minimum": MIN_DEVELOPMENT, "development_scores": scores,
-            "holdout_scores": score(holdout, held_families), "development": development, "holdout": holdout}
+            "holdout_minimum": MIN_HOLDOUT, "holdout_scores": holdout_scores,
+            "qualified": bool(selected and holdout_scores[selected] >= MIN_HOLDOUT),
+            "development": development, "holdout": holdout}
 
 
 if __name__ == "__main__":
