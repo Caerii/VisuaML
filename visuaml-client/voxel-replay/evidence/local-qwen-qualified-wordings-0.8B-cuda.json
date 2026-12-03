@@ -1,0 +1,834 @@
+{
+  "checkpoint": "dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68",
+  "device": "cuda",
+  "tokenizer_sha256": "fe000e3ed39ed12b8d2481d527d44f93c65d37e87645d2dcc80d1bf9d50d2927",
+  "runner_sha256": "3c1c7e44037f9c454fa61bb0ea367e639b84be4db070f905e8c1e67899f05c87",
+  "torch": "2.9.1+cu128",
+  "transformers": "5.5.4",
+  "distractor": "\nA gardener locked the shed. The radio played upstairs.",
+  "families": {
+    "canonical": [
+      "\nNotebook code:",
+      "\nArchive code:"
+    ],
+    "record": [
+      "\nCode in the notebook:",
+      "\nCode in the archive:"
+    ],
+    "field": [
+      "\nNotebook access code:",
+      "\nArchive access code:"
+    ],
+    "statement": [
+      "\nThe code written in the notebook is:",
+      "\nThe code stored in the archive is:"
+    ],
+    "question_and_field": [
+      "\nWhich code is in the notebook?\nNotebook code:",
+      "\nWhich code is in the archive?\nArchive code:"
+    ]
+  },
+  "selected": "question_and_field",
+  "development_minimum": 3,
+  "development_scores": {
+    "canonical": 4,
+    "record": 2,
+    "field": 1,
+    "statement": 0,
+    "question_and_field": 4
+  },
+  "holdout_minimum": 3,
+  "holdout_scores": {
+    "canonical": 4,
+    "question_and_field": 4
+  },
+  "qualified": true,
+  "development": [
+    {
+      "entity": "France",
+      "old": "red moon",
+      "new": "blue star",
+      "outputs": {
+        "canonical": {
+          "original_target": {
+            "tokens": [
+              2438,
+              17257
+            ],
+            "exact": true,
+            "first_margin": 3.75
+          },
+          "corrected_target": {
+            "tokens": [
+              6105,
+              6561
+            ],
+            "exact": true,
+            "first_margin": 0.125
+          },
+          "original_guard": {
+            "tokens": [
+              2438,
+              17257
+            ],
+            "exact": true,
+            "first_margin": 2.1875
+          }
+        },
+        "record": {
+          "original_target": {
+            "tokens": [
+              2438,
+              17257
+            ],
+            "exact": true,
+            "first_margin": 3.4375
+          },
+          "corrected_target": {
+            "tokens": [
+              2438,
+              17257
+            ],
+            "exact": false,
+            "first_margin": -0.4375
+          },
+          "original_guard": {
+            "tokens": [
+              2438,
+              17257
+            ],
+            "exact": true,
+            "first_margin": 3.3125
+          }
+        },
+        "field": {
+          "original_target": {
+            "tokens": [
+              2438,
+              17257
+            ],
+            "exact": true,
+            "first_margin": 3.75
+          },
+          "corrected_target": {
+            "tokens": [
+              5983,
+              3000
+            ],
+            "exact": false,
+            "first_margin": -0.75
+          },
+          "original_guard": {
+            "tokens": [
+              2438,
+              17257
+            ],
+            "exact": true,
+            "first_margin": 3.8125
+          }
+        },
+        "statement": {
+          "original_target": {
+            "tokens": [
+              2438,
+              17257
+            ],
+            "exact": true,
+            "first_margin": 0.8125
+          },
+          "corrected_target": {
+            "tokens": [
+              198,
+              760
+            ],
+            "exact": false,
+            "first_margin": -0.6875
+          },
+          "original_guard": {
+            "tokens": [
+              2438,
+              17257
+            ],
+            "exact": true,
+            "first_margin": 0.5625
+          }
+        },
+        "question_and_field": {
+          "original_target": {
+            "tokens": [
+              2438,
+              17257
+            ],
+            "exact": true,
+            "first_margin": 3.0625
+          },
+          "corrected_target": {
+            "tokens": [
+              6105,
+              6561
+            ],
+            "exact": true,
+            "first_margin": 0.5
+          },
+          "original_guard": {
+            "tokens": [
+              2438,
+              17257
+            ],
+            "exact": true,
+            "first_margin": 2.625
+          }
+        }
+      }
+    },
+    {
+      "entity": "Japan",
+      "old": "blue star",
+      "new": "green door",
+      "outputs": {
+        "canonical": {
+          "original_target": {
+            "tokens": [
+              6105,
+              6561
+            ],
+            "exact": true,
+            "first_margin": 3.125
+          },
+          "corrected_target": {
+            "tokens": [
+              5983,
+              5817
+            ],
+            "exact": true,
+            "first_margin": 0.25
+          },
+          "original_guard": {
+            "tokens": [
+              6105,
+              6561
+            ],
+            "exact": true,
+            "first_margin": 1.8125
+          }
+        },
+        "record": {
+          "original_target": {
+            "tokens": [
+              6105,
+              6561
+            ],
+            "exact": true,
+            "first_margin": 3.5
+          },
+          "corrected_target": {
+            "tokens": [
+              2438,
+              5817
+            ],
+            "exact": false,
+            "first_margin": -0.5
+          },
+          "original_guard": {
+            "tokens": [
+              6105,
+              6561
+            ],
+            "exact": true,
+            "first_margin": 2.6875
+          }
+        },
+        "field": {
+          "original_target": {
+            "tokens": [
+              6105,
+              6561
+            ],
+            "exact": true,
+            "first_margin": 3.5
+          },
+          "corrected_target": {
+            "tokens": [
+              2438,
+              5817
+            ],
+            "exact": false,
+            "first_margin": -0.75
+          },
+          "original_guard": {
+            "tokens": [
+              6105,
+              6561
+            ],
+            "exact": true,
+            "first_margin": 3.0625
+          }
+        },
+        "statement": {
+          "original_target": {
+            "tokens": [
+              6105,
+              6561
+            ],
+            "exact": true,
+            "first_margin": 0.75
+          },
+          "corrected_target": {
+            "tokens": [
+              198,
+              760
+            ],
+            "exact": false,
+            "first_margin": -1.6875
+          },
+          "original_guard": {
+            "tokens": [
+              6105,
+              6561
+            ],
+            "exact": true,
+            "first_margin": 0.4375
+          }
+        },
+        "question_and_field": {
+          "original_target": {
+            "tokens": [
+              6105,
+              6561
+            ],
+            "exact": true,
+            "first_margin": 2.6875
+          },
+          "corrected_target": {
+            "tokens": [
+              5983,
+              5817
+            ],
+            "exact": true,
+            "first_margin": 0.875
+          },
+          "original_guard": {
+            "tokens": [
+              6105,
+              6561
+            ],
+            "exact": true,
+            "first_margin": 2.25
+          }
+        }
+      }
+    },
+    {
+      "entity": "Spain",
+      "old": "green door",
+      "new": "black bird",
+      "outputs": {
+        "canonical": {
+          "original_target": {
+            "tokens": [
+              5983,
+              5817
+            ],
+            "exact": true,
+            "first_margin": 3.5
+          },
+          "corrected_target": {
+            "tokens": [
+              3565,
+              11619
+            ],
+            "exact": true,
+            "first_margin": 0.75
+          },
+          "original_guard": {
+            "tokens": [
+              5983,
+              5817
+            ],
+            "exact": true,
+            "first_margin": 2.375
+          }
+        },
+        "record": {
+          "original_target": {
+            "tokens": [
+              5983,
+              5817
+            ],
+            "exact": true,
+            "first_margin": 3.1875
+          },
+          "corrected_target": {
+            "tokens": [
+              3565,
+              11619
+            ],
+            "exact": true,
+            "first_margin": 0.75
+          },
+          "original_guard": {
+            "tokens": [
+              5983,
+              5817
+            ],
+            "exact": true,
+            "first_margin": 2.9375
+          }
+        },
+        "field": {
+          "original_target": {
+            "tokens": [
+              5983,
+              5817
+            ],
+            "exact": true,
+            "first_margin": 3.125
+          },
+          "corrected_target": {
+            "tokens": [
+              3565,
+              11619
+            ],
+            "exact": true,
+            "first_margin": 0.0625
+          },
+          "original_guard": {
+            "tokens": [
+              5983,
+              5817
+            ],
+            "exact": true,
+            "first_margin": 3.3125
+          }
+        },
+        "statement": {
+          "original_target": {
+            "tokens": [
+              5983,
+              5817
+            ],
+            "exact": true,
+            "first_margin": 0.4375
+          },
+          "corrected_target": {
+            "tokens": [
+              198,
+              760
+            ],
+            "exact": false,
+            "first_margin": -1.6875
+          },
+          "original_guard": {
+            "tokens": [
+              5983,
+              5817
+            ],
+            "exact": true,
+            "first_margin": 0.3125
+          }
+        },
+        "question_and_field": {
+          "original_target": {
+            "tokens": [
+              5983,
+              5817
+            ],
+            "exact": true,
+            "first_margin": 3.1875
+          },
+          "corrected_target": {
+            "tokens": [
+              3565,
+              11619
+            ],
+            "exact": true,
+            "first_margin": 0.375
+          },
+          "original_guard": {
+            "tokens": [
+              5983,
+              5817
+            ],
+            "exact": true,
+            "first_margin": 2.8125
+          }
+        }
+      }
+    },
+    {
+      "entity": "Italy",
+      "old": "black bird",
+      "new": "red moon",
+      "outputs": {
+        "canonical": {
+          "original_target": {
+            "tokens": [
+              3565,
+              11619
+            ],
+            "exact": true,
+            "first_margin": 3.5625
+          },
+          "corrected_target": {
+            "tokens": [
+              2438,
+              17257
+            ],
+            "exact": true,
+            "first_margin": 0.6875
+          },
+          "original_guard": {
+            "tokens": [
+              3565,
+              11619
+            ],
+            "exact": true,
+            "first_margin": 2.75
+          }
+        },
+        "record": {
+          "original_target": {
+            "tokens": [
+              3565,
+              11619
+            ],
+            "exact": true,
+            "first_margin": 3.0625
+          },
+          "corrected_target": {
+            "tokens": [
+              2438,
+              17257
+            ],
+            "exact": true,
+            "first_margin": 0.125
+          },
+          "original_guard": {
+            "tokens": [
+              3565,
+              11619
+            ],
+            "exact": true,
+            "first_margin": 2.875
+          }
+        },
+        "field": {
+          "original_target": {
+            "tokens": [
+              3565,
+              11619
+            ],
+            "exact": true,
+            "first_margin": 3.0625
+          },
+          "corrected_target": {
+            "tokens": [
+              6105,
+              6561
+            ],
+            "exact": false,
+            "first_margin": -0.5
+          },
+          "original_guard": {
+            "tokens": [
+              3565,
+              11619
+            ],
+            "exact": true,
+            "first_margin": 3.1875
+          }
+        },
+        "statement": {
+          "original_target": {
+            "tokens": [
+              3565,
+              11619
+            ],
+            "exact": true,
+            "first_margin": 0.375
+          },
+          "corrected_target": {
+            "tokens": [
+              198,
+              760
+            ],
+            "exact": false,
+            "first_margin": -1.125
+          },
+          "original_guard": {
+            "tokens": [
+              198,
+              760
+            ],
+            "exact": false,
+            "first_margin": 0.0
+          }
+        },
+        "question_and_field": {
+          "original_target": {
+            "tokens": [
+              3565,
+              11619
+            ],
+            "exact": true,
+            "first_margin": 3.375
+          },
+          "corrected_target": {
+            "tokens": [
+              2438,
+              17257
+            ],
+            "exact": true,
+            "first_margin": 1.25
+          },
+          "original_guard": {
+            "tokens": [
+              3565,
+              11619
+            ],
+            "exact": true,
+            "first_margin": 3.0
+          }
+        }
+      }
+    }
+  ],
+  "holdout": [
+    {
+      "entity": "Estonia",
+      "old": "orange mug",
+      "new": "silver spoon",
+      "outputs": {
+        "canonical": {
+          "original_target": {
+            "tokens": [
+              18016,
+              49755
+            ],
+            "exact": true,
+            "first_margin": 2.875
+          },
+          "corrected_target": {
+            "tokens": [
+              14527,
+              43988
+            ],
+            "exact": true,
+            "first_margin": 1.8125
+          },
+          "original_guard": {
+            "tokens": [
+              18016,
+              49755
+            ],
+            "exact": true,
+            "first_margin": 2.25
+          }
+        },
+        "question_and_field": {
+          "original_target": {
+            "tokens": [
+              18016,
+              49755
+            ],
+            "exact": true,
+            "first_margin": 3.25
+          },
+          "corrected_target": {
+            "tokens": [
+              14527,
+              43988
+            ],
+            "exact": true,
+            "first_margin": 1.3125
+          },
+          "original_guard": {
+            "tokens": [
+              18016,
+              49755
+            ],
+            "exact": true,
+            "first_margin": 2.6875
+          }
+        }
+      }
+    },
+    {
+      "entity": "Thailand",
+      "old": "purple scarf",
+      "new": "green seal",
+      "outputs": {
+        "canonical": {
+          "original_target": {
+            "tokens": [
+              24142,
+              65003
+            ],
+            "exact": true,
+            "first_margin": 3.9375
+          },
+          "corrected_target": {
+            "tokens": [
+              5983,
+              24544
+            ],
+            "exact": true,
+            "first_margin": 0.75
+          },
+          "original_guard": {
+            "tokens": [
+              24142,
+              65003
+            ],
+            "exact": true,
+            "first_margin": 2.25
+          }
+        },
+        "question_and_field": {
+          "original_target": {
+            "tokens": [
+              24142,
+              65003
+            ],
+            "exact": true,
+            "first_margin": 3.5625
+          },
+          "corrected_target": {
+            "tokens": [
+              5983,
+              24544
+            ],
+            "exact": true,
+            "first_margin": 1.5625
+          },
+          "original_guard": {
+            "tokens": [
+              24142,
+              65003
+            ],
+            "exact": true,
+            "first_margin": 2.625
+          }
+        }
+      }
+    },
+    {
+      "entity": "Uruguay",
+      "old": "brown scarf",
+      "new": "white book",
+      "outputs": {
+        "canonical": {
+          "original_target": {
+            "tokens": [
+              13477,
+              65003
+            ],
+            "exact": true,
+            "first_margin": 3.75
+          },
+          "corrected_target": {
+            "tokens": [
+              4022,
+              2236
+            ],
+            "exact": true,
+            "first_margin": 0.5
+          },
+          "original_guard": {
+            "tokens": [
+              13477,
+              65003
+            ],
+            "exact": true,
+            "first_margin": 2.625
+          }
+        },
+        "question_and_field": {
+          "original_target": {
+            "tokens": [
+              13477,
+              65003
+            ],
+            "exact": true,
+            "first_margin": 3.875
+          },
+          "corrected_target": {
+            "tokens": [
+              4022,
+              2236
+            ],
+            "exact": true,
+            "first_margin": 1.0625
+          },
+          "original_guard": {
+            "tokens": [
+              13477,
+              65003
+            ],
+            "exact": true,
+            "first_margin": 3.0
+          }
+        }
+      }
+    },
+    {
+      "entity": "Cameroon",
+      "old": "blue plate",
+      "new": "red candle",
+      "outputs": {
+        "canonical": {
+          "original_target": {
+            "tokens": [
+              6105,
+              11629
+            ],
+            "exact": true,
+            "first_margin": 2.9375
+          },
+          "corrected_target": {
+            "tokens": [
+              2438,
+              36549
+            ],
+            "exact": true,
+            "first_margin": 0.75
+          },
+          "original_guard": {
+            "tokens": [
+              6105,
+              11629
+            ],
+            "exact": true,
+            "first_margin": 1.6875
+          }
+        },
+        "question_and_field": {
+          "original_target": {
+            "tokens": [
+              6105,
+              11629
+            ],
+            "exact": true,
+            "first_margin": 2.6875
+          },
+          "corrected_target": {
+            "tokens": [
+              2438,
+              36549
+            ],
+            "exact": true,
+            "first_margin": 0.9375
+          },
+          "original_guard": {
+            "tokens": [
+              6105,
+              11629
+            ],
+            "exact": true,
+            "first_margin": 2.375
+          }
+        }
+      }
+    }
+  ]
+}

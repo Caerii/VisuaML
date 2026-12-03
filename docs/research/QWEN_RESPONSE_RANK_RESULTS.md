@@ -115,6 +115,31 @@ that removing the shared token pair should weaken the apparent conflict
 before moving to a new port. Require correctly answered unedited and
 corrected-text controls before evaluating any new semantic cue.
 
+## Qualifying replacement prompts
+
+A separate clean-text run evaluates whether the original text recalls
+its notebook and archive codes and the corrected text recalls its new
+notebook code. It chooses from four paired paraphrases on four development
+facts, requires at least three joint successes, freezes that pair, then
+uses the same threshold on four fresh facts. The canonical cues are run
+as a reference. No edits enter this experiment.
+
+On 2B, the selected pair, “Notebook access code:” and “Archive access
+code:”, passed **3/4** on development and **3/4** on the fresh facts.
+The canonical cues passed **4/4** on both. This qualifies one surface
+wording change for this control fixture and checkpoint.
+[2B CUDA receipt](../../visuaml-client/voxel-replay/evidence/local-qwen-qualified-wordings-2B-cuda.json)
+
+On 0.8B, that pair passed only **1/4** on development. The selected
+alternative adds a question before the canonical field label and
+passed **4/4** on development and **4/4** on the fresh facts. The
+canonical cues also passed **4/4** on both. The qualified alternative
+tests robustness to extra context around the same final cue. Stronger
+lexical generalization on 0.8B remains open. Neither qualification run
+retests the edits or changes their outcomes.
+[0.8B CUDA receipt](../../visuaml-client/voxel-replay/evidence/local-qwen-qualified-wordings-0.8B-cuda.json) ·
+[Qualification runner](../../visuaml-client/voxel-replay/tools/qualify_qwen_recall_wordings.py)
+
 ## Reproduction
 
 Run from the replay directory with the CUDA Torch environment and the
@@ -126,6 +151,9 @@ uv run --no-project --python C:/Github/VisuaML-brain-score-data/research-venv/Sc
 $env:UV_PROJECT_ENVIRONMENT = 'C:/Github/VisuaML-brain-score-data/uv-research-locked'
 uv run --project ../.. --locked --group research python tools/summarize_qwen_response_rank.py $receipt
 ```
+
+The wording run uses the same CUDA invocation with
+`tools/qualify_qwen_recall_wordings.py` substituted for the rank runner.
 
 [Runner](../../visuaml-client/voxel-replay/tools/bench_qwen_response_rank.py) ·
 [Summarizer](../../visuaml-client/voxel-replay/tools/summarize_qwen_response_rank.py) ·
