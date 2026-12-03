@@ -364,6 +364,17 @@ the known gate raised it to five and gave numerical-precision one-step
 recovery under a direct solve. The scope is controlled recurrent cells
 on fixed input schedules and state lines. [Composition, gate learning, and feature solve](RECURRENT_LINE_REGIONS.md)
 
+The boundary direction harvested from a learned recurrent checkpoint
+reduced median paired rollout error to 0.088 of scratch on shifted
+receivers with 72 fitting samples and a known coordinate map. It
+increased error to 4.002 of scratch on unrelated receivers. A Gaussian
+quadratic-moment check admitted 1/64 unrelated fits in an independent
+cohort. On a third cohort, adding a receiver-only direction search
+raised wins from 91/144 to 124/144, while fits above twice scratch error
+rose from two to eight. MLIndex keeps the related and unrelated cases,
+the supplied chart and whitening assumptions, and the separate tail
+metric. [Selective boundary transfer and Lean coordinate laws](RECURRENT_BOUNDARY_TRANSFER.md)
+
 [Scientist-guided protocol](FUNCTIONAL_DISCOVERY_NEXT_PHASE.md)
 
 The desired end state is a library whose entries earn reuse: a mechanism

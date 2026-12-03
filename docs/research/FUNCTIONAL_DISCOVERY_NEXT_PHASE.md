@@ -157,6 +157,17 @@ fixed-feature solve to distinguish feature discovery from coefficient
 optimization. A multi-dimensional or nonlinear recurrence requires
 separate evidence and a stronger representation budget.
 
+The [boundary transfer study](RECURRENT_BOUNDARY_TRANSFER.md) treats a
+learned direction and its coordinate interface as reusable, with the
+threshold, local order, and coefficients fitted in the receiver. An
+equal-budget test shows benefit for related receivers and harm when a
+stored direction is irrelevant. The two-way spectral router avoids
+most wrong reuse decisions. The three-way rule adds receiver-only
+feature discovery and improves median loss, while increasing the
+severe-error count relative to the conservative rule. Test unknown
+charts, multiple switching directions, and finite recurrent stability
+independently before promoting an admission rule beyond this scope.
+
 A confirmatory native trial should separate these five probe sets in its
 manifest. Only the first two may enter the editor or acceptance decision.
 

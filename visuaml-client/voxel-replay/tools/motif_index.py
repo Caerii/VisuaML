@@ -50,6 +50,11 @@ PIECEWISE_TRANSITION_SIGNATURE = ("f64[state:2]", "f64:control", "probe:boundary
 RECURRENT_LINE_RECEIPT = "recurrent-line-regions.json"
 RECURRENT_GATE_LEARNING_RECEIPT = "recurrent-gate-learning.json"
 RECURRENT_FEATURE_SOLVE_RECEIPT = "recurrent-feature-solve.json"
+RECURRENT_BOUNDARY_TRANSFER_RECEIPT = "recurrent-boundary-transfer.json"
+ADAPTIVE_BOUNDARY_TRANSFER_RECEIPT = "adaptive-boundary-transfer.json"
+BOUNDARY_TRANSFER_TRIAGE_RECEIPT = "boundary-transfer-triage.json"
+BOUNDARY_TRANSFER_SIGNATURE = ("feature:learned-boundary-direction", "chart:source-from-receiver",
+                               "observations:receiver-transitions", "->", "evidence:held-out-rollout-transfer")
 RECURRENT_LINE_SIGNATURE = ("rational:initial-state-line", "rational:fixed-control-schedule",
                             "->", "evidence:exact-affine-state-regions")
 LATENT_GEOMETRY_RECEIPT = "latent-polar-geometry.json"
@@ -909,6 +914,39 @@ def _recurrent_feature_solve_records(root):
                           ("rank-revealing-least-squares", "frozen-feature-comparison"),
                           ("oracle-gate-control", f"runs:{len(runs)}", f"samples:{receipt['training_samples']}"),
                           f"{path}#rows:{family}")
+
+
+def _boundary_transfer_records(root, path, method):
+    receipt = _read(root, path)
+    expected = {"fixed-bank": "visuaml-recurrent-boundary-transfer-v1",
+                "spectral-router": "visuaml-adaptive-boundary-transfer-v1",
+                "triage": "visuaml-boundary-transfer-triage-v1"}[method]
+    if receipt.get("format") != expected:
+        raise ValueError(f"{path}: unsupported receipt format")
+    grouped = defaultdict(list)
+    for row in receipt["rows"]:
+        arms = row["arms"]
+        if method != "fixed-bank":
+            chosen = "transferred" if row["router"]["reuse"] else "scratch"
+            if arms["routed"]["chosen"] != chosen or arms["routed"]["rollout_rmse"] != arms[chosen]["rollout_rmse"]:
+                raise ValueError(f"{path}: inconsistent router decision evidence")
+        if method == "triage":
+            choice = arms["triage"]["chosen"]
+            if choice not in ("transferred", "scratch", "spectral_only") or (
+                arms["triage"]["rollout_rmse"] != arms[choice]["rollout_rmse"]
+            ):
+                raise ValueError(f"{path}: inconsistent triage decision evidence")
+        grouped[row.get("distribution", "uniform"), row["regime"]].append(row)
+    for (distribution, regime), rows in sorted(grouped.items()):
+        operations = ("gate-direction-pullback", "matched-direction-search", "held-out-rollout")
+        if method != "fixed-bank":
+            operations += ("spectral-reuse-gate",)
+        if method == "triage":
+            operations += ("destination-only-direction-search",)
+        yield MotifRecord(f"boundary-transfer:{method}:{distribution}:{regime}", "recurrent-boundary-transfer",
+                          BOUNDARY_TRANSFER_SIGNATURE, operations,
+                          ("synthetic-controlled", "known-coordinate-map", f"distribution:{distribution}",
+                           f"regime:{regime}", f"fits:{len(rows)}"), f"{path}#rows")
 
 
 def _latent_geometry_records(root):
@@ -2223,6 +2261,15 @@ def load_catalog(evidence_root=None):
 
     if (root / RECURRENT_FEATURE_SOLVE_RECEIPT).is_file():
         found.extend(_recurrent_feature_solve_records(root))
+
+    if (root / RECURRENT_BOUNDARY_TRANSFER_RECEIPT).is_file():
+        found.extend(_boundary_transfer_records(root, RECURRENT_BOUNDARY_TRANSFER_RECEIPT, "fixed-bank"))
+
+    if (root / ADAPTIVE_BOUNDARY_TRANSFER_RECEIPT).is_file():
+        found.extend(_boundary_transfer_records(root, ADAPTIVE_BOUNDARY_TRANSFER_RECEIPT, "spectral-router"))
+
+    if (root / BOUNDARY_TRANSFER_TRIAGE_RECEIPT).is_file():
+        found.extend(_boundary_transfer_records(root, BOUNDARY_TRANSFER_TRIAGE_RECEIPT, "triage"))
 
     if (root / LATENT_GEOMETRY_RECEIPT).is_file():
         found.extend(_latent_geometry_records(root))
