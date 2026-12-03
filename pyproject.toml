@@ -17,6 +17,11 @@ llvm = ["llvmlite==0.46.0"]
 onnx = ["onnx>=1.17,<2"]
 pipeline = ["onnx>=1.17,<2", "onnxruntime>=1.20,<2"]
 
+[dependency-groups]
+# Research tools inspect Qwen3.5 internals absent from the older client stack.
+# Kept out of the published replay package's runtime requirements.
+research = ["transformers==5.5.4"]
+
 [project.urls]
 Repository = "https://github.com/Caerii/VisuaML"
 
