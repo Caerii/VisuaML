@@ -52,8 +52,8 @@ python tools/qwen_hypernetwork_warm_start.py $qwen $footprint $sweep factorial.j
 python tools/qwen_hypernetwork_warm_start.py $qwen $footprint $sweep factorial.json teachers prospective-warm-start.json --confirm confirm.json
 ```
 
-## Remaining phases
+## Follow-up experiments
 
-X5 needs a longitudinal workload with conflicts, deletions, multiple associations, and unrelated task probes. X6 needs a hybrid attention–recurrent model trained with matched editability supervision. X7 needs generated typed WASM programs that call real tensor operators and a hypernetwork under a measured runtime budget. The current results establish a local comparison of numeric reuse and semantic re-instantiation, which is the prerequisite for making those larger designs interpretable.
+X5 tests a [longitudinal Qwen workload](X5_FRESH_MEMORY_LIFECYCLE.md) with conflict, deletion, and retention probes. X6–X8 train a [hybrid model and run typed WASM tensor programs](X6_X7_HYBRID_TENSOR_MEMORY.md), then test versioned edits and context shifts in that synthetic model.
 
 [Key/value factorial](../../visuaml-client/voxel-replay/evidence/local-y-key-value-factorial.json) · [Versioned objects and effect checks](../../visuaml-client/voxel-replay/evidence/local-y-memory-objects.json) · [Prospective confirmation](../../visuaml-client/voxel-replay/evidence/local-y-semantic-memory-confirm.json) · [Typed hypernetwork comparison](../../visuaml-client/voxel-replay/evidence/local-y-prospective-warm-start.json)
