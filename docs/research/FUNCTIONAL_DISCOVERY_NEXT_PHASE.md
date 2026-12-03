@@ -64,8 +64,12 @@ The [rank-two native comparison](QWEN_RESPONSE_RANK_RESULTS.md) measures a
 donor-derived four-coordinate subspace and an equal-norm reconstruction
 control. The [linear guard limit](LINEAR_GUARD_RESPONSE.md) measures how
 much target gain is available before that local model changes the fitted
-guard. The next port test varies whether the archive and old notebook
-share a code and whether the two margins share a token pair.
+guard. The [archive-identity and reader experiments](QWEN_ARCHIVE_IDENTITY.md)
+vary whether the archive and old notebook share a code and whether the
+two margins share a token pair. Separate answers improved reconstruction
+on the smaller checkpoint. The fitted edits still failed joint recall.
+The next test crosses donor bases and uses complete-answer objectives
+on independently qualified transcripts.
 
 A confirmatory native trial should separate these five probe sets in its
 manifest. Only the first two may enter the editor or acceptance decision.

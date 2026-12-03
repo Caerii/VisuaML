@@ -229,9 +229,16 @@ In a separate rank-two cache experiment, response-aware fitting passed
 zero of eight cases on each of two Qwen widths. Norm-matched
 reconstruction passed two and one. The fitted target and guard responses
 were nearly opposite in both widths and the new paraphrase failed even
-on corrected text. The next comparison separates the archive's answer
-from the old notebook answer and tests different reader and write
-locations with qualified prompts. [Rank-two CUDA report](QWEN_RESPONSE_RANK_RESULTS.md)
+on corrected text. [Rank-two CUDA report](QWEN_RESPONSE_RANK_RESULTS.md)
+
+Separating the archive and notebook codes raised rank-two reconstruction
+from three to seven joint passes on seven aligned 0.8B cases. It also
+changed the apparent local conflict, and the effect depended on the
+choice of rival token. Both response-designed writes scored zero. A
+reader clamp changed the archive response without reliably increasing
+the protected target gain. The next assay will qualify independent
+records, exchange write bases, and fit complete answers.
+[Archive identity and reader evidence](QWEN_ARCHIVE_IDENTITY.md)
 [Scientist-guided protocol](FUNCTIONAL_DISCOVERY_NEXT_PHASE.md)
 
 The desired end state is a library whose entries earn reuse: a mechanism

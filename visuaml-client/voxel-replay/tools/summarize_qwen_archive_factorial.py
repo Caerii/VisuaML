@@ -2,6 +2,7 @@
 
 from argparse import ArgumentParser
 import json
+from math import dist, hypot
 from pathlib import Path
 from statistics import median
 
@@ -77,8 +78,34 @@ def summarize(receipt):
             "paired_eligible_entities": jointly_eligible, "frozen_guard_is_fixed": frozen_guard_is_fixed}
 
 
+def summarize_reader(receipt):
+    identities = {}
+    for identity in ("shared", "distinct"):
+        cells = [row["conditions"][identity] for row in receipt["results"]
+                 if "baseline" in row["conditions"][identity]]
+        arms = {}
+        for name in receipt["clamps"]:
+            relative, absolute = {}, {}
+            for probe in ("target", "archive"):
+                changes = [dist(cell[name][probe], cell["baseline"][probe]) for cell in cells]
+                ratios = [change / hypot(*cell["baseline"][probe])
+                          for change, cell in zip(changes, cells, strict=True) if hypot(*cell["baseline"][probe])]
+                relative[probe] = median(ratios) if ratios else None
+                absolute[probe] = median(changes) if changes else None
+            arms[name] = {"relative_row_shift_medians": relative, "absolute_row_shift_medians": absolute,
+                          "null_gain_delta_median": median(cell[name]["null_gain"] - cell["baseline"]["null_gain"]
+                                                          for cell in cells) if cells else None}
+        identities[identity] = {"evaluated": len(cells), "clamps": arms,
+                                "max_abs_zero_edit_margin_shift": max(
+                                    (abs(shift) for cell in cells for arm in cell.values()
+                                     for shift in arm["baseline_margin_shift"]), default=0.)}
+    return {"checkpoint": receipt["checkpoint"], "reader": identities}
+
+
 if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("receipts", type=Path, nargs="+")
+    parser.add_argument("--reader", action="store_true")
     args = parser.parse_args()
-    print(json.dumps([summarize(json.loads(path.read_text(encoding="utf8"))) for path in args.receipts], indent=2))
+    analyze = summarize_reader if args.reader else summarize
+    print(json.dumps([analyze(json.loads(path.read_text(encoding="utf8"))) for path in args.receipts], indent=2))
