@@ -11,15 +11,17 @@ Qwen3.5-0.8B Base uses the 12 unchanged Q-phase heads. The harness compares a on
 
 The iterative solver uses a gradient smoothed across competing tokens, a coefficient-norm ceiling of 0.6, a step radius of 0.2, and up to four iterations. Candidate acceptance uses the exact target logit minus the strongest competing logit. The first eight eligible single-target fixtures form the primary cohort. Eligibility depends on tokenization and intact recipient behavior. The decision rule requires six punctuation-bounded target answers with margins of at least 0.5 logits and all eight original two-token codes. The explicit answer in a prompt is a practical reference. The donor oracle uses a separate path after the donor-free arms. The random control uses the same protected address basis and coefficient norm.
 
-The native run stopped after six eligible cases when GPU work was paused. The iterative edit generated two bounded target answers, Warsaw and Lisbon. Lisbon reached the registered margin with 0.75 logits. Warsaw reached 0.4375. The random control produced zero bounded targets, and the explicit-answer prompt and both donor oracles passed the margin in all six cases. Every iterative edit preserved the original two-token recall. The held paraphrase was correct in five of six cases for both clean and edited models. Both longer distractor prompts preserved all six codes. The primary cohort remains incomplete. Even if both remaining cases pass, the final count can reach at most three against the six-case decision rule.
+The run resumed from the six measured cases and completed the eight-case primary cohort. The iterative edit generated two bounded target answers, Warsaw and Lisbon. Lisbon reached the registered margin at 0.75 logits. Warsaw reached 0.4375. The result was one strict success against the registered minimum of six. The dose-matched random control produced zero bounded targets. The explicit-answer prompt and both donor oracles reached the margin in seven of eight cases. Every iterative edit preserved the original two-token code on the standard probe. The paraphrased probe recalled six codes for both clean and edited models, and each of the two distractor probes recalled all eight in both.
 
-Across the six cases the largest discrepancy between fixed-trajectory and live read change was about 0.106 at a target read and under 0.001 at a protected read. The receipt records the exact values and each control. The dominant result is higher intended answer scores and two bounded answers with intact measured recall, alongside a clear shortfall on the registered reliability target.
+The iterative edit gained a median of 10.59 logits over the dose-matched random control, measured as the target score minus its strongest competitor. Its largest fixed-versus-live read discrepancy was 0.1304 at a target read and 0.00091 at a protected read. The paired evidence shows a substantial directional effect and stable measured recall, with a large remaining gap to reliable donor-free writes.
+
+Neither of the two supplemental single-target cases produced a bounded target answer with the iterative edit. The separate four-case dual-write suite queried two answers from one edited state and allowed rank two per head. The iterative edit produced both bounded answers in three cases and cleared the 0.5-logit margin for both in two. It preserved the standard code on all four. The one-step unprotected gradient produced both bounded answers in one case. The dose-matched random arm, explicit prompt, and both donor oracles produced no complete pair in this suite. These are four constructed stress cases with their own controls and parameterization.
 
 The capacity sweep tests 1,920 single-head and 1,728 multi-head conditions in reference arithmetic. With four associations, six protected queries per head, high address overlap, and rank two per head, two or four heads made the equations feasible. The median minimum norm was 49.2 with two heads and 18.6 with four. At a norm budget of four, none of 24 draws reached the target exactly at any head count. The equations can have a solution too large to use. Direct evaluation and the stacked linear design agreed within 1.9e-15 across the sweep.
 
 ## R4 · Timing causal influence between reads
 
-The CPU-compiled harness fixes a source state, two candidate downstream reads, and one same-layer sham. It tests single and paired restorations at the last two suffix tokens, an earlier restoration followed by a later rescue, and sufficiency by moving edited late reads into the clean context. The probe families include capital retrieval and notebook-code recall. Native execution is deferred during the GPU pause.
+The native harness tested five capital prompts and four notebook-code prompts, with all clean and edited identity replays exact. It measures the logit difference between the intended and recipient answers. On capital prompts, transplanting the source state moved this margin by a mean 7.175 logits. Restoring the original source read at the final suffix token removed 7.069 logits. Restoring the second downstream reader at that token removed 1.963 logits, and restoring both removed 1.950. The same-layer sham increased the mean by 0.025 logits. Earlier joint restoration removed 0.013 logits, and late rescue after that restoration changed the mean by −0.013 logits. Inserting the two edited late reads into clean contexts gained 1.788 logits. The source transplant changed the notebook-code margin by only 0.031 logits on average. These controls support a late, partly mediated effect on the measured capital prompts, with little effect on this separate recall probe.
 
 ## R5 · Forecasting retention from a prefix
 
@@ -29,11 +31,13 @@ The precision replay pins the captured keys, queries, values, and gates, then ca
 
 ## R6 · Matched 9B protected edits
 
-The Prism harness is ready for matched Qwen3.5-9B Q4 and Bonsai 2 9B PTQ runs with identical native tokenizer data. It applies whole-matrix, ordinary and protected low-rank donor controls to the same head index and frozen layer scope. Four CPU checks cover offsets, random-control dose, native operand parsing, and a mock of the serialized-state intervention route. The new 9B behavioral comparison is deferred during the GPU pause.
+The pinned Prism runtime ran Qwen3.5-9B Q4 and Bonsai 2 9B PTQ on the same eight eligible token-matched cases. On both checkpoints, the intact donor's top token matched the target in all eight cases, and an unmodified cache roundtrip exactly reproduced the recipient. The head-4 interventions at layers 29, 20, and 24 produced zero target-token hits in every arm, including whole selected matrices, and retained all eight notebook codes. The median rank-two protected target-margin change was +0.028 logits in Qwen and −0.003 in Bonsai. At the same time, the maximum fixed-operator guard-read change was below 8e-10 in the rank-two protected arm for both checkpoints, compared with 0.00454 and 0.00554 under the corresponding ordinary arm. The geometric constraint held to numerical precision under its fixed-operator assumptions. These measured locations had too little behavioral effect to compare successful writes across the checkpoints.
 
 ## R7 · Versioned recurrent snapshots
 
-The snapshot harness writes a versioned, checkpoint-bound recurrent artifact, reloads it into a fresh compatible context, and compares selected matrices, all matrices, and matrices plus convolution state. Text retrieval, stale snapshots, and reset are controls. It checks recall immediately and after an unrelated sentence. The harness is staged for later native execution. Persistent learning remains an open question.
+The native snapshot harness compared selected matrices, all matrices, and matrices plus convolution state in a neutral compatible context. In the first eligible case it saved the matrices and convolution state in both the reference NPZ and the portable VisuaML format. Both decoded every array exactly, and the portable format rejected the stale version. The other cases transferred the arrays in memory. None of the recurrent-only conditions recovered a new code on any of the eight cases, either immediately or after an unrelated sentence. Supplying the current text recovered eight of eight on both probes. Supplying the old text likewise recovered eight of eight old codes, while the stale recurrent-only control recovered none. The country answer remained intact in all eight cases in every condition.
+
+The follow-up crossed attention key/value state with recurrent matrix and convolution state while holding token positions fixed. Copying both cache components reproduced the intact source output in all eight cases. With the current attention cache alone, Qwen recovered the current code in all eight cases immediately and after the distractor. The recurrent-only copy recovered zero. When attention and recurrent state came from conflicting versions, all eight outputs followed the attention version in both directions. This localizes the information sufficient for these recall probes to the attention cache under the measured transfer. It leaves open what the recurrent state stores and how it supports other computations.
 
 ## R8 · Comparing trained memory architectures
 
@@ -58,7 +62,7 @@ Active symbolic search chooses an input on which the candidates disagree. It ach
 
 ## Reproduce locally
 
-Run from `visuaml-client/voxel-replay`. The native commands use the local checkpoints and runtime from the Q-phase report. Run those commands after the GPU pause ends.
+Run from `visuaml-client/voxel-replay`. The native commands use the local checkpoints and runtime from the Q-phase report. With one GPU, run the native model commands in sequence.
 
 ```powershell
 python -m unittest discover -s tools -p 'test_fast_weight*.py'
@@ -72,7 +76,11 @@ python tools/resume_qwen_synthesis.py C:/checkpoints/qwen35-08b C:/runs/r-donor-
 python tools/summarize_fast_weight_synthesis.py C:/runs/r-donor-free.json --capacity C:/runs/r-protected-capacity.json --retention C:/runs/r-retention-spectra.json
 python tools/qwen_temporal_mediation.py C:/checkpoints/qwen35-08b C:/runs/r-temporal-mediation.json
 python tools/qwen_versioned_recall.py C:/checkpoints/qwen35-08b C:/runs/r-versioned-recall.json
-python tools/prism_protected_memory.py C:/runs/prism_bridge.dll C:/prism-runtime C:/checkpoints/model.gguf C:/runs/r-prism-protected.json
+python tools/qwen_versioned_recall.py C:/checkpoints/qwen35-08b C:/runs/r-recall-cache-factorial.json --cache-factorial
+python tools/summarize_qwen_recurrent_followups.py C:/runs/r-temporal-mediation.json C:/runs/r-versioned-recall.json C:/runs/r-qwen-followups.json --cache-factorial C:/runs/r-recall-cache-factorial.json
+python tools/prism_protected_memory.py C:/runs/prism_bridge.dll C:/prism-runtime C:/checkpoints/qwen9.gguf C:/runs/qwen9.json
+python tools/prism_protected_memory.py C:/runs/prism_bridge.dll C:/prism-runtime C:/checkpoints/bonsai9.gguf C:/runs/bonsai9.json
+python tools/summarize_prism_protected_memory.py C:/runs/qwen9.json C:/runs/bonsai9.json
 ```
 
 The [R-phase receipt](../../visuaml-client/voxel-replay/evidence/local-r-fast-weight-synthesis.json) contains the independent aggregation, the CPU training comparison, and the operator dispatch summary. Full raw receipts and the pilot traces are retained in the local research data directory.

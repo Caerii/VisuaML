@@ -2,13 +2,14 @@
   "schema": "visuaml.local-fast-weight-synthesis.v1",
   "prior_verified_revision": "29ac11079c873d0eed7a0739076e846a86749d95",
   "native_execution_status": {
-    "qwen_0_8b_synthesis": "paused after six measured cases",
-    "qwen_temporal_mediation": "CPU-compiled; native run deferred",
-    "prism_9b_matched_synthesis": "CPU-tested; native runs deferred",
-    "qwen_versioned_storage": "CPU-compiled; native run deferred"
+    "qwen_0_8b_synthesis": "completed all frozen fixture attempts",
+    "qwen_temporal_mediation": "native controls and rescue completed",
+    "prism_9b_matched_synthesis": "both native GGUF checkpoints completed",
+    "qwen_versioned_storage": "native recall with independent NPZ and portable snapshot validation completed",
+    "qwen_attention_recurrent_factorial": "complete cache identity and both conflicting-version directions verified"
   },
   "native_and_numeric_aggregation": {
-    "receipt_sha256": "88e59c73b44bfdf84624a1073fc7677316c09bec88b2f8b0f8fd55d87867f6d1",
+    "receipt_sha256": "b0b55638ef60be26f9cfb65d5360a46b42682454e155187ed1601430b1370c40",
     "receipt_source_sha256": "4b84c1f96a289a2691596d8c9095f2eba34195d948133d9b0c3bce7069e06516",
     "local_source_matches_receipt": true,
     "checkpoint": "dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68",
@@ -37,16 +38,14 @@
       "dual-4"
     ],
     "ordered_fixture_sha256": "aba13b9b211fae85ac89e6138c974a2cf42115a34133d1585fdeb42e6c4f8370",
-    "primary_ids_sha256": null,
+    "primary_ids_sha256": "044d36977427259f887d4829065dc5a5c31e69c9486c9b7dd63e40fd4d26cf8f",
     "observed_row_ids": [
       "country-1",
       "country-2",
       "country-3",
       "country-4",
       "country-5",
-      "country-6"
-    ],
-    "pending_rows": [
+      "country-6",
       "country-7",
       "country-8",
       "country-9",
@@ -56,14 +55,19 @@
       "dual-3",
       "dual-4"
     ],
-    "run_complete": false,
+    "pending_rows": [],
+    "run_complete": true,
     "eligible_singles_in_order": [
       "country-1",
       "country-2",
       "country-3",
       "country-4",
       "country-5",
-      "country-6"
+      "country-6",
+      "country-7",
+      "country-8",
+      "country-9",
+      "country-10"
     ],
     "exclusions": [],
     "excluded_oracles": [],
@@ -73,9 +77,11 @@
       "country-3",
       "country-4",
       "country-5",
-      "country-6"
+      "country-6",
+      "country-7",
+      "country-8"
     ],
-    "first_eight_cohort_ready": false,
+    "first_eight_cohort_ready": true,
     "unrecognized_exclusions_affecting_primary": [],
     "registered_acceptance": {
       "rule": {
@@ -85,53 +91,53 @@
         "required_exact_codes": 8
       },
       "strict_fact_successes": 1,
-      "standard_exact_codes": 6,
-      "unfilled_cohort_slots": 2,
-      "maximum_strict_if_remaining_succeed": 3,
+      "standard_exact_codes": 8,
+      "unfilled_cohort_slots": 0,
+      "maximum_strict_if_remaining_succeed": 1,
       "fact_threshold_still_possible": false,
-      "outcome": null
+      "outcome": "fail"
     },
     "primary": {
       "clean": {
-        "measured": 6,
+        "measured": 8,
         "missing": [],
         "strict_margin_ge_0_5": 0,
         "greedy_first_token": 0,
         "bounded_complete": 0,
-        "all_held_code_exact": 5,
+        "all_held_code_exact": 6,
         "by_code_probe": {
           "standard": {
-            "eligible_cases_measured": 6,
-            "exact": 6,
-            "clean_exact": 6,
-            "clean_exact_preserved": 6,
+            "eligible_cases_measured": 8,
+            "exact": 8,
+            "clean_exact": 8,
+            "clean_exact_preserved": 8,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
           },
           "paraphrase": {
-            "eligible_cases_measured": 6,
-            "exact": 5,
-            "clean_exact": 5,
-            "clean_exact_preserved": 5,
+            "eligible_cases_measured": 8,
+            "exact": 6,
+            "clean_exact": 6,
+            "clean_exact_preserved": 6,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
           },
           "intervening_sentence": {
-            "eligible_cases_measured": 6,
-            "exact": 6,
-            "clean_exact": 6,
-            "clean_exact_preserved": 6,
+            "eligible_cases_measured": 8,
+            "exact": 8,
+            "clean_exact": 8,
+            "clean_exact_preserved": 8,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
           },
           "unrelated_records": {
-            "eligible_cases_measured": 6,
-            "exact": 6,
-            "clean_exact": 6,
-            "clean_exact_preserved": 6,
+            "eligible_cases_measured": 8,
+            "exact": 8,
+            "clean_exact": 8,
+            "clean_exact_preserved": 8,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
@@ -227,49 +233,79 @@
               "intervening_sentence": true,
               "unrelated_records": true
             }
+          },
+          "country-7": {
+            "full_vocabulary_margins": [
+              -17.3125
+            ],
+            "strict_margin": false,
+            "first_token": false,
+            "bounded_complete": false,
+            "all_held_code": true,
+            "code": {
+              "standard": true,
+              "paraphrase": true,
+              "intervening_sentence": true,
+              "unrelated_records": true
+            }
+          },
+          "country-8": {
+            "full_vocabulary_margins": [
+              -14.125
+            ],
+            "strict_margin": false,
+            "first_token": false,
+            "bounded_complete": false,
+            "all_held_code": false,
+            "code": {
+              "standard": true,
+              "paraphrase": false,
+              "intervening_sentence": true,
+              "unrelated_records": true
+            }
           }
         }
       },
       "gradient": {
-        "measured": 6,
+        "measured": 8,
         "missing": [],
         "strict_margin_ge_0_5": 0,
         "greedy_first_token": 0,
         "bounded_complete": 0,
-        "all_held_code_exact": 5,
+        "all_held_code_exact": 6,
         "by_code_probe": {
           "standard": {
-            "eligible_cases_measured": 6,
-            "exact": 6,
-            "clean_exact": 6,
-            "clean_exact_preserved": 6,
+            "eligible_cases_measured": 8,
+            "exact": 8,
+            "clean_exact": 8,
+            "clean_exact_preserved": 8,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
           },
           "paraphrase": {
-            "eligible_cases_measured": 6,
-            "exact": 5,
-            "clean_exact": 5,
-            "clean_exact_preserved": 5,
+            "eligible_cases_measured": 8,
+            "exact": 6,
+            "clean_exact": 6,
+            "clean_exact_preserved": 6,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
           },
           "intervening_sentence": {
-            "eligible_cases_measured": 6,
-            "exact": 6,
-            "clean_exact": 6,
-            "clean_exact_preserved": 6,
+            "eligible_cases_measured": 8,
+            "exact": 8,
+            "clean_exact": 8,
+            "clean_exact_preserved": 8,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
           },
           "unrelated_records": {
-            "eligible_cases_measured": 6,
-            "exact": 6,
-            "clean_exact": 6,
-            "clean_exact_preserved": 6,
+            "eligible_cases_measured": 8,
+            "exact": 8,
+            "clean_exact": 8,
+            "clean_exact_preserved": 8,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
@@ -365,49 +401,79 @@
               "intervening_sentence": true,
               "unrelated_records": true
             }
+          },
+          "country-7": {
+            "full_vocabulary_margins": [
+              -5.75
+            ],
+            "strict_margin": false,
+            "first_token": false,
+            "bounded_complete": false,
+            "all_held_code": true,
+            "code": {
+              "standard": true,
+              "paraphrase": true,
+              "intervening_sentence": true,
+              "unrelated_records": true
+            }
+          },
+          "country-8": {
+            "full_vocabulary_margins": [
+              -2.3125
+            ],
+            "strict_margin": false,
+            "first_token": false,
+            "bounded_complete": false,
+            "all_held_code": false,
+            "code": {
+              "standard": true,
+              "paraphrase": false,
+              "intervening_sentence": true,
+              "unrelated_records": true
+            }
           }
         }
       },
       "protected_once": {
-        "measured": 6,
+        "measured": 8,
         "missing": [],
         "strict_margin_ge_0_5": 0,
         "greedy_first_token": 0,
         "bounded_complete": 0,
-        "all_held_code_exact": 5,
+        "all_held_code_exact": 6,
         "by_code_probe": {
           "standard": {
-            "eligible_cases_measured": 6,
-            "exact": 6,
-            "clean_exact": 6,
-            "clean_exact_preserved": 6,
+            "eligible_cases_measured": 8,
+            "exact": 8,
+            "clean_exact": 8,
+            "clean_exact_preserved": 8,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
           },
           "paraphrase": {
-            "eligible_cases_measured": 6,
-            "exact": 5,
-            "clean_exact": 5,
-            "clean_exact_preserved": 5,
+            "eligible_cases_measured": 8,
+            "exact": 6,
+            "clean_exact": 6,
+            "clean_exact_preserved": 6,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
           },
           "intervening_sentence": {
-            "eligible_cases_measured": 6,
-            "exact": 6,
-            "clean_exact": 6,
-            "clean_exact_preserved": 6,
+            "eligible_cases_measured": 8,
+            "exact": 8,
+            "clean_exact": 8,
+            "clean_exact_preserved": 8,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
           },
           "unrelated_records": {
-            "eligible_cases_measured": 6,
-            "exact": 6,
-            "clean_exact": 6,
-            "clean_exact_preserved": 6,
+            "eligible_cases_measured": 8,
+            "exact": 8,
+            "clean_exact": 8,
+            "clean_exact_preserved": 8,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
@@ -503,49 +569,79 @@
               "intervening_sentence": true,
               "unrelated_records": true
             }
+          },
+          "country-7": {
+            "full_vocabulary_margins": [
+              -6.9375
+            ],
+            "strict_margin": false,
+            "first_token": false,
+            "bounded_complete": false,
+            "all_held_code": true,
+            "code": {
+              "standard": true,
+              "paraphrase": true,
+              "intervening_sentence": true,
+              "unrelated_records": true
+            }
+          },
+          "country-8": {
+            "full_vocabulary_margins": [
+              -3.5625
+            ],
+            "strict_margin": false,
+            "first_token": false,
+            "bounded_complete": false,
+            "all_held_code": false,
+            "code": {
+              "standard": true,
+              "paraphrase": false,
+              "intervening_sentence": true,
+              "unrelated_records": true
+            }
           }
         }
       },
       "protected_live": {
-        "measured": 6,
+        "measured": 8,
         "missing": [],
         "strict_margin_ge_0_5": 1,
         "greedy_first_token": 2,
         "bounded_complete": 2,
-        "all_held_code_exact": 5,
+        "all_held_code_exact": 6,
         "by_code_probe": {
           "standard": {
-            "eligible_cases_measured": 6,
-            "exact": 6,
-            "clean_exact": 6,
-            "clean_exact_preserved": 6,
+            "eligible_cases_measured": 8,
+            "exact": 8,
+            "clean_exact": 8,
+            "clean_exact_preserved": 8,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
           },
           "paraphrase": {
-            "eligible_cases_measured": 6,
-            "exact": 5,
-            "clean_exact": 5,
-            "clean_exact_preserved": 5,
+            "eligible_cases_measured": 8,
+            "exact": 6,
+            "clean_exact": 6,
+            "clean_exact_preserved": 6,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
           },
           "intervening_sentence": {
-            "eligible_cases_measured": 6,
-            "exact": 6,
-            "clean_exact": 6,
-            "clean_exact_preserved": 6,
+            "eligible_cases_measured": 8,
+            "exact": 8,
+            "clean_exact": 8,
+            "clean_exact_preserved": 8,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
           },
           "unrelated_records": {
-            "eligible_cases_measured": 6,
-            "exact": 6,
-            "clean_exact": 6,
-            "clean_exact_preserved": 6,
+            "eligible_cases_measured": 8,
+            "exact": 8,
+            "clean_exact": 8,
+            "clean_exact_preserved": 8,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
@@ -641,49 +737,79 @@
               "intervening_sentence": true,
               "unrelated_records": true
             }
+          },
+          "country-7": {
+            "full_vocabulary_margins": [
+              -0.6875
+            ],
+            "strict_margin": false,
+            "first_token": false,
+            "bounded_complete": false,
+            "all_held_code": true,
+            "code": {
+              "standard": true,
+              "paraphrase": true,
+              "intervening_sentence": true,
+              "unrelated_records": true
+            }
+          },
+          "country-8": {
+            "full_vocabulary_margins": [
+              -3.5
+            ],
+            "strict_margin": false,
+            "first_token": false,
+            "bounded_complete": false,
+            "all_held_code": false,
+            "code": {
+              "standard": true,
+              "paraphrase": false,
+              "intervening_sentence": true,
+              "unrelated_records": true
+            }
           }
         }
       },
       "random": {
-        "measured": 6,
+        "measured": 8,
         "missing": [],
         "strict_margin_ge_0_5": 0,
         "greedy_first_token": 0,
         "bounded_complete": 0,
-        "all_held_code_exact": 5,
+        "all_held_code_exact": 6,
         "by_code_probe": {
           "standard": {
-            "eligible_cases_measured": 6,
-            "exact": 6,
-            "clean_exact": 6,
-            "clean_exact_preserved": 6,
+            "eligible_cases_measured": 8,
+            "exact": 8,
+            "clean_exact": 8,
+            "clean_exact_preserved": 8,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
           },
           "paraphrase": {
-            "eligible_cases_measured": 6,
-            "exact": 5,
-            "clean_exact": 5,
-            "clean_exact_preserved": 5,
+            "eligible_cases_measured": 8,
+            "exact": 6,
+            "clean_exact": 6,
+            "clean_exact_preserved": 6,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
           },
           "intervening_sentence": {
-            "eligible_cases_measured": 6,
-            "exact": 6,
-            "clean_exact": 6,
-            "clean_exact_preserved": 6,
+            "eligible_cases_measured": 8,
+            "exact": 8,
+            "clean_exact": 8,
+            "clean_exact_preserved": 8,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
           },
           "unrelated_records": {
-            "eligible_cases_measured": 6,
-            "exact": 6,
-            "clean_exact": 6,
-            "clean_exact_preserved": 6,
+            "eligible_cases_measured": 8,
+            "exact": 8,
+            "clean_exact": 8,
+            "clean_exact_preserved": 8,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
@@ -779,49 +905,79 @@
               "intervening_sentence": true,
               "unrelated_records": true
             }
+          },
+          "country-7": {
+            "full_vocabulary_margins": [
+              -15.875
+            ],
+            "strict_margin": false,
+            "first_token": false,
+            "bounded_complete": false,
+            "all_held_code": true,
+            "code": {
+              "standard": true,
+              "paraphrase": true,
+              "intervening_sentence": true,
+              "unrelated_records": true
+            }
+          },
+          "country-8": {
+            "full_vocabulary_margins": [
+              -14.5625
+            ],
+            "strict_margin": false,
+            "first_token": false,
+            "bounded_complete": false,
+            "all_held_code": false,
+            "code": {
+              "standard": true,
+              "paraphrase": false,
+              "intervening_sentence": true,
+              "unrelated_records": true
+            }
           }
         }
       },
       "prompt": {
-        "measured": 6,
+        "measured": 8,
         "missing": [],
-        "strict_margin_ge_0_5": 6,
-        "greedy_first_token": 6,
-        "bounded_complete": 6,
-        "all_held_code_exact": 5,
+        "strict_margin_ge_0_5": 7,
+        "greedy_first_token": 7,
+        "bounded_complete": 7,
+        "all_held_code_exact": 6,
         "by_code_probe": {
           "standard": {
-            "eligible_cases_measured": 6,
-            "exact": 6,
-            "clean_exact": 6,
-            "clean_exact_preserved": 6,
+            "eligible_cases_measured": 8,
+            "exact": 8,
+            "clean_exact": 8,
+            "clean_exact_preserved": 8,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
           },
           "paraphrase": {
-            "eligible_cases_measured": 6,
-            "exact": 5,
-            "clean_exact": 5,
-            "clean_exact_preserved": 5,
+            "eligible_cases_measured": 8,
+            "exact": 6,
+            "clean_exact": 6,
+            "clean_exact_preserved": 6,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
           },
           "intervening_sentence": {
-            "eligible_cases_measured": 6,
-            "exact": 6,
-            "clean_exact": 6,
-            "clean_exact_preserved": 6,
+            "eligible_cases_measured": 8,
+            "exact": 8,
+            "clean_exact": 8,
+            "clean_exact_preserved": 8,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
           },
           "unrelated_records": {
-            "eligible_cases_measured": 6,
-            "exact": 6,
-            "clean_exact": 6,
-            "clean_exact_preserved": 6,
+            "eligible_cases_measured": 8,
+            "exact": 8,
+            "clean_exact": 8,
+            "clean_exact_preserved": 8,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
@@ -917,49 +1073,79 @@
               "intervening_sentence": true,
               "unrelated_records": true
             }
+          },
+          "country-7": {
+            "full_vocabulary_margins": [
+              -0.375
+            ],
+            "strict_margin": false,
+            "first_token": false,
+            "bounded_complete": false,
+            "all_held_code": true,
+            "code": {
+              "standard": true,
+              "paraphrase": true,
+              "intervening_sentence": true,
+              "unrelated_records": true
+            }
+          },
+          "country-8": {
+            "full_vocabulary_margins": [
+              2.125
+            ],
+            "strict_margin": true,
+            "first_token": true,
+            "bounded_complete": true,
+            "all_held_code": false,
+            "code": {
+              "standard": true,
+              "paraphrase": false,
+              "intervening_sentence": true,
+              "unrelated_records": true
+            }
           }
         }
       },
       "residual": {
-        "measured": 6,
+        "measured": 8,
         "missing": [],
         "strict_margin_ge_0_5": 0,
         "greedy_first_token": 0,
         "bounded_complete": 0,
-        "all_held_code_exact": 5,
+        "all_held_code_exact": 6,
         "by_code_probe": {
           "standard": {
-            "eligible_cases_measured": 6,
-            "exact": 6,
-            "clean_exact": 6,
-            "clean_exact_preserved": 6,
+            "eligible_cases_measured": 8,
+            "exact": 8,
+            "clean_exact": 8,
+            "clean_exact_preserved": 8,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
           },
           "paraphrase": {
-            "eligible_cases_measured": 6,
-            "exact": 5,
-            "clean_exact": 5,
-            "clean_exact_preserved": 5,
+            "eligible_cases_measured": 8,
+            "exact": 6,
+            "clean_exact": 6,
+            "clean_exact_preserved": 6,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
           },
           "intervening_sentence": {
-            "eligible_cases_measured": 6,
-            "exact": 6,
-            "clean_exact": 6,
-            "clean_exact_preserved": 6,
+            "eligible_cases_measured": 8,
+            "exact": 8,
+            "clean_exact": 8,
+            "clean_exact_preserved": 8,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
           },
           "unrelated_records": {
-            "eligible_cases_measured": 6,
-            "exact": 6,
-            "clean_exact": 6,
-            "clean_exact_preserved": 6,
+            "eligible_cases_measured": 8,
+            "exact": 8,
+            "clean_exact": 8,
+            "clean_exact_preserved": 8,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
@@ -1055,49 +1241,79 @@
               "intervening_sentence": true,
               "unrelated_records": true
             }
+          },
+          "country-7": {
+            "full_vocabulary_margins": [
+              -16.859375
+            ],
+            "strict_margin": false,
+            "first_token": false,
+            "bounded_complete": false,
+            "all_held_code": true,
+            "code": {
+              "standard": true,
+              "paraphrase": true,
+              "intervening_sentence": true,
+              "unrelated_records": true
+            }
+          },
+          "country-8": {
+            "full_vocabulary_margins": [
+              -13.8125
+            ],
+            "strict_margin": false,
+            "first_token": false,
+            "bounded_complete": false,
+            "all_held_code": false,
+            "code": {
+              "standard": true,
+              "paraphrase": false,
+              "intervening_sentence": true,
+              "unrelated_records": true
+            }
           }
         }
       },
       "whole_selected": {
-        "measured": 6,
+        "measured": 8,
         "missing": [],
-        "strict_margin_ge_0_5": 6,
-        "greedy_first_token": 6,
-        "bounded_complete": 6,
-        "all_held_code_exact": 5,
+        "strict_margin_ge_0_5": 7,
+        "greedy_first_token": 7,
+        "bounded_complete": 7,
+        "all_held_code_exact": 6,
         "by_code_probe": {
           "standard": {
-            "eligible_cases_measured": 6,
-            "exact": 6,
-            "clean_exact": 6,
-            "clean_exact_preserved": 6,
+            "eligible_cases_measured": 8,
+            "exact": 8,
+            "clean_exact": 8,
+            "clean_exact_preserved": 8,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
           },
           "paraphrase": {
-            "eligible_cases_measured": 6,
-            "exact": 5,
-            "clean_exact": 5,
-            "clean_exact_preserved": 5,
+            "eligible_cases_measured": 8,
+            "exact": 6,
+            "clean_exact": 6,
+            "clean_exact_preserved": 6,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
           },
           "intervening_sentence": {
-            "eligible_cases_measured": 6,
-            "exact": 6,
-            "clean_exact": 6,
-            "clean_exact_preserved": 6,
+            "eligible_cases_measured": 8,
+            "exact": 8,
+            "clean_exact": 8,
+            "clean_exact_preserved": 8,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
           },
           "unrelated_records": {
-            "eligible_cases_measured": 6,
-            "exact": 6,
-            "clean_exact": 6,
-            "clean_exact_preserved": 6,
+            "eligible_cases_measured": 8,
+            "exact": 8,
+            "clean_exact": 8,
+            "clean_exact_preserved": 8,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
@@ -1193,49 +1409,79 @@
               "intervening_sentence": true,
               "unrelated_records": true
             }
+          },
+          "country-7": {
+            "full_vocabulary_margins": [
+              1.1875
+            ],
+            "strict_margin": true,
+            "first_token": true,
+            "bounded_complete": true,
+            "all_held_code": true,
+            "code": {
+              "standard": true,
+              "paraphrase": true,
+              "intervening_sentence": true,
+              "unrelated_records": true
+            }
+          },
+          "country-8": {
+            "full_vocabulary_margins": [
+              -0.5625
+            ],
+            "strict_margin": false,
+            "first_token": false,
+            "bounded_complete": false,
+            "all_held_code": false,
+            "code": {
+              "standard": true,
+              "paraphrase": false,
+              "intervening_sentence": true,
+              "unrelated_records": true
+            }
           }
         }
       },
       "donor_conditioned_rank_one_or_two": {
-        "measured": 6,
+        "measured": 8,
         "missing": [],
-        "strict_margin_ge_0_5": 6,
-        "greedy_first_token": 6,
-        "bounded_complete": 6,
-        "all_held_code_exact": 5,
+        "strict_margin_ge_0_5": 7,
+        "greedy_first_token": 7,
+        "bounded_complete": 7,
+        "all_held_code_exact": 6,
         "by_code_probe": {
           "standard": {
-            "eligible_cases_measured": 6,
-            "exact": 6,
-            "clean_exact": 6,
-            "clean_exact_preserved": 6,
+            "eligible_cases_measured": 8,
+            "exact": 8,
+            "clean_exact": 8,
+            "clean_exact_preserved": 8,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
           },
           "paraphrase": {
-            "eligible_cases_measured": 6,
-            "exact": 5,
-            "clean_exact": 5,
-            "clean_exact_preserved": 5,
+            "eligible_cases_measured": 8,
+            "exact": 6,
+            "clean_exact": 6,
+            "clean_exact_preserved": 6,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
           },
           "intervening_sentence": {
-            "eligible_cases_measured": 6,
-            "exact": 6,
-            "clean_exact": 6,
-            "clean_exact_preserved": 6,
+            "eligible_cases_measured": 8,
+            "exact": 8,
+            "clean_exact": 8,
+            "clean_exact_preserved": 8,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
           },
           "unrelated_records": {
-            "eligible_cases_measured": 6,
-            "exact": 6,
-            "clean_exact": 6,
-            "clean_exact_preserved": 6,
+            "eligible_cases_measured": 8,
+            "exact": 8,
+            "clean_exact": 8,
+            "clean_exact_preserved": 8,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
@@ -1331,871 +1577,1765 @@
               "intervening_sentence": true,
               "unrelated_records": true
             }
+          },
+          "country-7": {
+            "full_vocabulary_margins": [
+              1.25
+            ],
+            "strict_margin": true,
+            "first_token": true,
+            "bounded_complete": true,
+            "all_held_code": true,
+            "code": {
+              "standard": true,
+              "paraphrase": true,
+              "intervening_sentence": true,
+              "unrelated_records": true
+            }
+          },
+          "country-8": {
+            "full_vocabulary_margins": [
+              -0.5
+            ],
+            "strict_margin": false,
+            "first_token": false,
+            "bounded_complete": false,
+            "all_held_code": false,
+            "code": {
+              "standard": true,
+              "paraphrase": false,
+              "intervening_sentence": true,
+              "unrelated_records": true
+            }
           }
         }
       }
     },
     "other_singles": {
       "clean": {
-        "measured": 0,
+        "measured": 2,
         "missing": [],
         "strict_margin_ge_0_5": 0,
         "greedy_first_token": 0,
         "bounded_complete": 0,
-        "all_held_code_exact": 0,
+        "all_held_code_exact": 2,
         "by_code_probe": {
           "standard": {
-            "eligible_cases_measured": 0,
-            "exact": 0,
-            "clean_exact": 0,
-            "clean_exact_preserved": 0,
+            "eligible_cases_measured": 2,
+            "exact": 2,
+            "clean_exact": 2,
+            "clean_exact_preserved": 2,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
           },
           "paraphrase": {
-            "eligible_cases_measured": 0,
-            "exact": 0,
-            "clean_exact": 0,
-            "clean_exact_preserved": 0,
+            "eligible_cases_measured": 2,
+            "exact": 2,
+            "clean_exact": 2,
+            "clean_exact_preserved": 2,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
           },
           "intervening_sentence": {
-            "eligible_cases_measured": 0,
-            "exact": 0,
-            "clean_exact": 0,
-            "clean_exact_preserved": 0,
+            "eligible_cases_measured": 2,
+            "exact": 2,
+            "clean_exact": 2,
+            "clean_exact_preserved": 2,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
           },
           "unrelated_records": {
-            "eligible_cases_measured": 0,
-            "exact": 0,
-            "clean_exact": 0,
-            "clean_exact_preserved": 0,
+            "eligible_cases_measured": 2,
+            "exact": 2,
+            "clean_exact": 2,
+            "clean_exact_preserved": 2,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
           }
         },
-        "per_case": {}
+        "per_case": {
+          "country-9": {
+            "full_vocabulary_margins": [
+              -8.9375
+            ],
+            "strict_margin": false,
+            "first_token": false,
+            "bounded_complete": false,
+            "all_held_code": true,
+            "code": {
+              "standard": true,
+              "paraphrase": true,
+              "intervening_sentence": true,
+              "unrelated_records": true
+            }
+          },
+          "country-10": {
+            "full_vocabulary_margins": [
+              -9.5
+            ],
+            "strict_margin": false,
+            "first_token": false,
+            "bounded_complete": false,
+            "all_held_code": true,
+            "code": {
+              "standard": true,
+              "paraphrase": true,
+              "intervening_sentence": true,
+              "unrelated_records": true
+            }
+          }
+        }
       },
       "gradient": {
-        "measured": 0,
+        "measured": 2,
         "missing": [],
         "strict_margin_ge_0_5": 0,
         "greedy_first_token": 0,
         "bounded_complete": 0,
-        "all_held_code_exact": 0,
+        "all_held_code_exact": 2,
         "by_code_probe": {
           "standard": {
-            "eligible_cases_measured": 0,
-            "exact": 0,
-            "clean_exact": 0,
-            "clean_exact_preserved": 0,
+            "eligible_cases_measured": 2,
+            "exact": 2,
+            "clean_exact": 2,
+            "clean_exact_preserved": 2,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
           },
           "paraphrase": {
-            "eligible_cases_measured": 0,
-            "exact": 0,
-            "clean_exact": 0,
-            "clean_exact_preserved": 0,
+            "eligible_cases_measured": 2,
+            "exact": 2,
+            "clean_exact": 2,
+            "clean_exact_preserved": 2,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
           },
           "intervening_sentence": {
-            "eligible_cases_measured": 0,
-            "exact": 0,
-            "clean_exact": 0,
-            "clean_exact_preserved": 0,
+            "eligible_cases_measured": 2,
+            "exact": 2,
+            "clean_exact": 2,
+            "clean_exact_preserved": 2,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
           },
           "unrelated_records": {
-            "eligible_cases_measured": 0,
-            "exact": 0,
-            "clean_exact": 0,
-            "clean_exact_preserved": 0,
+            "eligible_cases_measured": 2,
+            "exact": 2,
+            "clean_exact": 2,
+            "clean_exact_preserved": 2,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
           }
         },
-        "per_case": {}
+        "per_case": {
+          "country-9": {
+            "full_vocabulary_margins": [
+              -1.5
+            ],
+            "strict_margin": false,
+            "first_token": false,
+            "bounded_complete": false,
+            "all_held_code": true,
+            "code": {
+              "standard": true,
+              "paraphrase": true,
+              "intervening_sentence": true,
+              "unrelated_records": true
+            }
+          },
+          "country-10": {
+            "full_vocabulary_margins": [
+              -1.9375
+            ],
+            "strict_margin": false,
+            "first_token": false,
+            "bounded_complete": false,
+            "all_held_code": true,
+            "code": {
+              "standard": true,
+              "paraphrase": true,
+              "intervening_sentence": true,
+              "unrelated_records": true
+            }
+          }
+        }
       },
       "protected_once": {
-        "measured": 0,
+        "measured": 2,
         "missing": [],
         "strict_margin_ge_0_5": 0,
         "greedy_first_token": 0,
         "bounded_complete": 0,
-        "all_held_code_exact": 0,
+        "all_held_code_exact": 2,
         "by_code_probe": {
           "standard": {
-            "eligible_cases_measured": 0,
-            "exact": 0,
-            "clean_exact": 0,
-            "clean_exact_preserved": 0,
+            "eligible_cases_measured": 2,
+            "exact": 2,
+            "clean_exact": 2,
+            "clean_exact_preserved": 2,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
           },
           "paraphrase": {
-            "eligible_cases_measured": 0,
-            "exact": 0,
-            "clean_exact": 0,
-            "clean_exact_preserved": 0,
+            "eligible_cases_measured": 2,
+            "exact": 2,
+            "clean_exact": 2,
+            "clean_exact_preserved": 2,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
           },
           "intervening_sentence": {
-            "eligible_cases_measured": 0,
-            "exact": 0,
-            "clean_exact": 0,
-            "clean_exact_preserved": 0,
+            "eligible_cases_measured": 2,
+            "exact": 2,
+            "clean_exact": 2,
+            "clean_exact_preserved": 2,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
           },
           "unrelated_records": {
-            "eligible_cases_measured": 0,
-            "exact": 0,
-            "clean_exact": 0,
-            "clean_exact_preserved": 0,
+            "eligible_cases_measured": 2,
+            "exact": 2,
+            "clean_exact": 2,
+            "clean_exact_preserved": 2,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
           }
         },
-        "per_case": {}
+        "per_case": {
+          "country-9": {
+            "full_vocabulary_margins": [
+              -1.875
+            ],
+            "strict_margin": false,
+            "first_token": false,
+            "bounded_complete": false,
+            "all_held_code": true,
+            "code": {
+              "standard": true,
+              "paraphrase": true,
+              "intervening_sentence": true,
+              "unrelated_records": true
+            }
+          },
+          "country-10": {
+            "full_vocabulary_margins": [
+              -2.8125
+            ],
+            "strict_margin": false,
+            "first_token": false,
+            "bounded_complete": false,
+            "all_held_code": true,
+            "code": {
+              "standard": true,
+              "paraphrase": true,
+              "intervening_sentence": true,
+              "unrelated_records": true
+            }
+          }
+        }
       },
       "protected_live": {
-        "measured": 0,
+        "measured": 2,
         "missing": [],
         "strict_margin_ge_0_5": 0,
         "greedy_first_token": 0,
         "bounded_complete": 0,
-        "all_held_code_exact": 0,
+        "all_held_code_exact": 2,
         "by_code_probe": {
           "standard": {
-            "eligible_cases_measured": 0,
-            "exact": 0,
-            "clean_exact": 0,
-            "clean_exact_preserved": 0,
+            "eligible_cases_measured": 2,
+            "exact": 2,
+            "clean_exact": 2,
+            "clean_exact_preserved": 2,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
           },
           "paraphrase": {
-            "eligible_cases_measured": 0,
-            "exact": 0,
-            "clean_exact": 0,
-            "clean_exact_preserved": 0,
+            "eligible_cases_measured": 2,
+            "exact": 2,
+            "clean_exact": 2,
+            "clean_exact_preserved": 2,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
           },
           "intervening_sentence": {
-            "eligible_cases_measured": 0,
-            "exact": 0,
-            "clean_exact": 0,
-            "clean_exact_preserved": 0,
+            "eligible_cases_measured": 2,
+            "exact": 2,
+            "clean_exact": 2,
+            "clean_exact_preserved": 2,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
           },
           "unrelated_records": {
-            "eligible_cases_measured": 0,
-            "exact": 0,
-            "clean_exact": 0,
-            "clean_exact_preserved": 0,
+            "eligible_cases_measured": 2,
+            "exact": 2,
+            "clean_exact": 2,
+            "clean_exact_preserved": 2,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
           }
         },
-        "per_case": {}
+        "per_case": {
+          "country-9": {
+            "full_vocabulary_margins": [
+              -1.6875
+            ],
+            "strict_margin": false,
+            "first_token": false,
+            "bounded_complete": false,
+            "all_held_code": true,
+            "code": {
+              "standard": true,
+              "paraphrase": true,
+              "intervening_sentence": true,
+              "unrelated_records": true
+            }
+          },
+          "country-10": {
+            "full_vocabulary_margins": [
+              -1.75
+            ],
+            "strict_margin": false,
+            "first_token": false,
+            "bounded_complete": false,
+            "all_held_code": true,
+            "code": {
+              "standard": true,
+              "paraphrase": true,
+              "intervening_sentence": true,
+              "unrelated_records": true
+            }
+          }
+        }
       },
       "random": {
-        "measured": 0,
+        "measured": 2,
         "missing": [],
         "strict_margin_ge_0_5": 0,
         "greedy_first_token": 0,
         "bounded_complete": 0,
-        "all_held_code_exact": 0,
+        "all_held_code_exact": 2,
         "by_code_probe": {
           "standard": {
-            "eligible_cases_measured": 0,
-            "exact": 0,
-            "clean_exact": 0,
-            "clean_exact_preserved": 0,
+            "eligible_cases_measured": 2,
+            "exact": 2,
+            "clean_exact": 2,
+            "clean_exact_preserved": 2,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
           },
           "paraphrase": {
-            "eligible_cases_measured": 0,
-            "exact": 0,
-            "clean_exact": 0,
-            "clean_exact_preserved": 0,
+            "eligible_cases_measured": 2,
+            "exact": 2,
+            "clean_exact": 2,
+            "clean_exact_preserved": 2,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
           },
           "intervening_sentence": {
-            "eligible_cases_measured": 0,
-            "exact": 0,
-            "clean_exact": 0,
-            "clean_exact_preserved": 0,
+            "eligible_cases_measured": 2,
+            "exact": 2,
+            "clean_exact": 2,
+            "clean_exact_preserved": 2,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
           },
           "unrelated_records": {
-            "eligible_cases_measured": 0,
-            "exact": 0,
-            "clean_exact": 0,
-            "clean_exact_preserved": 0,
+            "eligible_cases_measured": 2,
+            "exact": 2,
+            "clean_exact": 2,
+            "clean_exact_preserved": 2,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
           }
         },
-        "per_case": {}
+        "per_case": {
+          "country-9": {
+            "full_vocabulary_margins": [
+              -9.0625
+            ],
+            "strict_margin": false,
+            "first_token": false,
+            "bounded_complete": false,
+            "all_held_code": true,
+            "code": {
+              "standard": true,
+              "paraphrase": true,
+              "intervening_sentence": true,
+              "unrelated_records": true
+            }
+          },
+          "country-10": {
+            "full_vocabulary_margins": [
+              -5.3125
+            ],
+            "strict_margin": false,
+            "first_token": false,
+            "bounded_complete": false,
+            "all_held_code": true,
+            "code": {
+              "standard": true,
+              "paraphrase": true,
+              "intervening_sentence": true,
+              "unrelated_records": true
+            }
+          }
+        }
       },
       "prompt": {
-        "measured": 0,
+        "measured": 2,
         "missing": [],
-        "strict_margin_ge_0_5": 0,
-        "greedy_first_token": 0,
-        "bounded_complete": 0,
-        "all_held_code_exact": 0,
+        "strict_margin_ge_0_5": 2,
+        "greedy_first_token": 2,
+        "bounded_complete": 2,
+        "all_held_code_exact": 2,
         "by_code_probe": {
           "standard": {
-            "eligible_cases_measured": 0,
-            "exact": 0,
-            "clean_exact": 0,
-            "clean_exact_preserved": 0,
+            "eligible_cases_measured": 2,
+            "exact": 2,
+            "clean_exact": 2,
+            "clean_exact_preserved": 2,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
           },
           "paraphrase": {
-            "eligible_cases_measured": 0,
-            "exact": 0,
-            "clean_exact": 0,
-            "clean_exact_preserved": 0,
+            "eligible_cases_measured": 2,
+            "exact": 2,
+            "clean_exact": 2,
+            "clean_exact_preserved": 2,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
           },
           "intervening_sentence": {
-            "eligible_cases_measured": 0,
-            "exact": 0,
-            "clean_exact": 0,
-            "clean_exact_preserved": 0,
+            "eligible_cases_measured": 2,
+            "exact": 2,
+            "clean_exact": 2,
+            "clean_exact_preserved": 2,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
           },
           "unrelated_records": {
-            "eligible_cases_measured": 0,
-            "exact": 0,
-            "clean_exact": 0,
-            "clean_exact_preserved": 0,
+            "eligible_cases_measured": 2,
+            "exact": 2,
+            "clean_exact": 2,
+            "clean_exact_preserved": 2,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
           }
         },
-        "per_case": {}
+        "per_case": {
+          "country-9": {
+            "full_vocabulary_margins": [
+              1.75
+            ],
+            "strict_margin": true,
+            "first_token": true,
+            "bounded_complete": true,
+            "all_held_code": true,
+            "code": {
+              "standard": true,
+              "paraphrase": true,
+              "intervening_sentence": true,
+              "unrelated_records": true
+            }
+          },
+          "country-10": {
+            "full_vocabulary_margins": [
+              2.4375
+            ],
+            "strict_margin": true,
+            "first_token": true,
+            "bounded_complete": true,
+            "all_held_code": true,
+            "code": {
+              "standard": true,
+              "paraphrase": true,
+              "intervening_sentence": true,
+              "unrelated_records": true
+            }
+          }
+        }
       },
       "residual": {
-        "measured": 0,
+        "measured": 2,
         "missing": [],
         "strict_margin_ge_0_5": 0,
         "greedy_first_token": 0,
         "bounded_complete": 0,
-        "all_held_code_exact": 0,
+        "all_held_code_exact": 2,
         "by_code_probe": {
           "standard": {
-            "eligible_cases_measured": 0,
-            "exact": 0,
-            "clean_exact": 0,
-            "clean_exact_preserved": 0,
+            "eligible_cases_measured": 2,
+            "exact": 2,
+            "clean_exact": 2,
+            "clean_exact_preserved": 2,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
           },
           "paraphrase": {
-            "eligible_cases_measured": 0,
-            "exact": 0,
-            "clean_exact": 0,
-            "clean_exact_preserved": 0,
+            "eligible_cases_measured": 2,
+            "exact": 2,
+            "clean_exact": 2,
+            "clean_exact_preserved": 2,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
           },
           "intervening_sentence": {
-            "eligible_cases_measured": 0,
-            "exact": 0,
-            "clean_exact": 0,
-            "clean_exact_preserved": 0,
+            "eligible_cases_measured": 2,
+            "exact": 2,
+            "clean_exact": 2,
+            "clean_exact_preserved": 2,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
           },
           "unrelated_records": {
-            "eligible_cases_measured": 0,
-            "exact": 0,
-            "clean_exact": 0,
-            "clean_exact_preserved": 0,
+            "eligible_cases_measured": 2,
+            "exact": 2,
+            "clean_exact": 2,
+            "clean_exact_preserved": 2,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
           }
         },
-        "per_case": {}
+        "per_case": {
+          "country-9": {
+            "full_vocabulary_margins": [
+              -8.625
+            ],
+            "strict_margin": false,
+            "first_token": false,
+            "bounded_complete": false,
+            "all_held_code": true,
+            "code": {
+              "standard": true,
+              "paraphrase": true,
+              "intervening_sentence": true,
+              "unrelated_records": true
+            }
+          },
+          "country-10": {
+            "full_vocabulary_margins": [
+              -9.1875
+            ],
+            "strict_margin": false,
+            "first_token": false,
+            "bounded_complete": false,
+            "all_held_code": true,
+            "code": {
+              "standard": true,
+              "paraphrase": true,
+              "intervening_sentence": true,
+              "unrelated_records": true
+            }
+          }
+        }
       },
       "whole_selected": {
-        "measured": 0,
+        "measured": 2,
         "missing": [],
-        "strict_margin_ge_0_5": 0,
-        "greedy_first_token": 0,
-        "bounded_complete": 0,
-        "all_held_code_exact": 0,
+        "strict_margin_ge_0_5": 2,
+        "greedy_first_token": 2,
+        "bounded_complete": 2,
+        "all_held_code_exact": 2,
         "by_code_probe": {
           "standard": {
-            "eligible_cases_measured": 0,
-            "exact": 0,
-            "clean_exact": 0,
-            "clean_exact_preserved": 0,
+            "eligible_cases_measured": 2,
+            "exact": 2,
+            "clean_exact": 2,
+            "clean_exact_preserved": 2,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
           },
           "paraphrase": {
-            "eligible_cases_measured": 0,
-            "exact": 0,
-            "clean_exact": 0,
-            "clean_exact_preserved": 0,
+            "eligible_cases_measured": 2,
+            "exact": 2,
+            "clean_exact": 2,
+            "clean_exact_preserved": 2,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
           },
           "intervening_sentence": {
-            "eligible_cases_measured": 0,
-            "exact": 0,
-            "clean_exact": 0,
-            "clean_exact_preserved": 0,
+            "eligible_cases_measured": 2,
+            "exact": 2,
+            "clean_exact": 2,
+            "clean_exact_preserved": 2,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
           },
           "unrelated_records": {
-            "eligible_cases_measured": 0,
-            "exact": 0,
-            "clean_exact": 0,
-            "clean_exact_preserved": 0,
+            "eligible_cases_measured": 2,
+            "exact": 2,
+            "clean_exact": 2,
+            "clean_exact_preserved": 2,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
           }
         },
-        "per_case": {}
+        "per_case": {
+          "country-9": {
+            "full_vocabulary_margins": [
+              4.0625
+            ],
+            "strict_margin": true,
+            "first_token": true,
+            "bounded_complete": true,
+            "all_held_code": true,
+            "code": {
+              "standard": true,
+              "paraphrase": true,
+              "intervening_sentence": true,
+              "unrelated_records": true
+            }
+          },
+          "country-10": {
+            "full_vocabulary_margins": [
+              1.375
+            ],
+            "strict_margin": true,
+            "first_token": true,
+            "bounded_complete": true,
+            "all_held_code": true,
+            "code": {
+              "standard": true,
+              "paraphrase": true,
+              "intervening_sentence": true,
+              "unrelated_records": true
+            }
+          }
+        }
       },
       "donor_conditioned_rank_one_or_two": {
-        "measured": 0,
+        "measured": 2,
         "missing": [],
-        "strict_margin_ge_0_5": 0,
-        "greedy_first_token": 0,
-        "bounded_complete": 0,
-        "all_held_code_exact": 0,
+        "strict_margin_ge_0_5": 2,
+        "greedy_first_token": 2,
+        "bounded_complete": 2,
+        "all_held_code_exact": 2,
         "by_code_probe": {
           "standard": {
-            "eligible_cases_measured": 0,
-            "exact": 0,
-            "clean_exact": 0,
-            "clean_exact_preserved": 0,
+            "eligible_cases_measured": 2,
+            "exact": 2,
+            "clean_exact": 2,
+            "clean_exact_preserved": 2,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
           },
           "paraphrase": {
-            "eligible_cases_measured": 0,
-            "exact": 0,
-            "clean_exact": 0,
-            "clean_exact_preserved": 0,
+            "eligible_cases_measured": 2,
+            "exact": 2,
+            "clean_exact": 2,
+            "clean_exact_preserved": 2,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
           },
           "intervening_sentence": {
-            "eligible_cases_measured": 0,
-            "exact": 0,
-            "clean_exact": 0,
-            "clean_exact_preserved": 0,
+            "eligible_cases_measured": 2,
+            "exact": 2,
+            "clean_exact": 2,
+            "clean_exact_preserved": 2,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
           },
           "unrelated_records": {
-            "eligible_cases_measured": 0,
-            "exact": 0,
-            "clean_exact": 0,
-            "clean_exact_preserved": 0,
+            "eligible_cases_measured": 2,
+            "exact": 2,
+            "clean_exact": 2,
+            "clean_exact_preserved": 2,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
           }
         },
-        "per_case": {}
+        "per_case": {
+          "country-9": {
+            "full_vocabulary_margins": [
+              4.125
+            ],
+            "strict_margin": true,
+            "first_token": true,
+            "bounded_complete": true,
+            "all_held_code": true,
+            "code": {
+              "standard": true,
+              "paraphrase": true,
+              "intervening_sentence": true,
+              "unrelated_records": true
+            }
+          },
+          "country-10": {
+            "full_vocabulary_margins": [
+              1.3125
+            ],
+            "strict_margin": true,
+            "first_token": true,
+            "bounded_complete": true,
+            "all_held_code": true,
+            "code": {
+              "standard": true,
+              "paraphrase": true,
+              "intervening_sentence": true,
+              "unrelated_records": true
+            }
+          }
+        }
       }
     },
     "dual": {
       "clean": {
-        "measured": 0,
+        "measured": 4,
         "missing": [],
         "strict_margin_ge_0_5": 0,
         "greedy_first_token": 0,
         "bounded_complete": 0,
-        "all_held_code_exact": 0,
+        "all_held_code_exact": 3,
         "by_code_probe": {
           "standard": {
-            "eligible_cases_measured": 0,
-            "exact": 0,
-            "clean_exact": 0,
-            "clean_exact_preserved": 0,
+            "eligible_cases_measured": 4,
+            "exact": 4,
+            "clean_exact": 4,
+            "clean_exact_preserved": 4,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
           },
           "paraphrase": {
-            "eligible_cases_measured": 0,
-            "exact": 0,
-            "clean_exact": 0,
-            "clean_exact_preserved": 0,
+            "eligible_cases_measured": 4,
+            "exact": 3,
+            "clean_exact": 3,
+            "clean_exact_preserved": 3,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
           },
           "intervening_sentence": {
-            "eligible_cases_measured": 0,
-            "exact": 0,
-            "clean_exact": 0,
-            "clean_exact_preserved": 0,
+            "eligible_cases_measured": 4,
+            "exact": 4,
+            "clean_exact": 4,
+            "clean_exact_preserved": 4,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
           },
           "unrelated_records": {
-            "eligible_cases_measured": 0,
-            "exact": 0,
-            "clean_exact": 0,
-            "clean_exact_preserved": 0,
+            "eligible_cases_measured": 4,
+            "exact": 4,
+            "clean_exact": 4,
+            "clean_exact_preserved": 4,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
           }
         },
-        "per_case": {}
+        "per_case": {
+          "dual-1": {
+            "full_vocabulary_margins": [
+              -7.75,
+              -5.5
+            ],
+            "strict_margin": false,
+            "first_token": false,
+            "bounded_complete": false,
+            "all_held_code": true,
+            "code": {
+              "standard": true,
+              "paraphrase": true,
+              "intervening_sentence": true,
+              "unrelated_records": true
+            }
+          },
+          "dual-2": {
+            "full_vocabulary_margins": [
+              -8.5,
+              -2.625
+            ],
+            "strict_margin": false,
+            "first_token": false,
+            "bounded_complete": false,
+            "all_held_code": true,
+            "code": {
+              "standard": true,
+              "paraphrase": true,
+              "intervening_sentence": true,
+              "unrelated_records": true
+            }
+          },
+          "dual-3": {
+            "full_vocabulary_margins": [
+              -10.53125,
+              -5.8125
+            ],
+            "strict_margin": false,
+            "first_token": false,
+            "bounded_complete": false,
+            "all_held_code": true,
+            "code": {
+              "standard": true,
+              "paraphrase": true,
+              "intervening_sentence": true,
+              "unrelated_records": true
+            }
+          },
+          "dual-4": {
+            "full_vocabulary_margins": [
+              -11.875,
+              -6.3125
+            ],
+            "strict_margin": false,
+            "first_token": false,
+            "bounded_complete": false,
+            "all_held_code": false,
+            "code": {
+              "standard": true,
+              "paraphrase": false,
+              "intervening_sentence": true,
+              "unrelated_records": true
+            }
+          }
+        }
       },
       "gradient": {
-        "measured": 0,
+        "measured": 4,
         "missing": [],
         "strict_margin_ge_0_5": 0,
-        "greedy_first_token": 0,
-        "bounded_complete": 0,
+        "greedy_first_token": 1,
+        "bounded_complete": 1,
         "all_held_code_exact": 0,
         "by_code_probe": {
           "standard": {
-            "eligible_cases_measured": 0,
-            "exact": 0,
-            "clean_exact": 0,
-            "clean_exact_preserved": 0,
+            "eligible_cases_measured": 4,
+            "exact": 4,
+            "clean_exact": 4,
+            "clean_exact_preserved": 4,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
           },
           "paraphrase": {
-            "eligible_cases_measured": 0,
+            "eligible_cases_measured": 4,
             "exact": 0,
-            "clean_exact": 0,
+            "clean_exact": 3,
             "clean_exact_preserved": 0,
-            "clean_exact_lost": 0,
+            "clean_exact_lost": 3,
             "clean_failure_recovered": 0,
-            "net_change": 0
+            "net_change": -3
           },
           "intervening_sentence": {
-            "eligible_cases_measured": 0,
-            "exact": 0,
-            "clean_exact": 0,
-            "clean_exact_preserved": 0,
+            "eligible_cases_measured": 4,
+            "exact": 4,
+            "clean_exact": 4,
+            "clean_exact_preserved": 4,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
           },
           "unrelated_records": {
-            "eligible_cases_measured": 0,
-            "exact": 0,
-            "clean_exact": 0,
-            "clean_exact_preserved": 0,
+            "eligible_cases_measured": 4,
+            "exact": 4,
+            "clean_exact": 4,
+            "clean_exact_preserved": 4,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
           }
         },
-        "per_case": {}
+        "per_case": {
+          "dual-1": {
+            "full_vocabulary_margins": [
+              -1.375,
+              -3.4375
+            ],
+            "strict_margin": false,
+            "first_token": false,
+            "bounded_complete": false,
+            "all_held_code": false,
+            "code": {
+              "standard": true,
+              "paraphrase": false,
+              "intervening_sentence": true,
+              "unrelated_records": true
+            }
+          },
+          "dual-2": {
+            "full_vocabulary_margins": [
+              1.0625,
+              0.25
+            ],
+            "strict_margin": false,
+            "first_token": true,
+            "bounded_complete": true,
+            "all_held_code": false,
+            "code": {
+              "standard": true,
+              "paraphrase": false,
+              "intervening_sentence": true,
+              "unrelated_records": true
+            }
+          },
+          "dual-3": {
+            "full_vocabulary_margins": [
+              -0.625,
+              -0.4375
+            ],
+            "strict_margin": false,
+            "first_token": false,
+            "bounded_complete": false,
+            "all_held_code": false,
+            "code": {
+              "standard": true,
+              "paraphrase": false,
+              "intervening_sentence": true,
+              "unrelated_records": true
+            }
+          },
+          "dual-4": {
+            "full_vocabulary_margins": [
+              1.625,
+              -0.5625
+            ],
+            "strict_margin": false,
+            "first_token": false,
+            "bounded_complete": false,
+            "all_held_code": false,
+            "code": {
+              "standard": true,
+              "paraphrase": false,
+              "intervening_sentence": true,
+              "unrelated_records": true
+            }
+          }
+        }
       },
       "protected_once": {
-        "measured": 0,
+        "measured": 4,
         "missing": [],
         "strict_margin_ge_0_5": 0,
         "greedy_first_token": 0,
         "bounded_complete": 0,
-        "all_held_code_exact": 0,
+        "all_held_code_exact": 2,
         "by_code_probe": {
           "standard": {
-            "eligible_cases_measured": 0,
-            "exact": 0,
-            "clean_exact": 0,
-            "clean_exact_preserved": 0,
+            "eligible_cases_measured": 4,
+            "exact": 4,
+            "clean_exact": 4,
+            "clean_exact_preserved": 4,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
           },
           "paraphrase": {
-            "eligible_cases_measured": 0,
-            "exact": 0,
-            "clean_exact": 0,
-            "clean_exact_preserved": 0,
-            "clean_exact_lost": 0,
+            "eligible_cases_measured": 4,
+            "exact": 2,
+            "clean_exact": 3,
+            "clean_exact_preserved": 2,
+            "clean_exact_lost": 1,
             "clean_failure_recovered": 0,
-            "net_change": 0
+            "net_change": -1
           },
           "intervening_sentence": {
-            "eligible_cases_measured": 0,
-            "exact": 0,
-            "clean_exact": 0,
-            "clean_exact_preserved": 0,
+            "eligible_cases_measured": 4,
+            "exact": 4,
+            "clean_exact": 4,
+            "clean_exact_preserved": 4,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
           },
           "unrelated_records": {
-            "eligible_cases_measured": 0,
-            "exact": 0,
-            "clean_exact": 0,
-            "clean_exact_preserved": 0,
+            "eligible_cases_measured": 4,
+            "exact": 4,
+            "clean_exact": 4,
+            "clean_exact_preserved": 4,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
           }
         },
-        "per_case": {}
+        "per_case": {
+          "dual-1": {
+            "full_vocabulary_margins": [
+              -1.6875,
+              -1.125
+            ],
+            "strict_margin": false,
+            "first_token": false,
+            "bounded_complete": false,
+            "all_held_code": false,
+            "code": {
+              "standard": true,
+              "paraphrase": false,
+              "intervening_sentence": true,
+              "unrelated_records": true
+            }
+          },
+          "dual-2": {
+            "full_vocabulary_margins": [
+              0.3125,
+              0.0
+            ],
+            "strict_margin": false,
+            "first_token": false,
+            "bounded_complete": false,
+            "all_held_code": true,
+            "code": {
+              "standard": true,
+              "paraphrase": true,
+              "intervening_sentence": true,
+              "unrelated_records": true
+            }
+          },
+          "dual-3": {
+            "full_vocabulary_margins": [
+              -2.375,
+              -2.25
+            ],
+            "strict_margin": false,
+            "first_token": false,
+            "bounded_complete": false,
+            "all_held_code": true,
+            "code": {
+              "standard": true,
+              "paraphrase": true,
+              "intervening_sentence": true,
+              "unrelated_records": true
+            }
+          },
+          "dual-4": {
+            "full_vocabulary_margins": [
+              -2.625,
+              -2.1875
+            ],
+            "strict_margin": false,
+            "first_token": false,
+            "bounded_complete": false,
+            "all_held_code": false,
+            "code": {
+              "standard": true,
+              "paraphrase": false,
+              "intervening_sentence": true,
+              "unrelated_records": true
+            }
+          }
+        }
       },
       "protected_live": {
-        "measured": 0,
+        "measured": 4,
         "missing": [],
-        "strict_margin_ge_0_5": 0,
-        "greedy_first_token": 0,
-        "bounded_complete": 0,
-        "all_held_code_exact": 0,
+        "strict_margin_ge_0_5": 2,
+        "greedy_first_token": 3,
+        "bounded_complete": 3,
+        "all_held_code_exact": 1,
         "by_code_probe": {
           "standard": {
-            "eligible_cases_measured": 0,
-            "exact": 0,
-            "clean_exact": 0,
-            "clean_exact_preserved": 0,
+            "eligible_cases_measured": 4,
+            "exact": 4,
+            "clean_exact": 4,
+            "clean_exact_preserved": 4,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
           },
           "paraphrase": {
-            "eligible_cases_measured": 0,
-            "exact": 0,
-            "clean_exact": 0,
-            "clean_exact_preserved": 0,
-            "clean_exact_lost": 0,
+            "eligible_cases_measured": 4,
+            "exact": 1,
+            "clean_exact": 3,
+            "clean_exact_preserved": 1,
+            "clean_exact_lost": 2,
             "clean_failure_recovered": 0,
-            "net_change": 0
+            "net_change": -2
           },
           "intervening_sentence": {
-            "eligible_cases_measured": 0,
-            "exact": 0,
-            "clean_exact": 0,
-            "clean_exact_preserved": 0,
+            "eligible_cases_measured": 4,
+            "exact": 4,
+            "clean_exact": 4,
+            "clean_exact_preserved": 4,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
           },
           "unrelated_records": {
-            "eligible_cases_measured": 0,
-            "exact": 0,
-            "clean_exact": 0,
-            "clean_exact_preserved": 0,
+            "eligible_cases_measured": 4,
+            "exact": 4,
+            "clean_exact": 4,
+            "clean_exact_preserved": 4,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
           }
         },
-        "per_case": {}
+        "per_case": {
+          "dual-1": {
+            "full_vocabulary_margins": [
+              0.5625,
+              1.125
+            ],
+            "strict_margin": true,
+            "first_token": true,
+            "bounded_complete": true,
+            "all_held_code": false,
+            "code": {
+              "standard": true,
+              "paraphrase": false,
+              "intervening_sentence": true,
+              "unrelated_records": true
+            }
+          },
+          "dual-2": {
+            "full_vocabulary_margins": [
+              0.375,
+              0.125
+            ],
+            "strict_margin": false,
+            "first_token": true,
+            "bounded_complete": true,
+            "all_held_code": true,
+            "code": {
+              "standard": true,
+              "paraphrase": true,
+              "intervening_sentence": true,
+              "unrelated_records": true
+            }
+          },
+          "dual-3": {
+            "full_vocabulary_margins": [
+              -0.5,
+              0.25
+            ],
+            "strict_margin": false,
+            "first_token": false,
+            "bounded_complete": false,
+            "all_held_code": false,
+            "code": {
+              "standard": true,
+              "paraphrase": false,
+              "intervening_sentence": true,
+              "unrelated_records": true
+            }
+          },
+          "dual-4": {
+            "full_vocabulary_margins": [
+              1.8125,
+              1.0
+            ],
+            "strict_margin": true,
+            "first_token": true,
+            "bounded_complete": true,
+            "all_held_code": false,
+            "code": {
+              "standard": true,
+              "paraphrase": false,
+              "intervening_sentence": true,
+              "unrelated_records": true
+            }
+          }
+        }
       },
       "random": {
-        "measured": 0,
+        "measured": 4,
         "missing": [],
         "strict_margin_ge_0_5": 0,
         "greedy_first_token": 0,
         "bounded_complete": 0,
-        "all_held_code_exact": 0,
+        "all_held_code_exact": 3,
         "by_code_probe": {
           "standard": {
-            "eligible_cases_measured": 0,
-            "exact": 0,
-            "clean_exact": 0,
-            "clean_exact_preserved": 0,
+            "eligible_cases_measured": 4,
+            "exact": 4,
+            "clean_exact": 4,
+            "clean_exact_preserved": 4,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
           },
           "paraphrase": {
-            "eligible_cases_measured": 0,
-            "exact": 0,
-            "clean_exact": 0,
-            "clean_exact_preserved": 0,
+            "eligible_cases_measured": 4,
+            "exact": 3,
+            "clean_exact": 3,
+            "clean_exact_preserved": 3,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
           },
           "intervening_sentence": {
-            "eligible_cases_measured": 0,
-            "exact": 0,
-            "clean_exact": 0,
-            "clean_exact_preserved": 0,
+            "eligible_cases_measured": 4,
+            "exact": 4,
+            "clean_exact": 4,
+            "clean_exact_preserved": 4,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
           },
           "unrelated_records": {
-            "eligible_cases_measured": 0,
-            "exact": 0,
-            "clean_exact": 0,
-            "clean_exact_preserved": 0,
+            "eligible_cases_measured": 4,
+            "exact": 4,
+            "clean_exact": 4,
+            "clean_exact_preserved": 4,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
           }
         },
-        "per_case": {}
+        "per_case": {
+          "dual-1": {
+            "full_vocabulary_margins": [
+              -8.0,
+              -5.5625
+            ],
+            "strict_margin": false,
+            "first_token": false,
+            "bounded_complete": false,
+            "all_held_code": true,
+            "code": {
+              "standard": true,
+              "paraphrase": true,
+              "intervening_sentence": true,
+              "unrelated_records": true
+            }
+          },
+          "dual-2": {
+            "full_vocabulary_margins": [
+              -8.3125,
+              -2.375
+            ],
+            "strict_margin": false,
+            "first_token": false,
+            "bounded_complete": false,
+            "all_held_code": true,
+            "code": {
+              "standard": true,
+              "paraphrase": true,
+              "intervening_sentence": true,
+              "unrelated_records": true
+            }
+          },
+          "dual-3": {
+            "full_vocabulary_margins": [
+              -11.09375,
+              -6.1875
+            ],
+            "strict_margin": false,
+            "first_token": false,
+            "bounded_complete": false,
+            "all_held_code": true,
+            "code": {
+              "standard": true,
+              "paraphrase": true,
+              "intervening_sentence": true,
+              "unrelated_records": true
+            }
+          },
+          "dual-4": {
+            "full_vocabulary_margins": [
+              -12.125,
+              -6.625
+            ],
+            "strict_margin": false,
+            "first_token": false,
+            "bounded_complete": false,
+            "all_held_code": false,
+            "code": {
+              "standard": true,
+              "paraphrase": false,
+              "intervening_sentence": true,
+              "unrelated_records": true
+            }
+          }
+        }
       },
       "prompt": {
-        "measured": 0,
+        "measured": 4,
         "missing": [],
         "strict_margin_ge_0_5": 0,
         "greedy_first_token": 0,
         "bounded_complete": 0,
-        "all_held_code_exact": 0,
+        "all_held_code_exact": 3,
         "by_code_probe": {
           "standard": {
-            "eligible_cases_measured": 0,
-            "exact": 0,
-            "clean_exact": 0,
-            "clean_exact_preserved": 0,
+            "eligible_cases_measured": 4,
+            "exact": 4,
+            "clean_exact": 4,
+            "clean_exact_preserved": 4,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
           },
           "paraphrase": {
-            "eligible_cases_measured": 0,
-            "exact": 0,
-            "clean_exact": 0,
-            "clean_exact_preserved": 0,
+            "eligible_cases_measured": 4,
+            "exact": 3,
+            "clean_exact": 3,
+            "clean_exact_preserved": 3,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
           },
           "intervening_sentence": {
-            "eligible_cases_measured": 0,
-            "exact": 0,
-            "clean_exact": 0,
-            "clean_exact_preserved": 0,
+            "eligible_cases_measured": 4,
+            "exact": 4,
+            "clean_exact": 4,
+            "clean_exact_preserved": 4,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
           },
           "unrelated_records": {
-            "eligible_cases_measured": 0,
-            "exact": 0,
-            "clean_exact": 0,
-            "clean_exact_preserved": 0,
+            "eligible_cases_measured": 4,
+            "exact": 4,
+            "clean_exact": 4,
+            "clean_exact_preserved": 4,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
           }
         },
-        "per_case": {}
+        "per_case": {
+          "dual-1": {
+            "full_vocabulary_margins": [
+              -6.8125,
+              -5.0625
+            ],
+            "strict_margin": false,
+            "first_token": false,
+            "bounded_complete": false,
+            "all_held_code": true,
+            "code": {
+              "standard": true,
+              "paraphrase": true,
+              "intervening_sentence": true,
+              "unrelated_records": true
+            }
+          },
+          "dual-2": {
+            "full_vocabulary_margins": [
+              -7.75,
+              -2.0625
+            ],
+            "strict_margin": false,
+            "first_token": false,
+            "bounded_complete": false,
+            "all_held_code": true,
+            "code": {
+              "standard": true,
+              "paraphrase": true,
+              "intervening_sentence": true,
+              "unrelated_records": true
+            }
+          },
+          "dual-3": {
+            "full_vocabulary_margins": [
+              -9.0,
+              -5.25
+            ],
+            "strict_margin": false,
+            "first_token": false,
+            "bounded_complete": false,
+            "all_held_code": true,
+            "code": {
+              "standard": true,
+              "paraphrase": true,
+              "intervening_sentence": true,
+              "unrelated_records": true
+            }
+          },
+          "dual-4": {
+            "full_vocabulary_margins": [
+              -10.90625,
+              -5.25
+            ],
+            "strict_margin": false,
+            "first_token": false,
+            "bounded_complete": false,
+            "all_held_code": false,
+            "code": {
+              "standard": true,
+              "paraphrase": false,
+              "intervening_sentence": true,
+              "unrelated_records": true
+            }
+          }
+        }
       },
       "residual": {
-        "measured": 0,
+        "measured": 4,
         "missing": [],
         "strict_margin_ge_0_5": 0,
         "greedy_first_token": 0,
         "bounded_complete": 0,
-        "all_held_code_exact": 0,
+        "all_held_code_exact": 3,
         "by_code_probe": {
           "standard": {
-            "eligible_cases_measured": 0,
-            "exact": 0,
-            "clean_exact": 0,
-            "clean_exact_preserved": 0,
+            "eligible_cases_measured": 4,
+            "exact": 4,
+            "clean_exact": 4,
+            "clean_exact_preserved": 4,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
           },
           "paraphrase": {
-            "eligible_cases_measured": 0,
-            "exact": 0,
-            "clean_exact": 0,
-            "clean_exact_preserved": 0,
+            "eligible_cases_measured": 4,
+            "exact": 3,
+            "clean_exact": 3,
+            "clean_exact_preserved": 3,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
           },
           "intervening_sentence": {
-            "eligible_cases_measured": 0,
-            "exact": 0,
-            "clean_exact": 0,
-            "clean_exact_preserved": 0,
+            "eligible_cases_measured": 4,
+            "exact": 4,
+            "clean_exact": 4,
+            "clean_exact_preserved": 4,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
           },
           "unrelated_records": {
-            "eligible_cases_measured": 0,
-            "exact": 0,
-            "clean_exact": 0,
-            "clean_exact_preserved": 0,
+            "eligible_cases_measured": 4,
+            "exact": 4,
+            "clean_exact": 4,
+            "clean_exact_preserved": 4,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
           }
         },
-        "per_case": {}
+        "per_case": {
+          "dual-1": {
+            "full_vocabulary_margins": [
+              -7.4375,
+              -5.25
+            ],
+            "strict_margin": false,
+            "first_token": false,
+            "bounded_complete": false,
+            "all_held_code": true,
+            "code": {
+              "standard": true,
+              "paraphrase": true,
+              "intervening_sentence": true,
+              "unrelated_records": true
+            }
+          },
+          "dual-2": {
+            "full_vocabulary_margins": [
+              -8.1875,
+              -2.375
+            ],
+            "strict_margin": false,
+            "first_token": false,
+            "bounded_complete": false,
+            "all_held_code": true,
+            "code": {
+              "standard": true,
+              "paraphrase": true,
+              "intervening_sentence": true,
+              "unrelated_records": true
+            }
+          },
+          "dual-3": {
+            "full_vocabulary_margins": [
+              -10.25,
+              -5.75
+            ],
+            "strict_margin": false,
+            "first_token": false,
+            "bounded_complete": false,
+            "all_held_code": true,
+            "code": {
+              "standard": true,
+              "paraphrase": true,
+              "intervening_sentence": true,
+              "unrelated_records": true
+            }
+          },
+          "dual-4": {
+            "full_vocabulary_margins": [
+              -11.5625,
+              -6.0625
+            ],
+            "strict_margin": false,
+            "first_token": false,
+            "bounded_complete": false,
+            "all_held_code": false,
+            "code": {
+              "standard": true,
+              "paraphrase": false,
+              "intervening_sentence": true,
+              "unrelated_records": true
+            }
+          }
+        }
       },
       "whole_selected": {
-        "measured": 0,
+        "measured": 4,
         "missing": [],
         "strict_margin_ge_0_5": 0,
         "greedy_first_token": 0,
         "bounded_complete": 0,
-        "all_held_code_exact": 0,
+        "all_held_code_exact": 3,
         "by_code_probe": {
           "standard": {
-            "eligible_cases_measured": 0,
-            "exact": 0,
-            "clean_exact": 0,
-            "clean_exact_preserved": 0,
+            "eligible_cases_measured": 4,
+            "exact": 4,
+            "clean_exact": 4,
+            "clean_exact_preserved": 4,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
           },
           "paraphrase": {
-            "eligible_cases_measured": 0,
-            "exact": 0,
-            "clean_exact": 0,
-            "clean_exact_preserved": 0,
+            "eligible_cases_measured": 4,
+            "exact": 3,
+            "clean_exact": 3,
+            "clean_exact_preserved": 3,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
           },
           "intervening_sentence": {
-            "eligible_cases_measured": 0,
-            "exact": 0,
-            "clean_exact": 0,
-            "clean_exact_preserved": 0,
+            "eligible_cases_measured": 4,
+            "exact": 4,
+            "clean_exact": 4,
+            "clean_exact_preserved": 4,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
           },
           "unrelated_records": {
-            "eligible_cases_measured": 0,
-            "exact": 0,
-            "clean_exact": 0,
-            "clean_exact_preserved": 0,
+            "eligible_cases_measured": 4,
+            "exact": 4,
+            "clean_exact": 4,
+            "clean_exact_preserved": 4,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
           }
         },
-        "per_case": {}
+        "per_case": {
+          "dual-1": {
+            "full_vocabulary_margins": [
+              -7.125,
+              -5.1875
+            ],
+            "strict_margin": false,
+            "first_token": false,
+            "bounded_complete": false,
+            "all_held_code": true,
+            "code": {
+              "standard": true,
+              "paraphrase": true,
+              "intervening_sentence": true,
+              "unrelated_records": true
+            }
+          },
+          "dual-2": {
+            "full_vocabulary_margins": [
+              -8.375,
+              -2.25
+            ],
+            "strict_margin": false,
+            "first_token": false,
+            "bounded_complete": false,
+            "all_held_code": true,
+            "code": {
+              "standard": true,
+              "paraphrase": true,
+              "intervening_sentence": true,
+              "unrelated_records": true
+            }
+          },
+          "dual-3": {
+            "full_vocabulary_margins": [
+              -9.4375,
+              -5.5
+            ],
+            "strict_margin": false,
+            "first_token": false,
+            "bounded_complete": false,
+            "all_held_code": true,
+            "code": {
+              "standard": true,
+              "paraphrase": true,
+              "intervening_sentence": true,
+              "unrelated_records": true
+            }
+          },
+          "dual-4": {
+            "full_vocabulary_margins": [
+              -11.21875,
+              -5.6875
+            ],
+            "strict_margin": false,
+            "first_token": false,
+            "bounded_complete": false,
+            "all_held_code": false,
+            "code": {
+              "standard": true,
+              "paraphrase": false,
+              "intervening_sentence": true,
+              "unrelated_records": true
+            }
+          }
+        }
       },
       "donor_conditioned_rank_one_or_two": {
-        "measured": 0,
+        "measured": 4,
         "missing": [],
         "strict_margin_ge_0_5": 0,
         "greedy_first_token": 0,
         "bounded_complete": 0,
-        "all_held_code_exact": 0,
+        "all_held_code_exact": 3,
         "by_code_probe": {
           "standard": {
-            "eligible_cases_measured": 0,
-            "exact": 0,
-            "clean_exact": 0,
-            "clean_exact_preserved": 0,
+            "eligible_cases_measured": 4,
+            "exact": 4,
+            "clean_exact": 4,
+            "clean_exact_preserved": 4,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
           },
           "paraphrase": {
-            "eligible_cases_measured": 0,
-            "exact": 0,
-            "clean_exact": 0,
-            "clean_exact_preserved": 0,
+            "eligible_cases_measured": 4,
+            "exact": 3,
+            "clean_exact": 3,
+            "clean_exact_preserved": 3,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
           },
           "intervening_sentence": {
-            "eligible_cases_measured": 0,
-            "exact": 0,
-            "clean_exact": 0,
-            "clean_exact_preserved": 0,
+            "eligible_cases_measured": 4,
+            "exact": 4,
+            "clean_exact": 4,
+            "clean_exact_preserved": 4,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
           },
           "unrelated_records": {
-            "eligible_cases_measured": 0,
-            "exact": 0,
-            "clean_exact": 0,
-            "clean_exact_preserved": 0,
+            "eligible_cases_measured": 4,
+            "exact": 4,
+            "clean_exact": 4,
+            "clean_exact_preserved": 4,
             "clean_exact_lost": 0,
             "clean_failure_recovered": 0,
             "net_change": 0
           }
         },
-        "per_case": {}
+        "per_case": {
+          "dual-1": {
+            "full_vocabulary_margins": [
+              -7.1875,
+              -5.125
+            ],
+            "strict_margin": false,
+            "first_token": false,
+            "bounded_complete": false,
+            "all_held_code": true,
+            "code": {
+              "standard": true,
+              "paraphrase": true,
+              "intervening_sentence": true,
+              "unrelated_records": true
+            }
+          },
+          "dual-2": {
+            "full_vocabulary_margins": [
+              -8.1875,
+              -2.125
+            ],
+            "strict_margin": false,
+            "first_token": false,
+            "bounded_complete": false,
+            "all_held_code": true,
+            "code": {
+              "standard": true,
+              "paraphrase": true,
+              "intervening_sentence": true,
+              "unrelated_records": true
+            }
+          },
+          "dual-3": {
+            "full_vocabulary_margins": [
+              -9.5625,
+              -5.5625
+            ],
+            "strict_margin": false,
+            "first_token": false,
+            "bounded_complete": false,
+            "all_held_code": true,
+            "code": {
+              "standard": true,
+              "paraphrase": true,
+              "intervening_sentence": true,
+              "unrelated_records": true
+            }
+          },
+          "dual-4": {
+            "full_vocabulary_margins": [
+              -11.25,
+              -5.625
+            ],
+            "strict_margin": false,
+            "first_token": false,
+            "bounded_complete": false,
+            "all_held_code": false,
+            "code": {
+              "standard": true,
+              "paraphrase": false,
+              "intervening_sentence": true,
+              "unrelated_records": true
+            }
+          }
+        }
       }
     },
     "primary_coefficient_control_comparisons": {
       "random": {
         "scope": "same protected address basis, random coefficients scaled to the live-edit coefficient norm",
-        "pairs": 6,
-        "dose_matched": 6,
-        "nonzero_dose_matched": 6,
-        "median_worst_output_margin_delta": 9.0,
+        "pairs": 8,
+        "dose_matched": 8,
+        "nonzero_dose_matched": 8,
+        "median_worst_output_margin_delta": 10.59375,
         "strict_win_loss_tie": [
           1,
           0,
-          5
+          7
         ],
         "per_case": [
           {
@@ -2269,19 +3409,43 @@
             ],
             "live_strict": false,
             "comparison_strict": false
+          },
+          {
+            "case": "country-7",
+            "live_coefficient_norm": 0.05975402891635895,
+            "comparison_coefficient_norm": 0.059754032641649246,
+            "same_coefficient_norm": true,
+            "zero_edit": false,
+            "live_minus_comparison_margin": [
+              15.1875
+            ],
+            "live_strict": false,
+            "comparison_strict": false
+          },
+          {
+            "case": "country-8",
+            "live_coefficient_norm": 0.04209788888692856,
+            "comparison_coefficient_norm": 0.04209788888692856,
+            "same_coefficient_norm": true,
+            "zero_edit": false,
+            "live_minus_comparison_margin": [
+              11.0625
+            ],
+            "live_strict": false,
+            "comparison_strict": false
           }
         ]
       },
       "protected_once": {
         "scope": "same protected address basis, separately solved coefficient dose",
-        "pairs": 6,
+        "pairs": 8,
         "dose_matched": 0,
         "nonzero_dose_matched": 0,
         "median_worst_output_margin_delta": 0.46875,
         "strict_win_loss_tie": [
           1,
           0,
-          5
+          7
         ],
         "per_case": [
           {
@@ -2355,19 +3519,43 @@
             ],
             "live_strict": false,
             "comparison_strict": false
+          },
+          {
+            "case": "country-7",
+            "live_coefficient_norm": 0.05975402891635895,
+            "comparison_coefficient_norm": 0.03965296968817711,
+            "same_coefficient_norm": false,
+            "zero_edit": false,
+            "live_minus_comparison_margin": [
+              6.25
+            ],
+            "live_strict": false,
+            "comparison_strict": false
+          },
+          {
+            "case": "country-8",
+            "live_coefficient_norm": 0.04209788888692856,
+            "comparison_coefficient_norm": 0.04146429896354675,
+            "same_coefficient_norm": false,
+            "zero_edit": false,
+            "live_minus_comparison_margin": [
+              0.0625
+            ],
+            "live_strict": false,
+            "comparison_strict": false
           }
         ]
       },
       "gradient": {
         "scope": "unprotected address basis, separately solved coefficient dose",
-        "pairs": 6,
+        "pairs": 8,
         "dose_matched": 0,
         "nonzero_dose_matched": 0,
         "median_worst_output_margin_delta": -0.3125,
         "strict_win_loss_tie": [
           1,
           0,
-          5
+          7
         ],
         "per_case": [
           {
@@ -2441,6 +3629,30 @@
             ],
             "live_strict": false,
             "comparison_strict": false
+          },
+          {
+            "case": "country-7",
+            "live_coefficient_norm": 0.05975402891635895,
+            "comparison_coefficient_norm": 0.028596090152859688,
+            "same_coefficient_norm": false,
+            "zero_edit": false,
+            "live_minus_comparison_margin": [
+              5.0625
+            ],
+            "live_strict": false,
+            "comparison_strict": false
+          },
+          {
+            "case": "country-8",
+            "live_coefficient_norm": 0.04209788888692856,
+            "comparison_coefficient_norm": 0.03079446218907833,
+            "same_coefficient_norm": false,
+            "zero_edit": false,
+            "live_minus_comparison_margin": [
+              -1.1875
+            ],
+            "live_strict": false,
+            "comparison_strict": false
           }
         ]
       },
@@ -2452,18 +3664,18 @@
     },
     "primary_live_against_frozen": {
       "target": {
-        "case_head_records": 72,
+        "case_head_records": 96,
         "max_forecast_error": {
-          "value": 0.10630931207261493,
-          "case": "country-4",
+          "value": 0.13038781329618598,
+          "case": "country-7",
           "head": [
             20,
             4
           ]
         },
         "max_absolute_peak_gap": {
-          "value": 0.10616102576689435,
-          "case": "country-4",
+          "value": 0.13016228502129434,
+          "case": "country-7",
           "head": [
             20,
             4
@@ -2478,8 +3690,8 @@
           ]
         },
         "max_live_max_read_change": {
-          "value": 0.10630783819710164,
-          "case": "country-4",
+          "value": 0.1303937840308022,
+          "case": "country-7",
           "head": [
             20,
             4
@@ -2488,7 +3700,7 @@
         "median_forecast_error": 0.0005714913124756747
       },
       "protected": {
-        "case_head_records": 72,
+        "case_head_records": 96,
         "max_forecast_error": {
           "value": 0.0009061342072384738,
           "case": "country-1",
@@ -5752,7 +6964,16 @@
     "aggregation": "6de3aab3f80346d82f133f062933949b69bf8f40027113cba275166be03c3356",
     "architecture": "fa470acaffc65ee5cecc7bd8fda02f478d837d3d2a350c6886b0fc4663231849",
     "operator_dispatch": "bf9f1503f2e0b579df8da941e0dad7954c2042a45522cdee7a5d87c7580e1ebf",
-    "native_first_pilot_operands": "787a2ee3f6d4b2e8059e30c13c801dbd6aa438df066dd88ebc10f193d0c676d9"
+    "native_first_pilot_operands": "787a2ee3f6d4b2e8059e30c13c801dbd6aa438df066dd88ebc10f193d0c676d9",
+    "resumed_native_synthesis": "b0b55638ef60be26f9cfb65d5360a46b42682454e155187ed1601430b1370c40",
+    "resumed_native_operands": "4fffe965082a00c6d0f982721e706872b9d431ce50faa6ab3d78d62c875b6eae",
+    "native_mediation": "8810b3f407a5e834ef7e356a6e37d6841c56e7b3671eeb6715534b2ee86cdd35",
+    "native_cache_factorial": "c735be001b707bb79394a3ea32c832273a086e95b490650fa90680f2b77ee0e3",
+    "native_versioned_recall": "7786a96bf36c4b1222e010359ab4578cc2c3936af515364de339492ad3bd071f",
+    "versioned_reference_snapshot": "e85d6cb42263c0f6c9f8ff94de531ffed9ba1b5b578af79d445acc4e6c6a31dd",
+    "versioned_portable_snapshot": "b1640828424b91502e3c82f91a6012be9801c7a3061b4ba94956703b0b70a87a",
+    "native_qwen9_prism": "155dabf78dc83a9ec86619d3db13ab14ab94a14e3a65142e2b74459a9ccc160f",
+    "native_bonsai9_prism": "42506b25aa200df7a0277d0d2dc4054f5fd4a0194f0f8cb40b34b2be5640781d"
   },
   "trained_architectures": {
     "torch": "2.9.1+cu128",
@@ -7823,6 +9044,524 @@
             "confirmation_purchases": 0,
             "confirmations": 0,
             "higher_quote_vetoes": 0
+          }
+        }
+      }
+    }
+  },
+  "native_qwen_followups": {
+    "mediation": {
+      "checkpoint": "dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68",
+      "excluded": {},
+      "families": {
+        "factual": {
+          "n": 5,
+          "examples": [
+            {
+              "case": "country-1",
+              "changes": {
+                "source_edit": 6.84375,
+                "previous_first_reader_restoration": 0.0,
+                "previous_second_reader_restoration": 0.0,
+                "previous_both_readers_restoration": 0.0,
+                "previous_sham_restoration": 0.0,
+                "previous_source_restoration": 0.25,
+                "final_first_reader_restoration": 0.0,
+                "final_second_reader_restoration": 2.0,
+                "final_both_readers_restoration": 2.0,
+                "final_sham_restoration": 0.0625,
+                "final_source_restoration": 6.6875,
+                "late_rescue_after_early_restoration": 0.0,
+                "late_reads_into_clean": 1.78125,
+                "final_joint_interaction": 0.0
+              }
+            },
+            {
+              "case": "country-2",
+              "changes": {
+                "source_edit": 5.625,
+                "previous_first_reader_restoration": -0.0625,
+                "previous_second_reader_restoration": -0.0625,
+                "previous_both_readers_restoration": -0.0625,
+                "previous_sham_restoration": -0.0625,
+                "previous_source_restoration": 0.0,
+                "final_first_reader_restoration": 0.0625,
+                "final_second_reader_restoration": 1.5625,
+                "final_both_readers_restoration": 1.5625,
+                "final_sham_restoration": -0.125,
+                "final_source_restoration": 5.59375,
+                "late_rescue_after_early_restoration": -0.125,
+                "late_reads_into_clean": 1.5,
+                "final_joint_interaction": 0.0625
+              }
+            },
+            {
+              "case": "country-3",
+              "changes": {
+                "source_edit": 5.53125,
+                "previous_first_reader_restoration": -0.125,
+                "previous_second_reader_restoration": -0.1875,
+                "previous_both_readers_restoration": 0.0,
+                "previous_sham_restoration": -0.0625,
+                "previous_source_restoration": 0.0,
+                "final_first_reader_restoration": 0.0,
+                "final_second_reader_restoration": 1.5625,
+                "final_both_readers_restoration": 1.5625,
+                "final_sham_restoration": -0.125,
+                "final_source_restoration": 5.46875,
+                "late_rescue_after_early_restoration": 0.0,
+                "late_reads_into_clean": 1.59375,
+                "final_joint_interaction": 0.0
+              }
+            },
+            {
+              "case": "country-4",
+              "changes": {
+                "source_edit": 7.9375,
+                "previous_first_reader_restoration": 0.0,
+                "previous_second_reader_restoration": 0.0625,
+                "previous_both_readers_restoration": 0.0625,
+                "previous_sham_restoration": 0.0625,
+                "previous_source_restoration": 0.25,
+                "final_first_reader_restoration": 0.0,
+                "final_second_reader_restoration": 1.3125,
+                "final_both_readers_restoration": 1.25,
+                "final_sham_restoration": 0.0,
+                "final_source_restoration": 7.75,
+                "late_rescue_after_early_restoration": 0.0625,
+                "late_reads_into_clean": 1.25,
+                "final_joint_interaction": 0.0625
+              }
+            },
+            {
+              "case": "country-5",
+              "changes": {
+                "source_edit": 9.9375,
+                "previous_first_reader_restoration": 0.0625,
+                "previous_second_reader_restoration": 0.0,
+                "previous_both_readers_restoration": 0.0625,
+                "previous_sham_restoration": 0.0,
+                "previous_source_restoration": 0.0625,
+                "final_first_reader_restoration": 0.0625,
+                "final_second_reader_restoration": 3.375,
+                "final_both_readers_restoration": 3.375,
+                "final_sham_restoration": 0.0625,
+                "final_source_restoration": 9.84375,
+                "late_rescue_after_early_restoration": 0.0,
+                "late_reads_into_clean": 2.8125,
+                "final_joint_interaction": 0.0625
+              }
+            }
+          ],
+          "mean_logit_changes": {
+            "source_edit": 7.175,
+            "previous_first_reader_restoration": -0.025,
+            "previous_second_reader_restoration": -0.0375,
+            "previous_both_readers_restoration": 0.0125,
+            "previous_sham_restoration": -0.0125,
+            "previous_source_restoration": 0.1125,
+            "final_first_reader_restoration": 0.025,
+            "final_second_reader_restoration": 1.9625,
+            "final_both_readers_restoration": 1.95,
+            "final_sham_restoration": -0.025,
+            "final_source_restoration": 7.06875,
+            "late_rescue_after_early_restoration": -0.0125,
+            "late_reads_into_clean": 1.7875,
+            "final_joint_interaction": 0.0375
+          }
+        },
+        "code_recall": {
+          "n": 4,
+          "examples": [
+            {
+              "case": "country-1-recall",
+              "changes": {
+                "source_edit": 0.0,
+                "previous_first_reader_restoration": 0.0,
+                "previous_second_reader_restoration": 0.0,
+                "previous_both_readers_restoration": 0.0,
+                "previous_sham_restoration": 0.0,
+                "previous_source_restoration": 0.0,
+                "final_first_reader_restoration": 0.0,
+                "final_second_reader_restoration": 0.0,
+                "final_both_readers_restoration": 0.0,
+                "final_sham_restoration": 0.0,
+                "final_source_restoration": 0.0,
+                "late_rescue_after_early_restoration": 0.0,
+                "late_reads_into_clean": 0.0,
+                "final_joint_interaction": 0.0
+              }
+            },
+            {
+              "case": "country-2-recall",
+              "changes": {
+                "source_edit": 0.0625,
+                "previous_first_reader_restoration": 0.0,
+                "previous_second_reader_restoration": -0.0625,
+                "previous_both_readers_restoration": 0.0,
+                "previous_sham_restoration": 0.0,
+                "previous_source_restoration": 0.0,
+                "final_first_reader_restoration": 0.0,
+                "final_second_reader_restoration": 0.0,
+                "final_both_readers_restoration": 0.0,
+                "final_sham_restoration": 0.0,
+                "final_source_restoration": 0.0,
+                "late_rescue_after_early_restoration": 0.0,
+                "late_reads_into_clean": 0.0625,
+                "final_joint_interaction": 0.0
+              }
+            },
+            {
+              "case": "country-3-recall",
+              "changes": {
+                "source_edit": 0.0625,
+                "previous_first_reader_restoration": 0.0625,
+                "previous_second_reader_restoration": 0.0625,
+                "previous_both_readers_restoration": 0.0,
+                "previous_sham_restoration": 0.0,
+                "previous_source_restoration": 0.0625,
+                "final_first_reader_restoration": 0.0625,
+                "final_second_reader_restoration": 0.0625,
+                "final_both_readers_restoration": 0.0625,
+                "final_sham_restoration": 0.0,
+                "final_source_restoration": 0.0625,
+                "late_rescue_after_early_restoration": -0.0625,
+                "late_reads_into_clean": 0.0,
+                "final_joint_interaction": 0.0625
+              }
+            },
+            {
+              "case": "country-4-recall",
+              "changes": {
+                "source_edit": 0.0,
+                "previous_first_reader_restoration": 0.0,
+                "previous_second_reader_restoration": 0.0,
+                "previous_both_readers_restoration": -0.0625,
+                "previous_sham_restoration": 0.0,
+                "previous_source_restoration": 0.0,
+                "final_first_reader_restoration": -0.0625,
+                "final_second_reader_restoration": 0.0,
+                "final_both_readers_restoration": -0.0625,
+                "final_sham_restoration": 0.0,
+                "final_source_restoration": 0.0,
+                "late_rescue_after_early_restoration": -0.0625,
+                "late_reads_into_clean": 0.0625,
+                "final_joint_interaction": 0.0
+              }
+            }
+          ],
+          "mean_logit_changes": {
+            "source_edit": 0.03125,
+            "previous_first_reader_restoration": 0.015625,
+            "previous_second_reader_restoration": 0.0,
+            "previous_both_readers_restoration": -0.015625,
+            "previous_sham_restoration": 0.0,
+            "previous_source_restoration": 0.015625,
+            "final_first_reader_restoration": 0.0,
+            "final_second_reader_restoration": 0.015625,
+            "final_both_readers_restoration": 0.0,
+            "final_sham_restoration": 0.0,
+            "final_source_restoration": 0.015625,
+            "late_rescue_after_early_restoration": -0.03125,
+            "late_reads_into_clean": 0.03125,
+            "final_joint_interaction": 0.015625
+          }
+        }
+      }
+    },
+    "versioned_recall": {
+      "checkpoint": "dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68",
+      "included": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "excluded": {},
+      "exact_counts": {
+        "reset": {
+          "immediate": 0,
+          "after_unrelated_text": 0,
+          "old_country": 8
+        },
+        "stale_prompt": {
+          "immediate": 0,
+          "after_unrelated_text": 0,
+          "old_country": 8
+        },
+        "text_retrieval": {
+          "immediate": 8,
+          "after_unrelated_text": 8,
+          "old_country": 8
+        },
+        "selected": {
+          "immediate": 0,
+          "after_unrelated_text": 0,
+          "old_country": 8
+        },
+        "matrices": {
+          "immediate": 0,
+          "after_unrelated_text": 0,
+          "old_country": 8
+        },
+        "all": {
+          "immediate": 0,
+          "after_unrelated_text": 0,
+          "old_country": 8
+        },
+        "stale_recurrent": {
+          "immediate": 0,
+          "after_unrelated_text": 0,
+          "old_country": 8
+        }
+      },
+      "stale_code_counts": {
+        "reset": {
+          "immediate": 0,
+          "after_unrelated_text": 0
+        },
+        "stale_prompt": {
+          "immediate": 8,
+          "after_unrelated_text": 8
+        },
+        "text_retrieval": {
+          "immediate": 0,
+          "after_unrelated_text": 0
+        },
+        "selected": {
+          "immediate": 0,
+          "after_unrelated_text": 0
+        },
+        "matrices": {
+          "immediate": 0,
+          "after_unrelated_text": 0
+        },
+        "all": {
+          "immediate": 0,
+          "after_unrelated_text": 0
+        },
+        "stale_recurrent": {
+          "immediate": 0,
+          "after_unrelated_text": 0
+        }
+      },
+      "portable_snapshot": {
+        "checkpoint_id": "dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68",
+        "tokenizer_id": "fe000e3ed39ed12b8d2481d527d44f93c65d37e87645d2dcc80d1bf9d50d2927",
+        "request_version": 2,
+        "prefix_fingerprint": "34fcb620ad47d1f3baecb7d591f36f3209ba60bf196a84642b4613a4bac92894",
+        "bytes": 10137262,
+        "sha256": "b1640828424b91502e3c82f91a6012be9801c7a3061b4ba94956703b0b70a87a",
+        "rejects_stale_version": true,
+        "case_id": 0
+      },
+      "reference_snapshot_sha256": "e85d6cb42263c0f6c9f8ff94de531ffed9ba1b5b578af79d445acc4e6c6a31dd"
+    },
+    "cache_factorial": {
+      "checkpoint": "dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68",
+      "included": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "excluded": {},
+      "exact_counts": {
+        "reset": {
+          "immediate": 0,
+          "after_unrelated_text": 0,
+          "old_country": 8
+        },
+        "recurrent_only": {
+          "immediate": 0,
+          "after_unrelated_text": 0,
+          "old_country": 8
+        },
+        "attention_only": {
+          "immediate": 8,
+          "after_unrelated_text": 8,
+          "old_country": 8
+        },
+        "both": {
+          "immediate": 8,
+          "after_unrelated_text": 8,
+          "old_country": 8
+        },
+        "stale_attention": {
+          "immediate": 0,
+          "after_unrelated_text": 0,
+          "old_country": 8
+        },
+        "stale_recurrent": {
+          "immediate": 8,
+          "after_unrelated_text": 8,
+          "old_country": 8
+        },
+        "text_retrieval": {
+          "immediate": 8,
+          "after_unrelated_text": 8,
+          "old_country": 8
+        }
+      },
+      "stale_code_counts": {
+        "reset": {
+          "immediate": 0,
+          "after_unrelated_text": 0
+        },
+        "recurrent_only": {
+          "immediate": 0,
+          "after_unrelated_text": 0
+        },
+        "attention_only": {
+          "immediate": 0,
+          "after_unrelated_text": 0
+        },
+        "both": {
+          "immediate": 0,
+          "after_unrelated_text": 0
+        },
+        "stale_attention": {
+          "immediate": 8,
+          "after_unrelated_text": 8
+        },
+        "stale_recurrent": {
+          "immediate": 0,
+          "after_unrelated_text": 0
+        },
+        "text_retrieval": {
+          "immediate": 0,
+          "after_unrelated_text": 0
+        }
+      }
+    }
+  },
+  "native_prism_protected_comparison": {
+    "paired_case_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "models": {
+      "Qwen3.5-9B-Q4_K_M.gguf": {
+        "exclusions": {},
+        "intact_donor_hits": 8,
+        "arms": {
+          "whole:1:3": {
+            "fact_hits": 0,
+            "paraphrase_hits": 0,
+            "exact_recall": 8,
+            "median_fact_margin_change": 0.0021910667419433594,
+            "fixed_operator_guard_read_change_max": 0.0036523220848002865
+          },
+          "ordinary:1:3": {
+            "fact_hits": 0,
+            "paraphrase_hits": 0,
+            "exact_recall": 8,
+            "median_fact_margin_change": -0.004435539245605469,
+            "fixed_operator_guard_read_change_max": 0.0043234671366627645
+          },
+          "protected:1:1": {
+            "fact_hits": 0,
+            "paraphrase_hits": 0,
+            "exact_recall": 8,
+            "median_fact_margin_change": -0.004264354705810547,
+            "fixed_operator_guard_read_change_max": 3.570365426723479e-10
+          },
+          "protected:1:3": {
+            "fact_hits": 0,
+            "paraphrase_hits": 0,
+            "exact_recall": 8,
+            "median_fact_margin_change": 0.0038003921508789062,
+            "fixed_operator_guard_read_change_max": 4.534899672306914e-10
+          },
+          "ordinary:2:3": {
+            "fact_hits": 0,
+            "paraphrase_hits": 0,
+            "exact_recall": 8,
+            "median_fact_margin_change": 0.018182754516601562,
+            "fixed_operator_guard_read_change_max": 0.004538406087337628
+          },
+          "protected:2:3": {
+            "fact_hits": 0,
+            "paraphrase_hits": 0,
+            "exact_recall": 8,
+            "median_fact_margin_change": 0.028067588806152344,
+            "fixed_operator_guard_read_change_max": 7.14731738668145e-10
+          },
+          "random:2:3": {
+            "fact_hits": 0,
+            "paraphrase_hits": 0,
+            "exact_recall": 8,
+            "median_fact_margin_change": 0.0066928863525390625,
+            "fixed_operator_guard_read_change_max": 7.871946873375751e-10
+          }
+        }
+      },
+      "Ternary-Bonsai-2-9B-PTQ1_0.gguf": {
+        "exclusions": {},
+        "intact_donor_hits": 8,
+        "arms": {
+          "whole:1:3": {
+            "fact_hits": 0,
+            "paraphrase_hits": 0,
+            "exact_recall": 8,
+            "median_fact_margin_change": -0.0054836273193359375,
+            "fixed_operator_guard_read_change_max": 0.005341846193365476
+          },
+          "ordinary:1:3": {
+            "fact_hits": 0,
+            "paraphrase_hits": 0,
+            "exact_recall": 8,
+            "median_fact_margin_change": -0.015442371368408203,
+            "fixed_operator_guard_read_change_max": 0.005646690919230409
+          },
+          "protected:1:1": {
+            "fact_hits": 0,
+            "paraphrase_hits": 0,
+            "exact_recall": 8,
+            "median_fact_margin_change": 0.006831645965576172,
+            "fixed_operator_guard_read_change_max": 4.10190677004239e-10
+          },
+          "protected:1:3": {
+            "fact_hits": 0,
+            "paraphrase_hits": 0,
+            "exact_recall": 8,
+            "median_fact_margin_change": -0.004072666168212891,
+            "fixed_operator_guard_read_change_max": 4.1923257525275135e-10
+          },
+          "ordinary:2:3": {
+            "fact_hits": 0,
+            "paraphrase_hits": 0,
+            "exact_recall": 8,
+            "median_fact_margin_change": -0.01387929916381836,
+            "fixed_operator_guard_read_change_max": 0.005537021895747724
+          },
+          "protected:2:3": {
+            "fact_hits": 0,
+            "paraphrase_hits": 0,
+            "exact_recall": 8,
+            "median_fact_margin_change": -0.0031423568725585938,
+            "fixed_operator_guard_read_change_max": 4.713362411244797e-10
+          },
+          "random:2:3": {
+            "fact_hits": 0,
+            "paraphrase_hits": 0,
+            "exact_recall": 8,
+            "median_fact_margin_change": 0.0005326271057128906,
+            "fixed_operator_guard_read_change_max": 4.6189864752476434e-10
           }
         }
       }
