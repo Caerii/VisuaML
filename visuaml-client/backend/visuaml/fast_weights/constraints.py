@@ -50,6 +50,35 @@ def address_basis(targets, guards, rank, rtol=1e-7):
     }
 
 
+def guarded_response_patch(targets, guards, responses, radius):
+    """Fit simultaneous linear read changes while keeping fixed guard reads unchanged.
+
+    Return the minimum-norm matrix in the guard nullspace, scaled if needed to
+    fit the Frobenius radius, plus its realized response error. Return None as
+    the matrix when the projected target addresses lack full row rank.
+    """
+    targets = _finite_rows(targets, "targets")
+    guards = _finite_rows(guards, "guards")
+    responses = _finite_rows(responses, "responses")
+    if not targets.shape[0] or responses.shape[0] != targets.shape[0]:
+        raise ValueError("Supply a response vector for every target address.")
+    if not np.isfinite(radius) or radius < 0:
+        raise ValueError("Patch radius must be finite and nonnegative.")
+    basis, witness = address_basis(targets, guards, rank=len(targets))
+    coefficients, _, rank, _ = np.linalg.lstsq(targets @ basis, responses, rcond=1e-6)
+    witness["response_rank"] = int(rank)
+    if rank < len(targets):
+        return None, witness
+    patch = basis @ coefficients
+    norm = float(np.linalg.norm(patch))
+    if norm > radius:
+        patch *= radius / norm
+    witness.update(requested_patch_norm=norm,
+                   response_error=float(np.linalg.norm(targets @ patch - responses)),
+                   guard_error=float(np.linalg.norm(guards @ patch)))
+    return patch, witness
+
+
 def bounded_step(target_jacobian, target_margin, guard_jacobian, guard_change, goal, radius):
     """Build the smallest linearized correction and clip it to a trust radius.
 
