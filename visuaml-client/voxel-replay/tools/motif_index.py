@@ -60,6 +60,7 @@ QWEN_DELTA_DOWNSTREAM_RECEIPTS = ("local-qwen-delta-downstream-guards-08b.json",
 QWEN_GUARD_REFINEMENT_RECEIPTS = ("local-qwen-guard-refinement-08b.json", "local-qwen-guard-refinement-2b.json")
 QWEN_GUARD_BANK_RECEIPTS = ("local-qwen-guard-bank-08b.json", "local-qwen-guard-bank-2b.json")
 QWEN_ONE_PASS_RECEIPTS = ("local-qwen-one-pass-guards-08b.json", "local-qwen-one-pass-guards-2b.json")
+QWEN_GUARD_CASCADE_RECEIPTS = ("local-qwen-guard-cascade-08b.json", "local-qwen-guard-cascade-2b.json")
 DELTA_READ_PROGRAM_SIGNATURE = ("state:key-by-value", "writes:fixed-gated-delta",
                                 "queries:time-indexed", "->", "evidence:affine-read-map")
 RECURRENT_ATTRACTOR_SIGNATURE = ("state:full-dimensional-box", "control:periodic",
@@ -1226,6 +1227,50 @@ def _qwen_one_pass_records(root, path):
                           (f"checkpoint:{receipt['checkpoint']}", f"policy:{name}", f"stratum:{stratum}",
                            f"cases:{len(arms)}", f"full-greedy-matches:{full}", f"two-position-passes:{gate_passes}",
                            f"later-divergences:{later_divergences}"), f"{path}#rows")
+
+
+def _qwen_guard_cascade_records(root, path):
+    receipt = _read(root, path)
+    if receipt.get("format") != "visuaml-qwen-guard-cascade-v1":
+        raise ValueError(f"{path}: unsupported guard cascade receipt")
+    screened = sorted(receipt["screen"], key=lambda row: min(row["clean_margins"]))
+    expected = [(row["prompt"], "tight") for row in screened[:2]] + [
+        (row["prompt"], "wide") for row in screened[-2:]]
+    if [(row["prompt"], row["stratum"]) for row in receipt["rows"]] != expected:
+        raise ValueError(f"{path}: the cascade cases disagree with the unedited screen")
+    groups = defaultdict(list)
+    for row in receipt["rows"]:
+        plans = row["arms"]
+        goals = [plan["target"] for plan in plans.values()]
+        if max(goals) - min(goals) > 5e-6:
+            raise ValueError(f"{path}: the warm and cold routes changed the target response budget")
+        for name, plan in plans.items():
+            accepted = [trial["method"] for trial in plan["trials"] if trial["status"] == "accepted"]
+            if (accepted != ([] if plan["accepted"] is None else [plan["accepted"]])
+                    or plan["backward_passes"] != sum(t["method"] == "weighted" for t in plan["trials"])
+                    or not 0 <= plan["decision_seconds"] <= plan["end_to_end_seconds"]
+                    or plan["full_match"] != (plan["tokens"] == row["stock_tokens"])):
+                raise ValueError(f"{path}: inconsistent guard cascade accounting")
+            if plan["accepted"] is None:
+                if not plan["full_match"]:
+                    raise ValueError(f"{path}: rejecting the edit did not resume the stock continuation")
+            elif plan["tokens"][:plan["gate"]] != row["stock_tokens"][:plan["gate"]]:
+                raise ValueError(f"{path}: accepted cache did not preserve its verified prefix")
+            for trial in plan["trials"]:
+                if trial["status"] != "infeasible" and (
+                    not 0 <= trial["max_read_error"] <= 5e-6 or abs(trial["dose"] - receipt["dose"]) > 1e-5
+                    or abs(trial["target"] - plan["target"]) > 5e-6
+                ):
+                    raise ValueError(f"{path}: a verified trial changed the edit budget")
+            groups[name].append(plan)
+    for name, plans in sorted(groups.items()):
+        edited = [plan for plan in plans if plan["accepted"] is not None]
+        yield MotifRecord(f"qwen-guard-cascade:{receipt['revision']}:{name}", "qwen-guard-cascade",
+                          DELTA_READ_PROGRAM_SIGNATURE, ("native-greedy-verification", "accepted-cache-resume",
+                                                         "end-to-end-timing"),
+                          (f"checkpoint:{receipt['checkpoint']}", f"policy:{name}", f"cases:{len(plans)}",
+                           f"edited:{len(edited)}", f"edited-full-matches:{sum(p['full_match'] for p in edited)}"),
+                          f"{path}#rows")
 
 
 def _recurrent_gate_learning_records(root):
@@ -2722,6 +2767,10 @@ def load_catalog(evidence_root=None):
     for path in QWEN_ONE_PASS_RECEIPTS:
         if (root / path).is_file():
             found.extend(_qwen_one_pass_records(root, path))
+
+    for path in QWEN_GUARD_CASCADE_RECEIPTS:
+        if (root / path).is_file():
+            found.extend(_qwen_guard_cascade_records(root, path))
 
     if (root / RECURRENT_GATE_LEARNING_RECEIPT).is_file():
         found.extend(_recurrent_gate_learning_records(root))

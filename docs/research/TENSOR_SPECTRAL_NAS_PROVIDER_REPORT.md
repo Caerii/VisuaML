@@ -487,6 +487,16 @@ Six weighted edits diverged after passing the initial two-token
 check. This gives the inexpensive check an explicit measured scope.
 [One-pass native generation guard experiment](QWEN_ONE_PASS_GUARDS.md)
 
+The prospective runtime cascade then measured those checks end to end.
+Trying the cold local edit first used two backward passes instead of
+eight and lowered median request time from 8.48 to 6.32 seconds,
+with six accepted edits and four full matches in either arm.
+Reusing the 24-token cache shortened median candidate trials from
+1.29 to 1.08 seconds, while added clean preparation raised total
+time to 6.84 seconds. A four-token check retained four full matches
+with five accepted edits and a median of 8.18 seconds.
+[Measured verification cascade and cache-route comparison](QWEN_GUARD_CASCADE.md)
+
 [Scientist-guided protocol](FUNCTIONAL_DISCOVERY_NEXT_PHASE.md)
 
 The desired end state is a library whose entries earn reuse: a mechanism
