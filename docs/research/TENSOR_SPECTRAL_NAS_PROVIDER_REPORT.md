@@ -375,6 +375,16 @@ rose from two to eight. MLIndex keeps the related and unrelated cases,
 the supplied chart and whitening assumptions, and the separate tail
 metric. [Selective boundary transfer and Lean coordinate laws](RECURRENT_BOUNDARY_TRANSFER.md)
 
+The nonlinear alignment experiment separates raw-state coverage from
+feature coverage. A quadratic pullback with 32 broad pairs reached
+0.053 of scratch's median paired rollout error on controlled curved
+receivers. Axis-only calibration could fit on its own support and
+miss the mixed term off it. Selecting four new pairs in the quadratic
+feature space recovered 12/16 sparse-pool charts, compared with 0/16
+from passive or raw-coordinate acquisition at the same budget. The
+confined pool kept all methods at zero. Exact Lean identities explain
+the hidden term and bound the tangent residual. [Curved score alignment and probe evidence](NONLINEAR_BOUNDARY_ALIGNMENT.md)
+
 [Scientist-guided protocol](FUNCTIONAL_DISCOVERY_NEXT_PHASE.md)
 
 The desired end state is a library whose entries earn reuse: a mechanism

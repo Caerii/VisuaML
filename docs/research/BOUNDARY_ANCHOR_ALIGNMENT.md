@@ -76,6 +76,12 @@ candidate states and controlled affine charts. The confined control
 shows where better search cannot compensate for missing intervention
 access.
 
+The [nonlinear follow-up](NONLINEAR_BOUNDARY_ALIGNMENT.md) tests where
+the source score requires interactions in receiver coordinates. A
+full-rank state design can still miss the relevant products. Selecting
+anchors in the lifted feature space recovered curves missed by the
+raw-coordinate design at the same pair budget.
+
 ## Reproduction
 
 Run from `visuaml-client/voxel-replay` with the backend on `PYTHONPATH`

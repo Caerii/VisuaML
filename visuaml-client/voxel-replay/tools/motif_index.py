@@ -55,6 +55,8 @@ ADAPTIVE_BOUNDARY_TRANSFER_RECEIPT = "adaptive-boundary-transfer.json"
 BOUNDARY_TRANSFER_TRIAGE_RECEIPT = "boundary-transfer-triage.json"
 BOUNDARY_ANCHOR_RECEIPT = "boundary-anchor-alignment.json"
 ACTIVE_BOUNDARY_ANCHOR_RECEIPT = "active-boundary-anchors.json"
+NONLINEAR_BOUNDARY_ANCHOR_RECEIPT = "nonlinear-boundary-alignment.json"
+ACTIVE_CURVATURE_ANCHOR_RECEIPT = "active-curvature-anchors.json"
 BOUNDARY_ANCHOR_SIGNATURE = ("paired:receiver-state-and-source-score", "feature:learned-boundary-direction",
                              "->", "evidence:audited-direction-pullback")
 BOUNDARY_TRANSFER_SIGNATURE = ("feature:learned-boundary-direction", "chart:source-from-receiver",
@@ -970,6 +972,36 @@ def _boundary_anchor_records(root, path, *, active):
                           BOUNDARY_ANCHOR_SIGNATURE, operations,
                           ("synthetic-controlled", "paired-stimuli", f"condition:{condition}", f"fits:{len(rows)}"),
                           f"{path}#rows")
+
+
+def _curved_anchor_records(root, path, *, active):
+    receipt = _read(root, path)
+    expected = "visuaml-active-curvature-anchors-v1" if active else "visuaml-nonlinear-boundary-alignment-v1"
+    if receipt.get("format") != expected:
+        raise ValueError(f"{path}: unsupported receipt format")
+    groups = defaultdict(list)
+    for row in receipt["rows"]:
+        if active:
+            budget = str(receipt["rollout_budget"])
+            for arm in row["arms"].values():
+                result = arm[budget]
+                if result["reused"] and not result["admitted"]:
+                    raise ValueError(f"{path}: reused an unadmitted curved score")
+        else:
+            for name in ("joint_guard", "chart_guard"):
+                chosen = row["arms"][name]["chosen"]
+                if chosen != "scratch" and not row["charts"][chosen]["admitted"]:
+                    raise ValueError(f"{path}: reused an unadmitted curved score")
+        groups[row["pool" if active else "family"]].append(row)
+    for condition, rows in sorted(groups.items()):
+        method = "active" if active else "paired"
+        operations = ("curved-score-pullback", "lifted-feature-coverage", "held-out-rollout")
+        if active:
+            operations += ("lifted-rank-acquisition",)
+        yield MotifRecord(f"curved-anchor:{method}:{condition}", "recurrent-boundary-transfer",
+                          BOUNDARY_ANCHOR_SIGNATURE, operations,
+                          ("synthetic-controlled", "nonlinear-coordinate-map", f"condition:{condition}",
+                           f"fits:{len(rows)}"), f"{path}#rows")
 
 
 def _latent_geometry_records(root):
@@ -2299,6 +2331,12 @@ def load_catalog(evidence_root=None):
 
     if (root / ACTIVE_BOUNDARY_ANCHOR_RECEIPT).is_file():
         found.extend(_boundary_anchor_records(root, ACTIVE_BOUNDARY_ANCHOR_RECEIPT, active=True))
+
+    if (root / NONLINEAR_BOUNDARY_ANCHOR_RECEIPT).is_file():
+        found.extend(_curved_anchor_records(root, NONLINEAR_BOUNDARY_ANCHOR_RECEIPT, active=False))
+
+    if (root / ACTIVE_CURVATURE_ANCHOR_RECEIPT).is_file():
+        found.extend(_curved_anchor_records(root, ACTIVE_CURVATURE_ANCHOR_RECEIPT, active=True))
 
     if (root / LATENT_GEOMETRY_RECEIPT).is_file():
         found.extend(_latent_geometry_records(root))
