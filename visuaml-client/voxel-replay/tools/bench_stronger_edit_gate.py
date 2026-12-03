@@ -15,7 +15,7 @@ from train_hybrid_editable_memory import HybridMemory, SEEDS, episode
 
 
 @torch.no_grad()
-def run(checkpoint):
+def run(checkpoint, seed_offset=388427):
     torch.set_num_threads(1)
     stream.WRITES, stream.TOUCHED = 8, 8
     weights = torch.load(checkpoint, weights_only=True, map_location="cpu")
@@ -25,7 +25,7 @@ def run(checkpoint):
         seed_results = {name: Counter() for name in results}
         model = HybridMemory().eval()
         model.load_state_dict(weights[f"{seed}:cross_context"])
-        generator = torch.Generator().manual_seed(seed + 388427)
+        generator = torch.Generator().manual_seed(seed + seed_offset)
         for trial in range(24):
             item = episode(generator, stream.RECORDS, .65, batch=1)
             initial, events, _ = stream.fixture(item, generator)
@@ -64,7 +64,7 @@ def run(checkpoint):
             results[name].update(seed_results[name])
     return {"checkpoint_sha256": sha256(checkpoint.read_bytes()).hexdigest(),
             "source_sha256": sha256(Path(__file__).read_bytes()).hexdigest(), "results": results,
-            "by_seed": by_seed}
+            "by_seed": by_seed, "seed_offset": seed_offset}
 
 
 if __name__ == "__main__":
@@ -72,5 +72,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("checkpoint", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--seed-offset", type=int, default=388427)
     args = parser.parse_args()
-    args.output.write_text(json.dumps(run(args.checkpoint), indent=2) + "\n", encoding="utf8")
+    args.output.write_text(json.dumps(run(args.checkpoint, args.seed_offset), indent=2) + "\n", encoding="utf8")
