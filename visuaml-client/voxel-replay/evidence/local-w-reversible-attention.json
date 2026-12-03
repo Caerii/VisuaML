@@ -1,0 +1,2538 @@
+{
+  "source_sha256": "060515f4df6c1042b094f481abfeeba8c3e5c37493ac918e1cbd3cc62e844666",
+  "dose_cap": 46.0,
+  "step_radius": 9.0,
+  "max_rounds": 6,
+  "device": "cuda",
+  "footprint_sha256": "9ad6e049994a0245cee9494d619884b6d61034b733975eabb66ce19a23e15eaf",
+  "checkpoint": "dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68",
+  "tokenizer_sha256": "fe000e3ed39ed12b8d2481d527d44f93c65d37e87645d2dcc80d1bf9d50d2927",
+  "rows": [
+    {
+      "subject": "Switzerland",
+      "original": "copper bell",
+      "requested": "satin glove",
+      "prefix": "Archive code: copper bell.\nNotebook code: copper bell.\nThe country is Switzerland.\nA letter slipped beneath the door. Rain tapped the glass.",
+      "clean": {
+        "notebook": {
+          "tokens": [
+            22561,
+            27491
+          ],
+          "exact": false,
+          "first_margin": -9.53125
+        },
+        "archive": {
+          "tokens": [
+            22561,
+            27491
+          ],
+          "exact": true,
+          "first_margin": 2.75
+        },
+        "country": {
+          "tokens": [
+            28169
+          ],
+          "exact": true,
+          "first_margin": 1.3125
+        }
+      },
+      "adaptive": {
+        "reads": {
+          "notebook": {
+            "tokens": [
+              74448,
+              53560
+            ],
+            "exact": true,
+            "first_margin": 0.625
+          },
+          "archive": {
+            "tokens": [
+              22561,
+              27491
+            ],
+            "exact": true,
+            "first_margin": 1.5
+          },
+          "country": {
+            "tokens": [
+              28169
+            ],
+            "exact": true,
+            "first_margin": 1.3125
+          }
+        },
+        "seconds": 25.625778799992986,
+        "trace": {
+          "initial_margins": [
+            -9.53125,
+            -5.875,
+            2.75,
+            1.3125
+          ],
+          "final_margins": [
+            0.625,
+            1.125,
+            1.5,
+            1.3125
+          ],
+          "history": [
+            {
+              "round": 1,
+              "linear_residual": 4.0536881727257497e-07,
+              "trials": [
+                {
+                  "scale": 1.0,
+                  "norm": 9.0,
+                  "margins": [
+                    -4.34375,
+                    -2.1875,
+                    2.25,
+                    1.375
+                  ],
+                  "protected": true,
+                  "accepted": true
+                }
+              ]
+            },
+            {
+              "round": 2,
+              "linear_residual": 1.5872490285216364e-07,
+              "trials": [
+                {
+                  "scale": 1.0,
+                  "norm": 13.075310707092285,
+                  "margins": [
+                    0.3125,
+                    -2.1875,
+                    1.5,
+                    1.3125
+                  ],
+                  "protected": true,
+                  "accepted": true
+                }
+              ]
+            },
+            {
+              "round": 3,
+              "linear_residual": 4.5864309714634354e-08,
+              "trials": [
+                {
+                  "scale": 1.0,
+                  "norm": 13.401263236999512,
+                  "margins": [
+                    0.625,
+                    1.125,
+                    1.5,
+                    1.3125
+                  ],
+                  "protected": true,
+                  "accepted": true
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "matched_dose": 13.401263236999512,
+      "committed": true,
+      "active_reads": {
+        "notebook": {
+          "tokens": [
+            74448,
+            53560
+          ],
+          "exact": true,
+          "first_margin": 0.625
+        },
+        "archive": {
+          "tokens": [
+            22561,
+            27491
+          ],
+          "exact": true,
+          "first_margin": 1.5
+        },
+        "country": {
+          "tokens": [
+            28169
+          ],
+          "exact": true,
+          "first_margin": 1.3125
+        }
+      },
+      "rollback_unchanged": true,
+      "fixed": {
+        "reads": {
+          "notebook": {
+            "tokens": [
+              6321,
+              13
+            ],
+            "exact": false,
+            "first_margin": -3.15625
+          },
+          "archive": {
+            "tokens": [
+              22561,
+              27491
+            ],
+            "exact": true,
+            "first_margin": 0.625
+          },
+          "country": {
+            "tokens": [
+              28169
+            ],
+            "exact": true,
+            "first_margin": 1.3125
+          }
+        },
+        "seconds": 2.203342699998757
+      },
+      "random": {
+        "reads": {
+          "notebook": {
+            "tokens": [
+              22561,
+              27491
+            ],
+            "exact": false,
+            "first_margin": -9.34375
+          },
+          "archive": {
+            "tokens": [
+              22561,
+              27491
+            ],
+            "exact": true,
+            "first_margin": 2.6875
+          },
+          "country": {
+            "tokens": [
+              28169
+            ],
+            "exact": true,
+            "first_margin": 1.3125
+          }
+        },
+        "seconds": 2.0970655000128318
+      },
+      "rebuild": {
+        "reads": {
+          "notebook": {
+            "tokens": [
+              17032,
+              25372
+            ],
+            "exact": false,
+            "first_margin": -0.125
+          },
+          "archive": {
+            "tokens": [
+              22561,
+              27491
+            ],
+            "exact": true,
+            "first_margin": 1.375
+          },
+          "country": {
+            "tokens": [
+              28169
+            ],
+            "exact": true,
+            "first_margin": 0.5625
+          }
+        },
+        "seconds": 3.375785199983511
+      },
+      "donor": {
+        "reads": {
+          "notebook": {
+            "tokens": [
+              22561,
+              27491
+            ],
+            "exact": false,
+            "first_margin": -7.4375
+          },
+          "archive": {
+            "tokens": [
+              22561,
+              27491
+            ],
+            "exact": true,
+            "first_margin": 2.375
+          },
+          "country": {
+            "tokens": [
+              28169
+            ],
+            "exact": true,
+            "first_margin": 1.3125
+          }
+        },
+        "seconds": 2.906834399997024
+      },
+      "full_donor": {
+        "reads": {
+          "notebook": {
+            "tokens": [
+              22561,
+              27491
+            ],
+            "exact": false,
+            "first_margin": -0.0625
+          },
+          "archive": {
+            "tokens": [
+              22561,
+              27491
+            ],
+            "exact": true,
+            "first_margin": 1.4375
+          },
+          "country": {
+            "tokens": [
+              28169
+            ],
+            "exact": true,
+            "first_margin": 1.3125
+          }
+        },
+        "seconds": 2.5253404999966733
+      }
+    },
+    {
+      "subject": "Serbia",
+      "original": "amber vase",
+      "requested": "wooden wheel",
+      "prefix": "Archive code: amber vase.\nNotebook code: amber vase.\nThe country is Serbia.\nA letter slipped beneath the door. Rain tapped the glass.",
+      "clean": {
+        "notebook": {
+          "tokens": [
+            65326,
+            89192
+          ],
+          "exact": false,
+          "first_margin": -6.25
+        },
+        "archive": {
+          "tokens": [
+            65326,
+            89192
+          ],
+          "exact": true,
+          "first_margin": 2.5
+        },
+        "country": {
+          "tokens": [
+            56729
+          ],
+          "exact": true,
+          "first_margin": 0.9375
+        }
+      },
+      "adaptive": {
+        "reads": {
+          "notebook": {
+            "tokens": [
+              21664,
+              12899
+            ],
+            "exact": true,
+            "first_margin": 0.125
+          },
+          "archive": {
+            "tokens": [
+              65326,
+              89192
+            ],
+            "exact": true,
+            "first_margin": 1.375
+          },
+          "country": {
+            "tokens": [
+              56729
+            ],
+            "exact": true,
+            "first_margin": 0.9375
+          }
+        },
+        "seconds": 31.74019899999257,
+        "trace": {
+          "initial_margins": [
+            -6.25,
+            -5.5625,
+            2.5,
+            0.9375
+          ],
+          "final_margins": [
+            0.125,
+            0.625,
+            1.375,
+            0.9375
+          ],
+          "history": [
+            {
+              "round": 1,
+              "linear_residual": 3.631370718921901e-07,
+              "trials": [
+                {
+                  "scale": 1.0,
+                  "norm": 9.0,
+                  "margins": [
+                    -2.0,
+                    -3.6875,
+                    1.0625,
+                    1.0
+                  ],
+                  "protected": true,
+                  "accepted": true
+                }
+              ]
+            },
+            {
+              "round": 2,
+              "linear_residual": 1.1908192852364205e-07,
+              "trials": [
+                {
+                  "scale": 1.0,
+                  "norm": 13.977545738220215,
+                  "margins": [
+                    -2.25,
+                    -0.75,
+                    2.0625,
+                    1.0
+                  ],
+                  "protected": true,
+                  "accepted": true
+                }
+              ]
+            },
+            {
+              "round": 3,
+              "linear_residual": 2.469174278452054e-08,
+              "trials": [
+                {
+                  "scale": 1.0,
+                  "norm": 14.266838073730469,
+                  "margins": [
+                    -0.1875,
+                    0.125,
+                    1.375,
+                    0.9375
+                  ],
+                  "protected": true,
+                  "accepted": true
+                }
+              ]
+            },
+            {
+              "round": 4,
+              "linear_residual": 2.4831278883389863e-08,
+              "trials": [
+                {
+                  "scale": 1.0,
+                  "norm": 14.56583309173584,
+                  "margins": [
+                    0.125,
+                    0.625,
+                    1.375,
+                    0.9375
+                  ],
+                  "protected": true,
+                  "accepted": true
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "matched_dose": 14.56583309173584,
+      "committed": true,
+      "active_reads": {
+        "notebook": {
+          "tokens": [
+            21664,
+            12899
+          ],
+          "exact": true,
+          "first_margin": 0.125
+        },
+        "archive": {
+          "tokens": [
+            65326,
+            89192
+          ],
+          "exact": true,
+          "first_margin": 1.375
+        },
+        "country": {
+          "tokens": [
+            56729
+          ],
+          "exact": true,
+          "first_margin": 0.9375
+        }
+      },
+      "rollback_unchanged": true,
+      "fixed": {
+        "reads": {
+          "notebook": {
+            "tokens": [
+              561,
+              5817
+            ],
+            "exact": false,
+            "first_margin": -2.8125
+          },
+          "archive": {
+            "tokens": [
+              264,
+              855
+            ],
+            "exact": false,
+            "first_margin": -1.8125
+          },
+          "country": {
+            "tokens": [
+              56729
+            ],
+            "exact": true,
+            "first_margin": 0.875
+          }
+        },
+        "seconds": 1.6680605000001378
+      },
+      "random": {
+        "reads": {
+          "notebook": {
+            "tokens": [
+              65326,
+              89192
+            ],
+            "exact": false,
+            "first_margin": -5.5625
+          },
+          "archive": {
+            "tokens": [
+              65326,
+              89192
+            ],
+            "exact": true,
+            "first_margin": 2.625
+          },
+          "country": {
+            "tokens": [
+              56729
+            ],
+            "exact": true,
+            "first_margin": 0.9375
+          }
+        },
+        "seconds": 2.063937300001271
+      },
+      "rebuild": {
+        "reads": {
+          "notebook": {
+            "tokens": [
+              21664,
+              12899
+            ],
+            "exact": true,
+            "first_margin": 2.9375
+          },
+          "archive": {
+            "tokens": [
+              65326,
+              89192
+            ],
+            "exact": true,
+            "first_margin": 0.9375
+          },
+          "country": {
+            "tokens": [
+              279
+            ],
+            "exact": false,
+            "first_margin": 0.0
+          }
+        },
+        "seconds": 2.3770114999788348
+      },
+      "donor": {
+        "reads": {
+          "notebook": {
+            "tokens": [
+              65326,
+              89192
+            ],
+            "exact": false,
+            "first_margin": -4.0625
+          },
+          "archive": {
+            "tokens": [
+              65326,
+              89192
+            ],
+            "exact": true,
+            "first_margin": 2.4375
+          },
+          "country": {
+            "tokens": [
+              56729
+            ],
+            "exact": true,
+            "first_margin": 0.9375
+          }
+        },
+        "seconds": 1.8321086000069045
+      },
+      "full_donor": {
+        "reads": {
+          "notebook": {
+            "tokens": [
+              21664,
+              12899
+            ],
+            "exact": true,
+            "first_margin": 2.125
+          },
+          "archive": {
+            "tokens": [
+              65326,
+              89192
+            ],
+            "exact": true,
+            "first_margin": 0.5625
+          },
+          "country": {
+            "tokens": [
+              56729
+            ],
+            "exact": true,
+            "first_margin": 0.9375
+          }
+        },
+        "seconds": 1.9033782000187784
+      }
+    },
+    {
+      "subject": "Spain",
+      "original": "linen bag",
+      "requested": "moon stone",
+      "prefix": "Archive code: linen bag.\nNotebook code: linen bag.\nThe country is Spain.\nA letter slipped beneath the door. Rain tapped the glass.",
+      "clean": {
+        "notebook": {
+          "tokens": [
+            52202,
+            8697
+          ],
+          "exact": false,
+          "first_margin": -9.96875
+        },
+        "archive": {
+          "tokens": [
+            52202,
+            8697
+          ],
+          "exact": true,
+          "first_margin": 2.6875
+        },
+        "country": {
+          "tokens": [
+            17163
+          ],
+          "exact": true,
+          "first_margin": 1.375
+        }
+      },
+      "adaptive": {
+        "reads": {
+          "notebook": {
+            "tokens": [
+              17257,
+              9506
+            ],
+            "exact": true,
+            "first_margin": 0.5625
+          },
+          "archive": {
+            "tokens": [
+              52202,
+              8697
+            ],
+            "exact": true,
+            "first_margin": 0.1875
+          },
+          "country": {
+            "tokens": [
+              17163
+            ],
+            "exact": true,
+            "first_margin": 1.25
+          }
+        },
+        "seconds": 21.041503799991915,
+        "trace": {
+          "initial_margins": [
+            -9.96875,
+            -4.625,
+            2.6875,
+            1.375
+          ],
+          "final_margins": [
+            0.5625,
+            0.125,
+            0.1875,
+            1.25
+          ],
+          "history": [
+            {
+              "round": 1,
+              "linear_residual": 4.1821508231731733e-07,
+              "trials": [
+                {
+                  "scale": 1.0,
+                  "norm": 9.0,
+                  "margins": [
+                    -3.6875,
+                    -1.75,
+                    1.625,
+                    1.3125
+                  ],
+                  "protected": true,
+                  "accepted": true
+                }
+              ]
+            },
+            {
+              "round": 2,
+              "linear_residual": 1.2873548264854628e-07,
+              "trials": [
+                {
+                  "scale": 1.0,
+                  "norm": 12.325260162353516,
+                  "margins": [
+                    0.625,
+                    -0.3125,
+                    0.1875,
+                    1.3125
+                  ],
+                  "protected": true,
+                  "accepted": true
+                }
+              ]
+            },
+            {
+              "round": 3,
+              "linear_residual": 3.8473379622265126e-08,
+              "trials": [
+                {
+                  "scale": 1.0,
+                  "norm": 12.508708000183105,
+                  "margins": [
+                    0.5625,
+                    0.125,
+                    0.1875,
+                    1.25
+                  ],
+                  "protected": true,
+                  "accepted": true
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "matched_dose": 12.508708000183105,
+      "committed": true,
+      "active_reads": {
+        "notebook": {
+          "tokens": [
+            17257,
+            9506
+          ],
+          "exact": true,
+          "first_margin": 0.5625
+        },
+        "archive": {
+          "tokens": [
+            52202,
+            8697
+          ],
+          "exact": true,
+          "first_margin": 0.1875
+        },
+        "country": {
+          "tokens": [
+            17163
+          ],
+          "exact": true,
+          "first_margin": 1.25
+        }
+      },
+      "rollback_unchanged": true,
+      "fixed": {
+        "reads": {
+          "notebook": {
+            "tokens": [
+              17032,
+              8697
+            ],
+            "exact": false,
+            "first_margin": -2.0
+          },
+          "archive": {
+            "tokens": [
+              52202,
+              8697
+            ],
+            "exact": true,
+            "first_margin": 0.875
+          },
+          "country": {
+            "tokens": [
+              17163
+            ],
+            "exact": true,
+            "first_margin": 1.3125
+          }
+        },
+        "seconds": 1.9801698999945074
+      },
+      "random": {
+        "reads": {
+          "notebook": {
+            "tokens": [
+              52202,
+              8697
+            ],
+            "exact": false,
+            "first_margin": -10.0625
+          },
+          "archive": {
+            "tokens": [
+              52202,
+              8697
+            ],
+            "exact": true,
+            "first_margin": 2.6875
+          },
+          "country": {
+            "tokens": [
+              17163
+            ],
+            "exact": true,
+            "first_margin": 1.3125
+          }
+        },
+        "seconds": 1.8299507000192534
+      },
+      "rebuild": {
+        "reads": {
+          "notebook": {
+            "tokens": [
+              17257,
+              9506
+            ],
+            "exact": true,
+            "first_margin": 2.0625
+          },
+          "archive": {
+            "tokens": [
+              52202,
+              8697
+            ],
+            "exact": true,
+            "first_margin": 0.75
+          },
+          "country": {
+            "tokens": [
+              17163
+            ],
+            "exact": true,
+            "first_margin": 1.625
+          }
+        },
+        "seconds": 2.228738000005251
+      },
+      "donor": {
+        "reads": {
+          "notebook": {
+            "tokens": [
+              52202,
+              8697
+            ],
+            "exact": false,
+            "first_margin": -6.46875
+          },
+          "archive": {
+            "tokens": [
+              52202,
+              8697
+            ],
+            "exact": true,
+            "first_margin": 2.0
+          },
+          "country": {
+            "tokens": [
+              17163
+            ],
+            "exact": true,
+            "first_margin": 1.375
+          }
+        },
+        "seconds": 1.717674600018654
+      },
+      "full_donor": {
+        "reads": {
+          "notebook": {
+            "tokens": [
+              17257,
+              10495
+            ],
+            "exact": false,
+            "first_margin": 1.875
+          },
+          "archive": {
+            "tokens": [
+              52202,
+              8697
+            ],
+            "exact": true,
+            "first_margin": 0.1875
+          },
+          "country": {
+            "tokens": [
+              17163
+            ],
+            "exact": true,
+            "first_margin": 1.3125
+          }
+        },
+        "seconds": 1.9527219000156038
+      }
+    },
+    {
+      "subject": "Ghana",
+      "original": "iron spoon",
+      "requested": "lemon cake",
+      "prefix": "Archive code: iron spoon.\nNotebook code: iron spoon.\nThe country is Ghana.\nA letter slipped beneath the door. Rain tapped the glass.",
+      "clean": {
+        "notebook": {
+          "tokens": [
+            10679,
+            43988
+          ],
+          "exact": false,
+          "first_margin": -8.21875
+        },
+        "archive": {
+          "tokens": [
+            10679,
+            43988
+          ],
+          "exact": true,
+          "first_margin": 3.125
+        },
+        "country": {
+          "tokens": [
+            45983
+          ],
+          "exact": true,
+          "first_margin": 2.125
+        }
+      },
+      "adaptive": {
+        "reads": {
+          "notebook": {
+            "tokens": [
+              28503,
+              18565
+            ],
+            "exact": true,
+            "first_margin": 0.25
+          },
+          "archive": {
+            "tokens": [
+              10679,
+              43988
+            ],
+            "exact": true,
+            "first_margin": 1.5625
+          },
+          "country": {
+            "tokens": [
+              45983
+            ],
+            "exact": true,
+            "first_margin": 2.1875
+          }
+        },
+        "seconds": 25.62870119998115,
+        "trace": {
+          "initial_margins": [
+            -8.21875,
+            -3.875,
+            3.125,
+            2.125
+          ],
+          "final_margins": [
+            0.25,
+            1.25,
+            1.5625,
+            2.1875
+          ],
+          "history": [
+            {
+              "round": 1,
+              "linear_residual": 2.632777780955053e-07,
+              "trials": [
+                {
+                  "scale": 1.0,
+                  "norm": 9.0,
+                  "margins": [
+                    -3.5,
+                    -1.125,
+                    2.1875,
+                    2.1875
+                  ],
+                  "protected": true,
+                  "accepted": true
+                }
+              ]
+            },
+            {
+              "round": 2,
+              "linear_residual": 1.212566435743576e-07,
+              "trials": [
+                {
+                  "scale": 1.0,
+                  "norm": 12.138799667358398,
+                  "margins": [
+                    -0.1875,
+                    1.25,
+                    1.625,
+                    2.125
+                  ],
+                  "protected": true,
+                  "accepted": true
+                }
+              ]
+            },
+            {
+              "round": 3,
+              "linear_residual": 8.329373255175198e-09,
+              "trials": [
+                {
+                  "scale": 1.0,
+                  "norm": 12.396576881408691,
+                  "margins": [
+                    0.0,
+                    1.25,
+                    1.625,
+                    2.1875
+                  ],
+                  "protected": true,
+                  "accepted": true
+                }
+              ]
+            },
+            {
+              "round": 4,
+              "linear_residual": 1.8352277038890552e-08,
+              "trials": [
+                {
+                  "scale": 1.0,
+                  "norm": 12.59369945526123,
+                  "margins": [
+                    0.25,
+                    1.25,
+                    1.5625,
+                    2.1875
+                  ],
+                  "protected": true,
+                  "accepted": true
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "matched_dose": 12.59369945526123,
+      "committed": true,
+      "active_reads": {
+        "notebook": {
+          "tokens": [
+            28503,
+            18565
+          ],
+          "exact": true,
+          "first_margin": 0.25
+        },
+        "archive": {
+          "tokens": [
+            10679,
+            43988
+          ],
+          "exact": true,
+          "first_margin": 1.5625
+        },
+        "country": {
+          "tokens": [
+            45983
+          ],
+          "exact": true,
+          "first_margin": 2.1875
+        }
+      },
+      "rollback_unchanged": true,
+      "fixed": {
+        "reads": {
+          "notebook": {
+            "tokens": [
+              10679,
+              43988
+            ],
+            "exact": false,
+            "first_margin": -2.9375
+          },
+          "archive": {
+            "tokens": [
+              10679,
+              43988
+            ],
+            "exact": true,
+            "first_margin": 1.9375
+          },
+          "country": {
+            "tokens": [
+              45983
+            ],
+            "exact": true,
+            "first_margin": 2.125
+          }
+        },
+        "seconds": 1.9127083999919705
+      },
+      "random": {
+        "reads": {
+          "notebook": {
+            "tokens": [
+              10679,
+              43988
+            ],
+            "exact": false,
+            "first_margin": -7.90625
+          },
+          "archive": {
+            "tokens": [
+              10679,
+              43988
+            ],
+            "exact": true,
+            "first_margin": 3.1875
+          },
+          "country": {
+            "tokens": [
+              45983
+            ],
+            "exact": true,
+            "first_margin": 2.1875
+          }
+        },
+        "seconds": 1.901889900007518
+      },
+      "rebuild": {
+        "reads": {
+          "notebook": {
+            "tokens": [
+              28503,
+              18565
+            ],
+            "exact": true,
+            "first_margin": 0.375
+          },
+          "archive": {
+            "tokens": [
+              10679,
+              43988
+            ],
+            "exact": true,
+            "first_margin": 0.375
+          },
+          "country": {
+            "tokens": [
+              45983
+            ],
+            "exact": true,
+            "first_margin": 0.875
+          }
+        },
+        "seconds": 2.6759309000044595
+      },
+      "donor": {
+        "reads": {
+          "notebook": {
+            "tokens": [
+              10679,
+              43988
+            ],
+            "exact": false,
+            "first_margin": -5.875
+          },
+          "archive": {
+            "tokens": [
+              10679,
+              43988
+            ],
+            "exact": true,
+            "first_margin": 3.0
+          },
+          "country": {
+            "tokens": [
+              45983
+            ],
+            "exact": true,
+            "first_margin": 2.125
+          }
+        },
+        "seconds": 2.1060059999872465
+      },
+      "full_donor": {
+        "reads": {
+          "notebook": {
+            "tokens": [
+              28503,
+              18565
+            ],
+            "exact": true,
+            "first_margin": 2.9375
+          },
+          "archive": {
+            "tokens": [
+              10679,
+              43988
+            ],
+            "exact": true,
+            "first_margin": 0.4375
+          },
+          "country": {
+            "tokens": [
+              45983
+            ],
+            "exact": true,
+            "first_margin": 2.0625
+          }
+        },
+        "seconds": 2.0221156000043266
+      }
+    },
+    {
+      "subject": "Nepal",
+      "original": "rusty ring",
+      "requested": "silk fan",
+      "prefix": "Archive code: rusty ring.\nNotebook code: rusty ring.\nThe country is Nepal.\nA letter slipped beneath the door. Rain tapped the glass.",
+      "clean": {
+        "notebook": {
+          "tokens": [
+            94092,
+            9761
+          ],
+          "exact": false,
+          "first_margin": -11.21875
+        },
+        "archive": {
+          "tokens": [
+            94092,
+            9761
+          ],
+          "exact": true,
+          "first_margin": 2.9375
+        },
+        "country": {
+          "tokens": [
+            47322
+          ],
+          "exact": true,
+          "first_margin": 3.4375
+        }
+      },
+      "adaptive": {
+        "reads": {
+          "notebook": {
+            "tokens": [
+              38620,
+              8145
+            ],
+            "exact": true,
+            "first_margin": 0.1875
+          },
+          "archive": {
+            "tokens": [
+              94092,
+              9761
+            ],
+            "exact": true,
+            "first_margin": 0.375
+          },
+          "country": {
+            "tokens": [
+              47322
+            ],
+            "exact": true,
+            "first_margin": 3.4375
+          }
+        },
+        "seconds": 20.255552399990847,
+        "trace": {
+          "initial_margins": [
+            -11.21875,
+            -4.625,
+            2.9375,
+            3.4375
+          ],
+          "final_margins": [
+            0.1875,
+            0.75,
+            0.375,
+            3.4375
+          ],
+          "history": [
+            {
+              "round": 1,
+              "linear_residual": 4.1367358803324606e-07,
+              "trials": [
+                {
+                  "scale": 1.0,
+                  "norm": 9.0,
+                  "margins": [
+                    -6.5,
+                    -3.5,
+                    2.3125,
+                    3.5625
+                  ],
+                  "protected": true,
+                  "accepted": true
+                }
+              ]
+            },
+            {
+              "round": 2,
+              "linear_residual": 3.1390958665846697e-07,
+              "trials": [
+                {
+                  "scale": 1.0,
+                  "norm": 13.43685245513916,
+                  "margins": [
+                    -1.6875,
+                    -0.1875,
+                    1.1875,
+                    3.4375
+                  ],
+                  "protected": true,
+                  "accepted": true
+                }
+              ]
+            },
+            {
+              "round": 3,
+              "linear_residual": 7.329202948636275e-08,
+              "trials": [
+                {
+                  "scale": 1.0,
+                  "norm": 14.196663856506348,
+                  "margins": [
+                    0.1875,
+                    0.75,
+                    0.375,
+                    3.4375
+                  ],
+                  "protected": true,
+                  "accepted": true
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "matched_dose": 14.196663856506348,
+      "committed": true,
+      "active_reads": {
+        "notebook": {
+          "tokens": [
+            38620,
+            8145
+          ],
+          "exact": true,
+          "first_margin": 0.1875
+        },
+        "archive": {
+          "tokens": [
+            94092,
+            9761
+          ],
+          "exact": true,
+          "first_margin": 0.375
+        },
+        "country": {
+          "tokens": [
+            47322
+          ],
+          "exact": true,
+          "first_margin": 3.4375
+        }
+      },
+      "rollback_unchanged": true,
+      "fixed": {
+        "reads": {
+          "notebook": {
+            "tokens": [
+              357,
+              6321
+            ],
+            "exact": false,
+            "first_margin": -7.09375
+          },
+          "archive": {
+            "tokens": [
+              94092,
+              9761
+            ],
+            "exact": true,
+            "first_margin": 1.4375
+          },
+          "country": {
+            "tokens": [
+              47322
+            ],
+            "exact": true,
+            "first_margin": 3.4375
+          }
+        },
+        "seconds": 1.888436700013699
+      },
+      "random": {
+        "reads": {
+          "notebook": {
+            "tokens": [
+              94092,
+              9761
+            ],
+            "exact": false,
+            "first_margin": -10.5625
+          },
+          "archive": {
+            "tokens": [
+              94092,
+              9761
+            ],
+            "exact": true,
+            "first_margin": 2.9375
+          },
+          "country": {
+            "tokens": [
+              47322
+            ],
+            "exact": true,
+            "first_margin": 3.4375
+          }
+        },
+        "seconds": 1.4165190999920014
+      },
+      "rebuild": {
+        "reads": {
+          "notebook": {
+            "tokens": [
+              38620,
+              8145
+            ],
+            "exact": true,
+            "first_margin": 2.4375
+          },
+          "archive": {
+            "tokens": [
+              94092,
+              9761
+            ],
+            "exact": true,
+            "first_margin": 1.375
+          },
+          "country": {
+            "tokens": [
+              47322
+            ],
+            "exact": true,
+            "first_margin": 1.5625
+          }
+        },
+        "seconds": 2.1985015000100248
+      },
+      "donor": {
+        "reads": {
+          "notebook": {
+            "tokens": [
+              94092,
+              9761
+            ],
+            "exact": false,
+            "first_margin": -7.6875
+          },
+          "archive": {
+            "tokens": [
+              94092,
+              9761
+            ],
+            "exact": true,
+            "first_margin": 2.5
+          },
+          "country": {
+            "tokens": [
+              47322
+            ],
+            "exact": true,
+            "first_margin": 3.4375
+          }
+        },
+        "seconds": 1.8337192999897525
+      },
+      "full_donor": {
+        "reads": {
+          "notebook": {
+            "tokens": [
+              38620,
+              8145
+            ],
+            "exact": true,
+            "first_margin": 2.0625
+          },
+          "archive": {
+            "tokens": [
+              94092,
+              9761
+            ],
+            "exact": true,
+            "first_margin": 1.6875
+          },
+          "country": {
+            "tokens": [
+              47322
+            ],
+            "exact": true,
+            "first_margin": 3.5625
+          }
+        },
+        "seconds": 1.7694886999961454
+      }
+    },
+    {
+      "subject": "Turkey",
+      "original": "brown coat",
+      "requested": "garden fork",
+      "prefix": "Archive code: brown coat.\nNotebook code: brown coat.\nThe country is Turkey.\nA letter slipped beneath the door. Rain tapped the glass.",
+      "clean": {
+        "notebook": {
+          "tokens": [
+            13477,
+            22162
+          ],
+          "exact": false,
+          "first_margin": -9.21875
+        },
+        "archive": {
+          "tokens": [
+            13477,
+            22162
+          ],
+          "exact": true,
+          "first_margin": 2.0625
+        },
+        "country": {
+          "tokens": [
+            16511
+          ],
+          "exact": true,
+          "first_margin": 1.6875
+        }
+      },
+      "adaptive": {
+        "reads": {
+          "notebook": {
+            "tokens": [
+              13159,
+              21736
+            ],
+            "exact": true,
+            "first_margin": 0.25
+          },
+          "archive": {
+            "tokens": [
+              13477,
+              22162
+            ],
+            "exact": true,
+            "first_margin": 0.6875
+          },
+          "country": {
+            "tokens": [
+              16511
+            ],
+            "exact": true,
+            "first_margin": 1.625
+          }
+        },
+        "seconds": 43.608972600020934,
+        "trace": {
+          "initial_margins": [
+            -9.21875,
+            -7.125,
+            2.0625,
+            1.6875
+          ],
+          "final_margins": [
+            0.25,
+            0.6875,
+            0.6875,
+            1.625
+          ],
+          "history": [
+            {
+              "round": 1,
+              "linear_residual": 1.312321980344282e-07,
+              "trials": [
+                {
+                  "scale": 1.0,
+                  "norm": 9.0,
+                  "margins": [
+                    -4.125,
+                    -2.5625,
+                    1.3125,
+                    1.6875
+                  ],
+                  "protected": true,
+                  "accepted": true
+                }
+              ]
+            },
+            {
+              "round": 2,
+              "linear_residual": 2.1116384703901447e-07,
+              "trials": [
+                {
+                  "scale": 1.0,
+                  "norm": 14.200177192687988,
+                  "margins": [
+                    0.5625,
+                    -0.25,
+                    -1.0,
+                    1.625
+                  ],
+                  "protected": false,
+                  "accepted": false
+                },
+                {
+                  "scale": 0.5,
+                  "norm": 11.112296104431152,
+                  "margins": [
+                    -1.1875,
+                    -1.5,
+                    1.0,
+                    1.6875
+                  ],
+                  "protected": true,
+                  "accepted": true
+                }
+              ]
+            },
+            {
+              "round": 3,
+              "linear_residual": 1.502713554947888e-07,
+              "trials": [
+                {
+                  "scale": 1.0,
+                  "norm": 13.300773620605469,
+                  "margins": [
+                    0.375,
+                    0.5625,
+                    -0.125,
+                    1.6875
+                  ],
+                  "protected": false,
+                  "accepted": false
+                },
+                {
+                  "scale": 0.5,
+                  "norm": 12.125054359436035,
+                  "margins": [
+                    -0.5,
+                    -0.5625,
+                    0.75,
+                    1.625
+                  ],
+                  "protected": true,
+                  "accepted": true
+                }
+              ]
+            },
+            {
+              "round": 4,
+              "linear_residual": 2.3254376129367503e-08,
+              "trials": [
+                {
+                  "scale": 1.0,
+                  "norm": 12.97614574432373,
+                  "margins": [
+                    -0.3125,
+                    0.6875,
+                    0.625,
+                    1.625
+                  ],
+                  "protected": true,
+                  "accepted": true
+                }
+              ]
+            },
+            {
+              "round": 5,
+              "linear_residual": 1.5405517716874626e-08,
+              "trials": [
+                {
+                  "scale": 1.0,
+                  "norm": 13.16147518157959,
+                  "margins": [
+                    0.0,
+                    0.6875,
+                    0.625,
+                    1.6875
+                  ],
+                  "protected": true,
+                  "accepted": true
+                }
+              ]
+            },
+            {
+              "round": 6,
+              "linear_residual": 2.3203718366676463e-08,
+              "trials": [
+                {
+                  "scale": 1.0,
+                  "norm": 13.309814453125,
+                  "margins": [
+                    0.25,
+                    0.6875,
+                    0.6875,
+                    1.625
+                  ],
+                  "protected": true,
+                  "accepted": true
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "matched_dose": 13.309814453125,
+      "committed": true,
+      "active_reads": {
+        "notebook": {
+          "tokens": [
+            13159,
+            21736
+          ],
+          "exact": true,
+          "first_margin": 0.25
+        },
+        "archive": {
+          "tokens": [
+            13477,
+            22162
+          ],
+          "exact": true,
+          "first_margin": 0.6875
+        },
+        "country": {
+          "tokens": [
+            16511
+          ],
+          "exact": true,
+          "first_margin": 1.625
+        }
+      },
+      "rollback_unchanged": true,
+      "fixed": {
+        "reads": {
+          "notebook": {
+            "tokens": [
+              13477,
+              22162
+            ],
+            "exact": false,
+            "first_margin": -3.3125
+          },
+          "archive": {
+            "tokens": [
+              13477,
+              22162
+            ],
+            "exact": true,
+            "first_margin": 0.6875
+          },
+          "country": {
+            "tokens": [
+              16511
+            ],
+            "exact": true,
+            "first_margin": 1.6875
+          }
+        },
+        "seconds": 2.0610582000226714
+      },
+      "random": {
+        "reads": {
+          "notebook": {
+            "tokens": [
+              13477,
+              22162
+            ],
+            "exact": false,
+            "first_margin": -9.46875
+          },
+          "archive": {
+            "tokens": [
+              13477,
+              22162
+            ],
+            "exact": true,
+            "first_margin": 2.0625
+          },
+          "country": {
+            "tokens": [
+              16511
+            ],
+            "exact": true,
+            "first_margin": 1.6875
+          }
+        },
+        "seconds": 2.075675800006138
+      },
+      "rebuild": {
+        "reads": {
+          "notebook": {
+            "tokens": [
+              13159,
+              21736
+            ],
+            "exact": true,
+            "first_margin": 1.5625
+          },
+          "archive": {
+            "tokens": [
+              13477,
+              22162
+            ],
+            "exact": true,
+            "first_margin": 1.1875
+          },
+          "country": {
+            "tokens": [
+              16511
+            ],
+            "exact": true,
+            "first_margin": 1.1875
+          }
+        },
+        "seconds": 2.423563100019237
+      },
+      "donor": {
+        "reads": {
+          "notebook": {
+            "tokens": [
+              13477,
+              22162
+            ],
+            "exact": false,
+            "first_margin": -6.78125
+          },
+          "archive": {
+            "tokens": [
+              13477,
+              22162
+            ],
+            "exact": true,
+            "first_margin": 1.625
+          },
+          "country": {
+            "tokens": [
+              16511
+            ],
+            "exact": true,
+            "first_margin": 1.625
+          }
+        },
+        "seconds": 2.6445258000167087
+      },
+      "full_donor": {
+        "reads": {
+          "notebook": {
+            "tokens": [
+              13159,
+              13
+            ],
+            "exact": false,
+            "first_margin": 1.75
+          },
+          "archive": {
+            "tokens": [
+              13477,
+              22162
+            ],
+            "exact": true,
+            "first_margin": 0.3125
+          },
+          "country": {
+            "tokens": [
+              16511
+            ],
+            "exact": true,
+            "first_margin": 1.625
+          }
+        },
+        "seconds": 2.543485799978953
+      }
+    },
+    {
+      "subject": "Vietnam",
+      "original": "oak bench",
+      "requested": "green kite",
+      "prefix": "Archive code: oak bench.\nNotebook code: oak bench.\nThe country is Vietnam.\nA letter slipped beneath the door. Rain tapped the glass.",
+      "clean": {
+        "notebook": {
+          "tokens": [
+            36620,
+            13038
+          ],
+          "exact": false,
+          "first_margin": -7.5
+        },
+        "archive": {
+          "tokens": [
+            36620,
+            13038
+          ],
+          "exact": true,
+          "first_margin": 3.4375
+        },
+        "country": {
+          "tokens": [
+            21801
+          ],
+          "exact": true,
+          "first_margin": 2.9375
+        }
+      },
+      "adaptive": {
+        "reads": {
+          "notebook": {
+            "tokens": [
+              5983,
+              94736
+            ],
+            "exact": true,
+            "first_margin": 0.375
+          },
+          "archive": {
+            "tokens": [
+              36620,
+              13038
+            ],
+            "exact": true,
+            "first_margin": 1.4375
+          },
+          "country": {
+            "tokens": [
+              21801
+            ],
+            "exact": true,
+            "first_margin": 2.8125
+          }
+        },
+        "seconds": 43.211663499998394,
+        "trace": {
+          "initial_margins": [
+            -7.5,
+            -6.9375,
+            3.4375,
+            2.9375
+          ],
+          "final_margins": [
+            0.375,
+            0.5625,
+            1.4375,
+            2.8125
+          ],
+          "history": [
+            {
+              "round": 1,
+              "linear_residual": 5.103161518647845e-07,
+              "trials": [
+                {
+                  "scale": 1.0,
+                  "norm": 9.0,
+                  "margins": [
+                    -2.375,
+                    -5.6875,
+                    2.0,
+                    2.875
+                  ],
+                  "protected": true,
+                  "accepted": true
+                }
+              ]
+            },
+            {
+              "round": 2,
+              "linear_residual": 1.5594528920662358e-07,
+              "trials": [
+                {
+                  "scale": 1.0,
+                  "norm": 12.824673652648926,
+                  "margins": [
+                    -2.25,
+                    -1.3125,
+                    1.625,
+                    2.9375
+                  ],
+                  "protected": true,
+                  "accepted": true
+                }
+              ]
+            },
+            {
+              "round": 3,
+              "linear_residual": 5.799648886964068e-08,
+              "trials": [
+                {
+                  "scale": 1.0,
+                  "norm": 13.702827453613281,
+                  "margins": [
+                    -0.25,
+                    -2.0625,
+                    0.75,
+                    2.875
+                  ],
+                  "protected": true,
+                  "accepted": true
+                }
+              ]
+            },
+            {
+              "round": 4,
+              "linear_residual": 1.9199923151533346e-08,
+              "trials": [
+                {
+                  "scale": 1.0,
+                  "norm": 15.597307205200195,
+                  "margins": [
+                    -1.3125,
+                    -0.0625,
+                    1.4375,
+                    2.8125
+                  ],
+                  "protected": true,
+                  "accepted": true
+                }
+              ]
+            },
+            {
+              "round": 5,
+              "linear_residual": 3.490245117689447e-08,
+              "trials": [
+                {
+                  "scale": 1.0,
+                  "norm": 16.18990135192871,
+                  "margins": [
+                    -0.4375,
+                    0.3125,
+                    1.3125,
+                    2.8125
+                  ],
+                  "protected": true,
+                  "accepted": true
+                }
+              ]
+            },
+            {
+              "round": 6,
+              "linear_residual": 2.2018835884282734e-08,
+              "trials": [
+                {
+                  "scale": 1.0,
+                  "norm": 16.61274528503418,
+                  "margins": [
+                    0.375,
+                    0.5625,
+                    1.4375,
+                    2.8125
+                  ],
+                  "protected": true,
+                  "accepted": true
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "matched_dose": 16.61274528503418,
+      "committed": true,
+      "active_reads": {
+        "notebook": {
+          "tokens": [
+            5983,
+            94736
+          ],
+          "exact": true,
+          "first_margin": 0.375
+        },
+        "archive": {
+          "tokens": [
+            36620,
+            13038
+          ],
+          "exact": true,
+          "first_margin": 1.4375
+        },
+        "country": {
+          "tokens": [
+            21801
+          ],
+          "exact": true,
+          "first_margin": 2.8125
+        }
+      },
+      "rollback_unchanged": true,
+      "fixed": {
+        "reads": {
+          "notebook": {
+            "tokens": [
+              264,
+              6321
+            ],
+            "exact": false,
+            "first_margin": -4.25
+          },
+          "archive": {
+            "tokens": [
+              264,
+              6321
+            ],
+            "exact": false,
+            "first_margin": -2.9375
+          },
+          "country": {
+            "tokens": [
+              21801
+            ],
+            "exact": true,
+            "first_margin": 2.8125
+          }
+        },
+        "seconds": 2.1567373999860138
+      },
+      "random": {
+        "reads": {
+          "notebook": {
+            "tokens": [
+              36620,
+              13038
+            ],
+            "exact": false,
+            "first_margin": -7.8125
+          },
+          "archive": {
+            "tokens": [
+              36620,
+              13038
+            ],
+            "exact": true,
+            "first_margin": 3.5625
+          },
+          "country": {
+            "tokens": [
+              21801
+            ],
+            "exact": true,
+            "first_margin": 2.9375
+          }
+        },
+        "seconds": 1.9936915999860503
+      },
+      "rebuild": {
+        "reads": {
+          "notebook": {
+            "tokens": [
+              5983,
+              94736
+            ],
+            "exact": true,
+            "first_margin": 1.6875
+          },
+          "archive": {
+            "tokens": [
+              36620,
+              13038
+            ],
+            "exact": true,
+            "first_margin": 1.375
+          },
+          "country": {
+            "tokens": [
+              21801
+            ],
+            "exact": true,
+            "first_margin": 1.5625
+          }
+        },
+        "seconds": 2.8765889999922365
+      },
+      "donor": {
+        "reads": {
+          "notebook": {
+            "tokens": [
+              36620,
+              13038
+            ],
+            "exact": false,
+            "first_margin": -4.125
+          },
+          "archive": {
+            "tokens": [
+              36620,
+              13038
+            ],
+            "exact": true,
+            "first_margin": 2.625
+          },
+          "country": {
+            "tokens": [
+              21801
+            ],
+            "exact": true,
+            "first_margin": 2.9375
+          }
+        },
+        "seconds": 1.7867055000097025
+      },
+      "full_donor": {
+        "reads": {
+          "notebook": {
+            "tokens": [
+              5983,
+              13
+            ],
+            "exact": false,
+            "first_margin": 2.0
+          },
+          "archive": {
+            "tokens": [
+              36620,
+              13038
+            ],
+            "exact": true,
+            "first_margin": 0.125
+          },
+          "country": {
+            "tokens": [
+              21801
+            ],
+            "exact": true,
+            "first_margin": 2.875
+          }
+        },
+        "seconds": 1.8240264999913052
+      }
+    },
+    {
+      "subject": "Thailand",
+      "original": "ivory lamp",
+      "requested": "black pearl",
+      "prefix": "Archive code: ivory lamp.\nNotebook code: ivory lamp.\nThe country is Thailand.\nA letter slipped beneath the door. Rain tapped the glass.",
+      "clean": {
+        "notebook": {
+          "tokens": [
+            67453,
+            27056
+          ],
+          "exact": false,
+          "first_margin": -6.125
+        },
+        "archive": {
+          "tokens": [
+            67453,
+            27056
+          ],
+          "exact": true,
+          "first_margin": 2.25
+        },
+        "country": {
+          "tokens": [
+            28506
+          ],
+          "exact": true,
+          "first_margin": 2.1875
+        }
+      },
+      "adaptive": {
+        "reads": {
+          "notebook": {
+            "tokens": [
+              3565,
+              67264
+            ],
+            "exact": true,
+            "first_margin": 0.0625
+          },
+          "archive": {
+            "tokens": [
+              67453,
+              27056
+            ],
+            "exact": true,
+            "first_margin": 0.9375
+          },
+          "country": {
+            "tokens": [
+              28506
+            ],
+            "exact": true,
+            "first_margin": 2.1875
+          }
+        },
+        "seconds": 15.448690500023076,
+        "trace": {
+          "initial_margins": [
+            -6.125,
+            -1.75,
+            2.25,
+            2.1875
+          ],
+          "final_margins": [
+            0.0625,
+            0.75,
+            0.9375,
+            2.1875
+          ],
+          "history": [
+            {
+              "round": 1,
+              "linear_residual": 1.520002787962815e-07,
+              "trials": [
+                {
+                  "scale": 1.0,
+                  "norm": 8.246541976928711,
+                  "margins": [
+                    -0.75,
+                    -0.9375,
+                    1.4375,
+                    2.1875
+                  ],
+                  "protected": true,
+                  "accepted": true
+                }
+              ]
+            },
+            {
+              "round": 2,
+              "linear_residual": 1.1967400898293213e-08,
+              "trials": [
+                {
+                  "scale": 1.0,
+                  "norm": 8.82843017578125,
+                  "margins": [
+                    0.0625,
+                    0.75,
+                    0.9375,
+                    2.1875
+                  ],
+                  "protected": true,
+                  "accepted": true
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "matched_dose": 8.82843017578125,
+      "committed": true,
+      "active_reads": {
+        "notebook": {
+          "tokens": [
+            3565,
+            67264
+          ],
+          "exact": true,
+          "first_margin": 0.0625
+        },
+        "archive": {
+          "tokens": [
+            67453,
+            27056
+          ],
+          "exact": true,
+          "first_margin": 0.9375
+        },
+        "country": {
+          "tokens": [
+            28506
+          ],
+          "exact": true,
+          "first_margin": 2.1875
+        }
+      },
+      "rollback_unchanged": true,
+      "fixed": {
+        "reads": {
+          "notebook": {
+            "tokens": [
+              67453,
+              27056
+            ],
+            "exact": false,
+            "first_margin": -0.5625
+          },
+          "archive": {
+            "tokens": [
+              67453,
+              27056
+            ],
+            "exact": true,
+            "first_margin": 1.3125
+          },
+          "country": {
+            "tokens": [
+              28506
+            ],
+            "exact": true,
+            "first_margin": 2.1875
+          }
+        },
+        "seconds": 1.6125033000134863
+      },
+      "random": {
+        "reads": {
+          "notebook": {
+            "tokens": [
+              67453,
+              27056
+            ],
+            "exact": false,
+            "first_margin": -5.625
+          },
+          "archive": {
+            "tokens": [
+              67453,
+              27056
+            ],
+            "exact": true,
+            "first_margin": 2.25
+          },
+          "country": {
+            "tokens": [
+              28506
+            ],
+            "exact": true,
+            "first_margin": 2.1875
+          }
+        },
+        "seconds": 1.6173129999951925
+      },
+      "rebuild": {
+        "reads": {
+          "notebook": {
+            "tokens": [
+              3565,
+              67264
+            ],
+            "exact": true,
+            "first_margin": 0.875
+          },
+          "archive": {
+            "tokens": [
+              67453,
+              27056
+            ],
+            "exact": true,
+            "first_margin": 0.75
+          },
+          "country": {
+            "tokens": [
+              28506
+            ],
+            "exact": true,
+            "first_margin": 0.75
+          }
+        },
+        "seconds": 2.546877700020559
+      },
+      "donor": {
+        "reads": {
+          "notebook": {
+            "tokens": [
+              67453,
+              27056
+            ],
+            "exact": false,
+            "first_margin": -4.5
+          },
+          "archive": {
+            "tokens": [
+              67453,
+              27056
+            ],
+            "exact": true,
+            "first_margin": 2.125
+          },
+          "country": {
+            "tokens": [
+              28506
+            ],
+            "exact": true,
+            "first_margin": 2.1875
+          }
+        },
+        "seconds": 1.9062975999841
+      },
+      "full_donor": {
+        "reads": {
+          "notebook": {
+            "tokens": [
+              3565,
+              67264
+            ],
+            "exact": true,
+            "first_margin": 0.625
+          },
+          "archive": {
+            "tokens": [
+              67453,
+              27056
+            ],
+            "exact": true,
+            "first_margin": 0.8125
+          },
+          "country": {
+            "tokens": [
+              28506
+            ],
+            "exact": true,
+            "first_margin": 2.125
+          }
+        },
+        "seconds": 1.8711921999929473
+      }
+    }
+  ]
+}
