@@ -1,0 +1,55 @@
+{
+  "device": "cpu",
+  "torch": "2.9.1+cu128",
+  "threads": 2,
+  "heads": 4,
+  "width": 128,
+  "edited_slots": 2,
+  "repeats": 72,
+  "rows": [
+    {
+      "length": 32,
+      "median_seconds": {
+        "dense": 0.0006252500024857,
+        "sparse": 0.0008209000079659745,
+        "prepare": 0.00015809998149052262
+      },
+      "prep_break_even_steps": null,
+      "output_max_error": 1.7881393432617188e-07,
+      "gradient_max_error": 4.76837158203125e-07
+    },
+    {
+      "length": 256,
+      "median_seconds": {
+        "dense": 0.000686849991325289,
+        "sparse": 0.0008862999966368079,
+        "prepare": 0.00023969999165274203
+      },
+      "prep_break_even_steps": null,
+      "output_max_error": 2.086162567138672e-07,
+      "gradient_max_error": 1.4901161193847656e-08
+    },
+    {
+      "length": 2048,
+      "median_seconds": {
+        "dense": 0.0012235499889357015,
+        "sparse": 0.000963350001256913,
+        "prepare": 0.0010654999932739884
+      },
+      "prep_break_even_steps": 4.09492714730381,
+      "output_max_error": 1.564621925354004e-07,
+      "gradient_max_error": 1.0477378964424133e-09
+    },
+    {
+      "length": 8192,
+      "median_seconds": {
+        "dense": 0.00298915000166744,
+        "sparse": 0.0009994499996537343,
+        "prepare": 0.004823600014788099
+      },
+      "prep_break_even_steps": 2.4242850730795107,
+      "output_max_error": 1.862645149230957e-07,
+      "gradient_max_error": 4.501998773775995e-11
+    }
+  ]
+}
