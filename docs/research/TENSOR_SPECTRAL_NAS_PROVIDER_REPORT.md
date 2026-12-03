@@ -273,6 +273,16 @@ smaller speed gains. Fresh partition tests matched short greedy
 continuations on 0.8B and 2B while showing numerical cache drift.
 [Hybrid repair, ablations, and Lean transport proof](QWEN_WARM_CHUNK.md)
 
+Post-distractor state transplants found an identity-dependent signal in
+the late recurrent band. At a half-strength attention write, the
+desired donor beat a dose-matched unrelated donor on 10/11 qualifying
+cases at 0.8B and 4/4 at 2B. The late band alone added no complete
+canonical passes. In one 2B case the late band raised the new token
+against the old token, then the middle band helped it pass the
+competing archive token. Near-additive logit changes can therefore
+produce a discrete change in complete recall at a decision boundary.
+[Recurrent band factorial and identity controls](QWEN_BOUNDARY_BANDS.md)
+
 The hybrid repair supplies both saved states to the stock cue
 forward. On 0.8B, recurrent restoration recovered eight of the nine
 serial direct passes while convolution restoration alone recovered

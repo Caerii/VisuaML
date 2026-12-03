@@ -1,7 +1,7 @@
 """Measure causal band interactions and identity-specific recall."""
 
 from argparse import ArgumentParser
-from itertools import combinations
+from itertools import combinations, pairwise
 import json
 from pathlib import Path
 from statistics import median
@@ -135,18 +135,22 @@ def dose_summary(receipt):
                                      ("audited", "four_cue", "audit_qualified")):
         rows = [row for row in receipt["results"] if row.get(qualified)]
         minimum = []
+        nonmonotone = {"attention_only": 0, "with_band": 0}
         for row in rows:
             before, after = (min((entry["dose"] for entry in row["observations"]
                                   if entry["restored"] == restored and entry[metric]), default=None)
                              for restored in (False, True))
             minimum.append({"entity": row["entity"], "attention_only": before, "with_band": after})
+            for name, restored in (("attention_only", False), ("with_band", True)):
+                outcomes = [entry[metric] for entry in row["observations"] if entry["restored"] == restored]
+                nonmonotone[name] += any(a and not b for a, b in pairwise(outcomes))
         curves = [{"dose": dose,
                    "attention_only": sum(entry[metric] for row in rows for entry in row["observations"]
                                          if entry["dose"] == dose and not entry["restored"]),
                    "with_band": sum(entry[metric] for row in rows for entry in row["observations"]
                                     if entry["dose"] == dose and entry["restored"])}
                   for dose in receipt["doses"]]
-        scopes[label] = {"cases": len(rows), "grid": curves, "minimum": minimum}
+        scopes[label] = {"cases": len(rows), "grid": curves, "minimum": minimum, "nonmonotone": nonmonotone}
     return {"checkpoint": receipt["checkpoint"], "band": receipt["band"], "scopes": scopes}
 
 

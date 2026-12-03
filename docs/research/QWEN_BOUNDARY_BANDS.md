@@ -72,6 +72,81 @@ the causal readouts. The warm comparison checks emitted tokens and
 logit gaps under these wider state interventions. Timing covers
 only the two readout paths after cache construction.
 
+## Qwen3.5-0.8B Base
+
+Eleven cases qualified on the canonical, alternate-wording, and
+foil controls. At the half-strength attention dose, the late-band
+desired donor moved the new-versus-foil logit gap above attention-only
+and the unrelated donor moved it below on **8/11** cases. The desired
+donor exceeded the foil on **10/11**, with a median contrast of
+**0.25 logits**. The corresponding median contrasts for early and
+middle were **0.00** and **0.125**. Across bands and cases the largest
+relative mismatch in the stored donor and foil displacement norms
+was about **0.21%**.
+
+Recurrent donor writes without the attention edit yielded **0/11**
+complete canonical passes. With half-strength attention, every
+subset, including the empty and full subsets, passed **2/11** on the
+canonical cues. The archive was correct in each desired-donor
+condition. The signed first-token response therefore resolves a
+layer-specific identity effect below the threshold for changing the
+complete answer at the chosen dose.
+
+Additive singleton effects predicted the full first-token margin
+with mean absolute errors **0.057 logits** at zero attention and
+**0.040 logits** at half attention. Adding pairwise terms gave
+**0.063** and **0.045** respectively. These are small absolute
+residuals in the native batch and do not establish a universally
+additive circuit. The full warm and serial paths differed on
+**10 of 880** cue readbacks. Warm reduced the timed readout stage
+from **144.99 s to 42.22 s**; the analysis uses serial outputs.
+[0.8B CUDA receipt](../../visuaml-client/voxel-replay/evidence/local-qwen3.5-0.8b-base-boundary-bands-cuda.json)
+
+## Qwen3.5-2B Base
+
+Six cases qualified on the canonical controls, two of those also on
+both alternate wordings, and four on the foil control. The late-band
+identity contrast was positive with the expected two-way shift in
+**4/4** foil-qualified cases. Its median was **0.656 logits**.
+Early and middle had medians of **0.031** and **0.063**. The largest
+stored foil norm mismatch was about **0.12%**. The late band picked
+from five qualifying 0.8B discovery cases retained positive identity
+contrasts on **5/6** held-out 0.8B cases and **2/2** foil-qualified
+held-out 2B cases. Those denominators limit the transfer claim.
+
+No band reached complete canonical recall without attention. At
+half-strength attention, the middle-plus-late and all-band writes
+each rescued **one of six** cases, Kenya. The late band alone and
+attention alone passed zero. Kenya qualified on canonical controls
+only. The archive cue stayed correct across all desired-donor
+conditions. There was no four-cue pass in the two fully qualified
+2B cases at this dose.
+
+Kenya shows why the strongest alternative token matters. The late
+band moved the desired-versus-old notebook gap from **0.00** to
+**+0.75** logits. The archive token still led on the notebook cue
+by **0.125** logits. Adding the middle band left desired-versus-old
+at **+0.75**, but moved desired-versus-archive to **+0.0625**,
+and the full notebook answer passed. The combination crossed an
+output threshold even though its desired-versus-old contrast did
+not increase.
+
+Additive prediction errors were **0.073 logits** at both attention
+doses. Adding pairwise terms gave **0.073** and **0.063** logits.
+Warm replay differed on **12 of 480** cue readbacks. It reduced
+timed readout from **75.97 s to 22.78 s**.
+[2B CUDA receipt](../../visuaml-client/voxel-replay/evidence/local-qwen3.5-2b-base-boundary-bands-cuda.json)
+
+## Frozen dose test
+
+The discovery rule chose the late band. A separate test freezes that
+band and uses eight fresh record combinations. It compares rank-two
+attention at doses **0.50, 0.625, 0.75, 0.875, and 1.0**, alone
+and with those six donor matrices. The minimum reported dose is
+the smallest successful point observed on this grid. Attention
+norm and recurrent displacement are recorded separately.
+[Dose runner](../../visuaml-client/voxel-replay/tools/bench_qwen35_boundary_dose.py)
+
 ## Indexed evidence
 
 From the replay directory, compile the two native receipts alongside
@@ -87,6 +162,17 @@ index requires absolute archive correctness for a joint success
 and measures losses relative to the unedited batched condition.
 Foil contrasts stay in the linked native receipts so that an
 unrelated notebook answer cannot count as a successful donor edit.
+
+The compiled snapshot contains **842 observations**, including **450**
+new boundary records with source pointers verified against the native
+receipts. A late-band, half-attention query over the 0.8B held-out
+cases returns six canonical records with one joint pass and six
+audited records with zero joint passes. On **107,776** replicated
+records the broader held-out exact-guard query returned 23,040
+matches. Median lookup time was **38.57 ms** versus **139.00 ms** for
+an independent full scan. The workload was replicated from the 842
+observed records.
+[Compiled recall snapshot](../../visuaml-client/voxel-replay/evidence/local-recall-boundary-index.json)
 
 [Intervention runner](../../visuaml-client/voxel-replay/tools/bench_qwen35_boundary_bands.py) ·
 [Receipt summary](../../visuaml-client/voxel-replay/tools/summarize_qwen35_boundary_bands.py)

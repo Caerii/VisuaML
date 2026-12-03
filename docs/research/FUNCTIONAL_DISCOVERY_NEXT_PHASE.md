@@ -92,6 +92,13 @@ replay lost. The next comparison can hold these replay semantics
 fixed while exchanging or selectively restoring boundary memory
 in individual layers and measuring which interactions are portable.
 
+The [boundary-band study](QWEN_BOUNDARY_BANDS.md) exchanges three
+recurrent-layer groups after the distractor, with distinct archive
+answers and a norm-matched foil. It finds a cross-checkpoint
+late-band identity signal. The network's exact answer also depends
+on the currently strongest competing token, so the catalogue records
+absolute guard-verified outcomes alongside logit contrasts.
+
 The [warm hybrid experiments](QWEN_WARM_CHUNK.md) carry the convolution
 tail and recurrent matrix through the cached multi-token cue and
 check the result on both existing recall and fresh text partitions.
