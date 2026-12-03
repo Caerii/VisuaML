@@ -23,6 +23,7 @@ def run(checkpoint, holdout_scale=1.0):
                                            "cross_with_recall_gate", "cross_with_recall_context",
                                            "cross_with_both")}
     by_seed = {}
+    rebuild = {name: Counter() for name in results}
     for seed in SEEDS:
         seed_results = {name: Counter() for name in results}
         recall = weights[f"{seed}:recall"]
@@ -53,6 +54,9 @@ def run(checkpoint, holdout_scale=1.0):
                 maximum = row.pop("max_offset_norm")
                 seed_results[name].update(row)
                 seed_results[name]["max_offset_norm"] = max(seed_results[name]["max_offset_norm"], maximum)
+                control = stream.read_stream(models[name], item, initial, events, store, "rebuild")
+                control.pop("max_offset_norm")
+                rebuild[name].update(control)
         by_seed[str(seed)] = seed_results
         for name in results:
             maximum = seed_results[name].pop("max_offset_norm", 0.)
@@ -61,7 +65,7 @@ def run(checkpoint, holdout_scale=1.0):
             seed_results[name]["max_offset_norm"] = maximum
     return {"checkpoint_sha256": sha256(checkpoint.read_bytes()).hexdigest(),
             "source_sha256": sha256(Path(__file__).read_bytes()).hexdigest(), "results": results,
-            "by_seed": by_seed, "holdout_scale": holdout_scale}
+            "by_seed": by_seed, "rebuild": rebuild, "holdout_scale": holdout_scale}
 
 
 if __name__ == "__main__":
