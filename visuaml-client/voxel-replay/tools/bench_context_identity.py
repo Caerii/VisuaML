@@ -48,9 +48,14 @@ def run(checkpoint):
                 counts["address_distance_sum"] += float((source.address[0, 0] - source.address[0, 1]).norm())
                 for scale in (.25, .5, 1.0, 2.0, 4.0):
                     noisy_chart = chart + scale * noise
+                    signed = (noisy_chart * chart).sum(-1)
+                    flipped = bool((signed <= 0).any())
                     queries = model.encode(key, noisy_chart)
                     shifted = logits(model, source, queries[0], torch.zeros_like(source.recurrent[0])).argmax(-1)
                     counts[f"noise_{scale}_both_exact"] += int(shifted.eq(labels[0]).all())
+                    counts[f"noise_{scale}_sign_flip_pairs"] += int(flipped)
+                    counts[f"noise_{scale}_fail_without_sign_flip"] += int(
+                        not flipped and not shifted.eq(labels[0]).all())
                     projected = (noisy_chart * direction).sum(-1, keepdim=True) * direction
                     queries = model.encode(key, projected)
                     corrected = logits(model, source, queries[0], torch.zeros_like(source.recurrent[0])).argmax(-1)
