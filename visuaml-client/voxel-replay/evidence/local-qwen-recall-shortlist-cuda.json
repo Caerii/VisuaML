@@ -1,0 +1,697 @@
+{
+  "checkpoint": "b1485b2fa6dfa1287294f269f5fb618e03d52d7c",
+  "tokenizer_sha256": "fe000e3ed39ed12b8d2481d527d44f93c65d37e87645d2dcc80d1bf9d50d2927",
+  "prior_sha256": "541bbc4e8ab6d4fbaaefb3159dca7419151d4b64d1cfe9e01af93d27451a2453",
+  "runner_sha256": "cbd40f3e4732e1f70167f7638aeac573a61e277a9651ff3b68e18414eb96f2a8",
+  "torch": "2.9.1+cu128",
+  "device": "cuda",
+  "groups": {
+    "all_layers": {
+      "old": [
+        false,
+        [],
+        0.0
+      ],
+      "all": [
+        true,
+        [
+          0,
+          1,
+          2,
+          4,
+          5,
+          6,
+          8,
+          9,
+          10,
+          12,
+          13,
+          14,
+          16,
+          17,
+          18,
+          20,
+          21,
+          22
+        ],
+        1.0
+      ],
+      "all_half": [
+        true,
+        [
+          0,
+          1,
+          2,
+          4,
+          5,
+          6,
+          8,
+          9,
+          10,
+          12,
+          13,
+          14,
+          16,
+          17,
+          18,
+          20,
+          21,
+          22
+        ],
+        0.5
+      ],
+      "all_quarter": [
+        true,
+        [
+          0,
+          1,
+          2,
+          4,
+          5,
+          6,
+          8,
+          9,
+          10,
+          12,
+          13,
+          14,
+          16,
+          17,
+          18,
+          20,
+          21,
+          22
+        ],
+        0.25
+      ]
+    },
+    "selected_layers": {
+      "old": [
+        false,
+        [],
+        0.0
+      ],
+      "selected": [
+        true,
+        [
+          0,
+          1,
+          2,
+          4,
+          5,
+          6,
+          16,
+          17,
+          18,
+          20,
+          21,
+          22
+        ],
+        1.0
+      ],
+      "selected_half": [
+        true,
+        [
+          0,
+          1,
+          2,
+          4,
+          5,
+          6,
+          16,
+          17,
+          18,
+          20,
+          21,
+          22
+        ],
+        0.5
+      ],
+      "selected_quarter": [
+        true,
+        [
+          0,
+          1,
+          2,
+          4,
+          5,
+          6,
+          16,
+          17,
+          18,
+          20,
+          21,
+          22
+        ],
+        0.25
+      ]
+    },
+    "other_layers": {
+      "old": [
+        false,
+        [],
+        0.0
+      ],
+      "attention": [
+        true,
+        [],
+        0.0
+      ],
+      "middle": [
+        true,
+        [
+          8,
+          9,
+          10,
+          12,
+          13,
+          14
+        ],
+        1.0
+      ],
+      "late": [
+        true,
+        [
+          16,
+          17,
+          18,
+          20,
+          21,
+          22
+        ],
+        1.0
+      ]
+    }
+  },
+  "results": [
+    {
+      "entity": "Egypt",
+      "short_guard_scores": {
+        "all_layers": 0.375,
+        "selected_layers": 0.375,
+        "other_layers": 0.375
+      },
+      "short_target_scores": {
+        "all_layers": 0.375,
+        "selected_layers": 0.375,
+        "other_layers": 0.375
+      },
+      "screening_seconds": 1.503905699995812,
+      "target_screening_seconds": 0.8545303999853786,
+      "halving_seconds": 2.1661148999992292,
+      "common_prefill_seconds": 1.6556184999935795,
+      "preparation_seconds": {
+        "all_layers": 3.1017533999984153,
+        "selected_layers": 3.3163379000034183,
+        "other_layers": 3.246947200008435
+      },
+      "audit_seconds": {
+        "all_layers": 5.2037555999995675,
+        "selected_layers": 6.414136999985203,
+        "other_layers": 4.833071500004735
+      },
+      "audit_passes": {
+        "all_layers": [],
+        "selected_layers": [],
+        "other_layers": []
+      },
+      "policies": {
+        "fixed": {
+          "selected_group": "all_layers",
+          "passed": [],
+          "seconds": 9.961127499991562
+        },
+        "target_only": {
+          "selected_group": "all_layers",
+          "passed": [],
+          "seconds": 17.378942999988794
+        },
+        "guard_screen": {
+          "selected_group": "all_layers",
+          "passed": [],
+          "seconds": 18.028318299999228
+        },
+        "halving": {
+          "selected_group": "all_layers",
+          "passed": [],
+          "seconds": 20.194433199998457
+        },
+        "fixed_with_fallback": {
+          "selected_group": "selected_layers",
+          "passed": [],
+          "seconds": 19.691602399980184
+        }
+      }
+    },
+    {
+      "entity": "Kenya",
+      "short_guard_scores": {
+        "all_layers": 0.1875,
+        "selected_layers": 0.375,
+        "other_layers": 0.3125
+      },
+      "short_target_scores": {
+        "all_layers": 0.1875,
+        "selected_layers": 0.375,
+        "other_layers": 0.3125
+      },
+      "screening_seconds": 1.5532846999994945,
+      "target_screening_seconds": 0.861232099996414,
+      "halving_seconds": 2.448633499996504,
+      "common_prefill_seconds": 1.0612988000211772,
+      "preparation_seconds": {
+        "selected_layers": 4.392545000009704,
+        "other_layers": 4.1711122000124305,
+        "all_layers": 4.219323500001337
+      },
+      "audit_seconds": {
+        "selected_layers": 6.283786499989219,
+        "other_layers": 5.943922299979022,
+        "all_layers": 5.658924299990758
+      },
+      "audit_passes": {
+        "all_layers": [],
+        "selected_layers": [],
+        "other_layers": []
+      },
+      "policies": {
+        "fixed": {
+          "selected_group": "all_layers",
+          "passed": [],
+          "seconds": 10.939546600013273
+        },
+        "target_only": {
+          "selected_group": "selected_layers",
+          "passed": [],
+          "seconds": 20.989298100030283
+        },
+        "guard_screen": {
+          "selected_group": "selected_layers",
+          "passed": [],
+          "seconds": 21.681350700033363
+        },
+        "halving": {
+          "selected_group": "selected_layers",
+          "passed": [],
+          "seconds": 24.129984200029867
+        },
+        "fixed_with_fallback": {
+          "selected_group": "selected_layers",
+          "passed": [],
+          "seconds": 21.615878100012196
+        }
+      }
+    },
+    {
+      "entity": "India",
+      "short_guard_scores": {
+        "all_layers": 0.375,
+        "selected_layers": 0.375,
+        "other_layers": 0.3125
+      },
+      "short_target_scores": {
+        "all_layers": 0.375,
+        "selected_layers": 0.375,
+        "other_layers": 0.3125
+      },
+      "screening_seconds": 2.0642324999789707,
+      "target_screening_seconds": 1.1938287999946624,
+      "halving_seconds": 2.410778499994194,
+      "common_prefill_seconds": 1.237148599990178,
+      "preparation_seconds": {
+        "other_layers": 4.327003000013065,
+        "all_layers": 4.264579799986677,
+        "selected_layers": 4.309084400010761
+      },
+      "audit_seconds": {
+        "other_layers": 6.1394331000046805,
+        "all_layers": 6.236285000020871,
+        "selected_layers": 5.939754300023196
+      },
+      "audit_passes": {
+        "all_layers": [
+          "all"
+        ],
+        "selected_layers": [],
+        "other_layers": []
+      },
+      "policies": {
+        "fixed": {
+          "selected_group": "all_layers",
+          "passed": [
+            "all"
+          ],
+          "seconds": 11.738013399997726
+        },
+        "target_only": {
+          "selected_group": "all_layers",
+          "passed": [
+            "all"
+          ],
+          "seconds": 21.567929600016214
+        },
+        "guard_screen": {
+          "selected_group": "all_layers",
+          "passed": [
+            "all"
+          ],
+          "seconds": 22.438333300000522
+        },
+        "halving": {
+          "selected_group": "all_layers",
+          "passed": [
+            "all"
+          ],
+          "seconds": 24.849111799994716
+        },
+        "fixed_with_fallback": {
+          "selected_group": "all_layers",
+          "passed": [
+            "all"
+          ],
+          "seconds": 11.738013399997726
+        }
+      }
+    },
+    {
+      "entity": "Nepal",
+      "short_guard_scores": {
+        "all_layers": 0.25,
+        "selected_layers": 0.3125,
+        "other_layers": 0.25
+      },
+      "short_target_scores": {
+        "all_layers": 0.25,
+        "selected_layers": 0.3125,
+        "other_layers": 0.25
+      },
+      "screening_seconds": 2.1650627999624703,
+      "target_screening_seconds": 1.3649555999727454,
+      "halving_seconds": 2.118781900004251,
+      "common_prefill_seconds": 1.1137700000253972,
+      "preparation_seconds": {
+        "all_layers": 4.217209199996432,
+        "selected_layers": 4.594545400002971,
+        "other_layers": 4.392476499982877
+      },
+      "audit_seconds": {
+        "all_layers": 6.147911100008059,
+        "selected_layers": 5.258222800010117,
+        "other_layers": 5.561974299984286
+      },
+      "audit_passes": {
+        "all_layers": [
+          "all"
+        ],
+        "selected_layers": [],
+        "other_layers": []
+      },
+      "policies": {
+        "fixed": {
+          "selected_group": "all_layers",
+          "passed": [
+            "all"
+          ],
+          "seconds": 11.478890300029889
+        },
+        "target_only": {
+          "selected_group": "selected_layers",
+          "passed": [],
+          "seconds": 20.94117949999054
+        },
+        "guard_screen": {
+          "selected_group": "selected_layers",
+          "passed": [],
+          "seconds": 21.741286699980265
+        },
+        "halving": {
+          "selected_group": "all_layers",
+          "passed": [
+            "all"
+          ],
+          "seconds": 24.749756899982458
+        },
+        "fixed_with_fallback": {
+          "selected_group": "all_layers",
+          "passed": [
+            "all"
+          ],
+          "seconds": 11.478890300029889
+        }
+      }
+    },
+    {
+      "entity": "Morocco",
+      "short_guard_scores": {
+        "all_layers": 0.75,
+        "selected_layers": 0.8125,
+        "other_layers": 0.8125
+      },
+      "short_target_scores": {
+        "all_layers": 1.0,
+        "selected_layers": 0.8125,
+        "other_layers": 0.8125
+      },
+      "screening_seconds": 1.0308212999952957,
+      "target_screening_seconds": 0.5590578999835998,
+      "halving_seconds": 1.7085685999772977,
+      "common_prefill_seconds": 1.1087895999953616,
+      "preparation_seconds": {
+        "selected_layers": 3.5937823000131175,
+        "other_layers": 4.087726900004782,
+        "all_layers": 3.874359999987064
+      },
+      "audit_seconds": {
+        "selected_layers": 6.108899499988183,
+        "other_layers": 5.399951500003226,
+        "all_layers": 5.780610499990871
+      },
+      "audit_passes": {
+        "all_layers": [
+          "all_half"
+        ],
+        "selected_layers": [
+          "selected"
+        ],
+        "other_layers": [
+          "middle",
+          "late"
+        ]
+      },
+      "policies": {
+        "fixed": {
+          "selected_group": "all_layers",
+          "passed": [
+            "all_half"
+          ],
+          "seconds": 10.763760099973297
+        },
+        "target_only": {
+          "selected_group": "all_layers",
+          "passed": [
+            "all_half"
+          ],
+          "seconds": 19.004327199974796
+        },
+        "guard_screen": {
+          "selected_group": "selected_layers",
+          "passed": [
+            "selected"
+          ],
+          "seconds": 19.804379599983804
+        },
+        "halving": {
+          "selected_group": "selected_layers",
+          "passed": [
+            "selected"
+          ],
+          "seconds": 21.5129481999611
+        },
+        "fixed_with_fallback": {
+          "selected_group": "all_layers",
+          "passed": [
+            "all_half"
+          ],
+          "seconds": 10.763760099973297
+        }
+      }
+    },
+    {
+      "entity": "Turkey",
+      "short_guard_scores": {
+        "all_layers": 0.25,
+        "selected_layers": 0.1875,
+        "other_layers": 0.25
+      },
+      "short_target_scores": {
+        "all_layers": 0.25,
+        "selected_layers": 0.1875,
+        "other_layers": 0.25
+      },
+      "screening_seconds": 1.7795923999801744,
+      "target_screening_seconds": 1.025377199985087,
+      "halving_seconds": 1.7702145000221208,
+      "common_prefill_seconds": 1.1986226000008173,
+      "preparation_seconds": {
+        "other_layers": 3.7157424000033643,
+        "all_layers": 3.3938785000063945,
+        "selected_layers": 3.1038411000045016
+      },
+      "audit_seconds": {
+        "other_layers": 5.268220099998871,
+        "all_layers": 6.0254829000041354,
+        "selected_layers": 5.767752299987478
+      },
+      "audit_passes": {
+        "all_layers": [],
+        "selected_layers": [],
+        "other_layers": []
+      },
+      "policies": {
+        "fixed": {
+          "selected_group": "all_layers",
+          "passed": [],
+          "seconds": 10.617984000011347
+        },
+        "target_only": {
+          "selected_group": "all_layers",
+          "passed": [],
+          "seconds": 18.4629447000043
+        },
+        "guard_screen": {
+          "selected_group": "all_layers",
+          "passed": [],
+          "seconds": 19.217159899999388
+        },
+        "halving": {
+          "selected_group": "all_layers",
+          "passed": [],
+          "seconds": 20.98737440002151
+        },
+        "fixed_with_fallback": {
+          "selected_group": "selected_layers",
+          "passed": [],
+          "seconds": 19.489577400003327
+        }
+      }
+    },
+    {
+      "entity": "Romania",
+      "short_guard_scores": {
+        "all_layers": 0.5625,
+        "selected_layers": 0.375,
+        "other_layers": 0.375
+      },
+      "short_target_scores": {
+        "all_layers": 0.5625,
+        "selected_layers": 0.375,
+        "other_layers": 0.375
+      },
+      "screening_seconds": 1.0514459000260103,
+      "target_screening_seconds": 0.5555982000369113,
+      "halving_seconds": 1.733641800004989,
+      "common_prefill_seconds": 1.1200888000021223,
+      "preparation_seconds": {
+        "all_layers": 3.8772058000031393,
+        "selected_layers": 3.47269339999184,
+        "other_layers": 3.0378155000216793
+      },
+      "audit_seconds": {
+        "all_layers": 3.768931900005555,
+        "selected_layers": 3.7199671999842394,
+        "other_layers": 4.046052699995926
+      },
+      "audit_passes": {
+        "all_layers": [],
+        "selected_layers": [],
+        "other_layers": []
+      },
+      "policies": {
+        "fixed": {
+          "selected_group": "all_layers",
+          "passed": [],
+          "seconds": 8.766226500010816
+        },
+        "target_only": {
+          "selected_group": "all_layers",
+          "passed": [],
+          "seconds": 15.832333600061247
+        },
+        "guard_screen": {
+          "selected_group": "all_layers",
+          "passed": [],
+          "seconds": 16.328181300050346
+        },
+        "halving": {
+          "selected_group": "all_layers",
+          "passed": [],
+          "seconds": 18.061823100055335
+        },
+        "fixed_with_fallback": {
+          "selected_group": "selected_layers",
+          "passed": [],
+          "seconds": 15.958887099986896
+        }
+      }
+    },
+    {
+      "entity": "Iceland",
+      "short_guard_scores": {
+        "all_layers": 0.375,
+        "selected_layers": 0.375,
+        "other_layers": 0.25
+      },
+      "short_target_scores": {
+        "all_layers": 0.375,
+        "selected_layers": 0.375,
+        "other_layers": 0.25
+      },
+      "screening_seconds": 0.8865606000181288,
+      "target_screening_seconds": 0.5011067000159528,
+      "halving_seconds": 1.2844253999937791,
+      "common_prefill_seconds": 1.0819288999773562,
+      "preparation_seconds": {
+        "selected_layers": 2.634939099982148,
+        "other_layers": 2.388511199998902,
+        "all_layers": 2.6158490999951027
+      },
+      "audit_seconds": {
+        "selected_layers": 3.4626304999983404,
+        "other_layers": 4.037606800004141,
+        "all_layers": 3.7086881999857724
+      },
+      "audit_passes": {
+        "all_layers": [],
+        "selected_layers": [],
+        "other_layers": []
+      },
+      "policies": {
+        "fixed": {
+          "selected_group": "all_layers",
+          "passed": [],
+          "seconds": 7.406466199958231
+        },
+        "target_only": {
+          "selected_group": "all_layers",
+          "passed": [],
+          "seconds": 12.931023199955234
+        },
+        "guard_screen": {
+          "selected_group": "all_layers",
+          "passed": [],
+          "seconds": 13.31647709995741
+        },
+        "halving": {
+          "selected_group": "all_layers",
+          "passed": [],
+          "seconds": 14.60090249995119
+        },
+        "fixed_with_fallback": {
+          "selected_group": "selected_layers",
+          "passed": [],
+          "seconds": 13.50403579993872
+        }
+      }
+    }
+  ]
+}
