@@ -3,7 +3,6 @@ from argparse import ArgumentParser
 from hashlib import sha256
 import json
 from pathlib import Path
-from time import perf_counter
 
 import torch
 from torch.nn import functional as F
@@ -42,6 +41,7 @@ def run(checkpoint):
     torch.set_num_threads(1)
     native = torch.load(checkpoint, map_location='cpu', weights_only=True)
     rows = []
+    max_formula_error, max_patch_error = 0., 0.
     for seed in SEEDS:
         model = HybridMemory().eval()
         model.load_state_dict(native[f'{seed}:cross_context'])
@@ -50,8 +50,6 @@ def run(checkpoint):
                   'aggregate_certified','signed_certified','triangle_false_positive',
                   'aggregate_false_positive','signed_false_positive','bound_order_violations')}
                   for n in STEPS}
-        max_formula_error, max_patch_error = 0., 0.
-        t0 = perf_counter()
         for _ in range(BATCHES):
             item = episode(generator, 14, 1.25)
             source = model.prefill(item.keys, item.old, item.chart_a)
