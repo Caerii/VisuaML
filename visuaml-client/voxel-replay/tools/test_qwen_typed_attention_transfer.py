@@ -47,6 +47,37 @@ class TypedCacheTests(TestCase):
             self.assertEqual(self.session.target.revision, 1)
             self.assertEqual(self.session.apply(self.candidate)["reason"], "target_or_revision")
 
+    def test_interrupted_probe_leaves_original_pair(self):
+        with (
+            patch("qwen_typed_attention_transfer.synthesis_cache", return_value=object()),
+            patch("qwen_typed_attention_transfer.readouts", side_effect=InterruptedError),
+            self.assertRaises(InterruptedError),
+        ):
+            self.session.apply(self.candidate)
+        cached, version = self.session.snapshot()
+        self.assertIs(cached, self.cache)
+        self.assertEqual(version.revision, 0)
+
+    def test_older_candidate_cannot_overwrite_a_new_commit(self):
+        outer, inner = object(), object()
+        success = {key: {"exact": True} for key in ("notebook", "archive", "country")}
+
+        def probe(exp, candidate, case):
+            if candidate is outer:
+                self.assertTrue(self.session.apply(self.candidate)["committed"])
+            return success
+
+        with (
+            patch("qwen_typed_attention_transfer.synthesis_cache", side_effect=[outer, inner]),
+            patch("qwen_typed_attention_transfer.readouts", side_effect=probe),
+        ):
+            result = self.session.apply(self.candidate)
+        self.assertFalse(result["committed"])
+        self.assertEqual(result["reason"], "revision_changed_during_probe")
+        cache, version = self.session.snapshot()
+        self.assertIs(cache, inner)
+        self.assertEqual(version.revision, 1)
+
 
 if __name__ == "__main__":
     main()

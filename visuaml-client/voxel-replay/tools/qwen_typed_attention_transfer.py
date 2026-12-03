@@ -6,6 +6,7 @@ from dataclasses import dataclass, replace
 from hashlib import sha256
 import json
 from pathlib import Path
+from threading import Lock
 from time import perf_counter
 
 import numpy as np
@@ -53,7 +54,7 @@ class CacheSession:
     """Own the current cache reference and admit patches against its exact version."""
 
     def __init__(self, exp, cache, records, case, checkpoint):
-        self.exp, self.cache, self.records, self.case = exp, cache, tuple(records), case
+        self.exp, self.records, self.case = exp, tuple(records), case
         spans = case[-1]
         slots = tuple((site.layer, site.head, spans[site.region].start, site.fields[0])
                       for site in self.records)
@@ -62,25 +63,45 @@ class CacheSession:
         dtype = vectors[0].dtype
         if len(slots) != len(set(slots)) or any(v.shape != (width,) or v.dtype != dtype for v in vectors):
             raise ValueError("Editable cache slots must be distinct, with one common representation.")
-        self.target = Target(checkpoint, sha256(json.dumps(case[1][0]).encode()).hexdigest(),
-                             0, slots, width, str(dtype))
+        target = Target(checkpoint, sha256(json.dumps(case[1][0]).encode()).hexdigest(),
+                        0, slots, width, str(dtype))
+        self._active = (cache, target)
+        self._lock = Lock()
+
+    def snapshot(self):
+        """Read the cache and its revision as one published pair."""
+        with self._lock:
+            return self._active
+
+    @property
+    def cache(self):
+        return self.snapshot()[0]
+
+    @property
+    def target(self):
+        return self.snapshot()[1]
 
     def apply(self, patch):
         start = perf_counter()
-        if patch.target != self.target:
+        saved = self.snapshot()
+        base, target = saved
+        if patch.target != target:
             return {"committed": False, "reason": "target_or_revision", "seconds": perf_counter() - start}
-        shape = (len(self.target.records), self.target.width)
+        shape = (len(target.records), target.width)
         if patch.value_format != "float32-le" or len(patch.values) != 4 * shape[0] * shape[1]:
             return {"committed": False, "reason": "format_or_shape", "seconds": perf_counter() - start}
         values = np.frombuffer(patch.values, dtype="<f4").copy().reshape(shape)
         if not np.isfinite(values).all() or norm(values) > CAP + 1e-5:
             return {"committed": False, "reason": "norm_or_nonfinite", "seconds": perf_counter() - start}
-        candidate = synthesis_cache(self.cache, self.records, self.case[-1], torch.from_numpy(values).to(self.exp.device))
+        candidate = synthesis_cache(base, self.records, self.case[-1], torch.from_numpy(values).to(self.exp.device))
         score = readouts(self.exp, candidate, self.case)
         verdict = all(score[key]["exact"] for key in ("notebook", "archive", "country"))
         if verdict:
-            self.cache = candidate
-            self.target = replace(self.target, revision=self.target.revision + 1)
+            with self._lock:
+                if self._active is not saved:
+                    return {"committed": False, "reason": "revision_changed_during_probe",
+                            "reads": score, "seconds": perf_counter() - start}
+                self._active = (candidate, replace(target, revision=target.revision + 1))
         return {"committed": verdict, "reason": "exact_recall" if verdict else "behavioral_probe",
                 "reads": score, "seconds": perf_counter() - start}
 
