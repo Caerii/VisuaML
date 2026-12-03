@@ -38,6 +38,7 @@ def run(checkpoint, seed_offset=388427, touched=8):
                 anchor = model.prefill(item.keys, initial, item.chart_a)
                 offset = torch.zeros_like(anchor.recurrent)
                 counts["prefills"] += 1
+                previously_written = set()
                 for index, ((slot, wanted, noise, _, _), extra_chart) in enumerate(zip(events, extra, strict=True)):
                     readers = model.encode(item.keys.expand(len(noise), -1), noise)
                     if name == "rebuild":
@@ -60,7 +61,9 @@ def run(checkpoint, seed_offset=388427, touched=8):
                     counts["reads"] += len(correct)
                     counts["joint"] += int(correct.all(-1).sum())
                     counts[f"step_{index + 1}_joint"] += int(correct.all(-1).sum())
-                    counts["older_fail"] += int((~correct[:, :slot].all(-1)).sum())
+                    prior_other_records = sorted(previously_written - {slot})
+                    counts["older_fail"] += int((~correct[:, prior_other_records].all(-1)).sum())
+                    previously_written.add(slot)
                 counts["seconds"] += perf_counter() - start
         by_seed[str(seed)] = seed_results
         for name in results:
