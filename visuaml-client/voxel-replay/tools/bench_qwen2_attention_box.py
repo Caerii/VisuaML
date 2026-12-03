@@ -61,7 +61,7 @@ def attack(q,k,values,scale,radius,generator):
 
 def run(checkpoint):
     torch.set_num_threads(2);torch.manual_seed(712451)
-    model=Qwen2ForCausalLM.from_pretrained(checkpoint,local_files_only=True,attn_implementation='eager').eval()
+    model=Qwen2ForCausalLM.from_pretrained(checkpoint,local_files_only=True,attn_implementation='eager',dtype=torch.float32).eval()
     tokenizer=AutoTokenizer.from_pretrained(checkpoint,local_files_only=True)
     for p in model.parameters():p.requires_grad_(False)
     modules={model.model.layers[i].self_attn:i for i in LAYERS};gen=torch.Generator().manual_seed(830254)
@@ -109,7 +109,7 @@ def run(checkpoint):
     print(f'Parity diagnostics: clean={max_reconstruction:.9g}, patched={max_native:.9g}, bound={max_violation:.9g}',flush=True)
     if max(max_reconstruction,max_native,max_violation)>TOL:raise RuntimeError('native attention or bound mismatch')
     return {'checkpoint':str(checkpoint),'model_type':model.config.model_type,'torch':torch.__version__,
-        'transformers':transformers.__version__,'device':'cpu','prompts':PROMPTS,'layers':LAYERS,'heads':HEADS,
+        'transformers':transformers.__version__,'device':'cpu','model_dtype':str(next(model.parameters()).dtype),'prompts':PROMPTS,'layers':LAYERS,'heads':HEADS,
         'radii':RADII,'attack_steps':STEPS,'tolerance':TOL,'source_sha256':sha256(Path(__file__).read_bytes()).hexdigest(),
         'primitive_sha256':sha256(Path(__file__).parents[2].joinpath('backend/visuaml/fast_weights/attention_bounds.py').read_bytes()).hexdigest(),
         'max_clean_reconstruction_error':max_reconstruction,'max_native_patched_error':max_native,
