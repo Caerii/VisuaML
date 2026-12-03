@@ -19,6 +19,18 @@ The four cases and three held-out continuations per case are the same as in the 
 
 Selective refresh used eight target-only passes, saved 24 backward rows and reduced charged construction time by 18%. Native checks preserved direct admission. The resulting edits produced fewer complete held-out replacements. The three lost joint passes came from Italy. In the full-refresh run, the relative change in the guard Jacobian after the first move ranged from 1.15 to 1.67 across cases. The reused rows can be quite stale. Exact candidate checks constrain the fitted reads even when those derivatives have moved, while later answer behavior remains sensitive to the selected edit.
 
+### Check the complete pipeline
+
+We replayed the prior selective-refinement study's sentinel and four held-out sentences with freshly acquired, selectively refreshed seeds. Norway and Portugal match two cases from that study. Italy is a diagnostic because selective refresh lost three of its joint passes in the acquisition test. The sentinel and holdout wording for this follow-up comes from the prior refinement study and differs from the acquisition test. No held-out response enters correction selection.
+
+| Case | Selective seed only | Selective seed after gate | Earlier serial seed after gate | Selective pipeline time | Earlier pipeline time |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Norway | 1/4 | 1/4 | 4/4 | 62.0 s | 54.3 s |
+| Portugal | 3/4 | 4/4 | 4/4 | 48.8 s | 61.7 s |
+| Italy | 1/4 | 3/4 | — | 59.1 s | — |
+
+Norway failed its sentinel and none of the local corrections passed the native adoption checks, so the policy retained the original seed. Portugal and Italy each gained from refinement. For the two matched cases, the selective pipeline passed 5/8 reads and used 110.8 s of charged construction time, compared with 8/8 and 116.0 s for the earlier serial-seed pipeline. The timing comparison spans separately measured runs. The cheaper direct fit has yet to show a pipeline saving at matched held-out quality.
+
 ## Exact deferral in fixed hybrid charts
 
 Fix a trained hybrid's memory state and realized queries. Restrict a write to rank one with a predetermined value contrast vector. For each read, an edit changes every rival margin by a constant times the same scalar dot product between the query address and the write direction. The intersection of all that read's rival conditions is therefore an interval. The two possible endpoints represent half-space constraints on the write direction.
@@ -50,9 +62,10 @@ From the voxel replay directory, use the same local checkpoint and backend as th
 
 ```powershell
 python tools/bench_selective_guard_refresh.py $qwen evidence/local-s-attention-code-edit.json evidence/local-factual-acquisition.json refresh.json
+python tools/bench_selective_seed_pipeline.py $qwen evidence/local-s-attention-code-edit.json evidence/local-prospective-factual-refinement.json evidence/local-factual-acquisition.json seed-pipeline.json
 python tools/bench_hybrid_deferred_guards.py evidence/local-x6-hybrid.pt deferred-guards.json
 python -m unittest discover -s tools -p test_hybrid_deferred_guards.py
 lean proofs/DeferredGuardOptimality.lean
 ```
 
-[Native selective-refresh receipt](../../visuaml-client/voxel-replay/evidence/local-selective-guard-refresh.json) · [Hybrid constraint queries and indexed motifs](../../visuaml-client/voxel-replay/evidence/local-hybrid-deferred-guards.json)
+[Native selective-refresh receipt](../../visuaml-client/voxel-replay/evidence/local-selective-guard-refresh.json) · [Selective-seed pipeline receipt](../../visuaml-client/voxel-replay/evidence/local-selective-seed-pipeline.json) · [Hybrid constraint queries and indexed motifs](../../visuaml-client/voxel-replay/evidence/local-hybrid-deferred-guards.json)
