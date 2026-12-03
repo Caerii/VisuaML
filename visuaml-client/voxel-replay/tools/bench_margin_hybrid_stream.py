@@ -45,7 +45,7 @@ def project_halfspaces(a, b, max_sweeps=MAX_SWEEPS, tol=1e-7):
 
 
 @torch.no_grad()
-def margin_patch(model, source, offset, slot, wanted, calibration, counts):
+def margin_patch(model, source, offset, slot, wanted, calibration, counts, *, verification=None):
     started = perf_counter()
     address = source.address[0]
     q = address[slot].double().numpy()
@@ -61,6 +61,7 @@ def margin_patch(model, source, offset, slot, wanted, calibration, counts):
         return None
     u /= length
     charts = torch.cat((source.address, calibration))
+    verification_charts = charts if verification is None else torch.cat((charts, verification))
     scores = logits(model, source, charts, offset[0])[:, slot].double().numpy()
     queries = charts[:, slot].double().numpy()
     scale = float((model.delta.output_scale.exp() * (1 - model.attention_weight.sigmoid())).item())
@@ -91,9 +92,9 @@ def margin_patch(model, source, offset, slot, wanted, calibration, counts):
         if error > 1e-5:
             raise RuntimeError('protected source reads changed')
         candidate = offset + delta
-        native = logits(model, source, charts, candidate[0]).argmax(-1)
+        native = logits(model, source, verification_charts, candidate[0]).argmax(-1)
         counts['candidate_doses'] += 1
-        counts['verification_reads'] += len(charts) * protected.RECORDS
+        counts['verification_reads'] += len(verification_charts) * protected.RECORDS
         if bool(native.eq(wanted).all()):
             return candidate
     return None
