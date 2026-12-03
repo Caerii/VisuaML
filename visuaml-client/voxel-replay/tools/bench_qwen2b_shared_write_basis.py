@@ -38,10 +38,10 @@ def fit_bases(matrices):
     return position_basis[:, :4], feature_right[:4].T, position_singular, feature_singular
 
 
-def collect_training_matrices(exp, layers):
+def collect_training_matrices(exp, layers, *, prepare_case=prepare):
     matrices = []
     for entity, old, new in rank_writes.CASES:
-        case = prepare(exp, entity, old, new, rank_writes.DISTRACTOR)
+        case = prepare_case(exp, entity, old, new, rank_writes.DISTRACTOR)
         if case is None:
             raise RuntimeError(f"Training cache alignment changed for {entity}")
         _, prefixes, _, _, _, spans = case

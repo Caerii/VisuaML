@@ -48,13 +48,13 @@ def proposals(delta, code_count):
 
 
 @torch.inference_mode()
-def measure_cases(exp, layers, wordings, cases, distractor, build_writes):
+def measure_cases(exp, layers, wordings, cases, distractor, build_writes, *, prepare_case=prepare):
     queries = {name: exp.ids(text) for name, text in wordings.items()}
     rows = []
     for entity, previous, updated in cases:
         row = {"entity": entity, "old": previous, "new": updated}
         rows.append(row)
-        case = prepare(exp, entity, previous, updated, distractor)
+        case = prepare_case(exp, entity, previous, updated, distractor)
         if case is None:
             row["excluded"] = "prefix token alignment"
             continue
