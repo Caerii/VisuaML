@@ -27,6 +27,9 @@ def run(checkpoint):
         signs = torch.tensor([1., -1.])[None, :, None]
         examples = F.normalize(torch.randn(16, 2, WIDTH, generator=g), dim=-1)
         estimated = F.normalize((axis * signs + .5 * examples).mul(signs).mean((0, 1)), dim=-1)
+        alternate = torch.randn(WIDTH, generator=g)
+        alternate = F.normalize(alternate - (alternate @ axis.reshape(-1)) * axis.reshape(-1), dim=-1)
+        shifted_axis = (axis.reshape(-1) + alternate) / (2 ** .5)
         for _ in range(256):
             key = torch.randint(KEYS, (1, 1), generator=g).expand(1, 2)
             first = torch.randint(VALUES, (1,), generator=g)
@@ -40,6 +43,15 @@ def run(checkpoint):
                 canonical = projections.sign().sum(0).sign()[None, :, None] * direction
                 queries = model.encode(key, canonical)
                 output = logits(model, source, queries[0], torch.zeros_like(source.recurrent[0])).argmax(-1)
+                counts[f"{name}_both_exact"] += int(output.eq(labels[0]).all())
+            shifted_chart = shifted_axis[None, None, :] * signs
+            shifted_source = model.prefill(key, labels, shifted_chart)
+            for name, direction in (("shifted_true", shifted_axis), ("shifted_old_estimate", estimated)):
+                projections = ((shifted_chart + 4 * noise) * direction).sum(-1)
+                canonical = projections.sign().sum(0).sign()[None, :, None] * direction
+                queries = model.encode(key, canonical)
+                output = logits(model, shifted_source, queries[0],
+                                torch.zeros_like(shifted_source.recurrent[0])).argmax(-1)
                 counts[f"{name}_both_exact"] += int(output.eq(labels[0]).all())
             counts["pairs"] += 1
     return {"checkpoint_sha256": sha256(checkpoint.read_bytes()).hexdigest(),
