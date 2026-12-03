@@ -385,6 +385,15 @@ from passive or raw-coordinate acquisition at the same budget. The
 confined pool kept all methods at zero. Exact Lean identities explain
 the hidden term and bound the tangent residual. [Curved score alignment and probe evidence](NONLINEAR_BOUNDARY_ALIGNMENT.md)
 
+An episode-level calibration of wrong branch margins then let a transferred
+score stand in for the exact gate on 70.93% of decisions, with a wrong
+accepted decision in 7.23% of matched holdout episodes. A mid-episode rule
+change drove that rate to 49.33% under the old calibration. For a signaled
+offset revision, spending eight of 264 receiver labels on targeted score
+probes raised coverage from 56.63% to 94.61% relative to spending all labels
+on recalibration. A state-dependent revision gave a smaller coverage gain.
+[Selective gate calibration and revision repair](CALIBRATED_GATE_ROLLOUTS.md)
+
 [Scientist-guided protocol](FUNCTIONAL_DISCOVERY_NEXT_PHASE.md)
 
 The desired end state is a library whose entries earn reuse: a mechanism

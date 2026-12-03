@@ -57,6 +57,10 @@ BOUNDARY_ANCHOR_RECEIPT = "boundary-anchor-alignment.json"
 ACTIVE_BOUNDARY_ANCHOR_RECEIPT = "active-boundary-anchors.json"
 NONLINEAR_BOUNDARY_ANCHOR_RECEIPT = "nonlinear-boundary-alignment.json"
 ACTIVE_CURVATURE_ANCHOR_RECEIPT = "active-curvature-anchors.json"
+CALIBRATED_GATE_RECEIPT = "calibrated-gate-rollouts.json"
+GATE_REVISION_REPAIR_RECEIPT = "gate-revision-repair.json"
+GATE_CALIBRATION_SIGNATURE = ("score:transferred-gate-margin", "labels:receiver-branch",
+                              "calibration:whole-episodes", "->", "evidence:selective-rollout")
 BOUNDARY_ANCHOR_SIGNATURE = ("paired:receiver-state-and-source-score", "feature:learned-boundary-direction",
                              "->", "evidence:audited-direction-pullback")
 BOUNDARY_TRANSFER_SIGNATURE = ("feature:learned-boundary-direction", "chart:source-from-receiver",
@@ -1002,6 +1006,34 @@ def _curved_anchor_records(root, path, *, active):
                           BOUNDARY_ANCHOR_SIGNATURE, operations,
                           ("synthetic-controlled", "nonlinear-coordinate-map", f"condition:{condition}",
                            f"fits:{len(rows)}"), f"{path}#rows")
+
+
+def _calibrated_gate_records(root, path, *, repair):
+    receipt = _read(root, path)
+    expected = "visuaml-gate-revision-repair-v1" if repair else "visuaml-calibrated-gate-rollouts-v1"
+    if receipt.get("format") != expected:
+        raise ValueError(f"{path}: unsupported receipt format")
+    groups = defaultdict(int)
+    for row in receipt["rows"]:
+        arms = row["arms"]
+        if repair and len({arm["target_labels"] for arm in arms.values()}) != 1:
+            raise ValueError(f"{path}: unequal label cost")
+        for arm in arms.values():
+            steps = row["steps"] if repair else arm["steps"]
+            episodes = row["episodes"] if repair else arm["episodes"]
+            if (not 0 <= arm["wrong_accepted"] <= arm["accepted"] <= steps
+                    or not 0 <= arm["episodes_with_error"] <= min(episodes, arm["wrong_accepted"])):
+                raise ValueError(f"{path}: inconsistent rollout counts")
+        groups[row["family"], row["condition"]] += 1
+    method = "repair" if repair else "calibration"
+    operations = ("episode-max-calibration", "exact-receiver-fallback")
+    if repair:
+        operations += ("active-offset-repair",)
+    for (family, condition), fits in sorted(groups.items()):
+        yield MotifRecord(f"selective-gate:{method}:{family}:{condition}", "recurrent-gate-calibration",
+                          GATE_CALIBRATION_SIGNATURE, operations,
+                          ("synthetic-controlled", "shared-branch-transitions", f"family:{family}",
+                           f"condition:{condition}", f"fits:{fits}"), f"{path}#rows")
 
 
 def _latent_geometry_records(root):
@@ -2337,6 +2369,12 @@ def load_catalog(evidence_root=None):
 
     if (root / ACTIVE_CURVATURE_ANCHOR_RECEIPT).is_file():
         found.extend(_curved_anchor_records(root, ACTIVE_CURVATURE_ANCHOR_RECEIPT, active=True))
+
+    if (root / CALIBRATED_GATE_RECEIPT).is_file():
+        found.extend(_calibrated_gate_records(root, CALIBRATED_GATE_RECEIPT, repair=False))
+
+    if (root / GATE_REVISION_REPAIR_RECEIPT).is_file():
+        found.extend(_calibrated_gate_records(root, GATE_REVISION_REPAIR_RECEIPT, repair=True))
 
     if (root / LATENT_GEOMETRY_RECEIPT).is_file():
         found.extend(_latent_geometry_records(root))
