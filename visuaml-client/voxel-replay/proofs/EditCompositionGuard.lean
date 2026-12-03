@@ -45,4 +45,19 @@ theorem shared_drive_cancels (a clean edited drive write : Int) :
   simp only [Int.mul_add, Int.mul_sub]
   omega
 
+/-- Paired affine recurrences separate transported state, operator drift, and drive drift. -/
+theorem paired_affine_difference (clean changed cleanGain changedGain cleanDrive changedDrive : Int) :
+    (changedGain * changed + changedDrive) - (cleanGain * clean + cleanDrive) =
+      changedGain * (changed - clean) +
+      (changedGain - cleanGain) * clean + (changedDrive - cleanDrive) := by
+  simp only [Int.mul_sub, Int.sub_mul]
+  omega
+
+/-- A moving read address adds its own signed term on the changed state. -/
+theorem paired_read_difference (clean changed cleanQuery changedQuery : Int) :
+    changedQuery * changed - cleanQuery * clean =
+      cleanQuery * (changed - clean) + (changedQuery - cleanQuery) * changed := by
+  simp only [Int.mul_sub, Int.sub_mul]
+  omega
+
 end VisuaML

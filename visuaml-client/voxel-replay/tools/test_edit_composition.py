@@ -6,7 +6,9 @@ import numpy as np
 
 from bench_composed_edit_guards import least_norm_inequalities
 from visuaml.fast_weights import update
-from visuaml.fast_weights.edit_composition import certify_guard_rows, transport_rank_one
+from visuaml.fast_weights.edit_composition import (
+    DeltaTape, certify_guard_rows, paired_read_shifts, transport_rank_one,
+)
 
 
 class EditCompositionTests(unittest.TestCase):
@@ -48,6 +50,32 @@ class EditCompositionTests(unittest.TestCase):
         actual = least_norm_inequalities(np.array([[1., 0.], [-1., 1.]]), np.array([1., 0.]))
         np.testing.assert_allclose(actual, [1., 1.])
         self.assertIsNone(least_norm_inequalities(np.array([[1.], [-1.]]), np.array([1., 1.])))
+
+
+    def test_paired_split_closes_against_separate_replays(self):
+        g = np.random.default_rng(943)
+
+        def tape():
+            k, q, v = g.normal(size=(5, 2)), g.normal(size=(5, 2)), g.normal(size=(5, 3))
+            k /= np.linalg.norm(k, axis=1, keepdims=True)
+            a, b = g.uniform(size=(2, 5))
+            return DeltaTape(k, v, a, b, q, g.normal(size=(2, 3)))
+
+        def replay(record):
+            state = record.initial
+            out = []
+            for k, v, a, b, q in zip(record.keys, record.values, record.retention,
+                                      record.strength, record.queries, strict=True):
+                state = update(state, k, v, a, b)
+                out.append(q @ state)
+            return np.asarray(out)
+
+        clean, changed = tape(), tape()
+        split = paired_read_shifts(clean, changed)
+        np.testing.assert_allclose(sum(split.values()), replay(changed) - replay(clean), atol=1e-12)
+        self.assertTrue(all(np.any(v) for v in split.values()))
+        for part in paired_read_shifts(clean, clean).values():
+            np.testing.assert_array_equal(part, 0.)
 
 
 if __name__ == "__main__":

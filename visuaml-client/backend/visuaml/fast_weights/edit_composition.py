@@ -84,3 +84,66 @@ def certify_guard_rows(clean_scores, protected_classes, readout, *, tolerance=0.
             "composed": before > readout.composed_bounds + tolerance,
             "target_specific": after > tolerance,
             "clean_margin": before, "edited_margin": after}
+
+
+@dataclass(frozen=True)
+class DeltaTape:
+    """Aligned gated-delta operands for one head, including its initial state."""
+
+    keys: np.ndarray
+    values: np.ndarray
+    retention: np.ndarray
+    strength: np.ndarray
+    queries: np.ndarray
+    initial: np.ndarray
+
+
+def paired_read_shifts(clean, changed):
+    """Attribute the read difference along two realized, time-aligned tapes.
+
+    Use the changed transition to transport all state differences. Assign the
+    transition difference on the clean state to 'transition', changed writes
+    to 'drive', and the query difference on the changed state to 'query'.
+    The returned arrays sum as vectors. This attribution has a chosen
+    reference ordering and does not claim that its terms are interventions.
+    """
+    def checked(tape):
+        k, v, q, initial = (_matrix(x, name) for x, name in (
+            (tape.keys, "keys"), (tape.values, "values"),
+            (tape.queries, "queries"), (tape.initial, "initial state")))
+        a, b = (np.asarray(x, dtype=np.float64) for x in (tape.retention, tape.strength))
+        if (not len(k) or q.shape != k.shape or len(v) != len(k)
+                or initial.shape != (k.shape[1], v.shape[1])):
+            raise ValueError("Operands and initial state must describe one nonempty head tape.")
+        for gate in (a, b):
+            if gate.shape != (len(k),) or not np.all((gate >= 0) & (gate <= 1)):
+                raise ValueError("Each step requires finite retention and write gates in [0, 1].")
+        return k, v, a, b, q, initial
+
+    def carry(state, key, retention, strength):
+        return retention * (state - strength * np.outer(key, key @ state))
+
+    ck, cv, ca, cb, cq, base = checked(clean)
+    ek, ev, ea, eb, eq, edited = checked(changed)
+    if ck.shape != ek.shape or cv.shape != ev.shape:
+        raise ValueError("The head tapes must have identical lengths and dimensions.")
+    boundary = edited - base
+    transition = np.zeros_like(base)
+    drive = np.zeros_like(base)
+    result = {name: np.empty_like(cv) for name in ("boundary", "transition", "drive", "query")}
+    with np.errstate(over="raise", invalid="raise"):
+        for t in range(len(ck)):
+            before = carry(base, ck[t], ca[t], cb[t])
+            clean_write = cb[t] * np.outer(ck[t], cv[t])
+            changed_write = eb[t] * np.outer(ek[t], ev[t])
+            boundary = carry(boundary, ek[t], ea[t], eb[t])
+            transition = (carry(transition, ek[t], ea[t], eb[t])
+                          + carry(base, ek[t], ea[t], eb[t]) - before)
+            drive = carry(drive, ek[t], ea[t], eb[t]) + changed_write - clean_write
+            base = before + clean_write
+            edited = carry(edited, ek[t], ea[t], eb[t]) + changed_write
+            result["boundary"][t] = cq[t] @ boundary
+            result["transition"][t] = cq[t] @ transition
+            result["drive"][t] = cq[t] @ drive
+            result["query"][t] = (eq[t] - cq[t]) @ edited
+    return result
