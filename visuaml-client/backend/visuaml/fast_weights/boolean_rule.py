@@ -2,6 +2,8 @@
 
 import ast
 from dataclasses import dataclass
+from keyword import iskeyword
+import re
 from typing import Mapping
 
 
@@ -11,9 +13,9 @@ VARIABLE_MASKS = {"n": 0xAA, "a": 0xCC, "d": 0xF0}
 ARITIES = {"not": 1, "and": 2, "or": 2, "xor": 2, "one": 3}
 
 
-def _apply(operator, inputs):
+def _apply(operator, inputs, all_states=ALL_STATES):
     if operator == "not":
-        return ALL_STATES ^ inputs[0]
+        return all_states ^ inputs[0]
     a, b = inputs[:2]
     if operator == "and":
         return a & b
@@ -22,7 +24,7 @@ def _apply(operator, inputs):
     if operator == "xor":
         return a ^ b
     c = inputs[2]
-    return (a ^ b ^ c) & (ALL_STATES ^ (a & b & c))
+    return (a ^ b ^ c) & (all_states ^ (a & b & c))
 
 
 def compile_mask(expression: str) -> int:
@@ -44,34 +46,66 @@ def compile_mask(expression: str) -> int:
     return stack[0]
 
 
-def _compile_node(node):
-    if isinstance(node, ast.Name) and node.id in VARIABLE_MASKS:
-        return VARIABLE_MASKS[node.id]
+def _compile_node(node, variables, all_states):
+    if isinstance(node, ast.Name) and node.id in variables:
+        return variables[node.id]
     if isinstance(node, ast.UnaryOp) and isinstance(node.op, ast.Not):
-        return _apply("not", [_compile_node(node.operand)])
+        return _apply("not", [_compile_node(node.operand, variables, all_states)], all_states)
     if isinstance(node, ast.BoolOp):
         operator = "and" if isinstance(node.op, ast.And) else "or"
-        mask = _compile_node(node.values[0])
+        mask = _compile_node(node.values[0], variables, all_states)
         for operand in node.values[1:]:
-            mask = _apply(operator, [mask, _compile_node(operand)])
+            mask = _apply(operator, [mask, _compile_node(operand, variables, all_states)])
         return mask
     if isinstance(node, ast.BinOp) and isinstance(node.op, ast.BitXor):
-        return _apply("xor", [_compile_node(node.left), _compile_node(node.right)])
+        return _apply("xor", [_compile_node(node.left, variables, all_states),
+                              _compile_node(node.right, variables, all_states)])
     if (isinstance(node, ast.Call) and isinstance(node.func, ast.Name)
             and node.func.id == "exactly_one" and len(node.args) == 3 and not node.keywords):
-        return _apply("one", [_compile_node(value) for value in node.args])
+        return _apply("one", [_compile_node(value, variables, all_states) for value in node.args], all_states)
     raise ValueError(f"Unsupported rule expression: {type(node).__name__}.")
 
 
 def compile_infix_mask(expression: str) -> int:
     """Typecheck restricted infix syntax without executing the syntax tree."""
+    return _parse_infix(expression, VARIABLE_MASKS, ALL_STATES)
+
+
+def _parse_infix(expression, variables, all_states):
     if not isinstance(expression, str) or len(expression) > 256:
         raise ValueError("Rule expression must be a bounded string.")
     try:
         tree = ast.parse(expression.strip(), mode="eval")
     except SyntaxError as exc:
         raise ValueError("Malformed infix rule expression.") from exc
-    return _compile_node(tree.body)
+    return _compile_node(tree.body, variables, all_states)
+
+
+def compile_boolean_mask(expression: str, variables: tuple[str, ...]) -> int:
+    """Compile a Boolean expression over the explicitly ordered input variables."""
+    if (not 1 <= len(variables) <= 12
+            or any(not isinstance(name, str) or not name.isidentifier() or iskeyword(name) for name in variables)
+            or len(set(variables)) != len(variables)):
+        raise ValueError("Provide one through twelve distinct input identifiers.")
+    rows = 1 << len(variables)
+    atoms = {name: sum(1 << row for row in range(rows) if row & (1 << i))
+             for i, name in enumerate(variables)}
+    return _parse_infix(expression, atoms, (1 << rows) - 1)
+
+
+def compile_logic_aliases(expression: str, variables: tuple[str, ...]) -> int:
+    """Accept AND/OR/NOT and &&/||/! in the restricted and/or/not grammar."""
+    if not isinstance(expression, str) or len(expression) > 256:
+        raise ValueError("Rule expression must be a bounded string.")
+    # The two notations have the same precedence on this subset. Operators
+    # outside it (including comparison and bitwise XOR) cannot be mixed here.
+    aliases = {"AND": "and", "OR": "or", "NOT": "not", "&&": "and", "||": "or", "!": "not"}
+    tokens = re.findall(r"[A-Za-z]+|&&|\|\||[!()]|\s+|.", expression, flags=re.DOTALL)
+    if any(not (token.isalpha() or token.isspace() or token in ("(", ")") or token in aliases)
+           for token in tokens):
+        raise ValueError("Alias syntax allows only Boolean variables, parentheses, and logical operators.")
+    canonical = " ".join(aliases.get(token, token) for token in tokens if not token.isspace())
+    return compile_boolean_mask(canonical, variables)
 
 
 @dataclass(frozen=True)

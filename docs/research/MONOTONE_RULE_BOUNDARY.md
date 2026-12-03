@@ -1,0 +1,51 @@
+# Exact boundary checks for rules with declared input directions
+
+An arbitrary six-input Boolean rule has 64 possible input combinations. Checking fewer can miss an error. This experiment tests a narrower class with an independently stated constraint. Each input has a fixed direction. For example, a prerequisite becoming satisfied can only help, while a veto becoming active can only hurt.
+
+## Why the certificate works
+
+Reverse the veto bits so that moving upward always means adding support. In the resulting subset order, a minimal true input is a passing case whose immediate predecessors all fail. A maximal false input is a failing case whose immediate successors all pass.
+
+Every passing input has a minimal passing input below it. Agreement there forces the same passing answer above it. Every failing input has a maximal failing input above it. Agreement there forces the same failing answer below it. Lean verifies the covering argument for any relation with the required witnesses. It also proves that, within the unrestricted monotone class, flipping an individual boundary point can preserve monotonicity. Thus each boundary point is necessary for exact verification when the only promise about the unknown target is its monotonicity.
+
+The local implementation checks the candidate’s declared directions using adjacent vertices and returns the minimal true and maximal false rows. The target’s directions are a separate premise, supplied here by an independently defined reference rule. Typechecking the candidate alone cannot establish that premise. Across the twelve reference policies, every one of 646 single-bit changes outside the boundary escaped the boundary labels and violated the declared directions. This is a control for the cost of assuming the wrong class.
+
+## Local model results
+
+Qwen3-4B Instruct 2507 Q4_K_S and Empero Qwen3.8-9B Distill Q4_K_M authored twelve six-input rules each, with six structures and two scenarios or phrasings. Each rule has a declared direction for every input. The model sees the same variable names and source prose. The auditor gets the declarations from the fixture and consults the reference only when it asks for a label.
+
+The first pass required the existing infix spelling. In a second offline pass, the parser accepts additional exact spellings for conjunction, disjunction, and negation. It gives those spellings the same precedence and rejects comparison syntax, unsupported operators, and trailing syntax errors. No model call changed between passes.
+
+| Model and parser | Well-typed | Correct | Exhaustive labels on correct programs | Boundary labels on correct programs |
+| --- | ---: | ---: | ---: | ---: |
+| 4B, strict | 1/12 | 1/12 | 64 | 7 |
+| 4B, equivalent spellings | 11/12 | 5/12 | 320 | 51 |
+| 9B, strict or equivalent spellings | 9/12 | 5/12 | 320 | 48 |
+
+With the alias parser, both audits accepted the same ten correct programs. Across all typeable candidates, including those rejected early by a label or direction violation, exhaustive audit used **772** decision labels and signed audit used **133**. On the ten accepted programs alone, the counts were **640 and 99**. The reduction measures reference labels, with no estimate of the cost of writing the direction contract or acquiring a label. The boundary routine itself still enumerates the Boolean domain. Reducing labels and reducing computation are separate results.
+
+## Where the savings generalize
+
+The boundary size depends on the rule, not just its number of inputs. A conjunction has one minimal pass and one maximal failure per input. A strict majority has a large frontier near the middle of the Boolean lattice.
+
+| Inputs | Full table | Conjunction boundary | Strict-majority boundary |
+| --- | ---: | ---: | ---: |
+| 3 | 8 | 4 | 6 |
+| 6 | 64 | 7 | 35 |
+| 9 | 512 | 10 | 252 |
+| 12 | 4,096 | 13 | 1,716 |
+
+Every count is checked against the implementation. Larger audits will need symbolic boundary generation, rule factorizations, or stronger structural contracts. A rule containing an isolated exception can defeat the signed-monotone certificate unless the exception is represented as a separate domain or the full comparison can prove it is absent.
+
+## Reproduce
+
+From `visuaml-client/voxel-replay`, load the required local model into LM Studio and put the backend on the Python path.
+
+```powershell
+python tools/bench_monotone_rule_audit.py $model monotone-strict.json
+python tools/bench_monotone_rule_audit.py $model monotone-aliases.json --replay monotone-strict.json --aliases
+python -m unittest discover -s tools -p test_monotone_audit.py
+lean proofs/MonotoneRuleBoundary.lean
+```
+
+[Local authoring outputs, audit receipts, and scaling counts](../../visuaml-client/voxel-replay/evidence/local-monotone-rule-audit.json)

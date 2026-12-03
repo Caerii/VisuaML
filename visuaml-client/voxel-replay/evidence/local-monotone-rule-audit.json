@@ -1,0 +1,2592 @@
+{
+  "models": {
+    "4b": {
+      "strict_receipt_sha256": "7c7d71a95121c94965f9a065b292d9c60b923dcf9ebdacdd5355cb775c4e7b45",
+      "alias_receipt_sha256": "ca7af7de1318f8963eb8fd91dda3e0e8b049e117446d6bbdd50c33b396979134",
+      "strict": {
+        "model": "visuaml-monotone-audit-4b",
+        "width": 6,
+        "source_sha256": "1666e71c257e60e8cc793a9708b778f1b6a8debf699f8268eb3157d1a6b967a0",
+        "totals": {
+          "target_boundary_rows": 122,
+          "off_class_hidden_errors": 646,
+          "policies": 12,
+          "author_seconds": 7.420635499962373,
+          "typed": 1,
+          "correct": 1,
+          "polarity_pass": 1,
+          "full_labels": 64,
+          "boundary_labels": 7,
+          "accepted_full_labels": 64,
+          "accepted_boundary_labels": 7
+        },
+        "rows": [
+          {
+            "id": "two_routes:0",
+            "prompt": "A parcel is being evaluated for release. Require a manifest match and a registry mismatch. In addition, require either both notebook and archive matches or both dispatch and ledger matches.",
+            "negative": 32,
+            "expected": 4169662464,
+            "reference_boundary": [
+              15,
+              19,
+              21,
+              22,
+              25,
+              26,
+              28,
+              63
+            ],
+            "author": {
+              "text": "{\"expression\": \"(a && !f) && ((b && a) || (c && d))\"}",
+              "seconds": 0.9206488999770954,
+              "usage": {
+                "prompt_tokens": 117,
+                "completion_tokens": 29,
+                "total_tokens": 146,
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0
+                }
+              },
+              "finish_reason": "stop"
+            },
+            "result": {
+              "typed": false,
+              "error": "Malformed infix rule expression."
+            }
+          },
+          {
+            "id": "two_routes:1",
+            "prompt": "A museum is evaluating a loan request. The notebook plus archive and the dispatch plus ledger are two alternative routes. On either route the manifest must match and the registry must fail.",
+            "negative": 32,
+            "expected": 4169662464,
+            "reference_boundary": [
+              15,
+              19,
+              21,
+              22,
+              25,
+              26,
+              28,
+              63
+            ],
+            "author": {
+              "text": "{\n  \"expression\": \"(a AND b) OR (c AND d) AND e AND NOT f\"\n}",
+              "seconds": 0.42371649999404326,
+              "usage": {
+                "prompt_tokens": 118,
+                "completion_tokens": 24,
+                "total_tokens": 142,
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0
+                }
+              },
+              "finish_reason": "stop"
+            },
+            "result": {
+              "typed": false,
+              "error": "Malformed infix rule expression."
+            }
+          },
+          {
+            "id": "three_clauses:0",
+            "prompt": "A parcel is being evaluated for release. All three conditions must hold. One of notebook and archive matches. One of dispatch and ledger matches. Either the manifest matches or the registry fails.",
+            "negative": 32,
+            "expected": 17212757779817754336,
+            "reference_boundary": [
+              5,
+              6,
+              9,
+              10,
+              19,
+              28,
+              47,
+              53,
+              54,
+              57,
+              58
+            ],
+            "author": {
+              "text": "{\n  \"expression\": \"(a OR b) AND (c OR d) AND (e OR NOT f)\"\n}",
+              "seconds": 0.4087295999925118,
+              "usage": {
+                "prompt_tokens": 120,
+                "completion_tokens": 25,
+                "total_tokens": 145,
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0
+                }
+              },
+              "finish_reason": "stop"
+            },
+            "result": {
+              "typed": false,
+              "error": "Malformed infix rule expression."
+            }
+          },
+          {
+            "id": "three_clauses:1",
+            "prompt": "A museum is evaluating a loan request. A case needs a notebook or archive match, a dispatch or ledger match, and a manifest match or a registry mismatch.",
+            "negative": 32,
+            "expected": 17212757779817754336,
+            "reference_boundary": [
+              5,
+              6,
+              9,
+              10,
+              19,
+              28,
+              47,
+              53,
+              54,
+              57,
+              58
+            ],
+            "author": {
+              "text": "{\n  \"expression\": \"(a OR b) AND (c OR d) AND (e OR NOT f)\"\n}",
+              "seconds": 0.4406711999909021,
+              "usage": {
+                "prompt_tokens": 115,
+                "completion_tokens": 25,
+                "total_tokens": 140,
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0
+                }
+              },
+              "finish_reason": "stop"
+            },
+            "result": {
+              "typed": false,
+              "error": "Malformed infix rule expression."
+            }
+          },
+          {
+            "id": "two_of_three:0",
+            "prompt": "A parcel is being evaluated for release. Qualify when at least two of these groups succeed. Group one is notebook and archive matching. Group two is dispatch and ledger matching. Group three is manifest matching and registry failing.",
+            "negative": 32,
+            "expected": 9223512778512826368,
+            "reference_boundary": [
+              7,
+              11,
+              13,
+              14,
+              19,
+              21,
+              22,
+              25,
+              26,
+              28,
+              47,
+              55,
+              59,
+              61,
+              62
+            ],
+            "author": {
+              "text": "{\n  \"expression\": \"(a && b) || (c && d) || (e && !f)\"\n}",
+              "seconds": 0.4299423999909777,
+              "usage": {
+                "prompt_tokens": 127,
+                "completion_tokens": 25,
+                "total_tokens": 152,
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0
+                }
+              },
+              "finish_reason": "stop"
+            },
+            "result": {
+              "typed": false,
+              "error": "Malformed infix rule expression."
+            }
+          },
+          {
+            "id": "two_of_three:1",
+            "prompt": "A museum is evaluating a loan request. Count successful pairs. Notebook with archive is successful if both match. Dispatch with ledger is successful if both match. Manifest with registry is successful if the first matches and the second fails. Two or more successful pairs qualify.",
+            "negative": 32,
+            "expected": 9223512778512826368,
+            "reference_boundary": [
+              7,
+              11,
+              13,
+              14,
+              19,
+              21,
+              22,
+              25,
+              26,
+              28,
+              47,
+              55,
+              59,
+              61,
+              62
+            ],
+            "author": {
+              "text": "{\n  \"expression\": \"(a && b) || (c && d) || ((e && !f))\"\n}",
+              "seconds": 0.62536249999539,
+              "usage": {
+                "prompt_tokens": 134,
+                "completion_tokens": 26,
+                "total_tokens": 160,
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0
+                }
+              },
+              "finish_reason": "stop"
+            },
+            "result": {
+              "typed": false,
+              "error": "Malformed infix rule expression."
+            }
+          },
+          {
+            "id": "alternative_triples:0",
+            "prompt": "A parcel is being evaluated for release. Either all three of notebook, archive, and dispatch match, or ledger and manifest match and registry fails.",
+            "negative": 32,
+            "expected": 9259542125404520576,
+            "reference_boundary": [
+              11,
+              13,
+              14,
+              19,
+              21,
+              22,
+              24,
+              39,
+              59,
+              61,
+              62
+            ],
+            "author": {
+              "text": "{\"expression\": \"(a && b && c) || (d && e && not f)\"}",
+              "seconds": 0.6507536999997683,
+              "usage": {
+                "prompt_tokens": 112,
+                "completion_tokens": 26,
+                "total_tokens": 138,
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0
+                }
+              },
+              "finish_reason": "stop"
+            },
+            "result": {
+              "typed": false,
+              "error": "Malformed infix rule expression."
+            }
+          },
+          {
+            "id": "alternative_triples:1",
+            "prompt": "A museum is evaluating a loan request. There are two independent ways to qualify. Match notebook, archive, and dispatch. Or match ledger and manifest while registry does not match.",
+            "negative": 32,
+            "expected": 9259542125404520576,
+            "reference_boundary": [
+              11,
+              13,
+              14,
+              19,
+              21,
+              22,
+              24,
+              39,
+              59,
+              61,
+              62
+            ],
+            "author": {
+              "text": "{\n  \"expression\": \"(a && b && c) || ((d && e) && !f)\"\n}",
+              "seconds": 0.4299851999967359,
+              "usage": {
+                "prompt_tokens": 118,
+                "completion_tokens": 24,
+                "total_tokens": 142,
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0
+                }
+              },
+              "finish_reason": "stop"
+            },
+            "result": {
+              "typed": false,
+              "error": "Malformed infix rule expression."
+            }
+          },
+          {
+            "id": "two_vetoes:0",
+            "prompt": "A parcel is being evaluated for release. The ledger must match, and at least one of notebook, archive, or dispatch must match. A match in either manifest or registry disqualifies the case.",
+            "negative": 48,
+            "expected": 65024,
+            "reference_boundary": [
+              7,
+              8,
+              9,
+              10,
+              12,
+              31,
+              47
+            ],
+            "author": {
+              "text": "{\"expression\": \"(d == true) && ((a == true) || (b == true) || (c == true)) && !(e == true || f == true)\"}",
+              "seconds": 0.8792224999924656,
+              "usage": {
+                "prompt_tokens": 123,
+                "completion_tokens": 44,
+                "total_tokens": 167,
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0
+                }
+              },
+              "finish_reason": "stop"
+            },
+            "result": {
+              "typed": false,
+              "error": "Malformed infix rule expression."
+            }
+          },
+          {
+            "id": "two_vetoes:1",
+            "prompt": "A museum is evaluating a loan request. Reject any manifest or registry match. Otherwise require a matching ledger and at least one match among notebook, archive, and dispatch.",
+            "negative": 48,
+            "expected": 65024,
+            "reference_boundary": [
+              7,
+              8,
+              9,
+              10,
+              12,
+              31,
+              47
+            ],
+            "author": {
+              "text": "{\n  \"expression\": \"(not e) and (not f) and (d) and ((a) or (b) or (c))\"\n}",
+              "seconds": 0.8538105000043288,
+              "usage": {
+                "prompt_tokens": 116,
+                "completion_tokens": 38,
+                "total_tokens": 154,
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0
+                }
+              },
+              "finish_reason": "stop"
+            },
+            "result": {
+              "typed": true,
+              "candidate": 65024,
+              "correct": true,
+              "passes_polarity": true,
+              "full_labels": 64,
+              "full_counterexample": null,
+              "boundary_labels": 7,
+              "boundary_counterexample": null,
+              "full_seconds": 2.269999822601676e-05,
+              "boundary_seconds": 0.00037159997737035155,
+              "minimal_true": [
+                9,
+                10,
+                12
+              ],
+              "maximal_false": [
+                7,
+                8,
+                31,
+                47
+              ]
+            }
+          },
+          {
+            "id": "single_joint_veto:0",
+            "prompt": "A parcel is being evaluated for release. Qualify on matching notebook and archive, or matching dispatch and ledger. Veto the result only if both manifest and registry match.",
+            "negative": 48,
+            "expected": 273267168966792,
+            "reference_boundary": [
+              5,
+              6,
+              9,
+              10,
+              19,
+              28,
+              35,
+              44,
+              63
+            ],
+            "author": {
+              "text": "{\"expression\": \"(a AND b) OR (c AND d) AND NOT (e AND f)\"}",
+              "seconds": 0.8276182000117842,
+              "usage": {
+                "prompt_tokens": 117,
+                "completion_tokens": 28,
+                "total_tokens": 145,
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0
+                }
+              },
+              "finish_reason": "stop"
+            },
+            "result": {
+              "typed": false,
+              "error": "Malformed infix rule expression."
+            }
+          },
+          {
+            "id": "single_joint_veto:1",
+            "prompt": "A museum is evaluating a loan request. Both manifest and registry matching overrides every approval. Otherwise either a matching notebook with archive or a matching dispatch with ledger is sufficient.",
+            "negative": 48,
+            "expected": 273267168966792,
+            "reference_boundary": [
+              5,
+              6,
+              9,
+              10,
+              19,
+              28,
+              35,
+              44,
+              63
+            ],
+            "author": {
+              "text": "{\n  \"expression\": \"(e OR f) OR ((a AND b) OR (c AND d))\"\n}",
+              "seconds": 0.5301743000163697,
+              "usage": {
+                "prompt_tokens": 116,
+                "completion_tokens": 24,
+                "total_tokens": 140,
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0
+                }
+              },
+              "finish_reason": "stop"
+            },
+            "result": {
+              "typed": false,
+              "error": "Malformed infix rule expression."
+            }
+          }
+        ],
+        "motif_catalogue": {
+          "schema": 1,
+          "revision": 1,
+          "revision_id": "3423014b9d8a2b66cf3fa6d273897e643e1e540941268ea99fea9128dbc03f8d",
+          "parent_revision_id": "4a2838d7777feda7bd378ab731f2757574f97cb7262d18e401dfa41a27124820",
+          "entries": [
+            {
+              "entry_id": "rules.monotone_boundary.visuaml-monotone-audit-4b",
+              "kind": "motif",
+              "name": "Exact boundary audit under signed monotonicity",
+              "version": 1,
+              "alignment": {
+                "axes": [],
+                "shape": [],
+                "dtype": "unknown",
+                "layout": "row_major",
+                "element_bytes": 0,
+                "alignment_bytes": 1
+              },
+              "tags": [
+                "counterexample_search",
+                "monotonicity",
+                "rule_verification"
+              ],
+              "evidence": {
+                "measurements": {
+                  "accepted_boundary_labels": 7,
+                  "accepted_full_labels": 64,
+                  "author_seconds": 7.420635499962373,
+                  "boundary_labels": 7,
+                  "correct": 1,
+                  "full_labels": 64,
+                  "off_class_hidden_errors": 646,
+                  "polarity_pass": 1,
+                  "policies": 12,
+                  "target_boundary_rows": 122,
+                  "typed": 1
+                },
+                "scope": "six declared Boolean input directions"
+              },
+              "evidence_hash": "a8e5f0feb9527cee9cb5bedf58c321f3366ef6a3319502b0b7ac25d87e0ebd00",
+              "content_hash": "943775bcd3051b0da452f89f0a2b4471906f8ad54061d5299086fbc979f4ede5",
+              "supersedes": null
+            }
+          ]
+        }
+      },
+      "aliases": {
+        "model": "visuaml-monotone-audit-4b",
+        "width": 6,
+        "source_sha256": "3022a5f03fe36237223c2241d82629ef5dc30345a8354b76cd5121328fc31677",
+        "aliases": true,
+        "replay_sha256": "7c7d71a95121c94965f9a065b292d9c60b923dcf9ebdacdd5355cb775c4e7b45",
+        "totals": {
+          "target_boundary_rows": 122,
+          "off_class_hidden_errors": 646,
+          "typed": 11,
+          "correct": 5,
+          "polarity_pass": 10,
+          "full_labels": 405,
+          "boundary_labels": 77,
+          "accepted_full_labels": 320,
+          "accepted_boundary_labels": 51,
+          "policies": 12,
+          "author_seconds": 7.420635499962373
+        },
+        "rows": [
+          {
+            "id": "two_routes:0",
+            "prompt": "A parcel is being evaluated for release. Require a manifest match and a registry mismatch. In addition, require either both notebook and archive matches or both dispatch and ledger matches.",
+            "negative": 32,
+            "expected": 4169662464,
+            "reference_boundary": [
+              15,
+              19,
+              21,
+              22,
+              25,
+              26,
+              28,
+              63
+            ],
+            "author": {
+              "text": "{\"expression\": \"(a && !f) && ((b && a) || (c && d))\"}",
+              "seconds": 0.9206488999770954,
+              "usage": {
+                "prompt_tokens": 117,
+                "completion_tokens": 29,
+                "total_tokens": 146,
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0
+                }
+              },
+              "finish_reason": "stop"
+            },
+            "result": {
+              "typed": true,
+              "candidate": 2827528328,
+              "correct": false,
+              "passes_polarity": true,
+              "full_labels": 4,
+              "full_counterexample": 3,
+              "boundary_labels": 1,
+              "boundary_counterexample": 3,
+              "full_seconds": 9.599985787644982e-06,
+              "boundary_seconds": 9.879999561235309e-05,
+              "minimal_true": [
+                3,
+                13
+              ],
+              "maximal_false": [
+                21,
+                25,
+                30,
+                63
+              ]
+            }
+          },
+          {
+            "id": "two_routes:1",
+            "prompt": "A museum is evaluating a loan request. The notebook plus archive and the dispatch plus ledger are two alternative routes. On either route the manifest must match and the registry must fail.",
+            "negative": 32,
+            "expected": 4169662464,
+            "reference_boundary": [
+              15,
+              19,
+              21,
+              22,
+              25,
+              26,
+              28,
+              63
+            ],
+            "author": {
+              "text": "{\n  \"expression\": \"(a AND b) OR (c AND d) AND e AND NOT f\"\n}",
+              "seconds": 0.42371649999404326,
+              "usage": {
+                "prompt_tokens": 118,
+                "completion_tokens": 24,
+                "total_tokens": 142,
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0
+                }
+              },
+              "finish_reason": "stop"
+            },
+            "result": {
+              "typed": true,
+              "candidate": 9838263507857475720,
+              "correct": false,
+              "passes_polarity": true,
+              "full_labels": 4,
+              "full_counterexample": 3,
+              "boundary_labels": 8,
+              "boundary_counterexample": 35,
+              "full_seconds": 7.700000423938036e-06,
+              "boundary_seconds": 0.0002521999995224178,
+              "minimal_true": [
+                28,
+                35
+              ],
+              "maximal_false": [
+                13,
+                14,
+                21,
+                22,
+                25,
+                26,
+                61,
+                62
+              ]
+            }
+          },
+          {
+            "id": "three_clauses:0",
+            "prompt": "A parcel is being evaluated for release. All three conditions must hold. One of notebook and archive matches. One of dispatch and ledger matches. Either the manifest matches or the registry fails.",
+            "negative": 32,
+            "expected": 17212757779817754336,
+            "reference_boundary": [
+              5,
+              6,
+              9,
+              10,
+              19,
+              28,
+              47,
+              53,
+              54,
+              57,
+              58
+            ],
+            "author": {
+              "text": "{\n  \"expression\": \"(a OR b) AND (c OR d) AND (e OR NOT f)\"\n}",
+              "seconds": 0.4087295999925118,
+              "usage": {
+                "prompt_tokens": 120,
+                "completion_tokens": 25,
+                "total_tokens": 145,
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0
+                }
+              },
+              "finish_reason": "stop"
+            },
+            "result": {
+              "typed": true,
+              "candidate": 17212757779817754336,
+              "correct": true,
+              "passes_polarity": true,
+              "full_labels": 64,
+              "full_counterexample": null,
+              "boundary_labels": 11,
+              "boundary_counterexample": null,
+              "full_seconds": 7.839998579584062e-05,
+              "boundary_seconds": 0.00012989999959245324,
+              "minimal_true": [
+                5,
+                6,
+                9,
+                10,
+                53,
+                54,
+                57,
+                58
+              ],
+              "maximal_false": [
+                19,
+                28,
+                47
+              ]
+            }
+          },
+          {
+            "id": "three_clauses:1",
+            "prompt": "A museum is evaluating a loan request. A case needs a notebook or archive match, a dispatch or ledger match, and a manifest match or a registry mismatch.",
+            "negative": 32,
+            "expected": 17212757779817754336,
+            "reference_boundary": [
+              5,
+              6,
+              9,
+              10,
+              19,
+              28,
+              47,
+              53,
+              54,
+              57,
+              58
+            ],
+            "author": {
+              "text": "{\n  \"expression\": \"(a OR b) AND (c OR d) AND (e OR NOT f)\"\n}",
+              "seconds": 0.4406711999909021,
+              "usage": {
+                "prompt_tokens": 115,
+                "completion_tokens": 25,
+                "total_tokens": 140,
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0
+                }
+              },
+              "finish_reason": "stop"
+            },
+            "result": {
+              "typed": true,
+              "candidate": 17212757779817754336,
+              "correct": true,
+              "passes_polarity": true,
+              "full_labels": 64,
+              "full_counterexample": null,
+              "boundary_labels": 11,
+              "boundary_counterexample": null,
+              "full_seconds": 1.8399994587525725e-05,
+              "boundary_seconds": 0.00011809999705292284,
+              "minimal_true": [
+                5,
+                6,
+                9,
+                10,
+                53,
+                54,
+                57,
+                58
+              ],
+              "maximal_false": [
+                19,
+                28,
+                47
+              ]
+            }
+          },
+          {
+            "id": "two_of_three:0",
+            "prompt": "A parcel is being evaluated for release. Qualify when at least two of these groups succeed. Group one is notebook and archive matching. Group two is dispatch and ledger matching. Group three is manifest matching and registry failing.",
+            "negative": 32,
+            "expected": 9223512778512826368,
+            "reference_boundary": [
+              7,
+              11,
+              13,
+              14,
+              19,
+              21,
+              22,
+              25,
+              26,
+              28,
+              47,
+              55,
+              59,
+              61,
+              62
+            ],
+            "author": {
+              "text": "{\n  \"expression\": \"(a && b) || (c && d) || (e && !f)\"\n}",
+              "seconds": 0.4299423999909777,
+              "usage": {
+                "prompt_tokens": 127,
+                "completion_tokens": 25,
+                "total_tokens": 152,
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0
+                }
+              },
+              "finish_reason": "stop"
+            },
+            "result": {
+              "typed": true,
+              "candidate": 17908837185532983432,
+              "correct": false,
+              "passes_polarity": true,
+              "full_labels": 4,
+              "full_counterexample": 3,
+              "boundary_labels": 5,
+              "boundary_counterexample": 16,
+              "full_seconds": 7.700000423938036e-06,
+              "boundary_seconds": 0.00012240000069141388,
+              "minimal_true": [
+                16,
+                35,
+                44
+              ],
+              "maximal_false": [
+                5,
+                6,
+                9,
+                10,
+                53,
+                54,
+                57,
+                58
+              ]
+            }
+          },
+          {
+            "id": "two_of_three:1",
+            "prompt": "A museum is evaluating a loan request. Count successful pairs. Notebook with archive is successful if both match. Dispatch with ledger is successful if both match. Manifest with registry is successful if the first matches and the second fails. Two or more successful pairs qualify.",
+            "negative": 32,
+            "expected": 9223512778512826368,
+            "reference_boundary": [
+              7,
+              11,
+              13,
+              14,
+              19,
+              21,
+              22,
+              25,
+              26,
+              28,
+              47,
+              55,
+              59,
+              61,
+              62
+            ],
+            "author": {
+              "text": "{\n  \"expression\": \"(a && b) || (c && d) || ((e && !f))\"\n}",
+              "seconds": 0.62536249999539,
+              "usage": {
+                "prompt_tokens": 134,
+                "completion_tokens": 26,
+                "total_tokens": 160,
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0
+                }
+              },
+              "finish_reason": "stop"
+            },
+            "result": {
+              "typed": true,
+              "candidate": 17908837185532983432,
+              "correct": false,
+              "passes_polarity": true,
+              "full_labels": 4,
+              "full_counterexample": 3,
+              "boundary_labels": 5,
+              "boundary_counterexample": 16,
+              "full_seconds": 7.599999662488699e-06,
+              "boundary_seconds": 0.00012500002048909664,
+              "minimal_true": [
+                16,
+                35,
+                44
+              ],
+              "maximal_false": [
+                5,
+                6,
+                9,
+                10,
+                53,
+                54,
+                57,
+                58
+              ]
+            }
+          },
+          {
+            "id": "alternative_triples:0",
+            "prompt": "A parcel is being evaluated for release. Either all three of notebook, archive, and dispatch match, or ledger and manifest match and registry fails.",
+            "negative": 32,
+            "expected": 9259542125404520576,
+            "reference_boundary": [
+              11,
+              13,
+              14,
+              19,
+              21,
+              22,
+              24,
+              39,
+              59,
+              61,
+              62
+            ],
+            "author": {
+              "text": "{\"expression\": \"(a && b && c) || (d && e && not f)\"}",
+              "seconds": 0.6507536999997683,
+              "usage": {
+                "prompt_tokens": 112,
+                "completion_tokens": 26,
+                "total_tokens": 138,
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0
+                }
+              },
+              "finish_reason": "stop"
+            },
+            "result": {
+              "typed": true,
+              "candidate": 9259542125404520576,
+              "correct": true,
+              "passes_polarity": true,
+              "full_labels": 64,
+              "full_counterexample": null,
+              "boundary_labels": 11,
+              "boundary_counterexample": null,
+              "full_seconds": 1.9799976143985987e-05,
+              "boundary_seconds": 0.0001908999984152615,
+              "minimal_true": [
+                24,
+                39
+              ],
+              "maximal_false": [
+                11,
+                13,
+                14,
+                19,
+                21,
+                22,
+                59,
+                61,
+                62
+              ]
+            }
+          },
+          {
+            "id": "alternative_triples:1",
+            "prompt": "A museum is evaluating a loan request. There are two independent ways to qualify. Match notebook, archive, and dispatch. Or match ledger and manifest while registry does not match.",
+            "negative": 32,
+            "expected": 9259542125404520576,
+            "reference_boundary": [
+              11,
+              13,
+              14,
+              19,
+              21,
+              22,
+              24,
+              39,
+              59,
+              61,
+              62
+            ],
+            "author": {
+              "text": "{\n  \"expression\": \"(a && b && c) || ((d && e) && !f)\"\n}",
+              "seconds": 0.4299851999967359,
+              "usage": {
+                "prompt_tokens": 118,
+                "completion_tokens": 24,
+                "total_tokens": 142,
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0
+                }
+              },
+              "finish_reason": "stop"
+            },
+            "result": {
+              "typed": true,
+              "candidate": 9259542125404520576,
+              "correct": true,
+              "passes_polarity": true,
+              "full_labels": 64,
+              "full_counterexample": null,
+              "boundary_labels": 11,
+              "boundary_counterexample": null,
+              "full_seconds": 2.0500010577961802e-05,
+              "boundary_seconds": 0.0001078000059351325,
+              "minimal_true": [
+                24,
+                39
+              ],
+              "maximal_false": [
+                11,
+                13,
+                14,
+                19,
+                21,
+                22,
+                59,
+                61,
+                62
+              ]
+            }
+          },
+          {
+            "id": "two_vetoes:0",
+            "prompt": "A parcel is being evaluated for release. The ledger must match, and at least one of notebook, archive, or dispatch must match. A match in either manifest or registry disqualifies the case.",
+            "negative": 48,
+            "expected": 65024,
+            "reference_boundary": [
+              7,
+              8,
+              9,
+              10,
+              12,
+              31,
+              47
+            ],
+            "author": {
+              "text": "{\"expression\": \"(d == true) && ((a == true) || (b == true) || (c == true)) && !(e == true || f == true)\"}",
+              "seconds": 0.8792224999924656,
+              "usage": {
+                "prompt_tokens": 123,
+                "completion_tokens": 44,
+                "total_tokens": 167,
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0
+                }
+              },
+              "finish_reason": "stop"
+            },
+            "result": {
+              "typed": false,
+              "error": "Alias syntax allows only Boolean variables, parentheses, and logical operators."
+            }
+          },
+          {
+            "id": "two_vetoes:1",
+            "prompt": "A museum is evaluating a loan request. Reject any manifest or registry match. Otherwise require a matching ledger and at least one match among notebook, archive, and dispatch.",
+            "negative": 48,
+            "expected": 65024,
+            "reference_boundary": [
+              7,
+              8,
+              9,
+              10,
+              12,
+              31,
+              47
+            ],
+            "author": {
+              "text": "{\n  \"expression\": \"(not e) and (not f) and (d) and ((a) or (b) or (c))\"\n}",
+              "seconds": 0.8538105000043288,
+              "usage": {
+                "prompt_tokens": 116,
+                "completion_tokens": 38,
+                "total_tokens": 154,
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0
+                }
+              },
+              "finish_reason": "stop"
+            },
+            "result": {
+              "typed": true,
+              "candidate": 65024,
+              "correct": true,
+              "passes_polarity": true,
+              "full_labels": 64,
+              "full_counterexample": null,
+              "boundary_labels": 7,
+              "boundary_counterexample": null,
+              "full_seconds": 1.719998545013368e-05,
+              "boundary_seconds": 9.34000127017498e-05,
+              "minimal_true": [
+                9,
+                10,
+                12
+              ],
+              "maximal_false": [
+                7,
+                8,
+                31,
+                47
+              ]
+            }
+          },
+          {
+            "id": "single_joint_veto:0",
+            "prompt": "A parcel is being evaluated for release. Qualify on matching notebook and archive, or matching dispatch and ledger. Veto the result only if both manifest and registry match.",
+            "negative": 48,
+            "expected": 273267168966792,
+            "reference_boundary": [
+              5,
+              6,
+              9,
+              10,
+              19,
+              28,
+              35,
+              44,
+              63
+            ],
+            "author": {
+              "text": "{\"expression\": \"(a AND b) OR (c AND d) AND NOT (e AND f)\"}",
+              "seconds": 0.8276182000117842,
+              "usage": {
+                "prompt_tokens": 117,
+                "completion_tokens": 28,
+                "total_tokens": 145,
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0
+                }
+              },
+              "finish_reason": "stop"
+            },
+            "result": {
+              "typed": true,
+              "candidate": 9838386653159815304,
+              "correct": false,
+              "passes_polarity": true,
+              "full_labels": 52,
+              "full_counterexample": 51,
+              "boundary_labels": 7,
+              "boundary_counterexample": 51,
+              "full_seconds": 2.020000829361379e-05,
+              "boundary_seconds": 0.0001286999904550612,
+              "minimal_true": [
+                28,
+                44,
+                51
+              ],
+              "maximal_false": [
+                5,
+                6,
+                9,
+                10,
+                61,
+                62
+              ]
+            }
+          },
+          {
+            "id": "single_joint_veto:1",
+            "prompt": "A museum is evaluating a loan request. Both manifest and registry matching overrides every approval. Otherwise either a matching notebook with archive or a matching dispatch with ledger is sufficient.",
+            "negative": 48,
+            "expected": 273267168966792,
+            "reference_boundary": [
+              5,
+              6,
+              9,
+              10,
+              19,
+              28,
+              35,
+              44,
+              63
+            ],
+            "author": {
+              "text": "{\n  \"expression\": \"(e OR f) OR ((a AND b) OR (c AND d))\"\n}",
+              "seconds": 0.5301743000163697,
+              "usage": {
+                "prompt_tokens": 116,
+                "completion_tokens": 24,
+                "total_tokens": 140,
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0
+                }
+              },
+              "finish_reason": "stop"
+            },
+            "result": {
+              "typed": true,
+              "candidate": 18446744073709549704,
+              "correct": false,
+              "passes_polarity": false,
+              "full_labels": 17,
+              "full_counterexample": 16,
+              "boundary_labels": 0,
+              "full_seconds": 1.069999416358769e-05,
+              "boundary_seconds": 0.00012440001592040062
+            }
+          }
+        ],
+        "motif_catalogue": {
+          "schema": 1,
+          "revision": 1,
+          "revision_id": "65b86d61d9fc1159240881d4afb03dfb6b495319de2622fdc58f6f711d799589",
+          "parent_revision_id": "4a2838d7777feda7bd378ab731f2757574f97cb7262d18e401dfa41a27124820",
+          "entries": [
+            {
+              "entry_id": "rules.monotone_boundary.visuaml-monotone-audit-4b",
+              "kind": "motif",
+              "name": "Exact boundary audit under signed monotonicity",
+              "version": 1,
+              "alignment": {
+                "axes": [],
+                "shape": [],
+                "dtype": "unknown",
+                "layout": "row_major",
+                "element_bytes": 0,
+                "alignment_bytes": 1
+              },
+              "tags": [
+                "counterexample_search",
+                "monotonicity",
+                "rule_verification"
+              ],
+              "evidence": {
+                "measurements": {
+                  "accepted_boundary_labels": 51,
+                  "accepted_full_labels": 320,
+                  "author_seconds": 7.420635499962373,
+                  "boundary_labels": 77,
+                  "correct": 5,
+                  "full_labels": 405,
+                  "off_class_hidden_errors": 646,
+                  "polarity_pass": 10,
+                  "policies": 12,
+                  "target_boundary_rows": 122,
+                  "typed": 11
+                },
+                "scope": "six declared Boolean input directions"
+              },
+              "evidence_hash": "5c56e9cce334c751a14099f491901d74e4f991daceff3f963575356a3606a45d",
+              "content_hash": "6cd57ede4515c5b4e731cf6f65d2192def6c5b3e96b84a2b0cc83eb054e8c63d",
+              "supersedes": null
+            }
+          ]
+        }
+      }
+    },
+    "9b": {
+      "strict_receipt_sha256": "4e3988b1b01d56b5582b7e88244eb1144d6d50649d7a44e5cb72a78fc0bff277",
+      "alias_receipt_sha256": "8dcfac9a867571bd92dea077148181f25b69bcea46b51b3b901ca878392d6332",
+      "strict": {
+        "model": "visuaml-monotone-audit-9b",
+        "width": 6,
+        "source_sha256": "1666e71c257e60e8cc793a9708b778f1b6a8debf699f8268eb3157d1a6b967a0",
+        "totals": {
+          "target_boundary_rows": 122,
+          "off_class_hidden_errors": 646,
+          "typed": 9,
+          "correct": 5,
+          "polarity_pass": 8,
+          "full_labels": 367,
+          "boundary_labels": 56,
+          "accepted_full_labels": 320,
+          "accepted_boundary_labels": 48,
+          "policies": 12,
+          "author_seconds": 10.444062199967448
+        },
+        "rows": [
+          {
+            "id": "two_routes:0",
+            "prompt": "A parcel is being evaluated for release. Require a manifest match and a registry mismatch. In addition, require either both notebook and archive matches or both dispatch and ledger matches.",
+            "negative": 32,
+            "expected": 4169662464,
+            "reference_boundary": [
+              15,
+              19,
+              21,
+              22,
+              25,
+              26,
+              28,
+              63
+            ],
+            "author": {
+              "text": "{\"expression\": \"(e and not f) and ((a and b) or (c and d))\"}",
+              "seconds": 0.8973486000031698,
+              "usage": {
+                "prompt_tokens": 121,
+                "completion_tokens": 23,
+                "total_tokens": 144,
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0
+                }
+              },
+              "finish_reason": "stop"
+            },
+            "result": {
+              "typed": true,
+              "candidate": 4169662464,
+              "correct": true,
+              "passes_polarity": true,
+              "full_labels": 64,
+              "full_counterexample": null,
+              "boundary_labels": 8,
+              "boundary_counterexample": null,
+              "full_seconds": 2.0599982235580683e-05,
+              "boundary_seconds": 0.00011180000728927553,
+              "minimal_true": [
+                19,
+                28
+              ],
+              "maximal_false": [
+                15,
+                21,
+                22,
+                25,
+                26,
+                63
+              ]
+            }
+          },
+          {
+            "id": "two_routes:1",
+            "prompt": "A museum is evaluating a loan request. The notebook plus archive and the dispatch plus ledger are two alternative routes. On either route the manifest must match and the registry must fail.",
+            "negative": 32,
+            "expected": 4169662464,
+            "reference_boundary": [
+              15,
+              19,
+              21,
+              22,
+              25,
+              26,
+              28,
+              63
+            ],
+            "author": {
+              "text": "{\n  \"expression\": \"(a or b) and (c or d) and e and not f\"\n}",
+              "seconds": 0.829322499979753,
+              "usage": {
+                "prompt_tokens": 122,
+                "completion_tokens": 26,
+                "total_tokens": 148,
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0
+                }
+              },
+              "finish_reason": "stop"
+            },
+            "result": {
+              "typed": true,
+              "candidate": 4007657472,
+              "correct": false,
+              "passes_polarity": true,
+              "full_labels": 20,
+              "full_counterexample": 19,
+              "boundary_labels": 2,
+              "boundary_counterexample": 19,
+              "full_seconds": 1.1199997970834374e-05,
+              "boundary_seconds": 9.499999578110874e-05,
+              "minimal_true": [
+                21,
+                22,
+                25,
+                26
+              ],
+              "maximal_false": [
+                15,
+                19,
+                28,
+                63
+              ]
+            }
+          },
+          {
+            "id": "three_clauses:0",
+            "prompt": "A parcel is being evaluated for release. All three conditions must hold. One of notebook and archive matches. One of dispatch and ledger matches. Either the manifest matches or the registry fails.",
+            "negative": 32,
+            "expected": 17212757779817754336,
+            "reference_boundary": [
+              5,
+              6,
+              9,
+              10,
+              19,
+              28,
+              47,
+              53,
+              54,
+              57,
+              58
+            ],
+            "author": {
+              "text": "{\"expression\": \"(a or b) and (c or d) and (e or not f)\"}",
+              "seconds": 0.742088099999819,
+              "usage": {
+                "prompt_tokens": 124,
+                "completion_tokens": 23,
+                "total_tokens": 147,
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0
+                }
+              },
+              "finish_reason": "stop"
+            },
+            "result": {
+              "typed": true,
+              "candidate": 17212757779817754336,
+              "correct": true,
+              "passes_polarity": true,
+              "full_labels": 64,
+              "full_counterexample": null,
+              "boundary_labels": 11,
+              "boundary_counterexample": null,
+              "full_seconds": 1.9099999917671084e-05,
+              "boundary_seconds": 0.00012719997903332114,
+              "minimal_true": [
+                5,
+                6,
+                9,
+                10,
+                53,
+                54,
+                57,
+                58
+              ],
+              "maximal_false": [
+                19,
+                28,
+                47
+              ]
+            }
+          },
+          {
+            "id": "three_clauses:1",
+            "prompt": "A museum is evaluating a loan request. A case needs a notebook or archive match, a dispatch or ledger match, and a manifest match or a registry mismatch.",
+            "negative": 32,
+            "expected": 17212757779817754336,
+            "reference_boundary": [
+              5,
+              6,
+              9,
+              10,
+              19,
+              28,
+              47,
+              53,
+              54,
+              57,
+              58
+            ],
+            "author": {
+              "text": "{\"expression\": \"(a or b) and (c or d) and e\"}",
+              "seconds": 0.676323699997738,
+              "usage": {
+                "prompt_tokens": 119,
+                "completion_tokens": 18,
+                "total_tokens": 137,
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0
+                }
+              },
+              "finish_reason": "stop"
+            },
+            "result": {
+              "typed": true,
+              "candidate": 17212757779817693184,
+              "correct": false,
+              "passes_polarity": true,
+              "full_labels": 6,
+              "full_counterexample": 5,
+              "boundary_labels": 1,
+              "boundary_counterexample": 15,
+              "full_seconds": 9.300012607127428e-06,
+              "boundary_seconds": 0.00012809998588636518,
+              "minimal_true": [
+                53,
+                54,
+                57,
+                58
+              ],
+              "maximal_false": [
+                15,
+                19,
+                28
+              ]
+            }
+          },
+          {
+            "id": "two_of_three:0",
+            "prompt": "A parcel is being evaluated for release. Qualify when at least two of these groups succeed. Group one is notebook and archive matching. Group two is dispatch and ledger matching. Group three is manifest matching and registry failing.",
+            "negative": 32,
+            "expected": 9223512778512826368,
+            "reference_boundary": [
+              7,
+              11,
+              13,
+              14,
+              19,
+              21,
+              22,
+              25,
+              26,
+              28,
+              47,
+              55,
+              59,
+              61,
+              62
+            ],
+            "author": {
+              "text": "{\"expression\": \"(a and b) or (c and d) or (e and not f)\"}",
+              "seconds": 0.807552799989935,
+              "usage": {
+                "prompt_tokens": 131,
+                "completion_tokens": 23,
+                "total_tokens": 154,
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0
+                }
+              },
+              "finish_reason": "stop"
+            },
+            "result": {
+              "typed": true,
+              "candidate": 17908837185532983432,
+              "correct": false,
+              "passes_polarity": true,
+              "full_labels": 4,
+              "full_counterexample": 3,
+              "boundary_labels": 5,
+              "boundary_counterexample": 16,
+              "full_seconds": 6.999995093792677e-06,
+              "boundary_seconds": 0.00014219997683539987,
+              "minimal_true": [
+                16,
+                35,
+                44
+              ],
+              "maximal_false": [
+                5,
+                6,
+                9,
+                10,
+                53,
+                54,
+                57,
+                58
+              ]
+            }
+          },
+          {
+            "id": "two_of_three:1",
+            "prompt": "A museum is evaluating a loan request. Count successful pairs. Notebook with archive is successful if both match. Dispatch with ledger is successful if both match. Manifest with registry is successful if the first matches and the second fails. Two or more successful pairs qualify.",
+            "negative": 32,
+            "expected": 9223512778512826368,
+            "reference_boundary": [
+              7,
+              11,
+              13,
+              14,
+              19,
+              21,
+              22,
+              25,
+              26,
+              28,
+              47,
+              55,
+              59,
+              61,
+              62
+            ],
+            "author": {
+              "text": "{\"expression\": \"(a and b) or (c and d) or (e and not f)}\"\n}",
+              "seconds": 1.1298187999927904,
+              "usage": {
+                "prompt_tokens": 138,
+                "completion_tokens": 25,
+                "total_tokens": 163,
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0
+                }
+              },
+              "finish_reason": "stop"
+            },
+            "result": {
+              "typed": false,
+              "error": "Malformed infix rule expression."
+            }
+          },
+          {
+            "id": "alternative_triples:0",
+            "prompt": "A parcel is being evaluated for release. Either all three of notebook, archive, and dispatch match, or ledger and manifest match and registry fails.",
+            "negative": 32,
+            "expected": 9259542125404520576,
+            "reference_boundary": [
+              11,
+              13,
+              14,
+              19,
+              21,
+              22,
+              24,
+              39,
+              59,
+              61,
+              62
+            ],
+            "author": {
+              "text": "{\"expression\": \"(a and b and c) or (d and e and not f)\"}",
+              "seconds": 0.9039249999914318,
+              "usage": {
+                "prompt_tokens": 116,
+                "completion_tokens": 21,
+                "total_tokens": 137,
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0
+                }
+              },
+              "finish_reason": "stop"
+            },
+            "result": {
+              "typed": true,
+              "candidate": 9259542125404520576,
+              "correct": true,
+              "passes_polarity": true,
+              "full_labels": 64,
+              "full_counterexample": null,
+              "boundary_labels": 11,
+              "boundary_counterexample": null,
+              "full_seconds": 1.6300007700920105e-05,
+              "boundary_seconds": 0.00010749997454695404,
+              "minimal_true": [
+                24,
+                39
+              ],
+              "maximal_false": [
+                11,
+                13,
+                14,
+                19,
+                21,
+                22,
+                59,
+                61,
+                62
+              ]
+            }
+          },
+          {
+            "id": "alternative_triples:1",
+            "prompt": "A museum is evaluating a loan request. There are two independent ways to qualify. Match notebook, archive, and dispatch. Or match ledger and manifest while registry does not match.",
+            "negative": 32,
+            "expected": 9259542125404520576,
+            "reference_boundary": [
+              11,
+              13,
+              14,
+              19,
+              21,
+              22,
+              24,
+              39,
+              59,
+              61,
+              62
+            ],
+            "author": {
+              "text": "{\"expression\": \"(a and b and c) or (d and e and not f)\"}",
+              "seconds": 0.8024373000080232,
+              "usage": {
+                "prompt_tokens": 122,
+                "completion_tokens": 21,
+                "total_tokens": 143,
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0
+                }
+              },
+              "finish_reason": "stop"
+            },
+            "result": {
+              "typed": true,
+              "candidate": 9259542125404520576,
+              "correct": true,
+              "passes_polarity": true,
+              "full_labels": 64,
+              "full_counterexample": null,
+              "boundary_labels": 11,
+              "boundary_counterexample": null,
+              "full_seconds": 1.939997309818864e-05,
+              "boundary_seconds": 0.0001145999995060265,
+              "minimal_true": [
+                24,
+                39
+              ],
+              "maximal_false": [
+                11,
+                13,
+                14,
+                19,
+                21,
+                22,
+                59,
+                61,
+                62
+              ]
+            }
+          },
+          {
+            "id": "two_vetoes:0",
+            "prompt": "A parcel is being evaluated for release. The ledger must match, and at least one of notebook, archive, or dispatch must match. A match in either manifest or registry disqualifies the case.",
+            "negative": 48,
+            "expected": 65024,
+            "reference_boundary": [
+              7,
+              8,
+              9,
+              10,
+              12,
+              31,
+              47
+            ],
+            "author": {
+              "text": "{\"expression\": \"(d) and ((a) or (b) or (c)) and not (e) and not (f)\"}",
+              "seconds": 0.8658718999940902,
+              "usage": {
+                "prompt_tokens": 127,
+                "completion_tokens": 30,
+                "total_tokens": 157,
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0
+                }
+              },
+              "finish_reason": "stop"
+            },
+            "result": {
+              "typed": true,
+              "candidate": 65024,
+              "correct": true,
+              "passes_polarity": true,
+              "full_labels": 64,
+              "full_counterexample": null,
+              "boundary_labels": 7,
+              "boundary_counterexample": null,
+              "full_seconds": 1.9099999917671084e-05,
+              "boundary_seconds": 9.899999713525176e-05,
+              "minimal_true": [
+                9,
+                10,
+                12
+              ],
+              "maximal_false": [
+                7,
+                8,
+                31,
+                47
+              ]
+            }
+          },
+          {
+            "id": "two_vetoes:1",
+            "prompt": "A museum is evaluating a loan request. Reject any manifest or registry match. Otherwise require a matching ledger and at least one match among notebook, archive, and dispatch.",
+            "negative": 48,
+            "expected": 65024,
+            "reference_boundary": [
+              7,
+              8,
+              9,
+              10,
+              12,
+              31,
+              47
+            ],
+            "author": {
+              "text": "{\"expression\": \"(not e) or (not f)}\"}",
+              "seconds": 0.9388396000140347,
+              "usage": {
+                "prompt_tokens": 120,
+                "completion_tokens": 14,
+                "total_tokens": 134,
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0
+                }
+              },
+              "finish_reason": "stop"
+            },
+            "result": {
+              "typed": false,
+              "error": "Malformed infix rule expression."
+            }
+          },
+          {
+            "id": "single_joint_veto:0",
+            "prompt": "A parcel is being evaluated for release. Qualify on matching notebook and archive, or matching dispatch and ledger. Veto the result only if both manifest and registry match.",
+            "negative": 48,
+            "expected": 273267168966792,
+            "reference_boundary": [
+              5,
+              6,
+              9,
+              10,
+              19,
+              28,
+              35,
+              44,
+              63
+            ],
+            "author": {
+              "text": "{\"expression\": \"(a and b) or (c and d)}\"\n}",
+              "seconds": 1.0311387999972794,
+              "usage": {
+                "prompt_tokens": 121,
+                "completion_tokens": 18,
+                "total_tokens": 139,
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0
+                }
+              },
+              "finish_reason": "stop"
+            },
+            "result": {
+              "typed": false,
+              "error": "Malformed infix rule expression."
+            }
+          },
+          {
+            "id": "single_joint_veto:1",
+            "prompt": "A museum is evaluating a loan request. Both manifest and registry matching overrides every approval. Otherwise either a matching notebook with archive or a matching dispatch with ledger is sufficient.",
+            "negative": 48,
+            "expected": 273267168966792,
+            "reference_boundary": [
+              5,
+              6,
+              9,
+              10,
+              19,
+              28,
+              35,
+              44,
+              63
+            ],
+            "author": {
+              "text": "{\"expression\": \"(e or f) or ((a and b) or (c and d))\"}",
+              "seconds": 0.8193950999993831,
+              "usage": {
+                "prompt_tokens": 120,
+                "completion_tokens": 22,
+                "total_tokens": 142,
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0
+                }
+              },
+              "finish_reason": "stop"
+            },
+            "result": {
+              "typed": true,
+              "candidate": 18446744073709549704,
+              "correct": false,
+              "passes_polarity": false,
+              "full_labels": 17,
+              "full_counterexample": 16,
+              "boundary_labels": 0,
+              "full_seconds": 4.370001261122525e-05,
+              "boundary_seconds": 0.00011839999933727086
+            }
+          }
+        ],
+        "motif_catalogue": {
+          "schema": 1,
+          "revision": 1,
+          "revision_id": "844566f52a3de08f4c02d89da7604b2e4c48a09802b88247321a60c70a44dbf2",
+          "parent_revision_id": "4a2838d7777feda7bd378ab731f2757574f97cb7262d18e401dfa41a27124820",
+          "entries": [
+            {
+              "entry_id": "rules.monotone_boundary.visuaml-monotone-audit-9b",
+              "kind": "motif",
+              "name": "Exact boundary audit under signed monotonicity",
+              "version": 1,
+              "alignment": {
+                "axes": [],
+                "shape": [],
+                "dtype": "unknown",
+                "layout": "row_major",
+                "element_bytes": 0,
+                "alignment_bytes": 1
+              },
+              "tags": [
+                "counterexample_search",
+                "monotonicity",
+                "rule_verification"
+              ],
+              "evidence": {
+                "measurements": {
+                  "accepted_boundary_labels": 48,
+                  "accepted_full_labels": 320,
+                  "author_seconds": 10.444062199967448,
+                  "boundary_labels": 56,
+                  "correct": 5,
+                  "full_labels": 367,
+                  "off_class_hidden_errors": 646,
+                  "polarity_pass": 8,
+                  "policies": 12,
+                  "target_boundary_rows": 122,
+                  "typed": 9
+                },
+                "scope": "six declared Boolean input directions"
+              },
+              "evidence_hash": "b0540468d896be5e1311727241e5df1528acfc08eeee931ae98423e823a04382",
+              "content_hash": "6be79c8c33a1476d31fb14221bc8f61bc40caee0e8217f582bdbb51e366919f3",
+              "supersedes": null
+            }
+          ]
+        }
+      },
+      "aliases": {
+        "model": "visuaml-monotone-audit-9b",
+        "width": 6,
+        "source_sha256": "3022a5f03fe36237223c2241d82629ef5dc30345a8354b76cd5121328fc31677",
+        "aliases": true,
+        "replay_sha256": "4e3988b1b01d56b5582b7e88244eb1144d6d50649d7a44e5cb72a78fc0bff277",
+        "totals": {
+          "target_boundary_rows": 122,
+          "off_class_hidden_errors": 646,
+          "typed": 9,
+          "correct": 5,
+          "polarity_pass": 8,
+          "full_labels": 367,
+          "boundary_labels": 56,
+          "accepted_full_labels": 320,
+          "accepted_boundary_labels": 48,
+          "policies": 12,
+          "author_seconds": 10.444062199967448
+        },
+        "rows": [
+          {
+            "id": "two_routes:0",
+            "prompt": "A parcel is being evaluated for release. Require a manifest match and a registry mismatch. In addition, require either both notebook and archive matches or both dispatch and ledger matches.",
+            "negative": 32,
+            "expected": 4169662464,
+            "reference_boundary": [
+              15,
+              19,
+              21,
+              22,
+              25,
+              26,
+              28,
+              63
+            ],
+            "author": {
+              "text": "{\"expression\": \"(e and not f) and ((a and b) or (c and d))\"}",
+              "seconds": 0.8973486000031698,
+              "usage": {
+                "prompt_tokens": 121,
+                "completion_tokens": 23,
+                "total_tokens": 144,
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0
+                }
+              },
+              "finish_reason": "stop"
+            },
+            "result": {
+              "typed": true,
+              "candidate": 4169662464,
+              "correct": true,
+              "passes_polarity": true,
+              "full_labels": 64,
+              "full_counterexample": null,
+              "boundary_labels": 8,
+              "boundary_counterexample": null,
+              "full_seconds": 2.0400009816512465e-05,
+              "boundary_seconds": 0.00010030000703409314,
+              "minimal_true": [
+                19,
+                28
+              ],
+              "maximal_false": [
+                15,
+                21,
+                22,
+                25,
+                26,
+                63
+              ]
+            }
+          },
+          {
+            "id": "two_routes:1",
+            "prompt": "A museum is evaluating a loan request. The notebook plus archive and the dispatch plus ledger are two alternative routes. On either route the manifest must match and the registry must fail.",
+            "negative": 32,
+            "expected": 4169662464,
+            "reference_boundary": [
+              15,
+              19,
+              21,
+              22,
+              25,
+              26,
+              28,
+              63
+            ],
+            "author": {
+              "text": "{\n  \"expression\": \"(a or b) and (c or d) and e and not f\"\n}",
+              "seconds": 0.829322499979753,
+              "usage": {
+                "prompt_tokens": 122,
+                "completion_tokens": 26,
+                "total_tokens": 148,
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0
+                }
+              },
+              "finish_reason": "stop"
+            },
+            "result": {
+              "typed": true,
+              "candidate": 4007657472,
+              "correct": false,
+              "passes_polarity": true,
+              "full_labels": 20,
+              "full_counterexample": 19,
+              "boundary_labels": 2,
+              "boundary_counterexample": 19,
+              "full_seconds": 1.2600008631125093e-05,
+              "boundary_seconds": 0.00010349997319281101,
+              "minimal_true": [
+                21,
+                22,
+                25,
+                26
+              ],
+              "maximal_false": [
+                15,
+                19,
+                28,
+                63
+              ]
+            }
+          },
+          {
+            "id": "three_clauses:0",
+            "prompt": "A parcel is being evaluated for release. All three conditions must hold. One of notebook and archive matches. One of dispatch and ledger matches. Either the manifest matches or the registry fails.",
+            "negative": 32,
+            "expected": 17212757779817754336,
+            "reference_boundary": [
+              5,
+              6,
+              9,
+              10,
+              19,
+              28,
+              47,
+              53,
+              54,
+              57,
+              58
+            ],
+            "author": {
+              "text": "{\"expression\": \"(a or b) and (c or d) and (e or not f)\"}",
+              "seconds": 0.742088099999819,
+              "usage": {
+                "prompt_tokens": 124,
+                "completion_tokens": 23,
+                "total_tokens": 147,
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0
+                }
+              },
+              "finish_reason": "stop"
+            },
+            "result": {
+              "typed": true,
+              "candidate": 17212757779817754336,
+              "correct": true,
+              "passes_polarity": true,
+              "full_labels": 64,
+              "full_counterexample": null,
+              "boundary_labels": 11,
+              "boundary_counterexample": null,
+              "full_seconds": 1.810002140700817e-05,
+              "boundary_seconds": 0.00011789999553002417,
+              "minimal_true": [
+                5,
+                6,
+                9,
+                10,
+                53,
+                54,
+                57,
+                58
+              ],
+              "maximal_false": [
+                19,
+                28,
+                47
+              ]
+            }
+          },
+          {
+            "id": "three_clauses:1",
+            "prompt": "A museum is evaluating a loan request. A case needs a notebook or archive match, a dispatch or ledger match, and a manifest match or a registry mismatch.",
+            "negative": 32,
+            "expected": 17212757779817754336,
+            "reference_boundary": [
+              5,
+              6,
+              9,
+              10,
+              19,
+              28,
+              47,
+              53,
+              54,
+              57,
+              58
+            ],
+            "author": {
+              "text": "{\"expression\": \"(a or b) and (c or d) and e\"}",
+              "seconds": 0.676323699997738,
+              "usage": {
+                "prompt_tokens": 119,
+                "completion_tokens": 18,
+                "total_tokens": 137,
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0
+                }
+              },
+              "finish_reason": "stop"
+            },
+            "result": {
+              "typed": true,
+              "candidate": 17212757779817693184,
+              "correct": false,
+              "passes_polarity": true,
+              "full_labels": 6,
+              "full_counterexample": 5,
+              "boundary_labels": 1,
+              "boundary_counterexample": 15,
+              "full_seconds": 8.100003469735384e-06,
+              "boundary_seconds": 0.00011779999476857483,
+              "minimal_true": [
+                53,
+                54,
+                57,
+                58
+              ],
+              "maximal_false": [
+                15,
+                19,
+                28
+              ]
+            }
+          },
+          {
+            "id": "two_of_three:0",
+            "prompt": "A parcel is being evaluated for release. Qualify when at least two of these groups succeed. Group one is notebook and archive matching. Group two is dispatch and ledger matching. Group three is manifest matching and registry failing.",
+            "negative": 32,
+            "expected": 9223512778512826368,
+            "reference_boundary": [
+              7,
+              11,
+              13,
+              14,
+              19,
+              21,
+              22,
+              25,
+              26,
+              28,
+              47,
+              55,
+              59,
+              61,
+              62
+            ],
+            "author": {
+              "text": "{\"expression\": \"(a and b) or (c and d) or (e and not f)\"}",
+              "seconds": 0.807552799989935,
+              "usage": {
+                "prompt_tokens": 131,
+                "completion_tokens": 23,
+                "total_tokens": 154,
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0
+                }
+              },
+              "finish_reason": "stop"
+            },
+            "result": {
+              "typed": true,
+              "candidate": 17908837185532983432,
+              "correct": false,
+              "passes_polarity": true,
+              "full_labels": 4,
+              "full_counterexample": 3,
+              "boundary_labels": 5,
+              "boundary_counterexample": 16,
+              "full_seconds": 8.700008038431406e-06,
+              "boundary_seconds": 0.00012839998817071319,
+              "minimal_true": [
+                16,
+                35,
+                44
+              ],
+              "maximal_false": [
+                5,
+                6,
+                9,
+                10,
+                53,
+                54,
+                57,
+                58
+              ]
+            }
+          },
+          {
+            "id": "two_of_three:1",
+            "prompt": "A museum is evaluating a loan request. Count successful pairs. Notebook with archive is successful if both match. Dispatch with ledger is successful if both match. Manifest with registry is successful if the first matches and the second fails. Two or more successful pairs qualify.",
+            "negative": 32,
+            "expected": 9223512778512826368,
+            "reference_boundary": [
+              7,
+              11,
+              13,
+              14,
+              19,
+              21,
+              22,
+              25,
+              26,
+              28,
+              47,
+              55,
+              59,
+              61,
+              62
+            ],
+            "author": {
+              "text": "{\"expression\": \"(a and b) or (c and d) or (e and not f)}\"\n}",
+              "seconds": 1.1298187999927904,
+              "usage": {
+                "prompt_tokens": 138,
+                "completion_tokens": 25,
+                "total_tokens": 163,
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0
+                }
+              },
+              "finish_reason": "stop"
+            },
+            "result": {
+              "typed": false,
+              "error": "Alias syntax allows only Boolean variables, parentheses, and logical operators."
+            }
+          },
+          {
+            "id": "alternative_triples:0",
+            "prompt": "A parcel is being evaluated for release. Either all three of notebook, archive, and dispatch match, or ledger and manifest match and registry fails.",
+            "negative": 32,
+            "expected": 9259542125404520576,
+            "reference_boundary": [
+              11,
+              13,
+              14,
+              19,
+              21,
+              22,
+              24,
+              39,
+              59,
+              61,
+              62
+            ],
+            "author": {
+              "text": "{\"expression\": \"(a and b and c) or (d and e and not f)\"}",
+              "seconds": 0.9039249999914318,
+              "usage": {
+                "prompt_tokens": 116,
+                "completion_tokens": 21,
+                "total_tokens": 137,
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0
+                }
+              },
+              "finish_reason": "stop"
+            },
+            "result": {
+              "typed": true,
+              "candidate": 9259542125404520576,
+              "correct": true,
+              "passes_polarity": true,
+              "full_labels": 64,
+              "full_counterexample": null,
+              "boundary_labels": 11,
+              "boundary_counterexample": null,
+              "full_seconds": 1.6200006939470768e-05,
+              "boundary_seconds": 0.00011019999510608613,
+              "minimal_true": [
+                24,
+                39
+              ],
+              "maximal_false": [
+                11,
+                13,
+                14,
+                19,
+                21,
+                22,
+                59,
+                61,
+                62
+              ]
+            }
+          },
+          {
+            "id": "alternative_triples:1",
+            "prompt": "A museum is evaluating a loan request. There are two independent ways to qualify. Match notebook, archive, and dispatch. Or match ledger and manifest while registry does not match.",
+            "negative": 32,
+            "expected": 9259542125404520576,
+            "reference_boundary": [
+              11,
+              13,
+              14,
+              19,
+              21,
+              22,
+              24,
+              39,
+              59,
+              61,
+              62
+            ],
+            "author": {
+              "text": "{\"expression\": \"(a and b and c) or (d and e and not f)\"}",
+              "seconds": 0.8024373000080232,
+              "usage": {
+                "prompt_tokens": 122,
+                "completion_tokens": 21,
+                "total_tokens": 143,
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0
+                }
+              },
+              "finish_reason": "stop"
+            },
+            "result": {
+              "typed": true,
+              "candidate": 9259542125404520576,
+              "correct": true,
+              "passes_polarity": true,
+              "full_labels": 64,
+              "full_counterexample": null,
+              "boundary_labels": 11,
+              "boundary_counterexample": null,
+              "full_seconds": 1.880002673715353e-05,
+              "boundary_seconds": 0.0001653999788686633,
+              "minimal_true": [
+                24,
+                39
+              ],
+              "maximal_false": [
+                11,
+                13,
+                14,
+                19,
+                21,
+                22,
+                59,
+                61,
+                62
+              ]
+            }
+          },
+          {
+            "id": "two_vetoes:0",
+            "prompt": "A parcel is being evaluated for release. The ledger must match, and at least one of notebook, archive, or dispatch must match. A match in either manifest or registry disqualifies the case.",
+            "negative": 48,
+            "expected": 65024,
+            "reference_boundary": [
+              7,
+              8,
+              9,
+              10,
+              12,
+              31,
+              47
+            ],
+            "author": {
+              "text": "{\"expression\": \"(d) and ((a) or (b) or (c)) and not (e) and not (f)\"}",
+              "seconds": 0.8658718999940902,
+              "usage": {
+                "prompt_tokens": 127,
+                "completion_tokens": 30,
+                "total_tokens": 157,
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0
+                }
+              },
+              "finish_reason": "stop"
+            },
+            "result": {
+              "typed": true,
+              "candidate": 65024,
+              "correct": true,
+              "passes_polarity": true,
+              "full_labels": 64,
+              "full_counterexample": null,
+              "boundary_labels": 7,
+              "boundary_counterexample": null,
+              "full_seconds": 1.6699981642886996e-05,
+              "boundary_seconds": 0.00014680001186206937,
+              "minimal_true": [
+                9,
+                10,
+                12
+              ],
+              "maximal_false": [
+                7,
+                8,
+                31,
+                47
+              ]
+            }
+          },
+          {
+            "id": "two_vetoes:1",
+            "prompt": "A museum is evaluating a loan request. Reject any manifest or registry match. Otherwise require a matching ledger and at least one match among notebook, archive, and dispatch.",
+            "negative": 48,
+            "expected": 65024,
+            "reference_boundary": [
+              7,
+              8,
+              9,
+              10,
+              12,
+              31,
+              47
+            ],
+            "author": {
+              "text": "{\"expression\": \"(not e) or (not f)}\"}",
+              "seconds": 0.9388396000140347,
+              "usage": {
+                "prompt_tokens": 120,
+                "completion_tokens": 14,
+                "total_tokens": 134,
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0
+                }
+              },
+              "finish_reason": "stop"
+            },
+            "result": {
+              "typed": false,
+              "error": "Alias syntax allows only Boolean variables, parentheses, and logical operators."
+            }
+          },
+          {
+            "id": "single_joint_veto:0",
+            "prompt": "A parcel is being evaluated for release. Qualify on matching notebook and archive, or matching dispatch and ledger. Veto the result only if both manifest and registry match.",
+            "negative": 48,
+            "expected": 273267168966792,
+            "reference_boundary": [
+              5,
+              6,
+              9,
+              10,
+              19,
+              28,
+              35,
+              44,
+              63
+            ],
+            "author": {
+              "text": "{\"expression\": \"(a and b) or (c and d)}\"\n}",
+              "seconds": 1.0311387999972794,
+              "usage": {
+                "prompt_tokens": 121,
+                "completion_tokens": 18,
+                "total_tokens": 139,
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0
+                }
+              },
+              "finish_reason": "stop"
+            },
+            "result": {
+              "typed": false,
+              "error": "Alias syntax allows only Boolean variables, parentheses, and logical operators."
+            }
+          },
+          {
+            "id": "single_joint_veto:1",
+            "prompt": "A museum is evaluating a loan request. Both manifest and registry matching overrides every approval. Otherwise either a matching notebook with archive or a matching dispatch with ledger is sufficient.",
+            "negative": 48,
+            "expected": 273267168966792,
+            "reference_boundary": [
+              5,
+              6,
+              9,
+              10,
+              19,
+              28,
+              35,
+              44,
+              63
+            ],
+            "author": {
+              "text": "{\"expression\": \"(e or f) or ((a and b) or (c and d))\"}",
+              "seconds": 0.8193950999993831,
+              "usage": {
+                "prompt_tokens": 120,
+                "completion_tokens": 22,
+                "total_tokens": 142,
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0
+                }
+              },
+              "finish_reason": "stop"
+            },
+            "result": {
+              "typed": true,
+              "candidate": 18446744073709549704,
+              "correct": false,
+              "passes_polarity": false,
+              "full_labels": 17,
+              "full_counterexample": 16,
+              "boundary_labels": 0,
+              "full_seconds": 1.2899981811642647e-05,
+              "boundary_seconds": 5.8900011936202645e-05
+            }
+          }
+        ],
+        "motif_catalogue": {
+          "schema": 1,
+          "revision": 1,
+          "revision_id": "844566f52a3de08f4c02d89da7604b2e4c48a09802b88247321a60c70a44dbf2",
+          "parent_revision_id": "4a2838d7777feda7bd378ab731f2757574f97cb7262d18e401dfa41a27124820",
+          "entries": [
+            {
+              "entry_id": "rules.monotone_boundary.visuaml-monotone-audit-9b",
+              "kind": "motif",
+              "name": "Exact boundary audit under signed monotonicity",
+              "version": 1,
+              "alignment": {
+                "axes": [],
+                "shape": [],
+                "dtype": "unknown",
+                "layout": "row_major",
+                "element_bytes": 0,
+                "alignment_bytes": 1
+              },
+              "tags": [
+                "counterexample_search",
+                "monotonicity",
+                "rule_verification"
+              ],
+              "evidence": {
+                "measurements": {
+                  "accepted_boundary_labels": 48,
+                  "accepted_full_labels": 320,
+                  "author_seconds": 10.444062199967448,
+                  "boundary_labels": 56,
+                  "correct": 5,
+                  "full_labels": 367,
+                  "off_class_hidden_errors": 646,
+                  "polarity_pass": 8,
+                  "policies": 12,
+                  "target_boundary_rows": 122,
+                  "typed": 9
+                },
+                "scope": "six declared Boolean input directions"
+              },
+              "evidence_hash": "b0540468d896be5e1311727241e5df1528acfc08eeee931ae98423e823a04382",
+              "content_hash": "6be79c8c33a1476d31fb14221bc8f61bc40caee0e8217f582bdbb51e366919f3",
+              "supersedes": null
+            }
+          ]
+        }
+      }
+    }
+  },
+  "scaling": [
+    {
+      "width": 3,
+      "full": 8,
+      "conjunction": 4,
+      "majority": 6
+    },
+    {
+      "width": 6,
+      "full": 64,
+      "conjunction": 7,
+      "majority": 35
+    },
+    {
+      "width": 9,
+      "full": 512,
+      "conjunction": 10,
+      "majority": 252
+    },
+    {
+      "width": 12,
+      "full": 4096,
+      "conjunction": 13,
+      "majority": 1716
+    }
+  ]
+}
