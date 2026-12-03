@@ -134,7 +134,7 @@ def propose(reader, response_matrix, dose):
 
 def trial(net, inputs, doses):
     history, suffix, planned, heldout, other_suffix = inputs
-    initial = net.advance(net.empty(1), history).squeeze(0)
+    initial = net.advance(net.empty(1).squeeze(0), history)
     fit_response = response(net, initial, suffix, planned)
     tests = {"planned": fit_response, "unseen_future": response(net, initial, suffix, heldout),
              "unseen_suffix": response(net, initial, other_suffix, heldout)}
