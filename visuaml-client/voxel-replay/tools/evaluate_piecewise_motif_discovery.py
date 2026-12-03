@@ -266,6 +266,7 @@ def boundary_order_controls():
         "global_quadratic": lambda x: x**2,
         "global_cubic": lambda x: x**3,
         "steep_smooth_hinge": lambda x: positive(x, 32.),
+        "very_steep_smooth_hinge": lambda x: positive(x, 256.),
     }
     rows = []
     for kind, f in functions.items():

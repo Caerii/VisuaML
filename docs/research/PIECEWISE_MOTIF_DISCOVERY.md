@@ -40,6 +40,16 @@ With bounded observation error the second probe incurs error up to
 $6\epsilon/h^2$. A finer probe can therefore make detection harder on
 noisy data. The multidimensional search below targets a jump in slope.
 
+A steep smooth gate can look like a hard boundary at both measured
+scales. In the known-boundary control, increasing softplus steepness
+from 32 to 256 makes its two-scale slope statistic pass the same
+threshold as a hard hinge. In fact the smooth approximation is within
+$\log(2)/\beta$ of the hinge everywhere. Where two predictions differ by
+at most twice the noise bound, both can admit the same measurement.
+The Lean check includes this interval-overlap argument. A finite
+probe therefore identifies a regime at the resolution of the test and
+against its declared alternatives.
+
 ## What happened on held-out systems
 
 With the true planes represented in the candidate dictionary, the test
@@ -74,10 +84,10 @@ boundary. Both methods recovered 16/16 moved switches and labeled
 was 0.000137 with targeted queries and 0.000491 with random queries.
 For the quadratic cases, it was 0.000270 and 0.000336. After the shared
 dictionary fit, the targeted refinement and confirmation took about
-1.6–1.8 ms median across the two switched families, versus 41–53 ms
-for the tested random-query coordinate search. The query budget and
-these timings are specific to the synthetic transition oracle and
-the two implementations.
+1–2 ms median across the two switched families, versus 40–132 ms
+for the tested random-query coordinate search on the same desktop.
+These small timings vary with host load. The query budget and error
+comparisons are specific to the synthetic oracle and implementations.
 
 The targeted scans used noiseless output access. The regular training
 and validation observations used bounded noise. Scope the result to
