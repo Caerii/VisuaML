@@ -1,0 +1,1674 @@
+{
+  "source": [
+    "(eq binding binding_yes)",
+    "(ne scope other)",
+    "(le start asof)",
+    "(lt asof expiry)",
+    "(if (eq scope team) (add start boost) start)"
+  ],
+  "validation_cases": 648,
+  "validation_seconds": 0.5631713999900967,
+  "guest_type_error": {
+    "error": "type mismatch",
+    "instruction": 2
+  },
+  "dialogue": [
+    {
+      "rejected_source": "(add start asof)",
+      "guest_diagnostic": {
+        "error": "type mismatch",
+        "instruction": 2
+      },
+      "response": {
+        "raw": "{\n  \"boost_when\": \"team\"\n}",
+        "usage": {
+          "prompt_tokens": 62,
+          "completion_tokens": 18,
+          "total_tokens": 80,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "seconds": 0.5612473000073805,
+        "prompt_sha256": "e365920e13078f12c9a1eea2026047fabd43d615ce59f6a3aa07cf0ce713555c",
+        "lowered_repair": "(if (eq scope team) (add start boost) start)"
+      },
+      "outcomes": [
+        {
+          "value": 738041
+        },
+        {
+          "value": 1738041
+        }
+      ],
+      "exact": true
+    }
+  ],
+  "training": {
+    "training_seconds": 2.4963360000110697,
+    "train_episodes": 768,
+    "steps": 120,
+    "parameters": 371,
+    "seed": 66329,
+    "support_seed": 425290
+  },
+  "episodes": [
+    {
+      "support": [
+        [
+          186,
+          -1
+        ],
+        [
+          59,
+          -1
+        ],
+        [
+          -22,
+          1
+        ],
+        [
+          67,
+          -1
+        ]
+      ],
+      "expected": 0,
+      "installed": {
+        "revision": 4,
+        "boost": 0
+      },
+      "rejected": [
+        {
+          "error": "expected Days"
+        },
+        {
+          "error": "weight outside approved set"
+        },
+        {
+          "error": "stale revision"
+        }
+      ],
+      "ranks": [
+        738030,
+        738053,
+        -1
+      ],
+      "expected_ranks": [
+        738030,
+        738053,
+        -1
+      ]
+    },
+    {
+      "support": [
+        [
+          57,
+          1
+        ],
+        [
+          -16,
+          1
+        ],
+        [
+          67,
+          -1
+        ],
+        [
+          194,
+          -1
+        ]
+      ],
+      "expected": 60,
+      "installed": {
+        "revision": 5,
+        "boost": 60
+      },
+      "rejected": [
+        {
+          "error": "expected Days"
+        },
+        {
+          "error": "weight outside approved set"
+        },
+        {
+          "error": "stale revision"
+        }
+      ],
+      "ranks": [
+        738090,
+        738053,
+        -1
+      ],
+      "expected_ranks": [
+        738090,
+        738053,
+        -1
+      ]
+    },
+    {
+      "support": [
+        [
+          207,
+          1
+        ],
+        [
+          -21,
+          1
+        ],
+        [
+          63,
+          1
+        ],
+        [
+          50,
+          1
+        ]
+      ],
+      "expected": 1000000,
+      "installed": {
+        "revision": 6,
+        "boost": 1000000
+      },
+      "rejected": [
+        {
+          "error": "expected Days"
+        },
+        {
+          "error": "weight outside approved set"
+        },
+        {
+          "error": "stale revision"
+        }
+      ],
+      "ranks": [
+        1738030,
+        738053,
+        -1
+      ],
+      "expected_ranks": [
+        1738030,
+        738053,
+        -1
+      ]
+    },
+    {
+      "support": [
+        [
+          -25,
+          1
+        ],
+        [
+          58,
+          -1
+        ],
+        [
+          180,
+          -1
+        ],
+        [
+          61,
+          -1
+        ]
+      ],
+      "expected": 0,
+      "installed": {
+        "revision": 7,
+        "boost": 0
+      },
+      "rejected": [
+        {
+          "error": "expected Days"
+        },
+        {
+          "error": "weight outside approved set"
+        },
+        {
+          "error": "stale revision"
+        }
+      ],
+      "ranks": [
+        738030,
+        738053,
+        -1
+      ],
+      "expected_ranks": [
+        738030,
+        738053,
+        -1
+      ]
+    },
+    {
+      "support": [
+        [
+          203,
+          -1
+        ],
+        [
+          67,
+          -1
+        ],
+        [
+          -6,
+          1
+        ],
+        [
+          48,
+          1
+        ]
+      ],
+      "expected": 60,
+      "installed": {
+        "revision": 8,
+        "boost": 60
+      },
+      "rejected": [
+        {
+          "error": "expected Days"
+        },
+        {
+          "error": "weight outside approved set"
+        },
+        {
+          "error": "stale revision"
+        }
+      ],
+      "ranks": [
+        738090,
+        738053,
+        -1
+      ],
+      "expected_ranks": [
+        738090,
+        738053,
+        -1
+      ]
+    },
+    {
+      "support": [
+        [
+          58,
+          1
+        ],
+        [
+          195,
+          1
+        ],
+        [
+          -14,
+          1
+        ],
+        [
+          67,
+          1
+        ]
+      ],
+      "expected": 1000000,
+      "installed": {
+        "revision": 9,
+        "boost": 1000000
+      },
+      "rejected": [
+        {
+          "error": "expected Days"
+        },
+        {
+          "error": "weight outside approved set"
+        },
+        {
+          "error": "stale revision"
+        }
+      ],
+      "ranks": [
+        1738030,
+        738053,
+        -1
+      ],
+      "expected_ranks": [
+        1738030,
+        738053,
+        -1
+      ]
+    },
+    {
+      "support": [
+        [
+          53,
+          -1
+        ],
+        [
+          66,
+          -1
+        ],
+        [
+          211,
+          -1
+        ],
+        [
+          -9,
+          1
+        ]
+      ],
+      "expected": 0,
+      "installed": {
+        "revision": 10,
+        "boost": 0
+      },
+      "rejected": [
+        {
+          "error": "expected Days"
+        },
+        {
+          "error": "weight outside approved set"
+        },
+        {
+          "error": "stale revision"
+        }
+      ],
+      "ranks": [
+        738030,
+        738053,
+        -1
+      ],
+      "expected_ranks": [
+        738030,
+        738053,
+        -1
+      ]
+    },
+    {
+      "support": [
+        [
+          -12,
+          1
+        ],
+        [
+          51,
+          1
+        ],
+        [
+          69,
+          -1
+        ],
+        [
+          206,
+          -1
+        ]
+      ],
+      "expected": 60,
+      "installed": {
+        "revision": 11,
+        "boost": 60
+      },
+      "rejected": [
+        {
+          "error": "expected Days"
+        },
+        {
+          "error": "weight outside approved set"
+        },
+        {
+          "error": "stale revision"
+        }
+      ],
+      "ranks": [
+        738090,
+        738053,
+        -1
+      ],
+      "expected_ranks": [
+        738090,
+        738053,
+        -1
+      ]
+    },
+    {
+      "support": [
+        [
+          59,
+          1
+        ],
+        [
+          70,
+          1
+        ],
+        [
+          220,
+          1
+        ],
+        [
+          -29,
+          1
+        ]
+      ],
+      "expected": 1000000,
+      "installed": {
+        "revision": 12,
+        "boost": 1000000
+      },
+      "rejected": [
+        {
+          "error": "expected Days"
+        },
+        {
+          "error": "weight outside approved set"
+        },
+        {
+          "error": "stale revision"
+        }
+      ],
+      "ranks": [
+        1738030,
+        738053,
+        -1
+      ],
+      "expected_ranks": [
+        1738030,
+        738053,
+        -1
+      ]
+    },
+    {
+      "support": [
+        [
+          70,
+          -1
+        ],
+        [
+          213,
+          -1
+        ],
+        [
+          -9,
+          1
+        ],
+        [
+          54,
+          -1
+        ]
+      ],
+      "expected": 0,
+      "installed": {
+        "revision": 13,
+        "boost": 0
+      },
+      "rejected": [
+        {
+          "error": "expected Days"
+        },
+        {
+          "error": "weight outside approved set"
+        },
+        {
+          "error": "stale revision"
+        }
+      ],
+      "ranks": [
+        738030,
+        738053,
+        -1
+      ],
+      "expected_ranks": [
+        738030,
+        738053,
+        -1
+      ]
+    },
+    {
+      "support": [
+        [
+          75,
+          -1
+        ],
+        [
+          198,
+          -1
+        ],
+        [
+          -2,
+          1
+        ],
+        [
+          50,
+          1
+        ]
+      ],
+      "expected": 60,
+      "installed": {
+        "revision": 14,
+        "boost": 60
+      },
+      "rejected": [
+        {
+          "error": "expected Days"
+        },
+        {
+          "error": "weight outside approved set"
+        },
+        {
+          "error": "stale revision"
+        }
+      ],
+      "ranks": [
+        738090,
+        738053,
+        -1
+      ],
+      "expected_ranks": [
+        738090,
+        738053,
+        -1
+      ]
+    },
+    {
+      "support": [
+        [
+          58,
+          1
+        ],
+        [
+          61,
+          1
+        ],
+        [
+          209,
+          1
+        ],
+        [
+          -30,
+          1
+        ]
+      ],
+      "expected": 1000000,
+      "installed": {
+        "revision": 15,
+        "boost": 1000000
+      },
+      "rejected": [
+        {
+          "error": "expected Days"
+        },
+        {
+          "error": "weight outside approved set"
+        },
+        {
+          "error": "stale revision"
+        }
+      ],
+      "ranks": [
+        1738030,
+        738053,
+        -1
+      ],
+      "expected_ranks": [
+        1738030,
+        738053,
+        -1
+      ]
+    },
+    {
+      "support": [
+        [
+          70,
+          -1
+        ],
+        [
+          57,
+          -1
+        ],
+        [
+          196,
+          -1
+        ],
+        [
+          -2,
+          1
+        ]
+      ],
+      "expected": 0,
+      "installed": {
+        "revision": 16,
+        "boost": 0
+      },
+      "rejected": [
+        {
+          "error": "expected Days"
+        },
+        {
+          "error": "weight outside approved set"
+        },
+        {
+          "error": "stale revision"
+        }
+      ],
+      "ranks": [
+        738030,
+        738053,
+        -1
+      ],
+      "expected_ranks": [
+        738030,
+        738053,
+        -1
+      ]
+    },
+    {
+      "support": [
+        [
+          70,
+          -1
+        ],
+        [
+          -30,
+          1
+        ],
+        [
+          56,
+          1
+        ],
+        [
+          193,
+          -1
+        ]
+      ],
+      "expected": 60,
+      "installed": {
+        "revision": 17,
+        "boost": 60
+      },
+      "rejected": [
+        {
+          "error": "expected Days"
+        },
+        {
+          "error": "weight outside approved set"
+        },
+        {
+          "error": "stale revision"
+        }
+      ],
+      "ranks": [
+        738090,
+        738053,
+        -1
+      ],
+      "expected_ranks": [
+        738090,
+        738053,
+        -1
+      ]
+    },
+    {
+      "support": [
+        [
+          73,
+          1
+        ],
+        [
+          -14,
+          1
+        ],
+        [
+          214,
+          1
+        ],
+        [
+          49,
+          1
+        ]
+      ],
+      "expected": 1000000,
+      "installed": {
+        "revision": 18,
+        "boost": 1000000
+      },
+      "rejected": [
+        {
+          "error": "expected Days"
+        },
+        {
+          "error": "weight outside approved set"
+        },
+        {
+          "error": "stale revision"
+        }
+      ],
+      "ranks": [
+        1738030,
+        738053,
+        -1
+      ],
+      "expected_ranks": [
+        1738030,
+        738053,
+        -1
+      ]
+    },
+    {
+      "support": [
+        [
+          64,
+          -1
+        ],
+        [
+          -14,
+          1
+        ],
+        [
+          180,
+          -1
+        ],
+        [
+          48,
+          -1
+        ]
+      ],
+      "expected": 0,
+      "installed": {
+        "revision": 19,
+        "boost": 0
+      },
+      "rejected": [
+        {
+          "error": "expected Days"
+        },
+        {
+          "error": "weight outside approved set"
+        },
+        {
+          "error": "stale revision"
+        }
+      ],
+      "ranks": [
+        738030,
+        738053,
+        -1
+      ],
+      "expected_ranks": [
+        738030,
+        738053,
+        -1
+      ]
+    },
+    {
+      "support": [
+        [
+          -7,
+          1
+        ],
+        [
+          53,
+          1
+        ],
+        [
+          68,
+          -1
+        ],
+        [
+          198,
+          -1
+        ]
+      ],
+      "expected": 60,
+      "installed": {
+        "revision": 20,
+        "boost": 60
+      },
+      "rejected": [
+        {
+          "error": "expected Days"
+        },
+        {
+          "error": "weight outside approved set"
+        },
+        {
+          "error": "stale revision"
+        }
+      ],
+      "ranks": [
+        738090,
+        738053,
+        -1
+      ],
+      "expected_ranks": [
+        738090,
+        738053,
+        -1
+      ]
+    },
+    {
+      "support": [
+        [
+          74,
+          1
+        ],
+        [
+          59,
+          1
+        ],
+        [
+          212,
+          1
+        ],
+        [
+          -12,
+          1
+        ]
+      ],
+      "expected": 1000000,
+      "installed": {
+        "revision": 21,
+        "boost": 1000000
+      },
+      "rejected": [
+        {
+          "error": "expected Days"
+        },
+        {
+          "error": "weight outside approved set"
+        },
+        {
+          "error": "stale revision"
+        }
+      ],
+      "ranks": [
+        1738030,
+        738053,
+        -1
+      ],
+      "expected_ranks": [
+        1738030,
+        738053,
+        -1
+      ]
+    },
+    {
+      "support": [
+        [
+          219,
+          -1
+        ],
+        [
+          55,
+          -1
+        ],
+        [
+          62,
+          -1
+        ],
+        [
+          -2,
+          1
+        ]
+      ],
+      "expected": 0,
+      "installed": {
+        "revision": 22,
+        "boost": 0
+      },
+      "rejected": [
+        {
+          "error": "expected Days"
+        },
+        {
+          "error": "weight outside approved set"
+        },
+        {
+          "error": "stale revision"
+        }
+      ],
+      "ranks": [
+        738030,
+        738053,
+        -1
+      ],
+      "expected_ranks": [
+        738030,
+        738053,
+        -1
+      ]
+    },
+    {
+      "support": [
+        [
+          -12,
+          1
+        ],
+        [
+          75,
+          -1
+        ],
+        [
+          56,
+          1
+        ],
+        [
+          181,
+          -1
+        ]
+      ],
+      "expected": 60,
+      "installed": {
+        "revision": 23,
+        "boost": 60
+      },
+      "rejected": [
+        {
+          "error": "expected Days"
+        },
+        {
+          "error": "weight outside approved set"
+        },
+        {
+          "error": "stale revision"
+        }
+      ],
+      "ranks": [
+        738090,
+        738053,
+        -1
+      ],
+      "expected_ranks": [
+        738090,
+        738053,
+        -1
+      ]
+    },
+    {
+      "support": [
+        [
+          58,
+          1
+        ],
+        [
+          -20,
+          1
+        ],
+        [
+          185,
+          1
+        ],
+        [
+          73,
+          1
+        ]
+      ],
+      "expected": 1000000,
+      "installed": {
+        "revision": 24,
+        "boost": 1000000
+      },
+      "rejected": [
+        {
+          "error": "expected Days"
+        },
+        {
+          "error": "weight outside approved set"
+        },
+        {
+          "error": "stale revision"
+        }
+      ],
+      "ranks": [
+        1738030,
+        738053,
+        -1
+      ],
+      "expected_ranks": [
+        1738030,
+        738053,
+        -1
+      ]
+    },
+    {
+      "support": [
+        [
+          70,
+          -1
+        ],
+        [
+          54,
+          -1
+        ],
+        [
+          192,
+          -1
+        ],
+        [
+          -25,
+          1
+        ]
+      ],
+      "expected": 0,
+      "installed": {
+        "revision": 25,
+        "boost": 0
+      },
+      "rejected": [
+        {
+          "error": "expected Days"
+        },
+        {
+          "error": "weight outside approved set"
+        },
+        {
+          "error": "stale revision"
+        }
+      ],
+      "ranks": [
+        738030,
+        738053,
+        -1
+      ],
+      "expected_ranks": [
+        738030,
+        738053,
+        -1
+      ]
+    },
+    {
+      "support": [
+        [
+          65,
+          -1
+        ],
+        [
+          58,
+          1
+        ],
+        [
+          -6,
+          1
+        ],
+        [
+          194,
+          -1
+        ]
+      ],
+      "expected": 60,
+      "installed": {
+        "revision": 26,
+        "boost": 60
+      },
+      "rejected": [
+        {
+          "error": "expected Days"
+        },
+        {
+          "error": "weight outside approved set"
+        },
+        {
+          "error": "stale revision"
+        }
+      ],
+      "ranks": [
+        738090,
+        738053,
+        -1
+      ],
+      "expected_ranks": [
+        738090,
+        738053,
+        -1
+      ]
+    },
+    {
+      "support": [
+        [
+          -16,
+          1
+        ],
+        [
+          61,
+          1
+        ],
+        [
+          58,
+          1
+        ],
+        [
+          191,
+          1
+        ]
+      ],
+      "expected": 1000000,
+      "installed": {
+        "revision": 27,
+        "boost": 1000000
+      },
+      "rejected": [
+        {
+          "error": "expected Days"
+        },
+        {
+          "error": "weight outside approved set"
+        },
+        {
+          "error": "stale revision"
+        }
+      ],
+      "ranks": [
+        1738030,
+        738053,
+        -1
+      ],
+      "expected_ranks": [
+        1738030,
+        738053,
+        -1
+      ]
+    },
+    {
+      "support": [
+        [
+          209,
+          -1
+        ],
+        [
+          66,
+          -1
+        ],
+        [
+          -2,
+          1
+        ],
+        [
+          47,
+          -1
+        ]
+      ],
+      "expected": 0,
+      "installed": {
+        "revision": 28,
+        "boost": 0
+      },
+      "rejected": [
+        {
+          "error": "expected Days"
+        },
+        {
+          "error": "weight outside approved set"
+        },
+        {
+          "error": "stale revision"
+        }
+      ],
+      "ranks": [
+        738030,
+        738053,
+        -1
+      ],
+      "expected_ranks": [
+        738030,
+        738053,
+        -1
+      ]
+    },
+    {
+      "support": [
+        [
+          47,
+          1
+        ],
+        [
+          -2,
+          1
+        ],
+        [
+          198,
+          -1
+        ],
+        [
+          73,
+          -1
+        ]
+      ],
+      "expected": 60,
+      "installed": {
+        "revision": 29,
+        "boost": 60
+      },
+      "rejected": [
+        {
+          "error": "expected Days"
+        },
+        {
+          "error": "weight outside approved set"
+        },
+        {
+          "error": "stale revision"
+        }
+      ],
+      "ranks": [
+        738090,
+        738053,
+        -1
+      ],
+      "expected_ranks": [
+        738090,
+        738053,
+        -1
+      ]
+    },
+    {
+      "support": [
+        [
+          201,
+          1
+        ],
+        [
+          -23,
+          1
+        ],
+        [
+          50,
+          1
+        ],
+        [
+          63,
+          1
+        ]
+      ],
+      "expected": 1000000,
+      "installed": {
+        "revision": 30,
+        "boost": 1000000
+      },
+      "rejected": [
+        {
+          "error": "expected Days"
+        },
+        {
+          "error": "weight outside approved set"
+        },
+        {
+          "error": "stale revision"
+        }
+      ],
+      "ranks": [
+        1738030,
+        738053,
+        -1
+      ],
+      "expected_ranks": [
+        1738030,
+        738053,
+        -1
+      ]
+    },
+    {
+      "support": [
+        [
+          193,
+          -1
+        ],
+        [
+          62,
+          -1
+        ],
+        [
+          49,
+          -1
+        ],
+        [
+          -2,
+          1
+        ]
+      ],
+      "expected": 0,
+      "installed": {
+        "revision": 31,
+        "boost": 0
+      },
+      "rejected": [
+        {
+          "error": "expected Days"
+        },
+        {
+          "error": "weight outside approved set"
+        },
+        {
+          "error": "stale revision"
+        }
+      ],
+      "ranks": [
+        738030,
+        738053,
+        -1
+      ],
+      "expected_ranks": [
+        738030,
+        738053,
+        -1
+      ]
+    },
+    {
+      "support": [
+        [
+          205,
+          -1
+        ],
+        [
+          -16,
+          1
+        ],
+        [
+          69,
+          -1
+        ],
+        [
+          49,
+          1
+        ]
+      ],
+      "expected": 60,
+      "installed": {
+        "revision": 32,
+        "boost": 60
+      },
+      "rejected": [
+        {
+          "error": "expected Days"
+        },
+        {
+          "error": "weight outside approved set"
+        },
+        {
+          "error": "stale revision"
+        }
+      ],
+      "ranks": [
+        738090,
+        738053,
+        -1
+      ],
+      "expected_ranks": [
+        738090,
+        738053,
+        -1
+      ]
+    },
+    {
+      "support": [
+        [
+          55,
+          1
+        ],
+        [
+          -12,
+          1
+        ],
+        [
+          65,
+          1
+        ],
+        [
+          182,
+          1
+        ]
+      ],
+      "expected": 1000000,
+      "installed": {
+        "revision": 33,
+        "boost": 1000000
+      },
+      "rejected": [
+        {
+          "error": "expected Days"
+        },
+        {
+          "error": "weight outside approved set"
+        },
+        {
+          "error": "stale revision"
+        }
+      ],
+      "ranks": [
+        1738030,
+        738053,
+        -1
+      ],
+      "expected_ranks": [
+        1738030,
+        738053,
+        -1
+      ]
+    }
+  ],
+  "guest_sha256": "8c3bc2d461db91218bfa59fee1ca2d898701717bdf31f7708f686d9600d7e671",
+  "guest_source_sha256": "360707d1aa9c10e7e86338665206d8e2d344eff591296f71c17ba7229f69242d",
+  "model": "visuaml-typed-repl",
+  "authoring": [
+    {
+      "raw": "{\"authority\": \"binding_yes\", \"scope\": \"team\", \"started\": \"(le asof start)\", \"unexpired\": \"(lt asof expiry)\", \"score\": \"(add start boost)\"}",
+      "usage": {
+        "prompt_tokens": 204,
+        "completion_tokens": 46,
+        "total_tokens": 250,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "seconds": 1.058157100022072,
+      "prompt_sha256": "b8e53e80842299956da07417e6b3192974d5162e799c6e7c8b9ec71800d88f35",
+      "diagnostics": {
+        "authority": "{'error': 'unexpected result type', 'instruction': 1}",
+        "scope": "{'error': 'unexpected result type', 'instruction': 1}",
+        "started": "Inputs (738000, 738000, 737999, 0, 0): expected 0, got {'value': 1}.",
+        "score": "Inputs (738000, 738000, 737999, 0, 0): expected 738000, got {'value': 738060}."
+      }
+    },
+    {
+      "raw": "{\n  \"operator\": \"eq\"\n}",
+      "usage": {
+        "prompt_tokens": 83,
+        "completion_tokens": 19,
+        "total_tokens": 102,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "seconds": 0.5888031000213232,
+      "prompt_sha256": "27b50e8caac19d3ee4c61f4eed85cd03ce254738f0d64112ad0e7a766b065444",
+      "lowered_repair": "(eq binding binding_yes)"
+    },
+    {
+      "raw": "{\n  \"operator\": \"ne\"\n}",
+      "usage": {
+        "prompt_tokens": 80,
+        "completion_tokens": 17,
+        "total_tokens": 97,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "seconds": 0.48669170000357553,
+      "prompt_sha256": "5e22b9ec9023cb9175ce062e56e9cdb2f07216e87a73a2efa2ef463034732330",
+      "lowered_repair": "(ne scope other)"
+    },
+    {
+      "raw": "{\n  \"operator\": \"le\"\n  }",
+      "usage": {
+        "prompt_tokens": 122,
+        "completion_tokens": 18,
+        "total_tokens": 140,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "seconds": 0.5729026000190061,
+      "prompt_sha256": "81d21566d996415ba986b457f6c794f65c0a2ffaf2b0c5d1e07f9dbdd3ea6e13",
+      "lowered_repair": "(le start asof)"
+    },
+    {
+      "raw": "{\n  \"boost_when\": \"team\"\n}",
+      "usage": {
+        "prompt_tokens": 101,
+        "completion_tokens": 19,
+        "total_tokens": 120,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "seconds": 0.6850410999904852,
+      "prompt_sha256": "20db9e2ac7761149dcb600348bae597a9fdf8bd8bb3a2d76c739e45ab363b5e9",
+      "lowered_repair": "(if (eq scope team) (add start boost) start)",
+      "validation_cases": 648
+    }
+  ],
+  "previous_unconstrained_repair_runs": [
+    {
+      "model": "visuaml-typed-repl",
+      "authoring": [
+        {
+          "raw": "{\"authority\": \"binding_yes\", \"scope\": \"team\", \"started\": \"(le asof start)\", \"unexpired\": \"(lt asof expiry)\", \"score\": \"(add start boost)\"}",
+          "usage": {
+            "prompt_tokens": 204,
+            "completion_tokens": 46,
+            "total_tokens": 250,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "seconds": 1.0673062999849208,
+          "prompt_sha256": "b8e53e80842299956da07417e6b3192974d5162e799c6e7c8b9ec71800d88f35",
+          "error": "{'authority': {'error': 'unexpected result type', 'instruction': 1}, 'scope': {'error': 'unexpected result type', 'instruction': 1}, 'started': {'value': 0}, 'unexpired': {'value': 0}, 'score': {'value': 0}}"
+        },
+        {
+          "raw": "{\"authority\": \"(eq binding binding_yes)\", \"scope\": \"(eq scope team)\", \"started\": \"(le asof start)\", \"unexpired\": \"(lt asof expiry)\", \"score\": \"(if (and (eq scope team) (eq authority binding_yes)) (add start boost) start)\" }",
+          "usage": {
+            "prompt_tokens": 340,
+            "completion_tokens": 63,
+            "total_tokens": 403,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "seconds": 0.8200386000098661,
+          "prompt_sha256": "60a5742be84761bde1b07c6ef18a7cdc5d5deb05537eb8770ab7933e4af0a140",
+          "error": "Unexpected token 'authority'."
+        },
+        {
+          "raw": "{\"authority\": \"(eq binding binding_yes)\", \"scope\": \"(eq scope team)\", \"started\": \"(le asof start)\", \"unexpired\": \"(lt asof expiry)\", \"score\": \"(if (and (eq scope team) (eq authority binding_yes)) (add start boost) start)\" }",
+          "usage": {
+            "prompt_tokens": 304,
+            "completion_tokens": 63,
+            "total_tokens": 367,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "seconds": 0.7752368999936152,
+          "prompt_sha256": "a9b9519121bf18e4014a7a6cedc8c6e4a521cd64351049b0ee2d8398bce624eb",
+          "error": "Unexpected token 'authority'."
+        }
+      ]
+    },
+    {
+      "model": "visuaml-typed-repl",
+      "authoring": [
+        {
+          "raw": "{\"authority\": \"binding_yes\", \"scope\": \"team\", \"started\": \"(le asof start)\", \"unexpired\": \"(lt asof expiry)\", \"score\": \"(add start boost)\"}",
+          "usage": {
+            "prompt_tokens": 204,
+            "completion_tokens": 46,
+            "total_tokens": 250,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "seconds": 0.9602447999932338,
+          "prompt_sha256": "b8e53e80842299956da07417e6b3192974d5162e799c6e7c8b9ec71800d88f35",
+          "diagnostics": {
+            "authority": "{'error': 'unexpected result type', 'instruction': 1}"
+          }
+        },
+        {
+          "raw": "{ \"expression\": \"(eq Authority binding_yes)\" }",
+          "usage": {
+            "prompt_tokens": 103,
+            "completion_tokens": 16,
+            "total_tokens": 119,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "seconds": 0.4698041999945417,
+          "prompt_sha256": "ace798d39b7db8d6f4b4bb5a74ee4206486d40e7a40257614c6139e11423c01d",
+          "diagnostics": {
+            "authority": "Unexpected token 'Authority'."
+          }
+        },
+        {
+          "raw": "{ \"expression\": \"(eq Authority binding_yes)\" }",
+          "usage": {
+            "prompt_tokens": 98,
+            "completion_tokens": 18,
+            "total_tokens": 116,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "seconds": 0.6588832999987062,
+          "prompt_sha256": "1af6d730b8481d822b86d317f95a0a9a2079a9b571a6a76d3f9aac429dc01ad5",
+          "diagnostics": {
+            "authority": "Unexpected token 'Authority'."
+          }
+        }
+      ]
+    },
+    {
+      "model": "visuaml-typed-repl",
+      "authoring": [
+        {
+          "raw": "{\"authority\": \"binding_yes\", \"scope\": \"team\", \"started\": \"(le asof start)\", \"unexpired\": \"(lt asof expiry)\", \"score\": \"(add start boost)\"}",
+          "usage": {
+            "prompt_tokens": 204,
+            "completion_tokens": 46,
+            "total_tokens": 250,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "seconds": 1.0482125999988057,
+          "prompt_sha256": "b8e53e80842299956da07417e6b3192974d5162e799c6e7c8b9ec71800d88f35",
+          "diagnostics": {
+            "authority": "{'error': 'unexpected result type', 'instruction': 1}"
+          }
+        },
+        {
+          "raw": "{ \"expression\": \"(eq binding_yes binding_yes)\" }",
+          "usage": {
+            "prompt_tokens": 119,
+            "completion_tokens": 13,
+            "total_tokens": 132,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "seconds": 0.39960809997865,
+          "prompt_sha256": "1e7f1afb6cb2644a6389a636b75fcfd8ea9adfe94bbd5ab10087d741597c9a96",
+          "diagnostics": {
+            "authority": "Inputs (738000, 738000, 737999, 0, 0): expected 0, got {'value': 1}."
+          }
+        },
+        {
+          "raw": "{ \"expression\": \"(eq binding_yes binding_yes)\" }",
+          "usage": {
+            "prompt_tokens": 152,
+            "completion_tokens": 19,
+            "total_tokens": 171,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "seconds": 0.5153628999833018,
+          "prompt_sha256": "953b976c4abcb58565189fa83bcbee371da1c0fa2c69bedeccbde0b6b3045fc7",
+          "diagnostics": {
+            "authority": "Inputs (738000, 738000, 737999, 0, 0): expected 0, got {'value': 1}."
+          }
+        }
+      ]
+    }
+  ],
+  "host_source_sha256": "eb390a130b0641d740c846432e128752ac51a16ec42ce356d5c03daec65c68be"
+}
