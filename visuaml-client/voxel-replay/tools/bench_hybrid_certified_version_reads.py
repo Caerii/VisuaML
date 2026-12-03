@@ -64,12 +64,14 @@ def stream(model,item,initial,events,store):
         naive = logits(model,anchor,query[1:],offset[0]).argmax(-1)
         for j,chart in enumerate(query[1:].double().numpy()):
             served = []
+            trusted = 0
             for key,q in enumerate(chart):
                 tally["fields"] += 1
                 if certified_field(q,witnesses[:,key].double().numpy(),verified[:,key].numpy(),
                                    bank,columns,state,int(labels[key]),temperature,alpha,scale):
                     value = int(naive[j,key])
                     tally["certified_fields"] += 1
+                    trusted += 1
                     if value != int(labels[key]):
                         raise AssertionError("A certified neural field returned the wrong version.")
                 else:
@@ -79,6 +81,7 @@ def stream(model,item,initial,events,store):
             if served != labels.tolist():
                 raise AssertionError("Hybrid serving differs from the reference version.")
             tally["exact_reads"] += 1
+            tally["fully_certified_reads"] += trusted == len(chart)
         tally["stale_rejected"] += stale
     tally["serving_seconds"] += perf_counter()-start
     tick = perf_counter()
