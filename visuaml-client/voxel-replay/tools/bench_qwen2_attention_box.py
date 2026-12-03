@@ -106,6 +106,7 @@ def run(checkpoint):
                 rows.append({'prompt_index':pi,'layer':layer,'head':head,'kv_head':kv,'shared_query_heads':mod.num_key_value_groups,'clean_score':float(clean_score),
                              'native_clean_score':float(native_clean),'chosen_next_token_ids':top,'conditions':conditions})
         print(f'Completed Qwen2 prompt {pi+1}/{len(PROMPTS)}',flush=True)
+    print(f'Parity diagnostics: clean={max_reconstruction:.9g}, patched={max_native:.9g}, bound={max_violation:.9g}',flush=True)
     if max(max_reconstruction,max_native,max_violation)>TOL:raise RuntimeError('native attention or bound mismatch')
     return {'checkpoint':str(checkpoint),'model_type':model.config.model_type,'torch':torch.__version__,
         'transformers':transformers.__version__,'device':'cpu','prompts':PROMPTS,'layers':LAYERS,'heads':HEADS,
