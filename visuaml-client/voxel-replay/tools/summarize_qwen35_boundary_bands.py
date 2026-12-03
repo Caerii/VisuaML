@@ -51,7 +51,15 @@ def summarize(receipt):
             "mean_abs_additive_error": sum(a for a, _ in residuals) / len(residuals) if residuals else None,
             "mean_abs_pairwise_error": sum(b for _, b in residuals) / len(residuals) if residuals else None,
         }
+    moderation = {}
     for group in [(band,) for band in bands] + [bands]:
+        differences = [
+            (score(table[True, "new", group]) - score(table[True, "new", ()]))
+            - (score(table[False, "new", group]) - score(table[False, "new", ()]))
+            for table in lookup
+        ]
+        moderation["+".join(group)] = {"median": median(differences) if differences else None,
+                                       "positive": sum(value > 0. for value in differences)}
         contrast, two_way, foil_exact = [], 0, 0
         for row, table in zip(rows, lookup, strict=True):
             if not row["foil_qualified"]:
@@ -77,7 +85,8 @@ def summarize(receipt):
     return {"checkpoint": receipt["checkpoint"], "attempted": len(receipt["results"]), "qualified": len(rows),
             "audit_qualified": sum(row["audit_qualified"] for row in rows),
             "foil_qualified": sum(row["foil_qualified"] for row in rows),
-            "arms": arms, "interactions": interactions, "foil": foil, "warm_token_differences": warm_diff,
+            "arms": arms, "interactions": interactions, "attention_modulation": moderation,
+            "foil": foil, "warm_token_differences": warm_diff,
             "total_readbacks": sum(len(cond["reads"]) for row in rows for cond in row["conditions"]),
             "max_warm_target_gap_error": max(warm_gaps, default=None),
             "max_relative_foil_norm_error": max(norm_errors, default=None),
@@ -120,10 +129,33 @@ def transfer_summary(receipts):
             "heldout": evaluation}
 
 
+def dose_summary(receipt):
+    scopes = {}
+    for label, metric, qualified in (("canonical", "joint", "canonical_qualified"),
+                                     ("audited", "four_cue", "audit_qualified")):
+        rows = [row for row in receipt["results"] if row.get(qualified)]
+        minimum = []
+        for row in rows:
+            before, after = (min((entry["dose"] for entry in row["observations"]
+                                  if entry["restored"] == restored and entry[metric]), default=None)
+                             for restored in (False, True))
+            minimum.append({"entity": row["entity"], "attention_only": before, "with_band": after})
+        curves = [{"dose": dose,
+                   "attention_only": sum(entry[metric] for row in rows for entry in row["observations"]
+                                         if entry["dose"] == dose and not entry["restored"]),
+                   "with_band": sum(entry[metric] for row in rows for entry in row["observations"]
+                                    if entry["dose"] == dose and entry["restored"])}
+                  for dose in receipt["doses"]]
+        scopes[label] = {"cases": len(rows), "grid": curves, "minimum": minimum}
+    return {"checkpoint": receipt["checkpoint"], "band": receipt["band"], "scopes": scopes}
+
+
 if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("receipts", nargs="+", type=Path)
+    parser.add_argument("--dose", action="store_true")
     args = parser.parse_args()
     receipts = [json.loads(path.read_text(encoding="utf8")) for path in args.receipts]
-    print(json.dumps({"cohorts": [summarize(receipt) for receipt in receipts],
-                      "transfer": transfer_summary(receipts)}, indent=2))
+    result = ([dose_summary(receipt) for receipt in receipts] if args.dose else
+              {"cohorts": [summarize(receipt) for receipt in receipts], "transfer": transfer_summary(receipts)})
+    print(json.dumps(result, indent=2))
