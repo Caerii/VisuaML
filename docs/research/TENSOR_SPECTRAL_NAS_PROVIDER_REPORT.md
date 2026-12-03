@@ -445,6 +445,18 @@ selected head reads. Their downstream next-token distributions still
 changed, with one top-token change.
 [Qwen fixed-stream read programs and native edits](QWEN_DELTA_READ_PROGRAM.md)
 
+Composing the read program with downstream gradients exposed a useful
+division of labor between the two factors of a rank-one edit. In eight
+fresh prompts on the same two checkpoints, a value-side output guard
+retained 98.87% of the projected target change at equal dose, versus
+26.38% for a key-side guard. The value-side guard reduced first-token
+distribution drift in all eight cases against both gain-matched
+controls. The next two forced positions improved in only four and three
+cases against the respective controls. The first-order constraint is
+therefore a local planning tool whose finite-dose and continuation
+behavior must be measured separately.
+[Downstream Qwen guard experiments and matched controls](QWEN_DELTA_DOWNSTREAM_GUARDS.md)
+
 [Scientist-guided protocol](FUNCTIONAL_DISCOVERY_NEXT_PHASE.md)
 
 The desired end state is a library whose entries earn reuse: a mechanism

@@ -55,6 +55,8 @@ RECURRENT_ATTRACTOR_RECEIPT = "recurrent-attractors.json"
 RECURRENT_ATTRACTOR_SENSITIVITY_RECEIPT = "recurrent-attractor-sensitivity.json"
 ATTRACTOR_DISPATCH_RECEIPT = "attractor-dispatch.json"
 QWEN_DELTA_READ_PROGRAM_RECEIPTS = ("local-qwen-delta-read-program-08b.json", "local-qwen-delta-read-program-2b.json")
+QWEN_DELTA_DOWNSTREAM_RECEIPTS = ("local-qwen-delta-downstream-guards-08b.json",
+                                 "local-qwen-delta-downstream-guards-2b.json")
 DELTA_READ_PROGRAM_SIGNATURE = ("state:key-by-value", "writes:fixed-gated-delta",
                                 "queries:time-indexed", "->", "evidence:affine-read-map")
 RECURRENT_ATTRACTOR_SIGNATURE = ("state:full-dimensional-box", "control:periodic",
@@ -1087,6 +1089,29 @@ def _qwen_delta_read_program_records(root, path):
         yield MotifRecord(f"delta-read-program:{receipt['revision']}:live", "qwen-delta-read-program",
                           DELTA_READ_PROGRAM_SIGNATURE, ("live-memory-intervention", "matched-split-sham"),
                           (*tags, f"cases:{len(receipt['live'])}"), f"{path}#live")
+
+
+def _qwen_delta_downstream_records(root, path):
+    receipt = _read(root, path)
+    if receipt.get("format") != "visuaml-qwen-delta-downstream-guards-v1":
+        raise ValueError(f"{path}: unsupported downstream guard receipt")
+    counts = defaultdict(int)
+    for row in receipt["rows"]:
+        status = row["status"]
+        if status == "audited":
+            if not 0 <= row["matched_target_error"] <= 5e-6:
+                raise ValueError(f"{path}: unmatched native target response")
+            for arm in row["arms"].values():
+                if not 0 <= arm["max_read_error"] <= 5e-6:
+                    raise ValueError(f"{path}: invalid native read audit")
+        elif status != "insufficient_target_gain":
+            raise ValueError(f"{path}: unsupported downstream guard outcome")
+        counts[status] += 1
+    for status, count in sorted(counts.items()):
+        yield MotifRecord(f"delta-downstream-guard:{receipt['revision']}:{status}", "qwen-delta-downstream-guard",
+                          DELTA_READ_PROGRAM_SIGNATURE, ("factor-adjoint", "live-logit-guard", "gain-matched-control"),
+                          (f"checkpoint:{receipt['checkpoint']}", f"outcome:{status}", f"prompts:{count}"),
+                          f"{path}#rows")
 
 
 def _recurrent_gate_learning_records(root):
@@ -2567,6 +2592,10 @@ def load_catalog(evidence_root=None):
     for path in QWEN_DELTA_READ_PROGRAM_RECEIPTS:
         if (root / path).is_file():
             found.extend(_qwen_delta_read_program_records(root, path))
+
+    for path in QWEN_DELTA_DOWNSTREAM_RECEIPTS:
+        if (root / path).is_file():
+            found.extend(_qwen_delta_downstream_records(root, path))
 
     if (root / RECURRENT_GATE_LEARNING_RECEIPT).is_file():
         found.extend(_recurrent_gate_learning_records(root))

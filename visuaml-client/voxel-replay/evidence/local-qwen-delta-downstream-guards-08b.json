@@ -1,0 +1,1109 @@
+{
+  "format": "visuaml-qwen-delta-downstream-guards-v1",
+  "checkpoint": "models--Qwen--Qwen3.5-0.8B-Base",
+  "revision": "dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68",
+  "torch": "2.9.1+cpu",
+  "transformers": "5.5.4",
+  "prompts": [
+    "The harbor office kept a handwritten tide chart in a wooden case. On Tuesday an engineer brought a replacement hinge, set it on a clean towel, and measured the distance between the old screw holes.",
+    "To make a herb garden on a balcony, start by checking the hours of sunlight and the strength of the railing. Select containers with drainage holes and fill them with a light potting mix before planting.",
+    "At the edge of the orchard, a narrow trail led to a stone wall. A volunteer followed the trail after lunch, carrying a field guide and a small bag to collect the bright leaves left by the wind.",
+    "The textile museum asked a conservator to study a faded scarf. She placed it under a lamp, photographed the weave from several angles, and marked the image numbers in a ledger beside her microscope."
+  ],
+  "layer": 8,
+  "head": 7,
+  "prefix": 24,
+  "window": 8,
+  "protected_steps": [
+    1,
+    2,
+    5
+  ],
+  "edit_dose": 0.25,
+  "min_target": 0.0005,
+  "finite_difference_step": 0.01,
+  "rows": [
+    {
+      "prompt": 0,
+      "ids": [
+        760,
+        54517,
+        4998,
+        8341,
+        264,
+        94990,
+        40554,
+        9207,
+        303,
+        264,
+        21664,
+        1105,
+        13,
+        1848,
+        7348,
+        449,
+        22839,
+        6895,
+        264,
+        13329,
+        73013,
+        11,
+        716,
+        424,
+        383,
+        264,
+        4101,
+        41198,
+        11,
+        321,
+        16384,
+        279
+      ],
+      "status": "audited",
+      "setup_seconds": 5.273034700017888,
+      "local_rank": 3,
+      "joint_key_rank": 6,
+      "joint_value_rank": 3,
+      "guarded_value_cosine": 0.9840656948151336,
+      "local_target_gain": 0.0025355028796968993,
+      "key_guarded_target_gain": 0.00048112417481588067,
+      "value_guarded_target_gain": 0.0024951014030147015,
+      "force_token_ids": [
+        40554,
+        13
+      ],
+      "frozen_top_ids": [
+        40554,
+        2919,
+        491,
+        5821,
+        9207,
+        11717,
+        8026,
+        854
+      ],
+      "baseline_top_margins": [
+        2.3149356842041016,
+        3.090211868286133,
+        3.103017807006836,
+        3.7713499069213867,
+        3.782139778137207,
+        3.914586067199707,
+        4.121368408203125
+      ],
+      "sham_plan_max_gap": 1.2636184692382812e-05,
+      "fd_predicted_margins": [
+        1.128410416958804,
+        0.6443966625733584,
+        -2.946853512297392
+      ],
+      "fd_observed_margins": [
+        1.1294364929199219,
+        0.6426811218261719,
+        -2.945995330810547
+      ],
+      "native_batch_seconds": 5.929893399996217,
+      "matched_target_error": 2.693826585409287e-11,
+      "arms": {
+        "local_equal_dose": {
+          "fitted_margin_changes": [
+            0.36649322509765625,
+            0.46468544006347656,
+            -0.5754966735839844
+          ],
+          "unfitted_near_margin_changes": [
+            -1.665633201599121,
+            0.2839231491088867,
+            -0.21528148651123047,
+            -0.11615371704101562
+          ],
+          "max_all_token_margin_change": 2.160522222518921,
+          "token_tv": [
+            0.1722657837344313,
+            0.13511289607071786,
+            0.04450644531121638
+          ],
+          "same_greedy": [
+            true,
+            true,
+            true
+          ],
+          "forced_reference_nll_change": [
+            0.2183724531209985,
+            0.14681907355262203
+          ],
+          "target_change": 0.0025355034595408712,
+          "protected_read_norm": 2.433710464224754e-09,
+          "max_read_error": 5.866240813515044e-10,
+          "stored_dose": 0.2500000001224306,
+          "predicted_margin_changes": [
+            0.282102604239701,
+            0.1610991656433396,
+            -0.736713378074348
+          ]
+        },
+        "key_guarded": {
+          "fitted_margin_changes": [
+            -0.029947280883789062,
+            0.012830734252929688,
+            0.029798507690429688
+          ],
+          "unfitted_near_margin_changes": [
+            0.0754537582397461,
+            0.09424495697021484,
+            -0.015655517578125,
+            -0.010020256042480469
+          ],
+          "max_all_token_margin_change": 0.3652763366699219,
+          "token_tv": [
+            0.017998799872988414,
+            0.0538426980521433,
+            0.038173118093920023
+          ],
+          "same_greedy": [
+            true,
+            true,
+            true
+          ],
+          "forced_reference_nll_change": [
+            -0.00916084729896105,
+            -0.09622549712022943
+          ],
+          "target_change": 0.0004811247370909534,
+          "protected_read_norm": 1.0427410395002904e-09,
+          "max_read_error": 7.417560842892107e-10,
+          "stored_dose": 0.2500000002680119,
+          "predicted_margin_changes": [
+            -1.7208456881689926e-15,
+            9.2148511043888e-15,
+            1.970645868709653e-15
+          ]
+        },
+        "value_guarded": {
+          "fitted_margin_changes": [
+            0.13939476013183594,
+            0.5202436447143555,
+            -0.0047607421875
+          ],
+          "unfitted_near_margin_changes": [
+            -1.4628973007202148,
+            0.21869277954101562,
+            -0.12707901000976562,
+            0.07177925109863281
+          ],
+          "max_all_token_margin_change": 1.6889162063598633,
+          "token_tv": [
+            0.09781321576303925,
+            0.10580517782315907,
+            0.029595215627871912
+          ],
+          "same_greedy": [
+            true,
+            true,
+            true
+          ],
+          "forced_reference_nll_change": [
+            0.061962675279330304,
+            0.02665687319823462
+          ],
+          "target_change": 0.002495101943860655,
+          "protected_read_norm": 2.40328750212863e-09,
+          "max_read_error": 5.93900038923513e-10,
+          "stored_dose": 0.2500000004949809,
+          "predicted_margin_changes": [
+            -1.942890293094024e-16,
+            0.0,
+            4.371503159461554e-16
+          ]
+        },
+        "random_matching_rotation": {
+          "fitted_margin_changes": [
+            0.3779430389404297,
+            0.33023738861083984,
+            -0.6350917816162109
+          ],
+          "unfitted_near_margin_changes": [
+            -1.6671419143676758,
+            0.24045467376708984,
+            -0.25253772735595703,
+            -0.14381122589111328
+          ],
+          "max_all_token_margin_change": 2.212360382080078,
+          "token_tv": [
+            0.1949219920054041,
+            0.14344728131305676,
+            0.053120854241159005
+          ],
+          "same_greedy": [
+            true,
+            false,
+            true
+          ],
+          "forced_reference_nll_change": [
+            0.2787241769925345,
+            0.15801676008473242
+          ],
+          "target_change": 0.002495101916922389,
+          "protected_read_norm": 2.4163719847167267e-09,
+          "max_read_error": 6.011759965722771e-10,
+          "stored_dose": 0.2500000000708913,
+          "predicted_margin_changes": [
+            0.35206364056889644,
+            0.09812799275026296,
+            -0.7757592081121423
+          ]
+        },
+        "local_matched_gain": {
+          "fitted_margin_changes": [
+            0.3595733642578125,
+            0.45049190521240234,
+            -0.5723114013671875
+          ],
+          "unfitted_near_margin_changes": [
+            -1.6507635116577148,
+            0.2749671936035156,
+            -0.21230697631835938,
+            -0.11311817169189453
+          ],
+          "max_all_token_margin_change": 2.1367075443267822,
+          "token_tv": [
+            0.17033783755187035,
+            0.133027143729342,
+            0.04342524592476761
+          ],
+          "same_greedy": [
+            true,
+            true,
+            true
+          ],
+          "forced_reference_nll_change": [
+            0.2162549385642598,
+            0.14423468651902338
+          ],
+          "target_change": 0.0024951019610900483,
+          "protected_read_norm": 2.400002486272236e-09,
+          "max_read_error": 5.284164204316723e-10,
+          "stored_dose": 0.24601642383615407,
+          "predicted_margin_changes": [
+            0.27760749525030004,
+            0.15853216237295154,
+            -0.7249743622743374
+          ]
+        }
+      }
+    },
+    {
+      "prompt": 1,
+      "ids": [
+        1206,
+        1236,
+        264,
+        37612,
+        13159,
+        383,
+        264,
+        42401,
+        11,
+        1151,
+        539,
+        12910,
+        279,
+        3979,
+        314,
+        37728,
+        321,
+        279,
+        7913,
+        314,
+        279,
+        88663,
+        13,
+        8167,
+        23107,
+        440,
+        55566,
+        19163,
+        321,
+        4990,
+        1070,
+        440
+      ],
+      "status": "audited",
+      "setup_seconds": 6.408142499974929,
+      "local_rank": 3,
+      "joint_key_rank": 6,
+      "joint_value_rank": 3,
+      "guarded_value_cosine": 0.9790827940031389,
+      "local_target_gain": 0.0021756022724029743,
+      "key_guarded_target_gain": 9.773237929991115e-05,
+      "value_guarded_target_gain": 0.002130094751503882,
+      "force_token_ids": [
+        264,
+        6311
+      ],
+      "frozen_top_ids": [
+        264,
+        1575,
+        3229,
+        16665,
+        1016,
+        2919,
+        47590,
+        19882
+      ],
+      "baseline_top_margins": [
+        0.6415634155273438,
+        1.173065185546875,
+        1.498453140258789,
+        2.1512365341186523,
+        2.1657981872558594,
+        2.343277931213379,
+        2.751567840576172
+      ],
+      "sham_plan_max_gap": 1.0251998901367188e-05,
+      "fd_predicted_margins": [
+        0.5571320924262755,
+        -0.877606112710194,
+        -2.8781745785149084
+      ],
+      "fd_observed_margins": [
+        0.5596160888671875,
+        -0.87738037109375,
+        -2.8777122497558594
+      ],
+      "native_batch_seconds": 5.26146000000881,
+      "matched_target_error": 1.3956477553506152e-10,
+      "arms": {
+        "local_equal_dose": {
+          "fitted_margin_changes": [
+            0.690155029296875,
+            -0.28017234802246094,
+            -1.051736831665039
+          ],
+          "unfitted_near_margin_changes": [
+            -0.8007707595825195,
+            -1.9530181884765625,
+            -0.9403715133666992,
+            -0.7196922302246094
+          ],
+          "max_all_token_margin_change": 2.881309390068054,
+          "token_tv": [
+            0.2877055557660145,
+            0.3171134459462085,
+            0.016432699760504047
+          ],
+          "same_greedy": [
+            true,
+            false,
+            true
+          ],
+          "forced_reference_nll_change": [
+            0.5420082122279339,
+            0.5076053939298473
+          ],
+          "target_change": 0.002175602874810251,
+          "protected_read_norm": 3.0772291835004697e-09,
+          "max_read_error": 9.304130851700432e-10,
+          "stored_dose": 0.2500000006767102,
+          "predicted_margin_changes": [
+            0.13928302310656887,
+            -0.2194015281775485,
+            -0.7195436446287271
+          ]
+        },
+        "key_guarded": {
+          "fitted_margin_changes": [
+            0.05805015563964844,
+            0.02416229248046875,
+            -0.0074977874755859375
+          ],
+          "unfitted_near_margin_changes": [
+            -0.13300800323486328,
+            -0.20647716522216797,
+            -0.16611099243164062,
+            -0.11959171295166016
+          ],
+          "max_all_token_margin_change": 0.4774351119995117,
+          "token_tv": [
+            0.0315955836888773,
+            0.05774265912682558,
+            0.006424781613477397
+          ],
+          "same_greedy": [
+            true,
+            true,
+            true
+          ],
+          "forced_reference_nll_change": [
+            0.025490462651350354,
+            0.040289957074151506
+          ],
+          "target_change": 9.773261430638008e-05,
+          "protected_read_norm": 8.481820531221686e-10,
+          "max_read_error": 5.513120300993518e-10,
+          "stored_dose": 0.2500000001235141,
+          "predicted_margin_changes": [
+            7.806255641895632e-16,
+            -1.1518563880486e-15,
+            2.503552920529728e-14
+          ]
+        },
+        "value_guarded": {
+          "fitted_margin_changes": [
+            0.4460105895996094,
+            -0.0042057037353515625,
+            -0.43759727478027344
+          ],
+          "unfitted_near_margin_changes": [
+            -0.4943523406982422,
+            -1.649892807006836,
+            -0.9351091384887695,
+            -0.5343809127807617
+          ],
+          "max_all_token_margin_change": 2.8023245334625244,
+          "token_tv": [
+            0.22737375346064634,
+            0.3234116564834333,
+            0.01873684418042
+          ],
+          "same_greedy": [
+            true,
+            false,
+            true
+          ],
+          "forced_reference_nll_change": [
+            0.33552050249832344,
+            0.6767767864255316
+          ],
+          "target_change": 0.0021300952908915177,
+          "protected_read_norm": 2.95764951290396e-09,
+          "max_read_error": 7.894414057410533e-10,
+          "stored_dose": 0.2500000001464429,
+          "predicted_margin_changes": [
+            -2.0816681711721685e-17,
+            1.3877787807814457e-16,
+            8.673617379884035e-17
+          ]
+        },
+        "random_matching_rotation": {
+          "fitted_margin_changes": [
+            0.7572717666625977,
+            -0.2701892852783203,
+            -1.0898380279541016
+          ],
+          "unfitted_near_margin_changes": [
+            -0.865025520324707,
+            -1.997030258178711,
+            -0.9433050155639648,
+            -0.6448783874511719
+          ],
+          "max_all_token_margin_change": 3.0443546772003174,
+          "token_tv": [
+            0.29658063613752755,
+            0.30639673119392247,
+            0.020133833986705218
+          ],
+          "same_greedy": [
+            true,
+            false,
+            true
+          ],
+          "forced_reference_nll_change": [
+            0.5506644938412015,
+            0.2978113703068219
+          ],
+          "target_change": 0.0021300954304562933,
+          "protected_read_norm": 2.8572729250962053e-09,
+          "max_read_error": 7.470504749881738e-10,
+          "stored_dose": 0.2500000007103967,
+          "predicted_margin_changes": [
+            0.28228465892041277,
+            -0.19843461236475735,
+            -0.7153795537042508
+          ]
+        },
+        "local_matched_gain": {
+          "fitted_margin_changes": [
+            0.661992073059082,
+            -0.2743988037109375,
+            -1.0228271484375
+          ],
+          "unfitted_near_margin_changes": [
+            -0.7903070449829102,
+            -1.9075603485107422,
+            -0.9347467422485352,
+            -0.7177000045776367
+          ],
+          "max_all_token_margin_change": 2.823974609375,
+          "token_tv": [
+            0.28111380839164796,
+            0.31056661245193456,
+            0.01597428989262694
+          ],
+          "same_greedy": [
+            true,
+            false,
+            true
+          ],
+          "forced_reference_nll_change": [
+            0.5267370711134303,
+            0.4896821841675556
+          ],
+          "target_change": 0.0021300953098082184,
+          "protected_read_norm": 2.8123261323362706e-09,
+          "max_read_error": 7.557901022328018e-10,
+          "stored_dose": 0.2447706991575978,
+          "predicted_margin_changes": [
+            0.13636961142038317,
+            -0.2148122612166326,
+            -0.7044928019902956
+          ]
+        }
+      }
+    },
+    {
+      "prompt": 2,
+      "ids": [
+        1597,
+        279,
+        6607,
+        314,
+        279,
+        38813,
+        552,
+        11,
+        264,
+        14590,
+        8582,
+        5879,
+        310,
+        264,
+        9506,
+        6784,
+        13,
+        357,
+        24347,
+        7854,
+        279,
+        8582,
+        1238,
+        15322,
+        11,
+        14885,
+        264,
+        2002,
+        8214,
+        321,
+        264,
+        2526
+      ],
+      "status": "audited",
+      "setup_seconds": 3.482165099994745,
+      "local_rank": 3,
+      "joint_key_rank": 6,
+      "joint_value_rank": 3,
+      "guarded_value_cosine": 0.9902933346453422,
+      "local_target_gain": 0.0018017595671690977,
+      "key_guarded_target_gain": 0.0005528391872203454,
+      "value_guarded_target_gain": 0.0017842704900010342,
+      "force_token_ids": [
+        35935,
+        13
+      ],
+      "frozen_top_ids": [
+        35935,
+        32036,
+        8697,
+        6053,
+        2336,
+        21664,
+        53952,
+        2236
+      ],
+      "baseline_top_margins": [
+        0.6117668151855469,
+        1.526742935180664,
+        1.5277223587036133,
+        1.7085962295532227,
+        1.9842147827148438,
+        2.070065498352051,
+        2.0750160217285156
+      ],
+      "sham_plan_max_gap": 8.58306884765625e-06,
+      "fd_predicted_margins": [
+        -2.6788545277600915,
+        -1.0595640946457336,
+        -2.2198934929842964
+      ],
+      "fd_observed_margins": [
+        -2.677631378173828,
+        -1.0585784912109375,
+        -2.2186279296875
+      ],
+      "native_batch_seconds": 4.619106400001328,
+      "matched_target_error": 9.833218332470917e-11,
+      "arms": {
+        "local_equal_dose": {
+          "fitted_margin_changes": [
+            -0.5585079193115234,
+            -0.5381641387939453,
+            -0.3437967300415039
+          ],
+          "unfitted_near_margin_changes": [
+            0.021689414978027344,
+            -0.1541728973388672,
+            0.19269943237304688,
+            -0.0422515869140625
+          ],
+          "max_all_token_margin_change": 1.54417884349823,
+          "token_tv": [
+            0.1166726520546388,
+            0.029194461985065305,
+            0.025484754717267175
+          ],
+          "same_greedy": [
+            true,
+            true,
+            true
+          ],
+          "forced_reference_nll_change": [
+            0.2875736826567825,
+            0.019818171297864617
+          ],
+          "target_change": 0.0018017592934732802,
+          "protected_read_norm": 9.588714059433364e-10,
+          "max_read_error": 3.033316189643854e-10,
+          "stored_dose": 0.2500000003061244,
+          "predicted_margin_changes": [
+            -0.6697136319400229,
+            -0.2648910236614334,
+            -0.5549733732460741
+          ]
+        },
+        "key_guarded": {
+          "fitted_margin_changes": [
+            -0.22873210906982422,
+            -0.2989521026611328,
+            -0.12192344665527344
+          ],
+          "unfitted_near_margin_changes": [
+            -0.09032344818115234,
+            0.005949974060058594,
+            -0.03806114196777344,
+            0.006789207458496094
+          ],
+          "max_all_token_margin_change": 0.6901531219482422,
+          "token_tv": [
+            0.05101410989647345,
+            0.014680436052169822,
+            0.06640553279400105
+          ],
+          "same_greedy": [
+            true,
+            true,
+            true
+          ],
+          "forced_reference_nll_change": [
+            0.14667300140994688,
+            0.005618384692916922
+          ],
+          "target_change": 0.0005528380921763019,
+          "protected_read_norm": 8.58867341341088e-10,
+          "max_read_error": 3.2414545499777e-10,
+          "stored_dose": 0.25000000013604656,
+          "predicted_margin_changes": [
+            -3.219646771412954e-14,
+            -1.3322676295501878e-14,
+            -2.475797344914099e-14
+          ]
+        },
+        "value_guarded": {
+          "fitted_margin_changes": [
+            0.06086921691894531,
+            -0.2560234069824219,
+            0.15782928466796875
+          ],
+          "unfitted_near_margin_changes": [
+            0.14218997955322266,
+            0.10741996765136719,
+            0.5679426193237305,
+            0.028715133666992188
+          ],
+          "max_all_token_margin_change": 1.1007699966430664,
+          "token_tv": [
+            0.08045236337884867,
+            0.03168194720261728,
+            0.02433042491133656
+          ],
+          "same_greedy": [
+            true,
+            true,
+            true
+          ],
+          "forced_reference_nll_change": [
+            -0.008524398947932221,
+            0.023712469417724702
+          ],
+          "target_change": 0.0017842702896098224,
+          "protected_read_norm": 9.819414379732624e-10,
+          "max_read_error": 2.892193064691416e-10,
+          "stored_dose": 0.25000000033532976,
+          "predicted_margin_changes": [
+            -3.885780586188048e-16,
+            -3.885780586188048e-16,
+            -1.3877787807814457e-16
+          ]
+        },
+        "random_matching_rotation": {
+          "fitted_margin_changes": [
+            -0.6015834808349609,
+            -0.5493059158325195,
+            -0.3514404296875
+          ],
+          "unfitted_near_margin_changes": [
+            0.008727073669433594,
+            -0.2091073989868164,
+            0.16202831268310547,
+            -0.09341049194335938
+          ],
+          "max_all_token_margin_change": 1.5708979368209839,
+          "token_tv": [
+            0.11982812178713292,
+            0.028080086061601665,
+            0.027022384720278802
+          ],
+          "same_greedy": [
+            true,
+            true,
+            true
+          ],
+          "forced_reference_nll_change": [
+            0.3139033143747343,
+            0.014071310973305717
+          ],
+          "target_change": 0.001784270191277639,
+          "protected_read_norm": 1.0324434286450345e-09,
+          "max_read_error": 3.0740919919043273e-10,
+          "stored_dose": 0.25000000043093734,
+          "predicted_margin_changes": [
+            -0.7525381903239752,
+            -0.30869509556358765,
+            -0.6148184174615419
+          ]
+        },
+        "local_matched_gain": {
+          "fitted_margin_changes": [
+            -0.5553207397460938,
+            -0.5322103500366211,
+            -0.3430442810058594
+          ],
+          "unfitted_near_margin_changes": [
+            0.022253990173339844,
+            -0.1502399444580078,
+            0.189605712890625,
+            -0.04069709777832031
+          ],
+          "max_all_token_margin_change": 1.5277332067489624,
+          "token_tv": [
+            0.11577642817466693,
+            0.02887185155326045,
+            0.025239340289168428
+          ],
+          "same_greedy": [
+            true,
+            true,
+            true
+          ],
+          "forced_reference_nll_change": [
+            0.2843498467205283,
+            0.01964216342090991
+          ],
+          "target_change": 0.0017842702268301806,
+          "protected_read_norm": 1.010357287852959e-09,
+          "max_read_error": 2.846707717913278e-10,
+          "stored_dose": 0.24757333400495557,
+          "predicted_margin_changes": [
+            -0.6632129458313287,
+            -0.2623198151392995,
+            -0.549586432431229
+          ]
+        }
+      }
+    },
+    {
+      "prompt": 3,
+      "ids": [
+        760,
+        63328,
+        23223,
+        4439,
+        264,
+        10787,
+        824,
+        310,
+        3788,
+        264,
+        51544,
+        65003,
+        13,
+        2838,
+        8826,
+        424,
+        1172,
+        264,
+        27056,
+        11,
+        54314,
+        279,
+        65230,
+        494,
+        3679,
+        25111,
+        11,
+        321,
+        12495,
+        279,
+        2099,
+        4947
+      ],
+      "status": "audited",
+      "setup_seconds": 3.936872799997218,
+      "local_rank": 3,
+      "joint_key_rank": 6,
+      "joint_value_rank": 3,
+      "guarded_value_cosine": 0.9910194005366735,
+      "local_target_gain": 0.001825400148297802,
+      "key_guarded_target_gain": 0.0007414422219324983,
+      "value_guarded_target_gain": 0.0018090069607056426,
+      "force_token_ids": [
+        13,
+        561
+      ],
+      "frozen_top_ids": [
+        13,
+        383,
+        440,
+        220,
+        748,
+        421,
+        318,
+        364
+      ],
+      "baseline_top_margins": [
+        0.11417007446289062,
+        0.31760215759277344,
+        0.5041980743408203,
+        0.963104248046875,
+        1.2805938720703125,
+        1.2934589385986328,
+        1.4668121337890625
+      ],
+      "sham_plan_max_gap": 1.1444091796875e-05,
+      "fd_predicted_margins": [
+        2.4827946605906703,
+        1.1801968703481762,
+        1.1467186584026148
+      ],
+      "fd_observed_margins": [
+        2.4834632873535156,
+        1.180267333984375,
+        1.1466026306152344
+      ],
+      "native_batch_seconds": 5.223811000003479,
+      "matched_target_error": 1.6887679189087068e-11,
+      "arms": {
+        "local_equal_dose": {
+          "fitted_margin_changes": [
+            0.7328529357910156,
+            0.4539299011230469,
+            0.12326622009277344
+          ],
+          "unfitted_near_margin_changes": [
+            0.2645244598388672,
+            0.48412322998046875,
+            0.1861591339111328,
+            -0.4782066345214844
+          ],
+          "max_all_token_margin_change": 2.1933505535125732,
+          "token_tv": [
+            0.15303869891240357,
+            0.051690870813803,
+            0.15011541366595876
+          ],
+          "same_greedy": [
+            true,
+            true,
+            true
+          ],
+          "forced_reference_nll_change": [
+            -0.24783902282269832,
+            -0.10962412270427646
+          ],
+          "target_change": 0.0018253998556814473,
+          "protected_read_norm": 1.1728364905269014e-09,
+          "max_read_error": 3.7219037454881004e-10,
+          "stored_dose": 0.24999999954600546,
+          "predicted_margin_changes": [
+            0.6206986651476676,
+            0.29504921758704405,
+            0.2866796646006537
+          ]
+        },
+        "key_guarded": {
+          "fitted_margin_changes": [
+            0.1543121337890625,
+            0.1915760040283203,
+            0.022808074951171875
+          ],
+          "unfitted_near_margin_changes": [
+            0.28711700439453125,
+            0.09316635131835938,
+            0.009204864501953125,
+            -0.11336517333984375
+          ],
+          "max_all_token_margin_change": 0.8906440734863281,
+          "token_tv": [
+            0.061741178137330543,
+            0.025635392183178406,
+            0.047658201453342444
+          ],
+          "same_greedy": [
+            true,
+            true,
+            true
+          ],
+          "forced_reference_nll_change": [
+            -0.11519892275981047,
+            -0.04019804049130404
+          ],
+          "target_change": 0.0007414414918122333,
+          "protected_read_norm": 2.5528963355607892e-09,
+          "max_read_error": 5.748006692469142e-10,
+          "stored_dose": 0.24999999975030401,
+          "predicted_margin_changes": [
+            -1.6764367671839864e-14,
+            -1.3433698597964394e-14,
+            2.0209528495129803e-15
+          ]
+        },
+        "value_guarded": {
+          "fitted_margin_changes": [
+            -0.057415008544921875,
+            0.1147308349609375,
+            -0.05059242248535156
+          ],
+          "unfitted_near_margin_changes": [
+            0.07517433166503906,
+            -0.07687568664550781,
+            0.07960319519042969,
+            -0.6391983032226562
+          ],
+          "max_all_token_margin_change": 1.9390928745269775,
+          "token_tv": [
+            0.09987712718094162,
+            0.05273490320702109,
+            0.15327086928193126
+          ],
+          "same_greedy": [
+            true,
+            true,
+            true
+          ],
+          "forced_reference_nll_change": [
+            0.043375870127233984,
+            -0.14664003559999217
+          ],
+          "target_change": 0.0018090066232788666,
+          "protected_read_norm": 1.1266313592884252e-09,
+          "max_read_error": 3.6558798208793236e-10,
+          "stored_dose": 0.24999999955657398,
+          "predicted_margin_changes": [
+            -5.204170427930421e-16,
+            1.942890293094024e-16,
+            4.579669976578771e-16
+          ]
+        },
+        "random_matching_rotation": {
+          "fitted_margin_changes": [
+            0.7902603149414062,
+            0.5411014556884766,
+            0.37152862548828125
+          ],
+          "unfitted_near_margin_changes": [
+            0.34134674072265625,
+            0.5892791748046875,
+            0.3220062255859375,
+            -0.4029865264892578
+          ],
+          "max_all_token_margin_change": 2.3962154388427734,
+          "token_tv": [
+            0.15269350284470934,
+            0.0521763383327145,
+            0.14775590372510378
+          ],
+          "same_greedy": [
+            true,
+            true,
+            true
+          ],
+          "forced_reference_nll_change": [
+            -0.3419850194573897,
+            -0.11199708400223107
+          ],
+          "target_change": 0.0018090066401665458,
+          "protected_read_norm": 1.1988575886474846e-09,
+          "max_read_error": 3.7461090196392374e-10,
+          "stored_dose": 0.24999999971767456,
+          "predicted_margin_changes": [
+            0.7202694427784438,
+            0.44460147409561807,
+            0.6119834555657004
+          ]
+        },
+        "local_matched_gain": {
+          "fitted_margin_changes": [
+            0.7259998321533203,
+            0.45018577575683594,
+            0.12401390075683594
+          ],
+          "unfitted_near_margin_changes": [
+            0.26311492919921875,
+            0.4776630401611328,
+            0.18506813049316406,
+            -0.47593116760253906
+          ],
+          "max_all_token_margin_change": 2.173783779144287,
+          "token_tv": [
+            0.15165370038332443,
+            0.051399827532670944,
+            0.14907417818946306
+          ],
+          "same_greedy": [
+            true,
+            true,
+            true
+          ],
+          "forced_reference_nll_change": [
+            -0.24633837902783395,
+            -0.10890245807706922
+          ],
+          "target_change": 0.0018090066292573486,
+          "protected_read_norm": 1.1879823104113495e-09,
+          "max_read_error": 3.087473953597105e-10,
+          "stored_dose": 0.2477548502012655,
+          "predicted_margin_changes": [
+            0.6151244190485549,
+            0.29239949874192694,
+            0.28410510935859445
+          ]
+        }
+      }
+    }
+  ],
+  "hashes": {
+    "bench_qwen_delta_downstream_guards.py": "296145c067e15d54e3baf82fefff3142fa704c556f4a6a3a9b185b4c9ac02025",
+    "bench_qwen_delta_read_program.py": "c749099d5f6e228a30628e2034ee8a30ed9e0b86b12ce62ab1ad497c36287449",
+    "delta_read_program.py": "084bbba9afc4f9c38faa4ae47f2e92256349b922c8355a973b821cc0ff423684",
+    "constraints.py": "2ae8def8812caee536c9fcdcd57225c561fc16f6aaa55e3992a158ed6ae2492b"
+  }
+}
