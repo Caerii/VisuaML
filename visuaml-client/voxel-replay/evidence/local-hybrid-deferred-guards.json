@@ -1,0 +1,394 @@
+{
+  "artifact_sha256": "4218298f2e6756100a5e46ba593a5fe52517b5d74a9c73e201640040b62485b8",
+  "source_sha256": "80d5172b168d04e62aa0a8e1e7e85091cdde0ff1e188320033ea7f188a033ce0",
+  "shifts": [
+    0.65,
+    1.25,
+    1.6
+  ],
+  "episodes_per_checkpoint": 192,
+  "dose": 0.65,
+  "margin_floor": 0.001,
+  "totals": {
+    "recall": [
+      {
+        "traces": 576,
+        "clean_exact": 576,
+        "compiled": 576,
+        "all_seconds": 3.7730063998315018,
+        "lazy_seconds": 0.07407910007168539,
+        "full_rows": 3800,
+        "guard_rows": 3224,
+        "guard_rows_inside_dose": 0,
+        "guard_rows_materialized": 0,
+        "iterations": 576,
+        "guard_residual_checks": 0
+      },
+      {
+        "traces": 576,
+        "clean_exact": 576,
+        "compiled": 576,
+        "all_seconds": 3.856673500034958,
+        "lazy_seconds": 0.07244899979559705,
+        "full_rows": 3800,
+        "guard_rows": 3224,
+        "guard_rows_inside_dose": 0,
+        "guard_rows_materialized": 0,
+        "iterations": 576,
+        "guard_residual_checks": 0,
+        "feasible": 1,
+        "maximum_solution_error": 0,
+        "native_joint": 1
+      },
+      {
+        "traces": 576,
+        "clean_exact": 567,
+        "compiled": 567,
+        "all_seconds": 3.732769499736605,
+        "lazy_seconds": 0.06937520031351596,
+        "full_rows": 3740,
+        "guard_rows": 3173,
+        "guard_rows_inside_dose": 9,
+        "guard_rows_materialized": 0,
+        "iterations": 567,
+        "guard_residual_checks": 0,
+        "feasible": 4,
+        "maximum_solution_error": 0,
+        "native_joint": 4
+      }
+    ],
+    "local": [
+      {
+        "traces": 576,
+        "clean_exact": 576,
+        "compiled": 576,
+        "all_seconds": 3.428353300143499,
+        "lazy_seconds": 0.07770520020858385,
+        "full_rows": 3800,
+        "guard_rows": 3224,
+        "guard_rows_inside_dose": 589,
+        "guard_rows_materialized": 0,
+        "iterations": 576,
+        "guard_residual_checks": 579,
+        "feasible": 570,
+        "maximum_solution_error": 0,
+        "native_joint": 570
+      },
+      {
+        "traces": 576,
+        "clean_exact": 574,
+        "compiled": 574,
+        "all_seconds": 3.4369269000017084,
+        "lazy_seconds": 0.0782086001127027,
+        "full_rows": 3786,
+        "guard_rows": 3212,
+        "guard_rows_inside_dose": 745,
+        "guard_rows_materialized": 0,
+        "iterations": 574,
+        "guard_residual_checks": 738,
+        "feasible": 571,
+        "maximum_solution_error": 0,
+        "native_joint": 571
+      },
+      {
+        "traces": 576,
+        "clean_exact": 571,
+        "compiled": 571,
+        "all_seconds": 3.41271200045594,
+        "lazy_seconds": 0.07828280006651767,
+        "full_rows": 3766,
+        "guard_rows": 3195,
+        "guard_rows_inside_dose": 844,
+        "guard_rows_materialized": 2,
+        "iterations": 573,
+        "guard_residual_checks": 835,
+        "feasible": 564,
+        "maximum_solution_error": 0,
+        "native_joint": 564
+      }
+    ],
+    "cross_context": [
+      {
+        "traces": 576,
+        "clean_exact": 576,
+        "compiled": 576,
+        "all_seconds": 3.4177005999081302,
+        "lazy_seconds": 0.07860149946645834,
+        "full_rows": 3800,
+        "guard_rows": 3224,
+        "guard_rows_inside_dose": 633,
+        "guard_rows_materialized": 0,
+        "iterations": 576,
+        "guard_residual_checks": 621,
+        "feasible": 571,
+        "maximum_solution_error": 0,
+        "native_joint": 571
+      },
+      {
+        "traces": 576,
+        "clean_exact": 573,
+        "compiled": 573,
+        "all_seconds": 3.4382492004078813,
+        "lazy_seconds": 0.07864320010412484,
+        "full_rows": 3779,
+        "guard_rows": 3206,
+        "guard_rows_inside_dose": 786,
+        "guard_rows_materialized": 0,
+        "iterations": 573,
+        "guard_residual_checks": 777,
+        "feasible": 570,
+        "maximum_solution_error": 0,
+        "native_joint": 570
+      },
+      {
+        "traces": 576,
+        "clean_exact": 571,
+        "compiled": 571,
+        "all_seconds": 3.4217302004399244,
+        "lazy_seconds": 0.07790360008948483,
+        "full_rows": 3766,
+        "guard_rows": 3195,
+        "guard_rows_inside_dose": 882,
+        "guard_rows_materialized": 2,
+        "iterations": 573,
+        "guard_residual_checks": 877,
+        "feasible": 565,
+        "maximum_solution_error": 0,
+        "native_joint": 565
+      }
+    ]
+  },
+  "motif_catalogue": {
+    "schema": 1,
+    "revision": 3,
+    "revision_id": "2b8f88717166fbb741360588fd0db26066c860d3ddf3c18ddbfbe7b51951a06c",
+    "parent_revision_id": "014913f5eee36856e3b6d4a0329c3e69832fb8bf6857b88cd4fcb7de3382d827",
+    "entries": [
+      {
+        "entry_id": "delta.deferred_guards.cross_context",
+        "kind": "motif",
+        "name": "Guard constraints are added only when the native linear read requires them",
+        "version": 1,
+        "alignment": {
+          "axes": [],
+          "shape": [],
+          "dtype": "unknown",
+          "layout": "row_major",
+          "element_bytes": 0,
+          "alignment_bytes": 1
+        },
+        "tags": [
+          "cross_context",
+          "guard_constraints",
+          "lazy_planning",
+          "recurrent_delta"
+        ],
+        "evidence": {
+          "artifact_sha256": "4218298f2e6756100a5e46ba593a5fe52517b5d74a9c73e201640040b62485b8",
+          "counts": [
+            {
+              "all_seconds": 3.4177005999081302,
+              "clean_exact": 576,
+              "compiled": 576,
+              "feasible": 571,
+              "full_rows": 3800,
+              "guard_residual_checks": 621,
+              "guard_rows": 3224,
+              "guard_rows_inside_dose": 633,
+              "guard_rows_materialized": 0,
+              "iterations": 576,
+              "lazy_seconds": 0.07860149946645834,
+              "maximum_solution_error": 0,
+              "native_joint": 571,
+              "traces": 576
+            },
+            {
+              "all_seconds": 3.4382492004078813,
+              "clean_exact": 573,
+              "compiled": 573,
+              "feasible": 570,
+              "full_rows": 3779,
+              "guard_residual_checks": 777,
+              "guard_rows": 3206,
+              "guard_rows_inside_dose": 786,
+              "guard_rows_materialized": 0,
+              "iterations": 573,
+              "lazy_seconds": 0.07864320010412484,
+              "maximum_solution_error": 0,
+              "native_joint": 570,
+              "traces": 576
+            },
+            {
+              "all_seconds": 3.4217302004399244,
+              "clean_exact": 571,
+              "compiled": 571,
+              "feasible": 565,
+              "full_rows": 3766,
+              "guard_residual_checks": 877,
+              "guard_rows": 3195,
+              "guard_rows_inside_dose": 882,
+              "guard_rows_materialized": 2,
+              "iterations": 573,
+              "lazy_seconds": 0.07790360008948483,
+              "maximum_solution_error": 0,
+              "native_joint": 565,
+              "traces": 576
+            }
+          ]
+        },
+        "evidence_hash": "88dfdef179c8351ad92bd26d024b0b85d70833f3cd2ee597f472bd9c3dc4c012",
+        "content_hash": "ef72ea09b075bc1cb4216a615c0dcf867d9032febcaa9aec391ff3ca6c3646c5",
+        "supersedes": null
+      },
+      {
+        "entry_id": "delta.deferred_guards.local",
+        "kind": "motif",
+        "name": "Guard constraints are added only when the native linear read requires them",
+        "version": 1,
+        "alignment": {
+          "axes": [],
+          "shape": [],
+          "dtype": "unknown",
+          "layout": "row_major",
+          "element_bytes": 0,
+          "alignment_bytes": 1
+        },
+        "tags": [
+          "guard_constraints",
+          "lazy_planning",
+          "local",
+          "recurrent_delta"
+        ],
+        "evidence": {
+          "artifact_sha256": "4218298f2e6756100a5e46ba593a5fe52517b5d74a9c73e201640040b62485b8",
+          "counts": [
+            {
+              "all_seconds": 3.428353300143499,
+              "clean_exact": 576,
+              "compiled": 576,
+              "feasible": 570,
+              "full_rows": 3800,
+              "guard_residual_checks": 579,
+              "guard_rows": 3224,
+              "guard_rows_inside_dose": 589,
+              "guard_rows_materialized": 0,
+              "iterations": 576,
+              "lazy_seconds": 0.07770520020858385,
+              "maximum_solution_error": 0,
+              "native_joint": 570,
+              "traces": 576
+            },
+            {
+              "all_seconds": 3.4369269000017084,
+              "clean_exact": 574,
+              "compiled": 574,
+              "feasible": 571,
+              "full_rows": 3786,
+              "guard_residual_checks": 738,
+              "guard_rows": 3212,
+              "guard_rows_inside_dose": 745,
+              "guard_rows_materialized": 0,
+              "iterations": 574,
+              "lazy_seconds": 0.0782086001127027,
+              "maximum_solution_error": 0,
+              "native_joint": 571,
+              "traces": 576
+            },
+            {
+              "all_seconds": 3.41271200045594,
+              "clean_exact": 571,
+              "compiled": 571,
+              "feasible": 564,
+              "full_rows": 3766,
+              "guard_residual_checks": 835,
+              "guard_rows": 3195,
+              "guard_rows_inside_dose": 844,
+              "guard_rows_materialized": 2,
+              "iterations": 573,
+              "lazy_seconds": 0.07828280006651767,
+              "maximum_solution_error": 0,
+              "native_joint": 564,
+              "traces": 576
+            }
+          ]
+        },
+        "evidence_hash": "cdbd455f9db67daee540b3bd2781b53c004af3824d6c0f5318ba5987d9ed31eb",
+        "content_hash": "7e73821e61aefe319e996c605851c9c56bebdb94d4950bbcd19bebcb79fd35f7",
+        "supersedes": null
+      },
+      {
+        "entry_id": "delta.deferred_guards.recall",
+        "kind": "motif",
+        "name": "Guard constraints are added only when the native linear read requires them",
+        "version": 1,
+        "alignment": {
+          "axes": [],
+          "shape": [],
+          "dtype": "unknown",
+          "layout": "row_major",
+          "element_bytes": 0,
+          "alignment_bytes": 1
+        },
+        "tags": [
+          "guard_constraints",
+          "lazy_planning",
+          "recall",
+          "recurrent_delta"
+        ],
+        "evidence": {
+          "artifact_sha256": "4218298f2e6756100a5e46ba593a5fe52517b5d74a9c73e201640040b62485b8",
+          "counts": [
+            {
+              "all_seconds": 3.7730063998315018,
+              "clean_exact": 576,
+              "compiled": 576,
+              "full_rows": 3800,
+              "guard_residual_checks": 0,
+              "guard_rows": 3224,
+              "guard_rows_inside_dose": 0,
+              "guard_rows_materialized": 0,
+              "iterations": 576,
+              "lazy_seconds": 0.07407910007168539,
+              "traces": 576
+            },
+            {
+              "all_seconds": 3.856673500034958,
+              "clean_exact": 576,
+              "compiled": 576,
+              "feasible": 1,
+              "full_rows": 3800,
+              "guard_residual_checks": 0,
+              "guard_rows": 3224,
+              "guard_rows_inside_dose": 0,
+              "guard_rows_materialized": 0,
+              "iterations": 576,
+              "lazy_seconds": 0.07244899979559705,
+              "maximum_solution_error": 0,
+              "native_joint": 1,
+              "traces": 576
+            },
+            {
+              "all_seconds": 3.732769499736605,
+              "clean_exact": 567,
+              "compiled": 567,
+              "feasible": 4,
+              "full_rows": 3740,
+              "guard_residual_checks": 0,
+              "guard_rows": 3173,
+              "guard_rows_inside_dose": 9,
+              "guard_rows_materialized": 0,
+              "iterations": 567,
+              "lazy_seconds": 0.06937520031351596,
+              "maximum_solution_error": 0,
+              "native_joint": 4,
+              "traces": 576
+            }
+          ]
+        },
+        "evidence_hash": "05ceabca9103a5295f24f753adfc8a0dd07b3db496f5dd48fc5d4c2509587ef2",
+        "content_hash": "7e89d32d4a4a390351a2528705d4af32618991c256358f901bea636a5a44d948",
+        "supersedes": null
+      }
+    ]
+  }
+}
