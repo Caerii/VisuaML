@@ -21,7 +21,8 @@ def run(checkpoint, holdout_scale=1.0):
     results = {name: Counter() for name in ("native_recall", "recall_with_edit_gate",
                                            "recall_with_context", "recall_with_both", "cross_context",
                                            "cross_with_recall_gate", "cross_with_recall_context",
-                                           "cross_with_both")}
+                                           "cross_with_both", "cross_near_zero_context",
+                                           "recall_edit_gate_near_zero_context")}
     by_seed = {}
     rebuild = {name: Counter() for name in results}
     for seed in SEEDS:
@@ -38,7 +39,10 @@ def run(checkpoint, holdout_scale=1.0):
                             ("cross_with_recall_gate", {**cross, "attention_weight": recall["attention_weight"]}),
                             ("cross_with_recall_context", {**cross, "nuisance": recall["nuisance"]}),
                             ("cross_with_both", {**cross, "attention_weight": recall["attention_weight"],
-                                                 "nuisance": recall["nuisance"]})):
+                                                 "nuisance": recall["nuisance"]}),
+                            ("cross_near_zero_context", {**cross, "nuisance": torch.tensor(-20.)}),
+                            ("recall_edit_gate_near_zero_context", {**recall,
+                                "attention_weight": cross["attention_weight"], "nuisance": torch.tensor(-20.)})):
             model = HybridMemory().eval()
             model.load_state_dict(state)
             models[name] = model
