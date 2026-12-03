@@ -35,3 +35,17 @@ def test_zero_step_reads_and_invalid_indices():
         compile_delta_reads([[1, 0]], [[1, 2]], [[1, 0]], [.5])
     with pytest.raises(ValueError, match="compatible"):
         program.edit_shift([[1.], [2.]], [[1., 2.]])
+
+
+def test_key_pullback_matches_downstream_contractions_of_factored_edits():
+    rng = np.random.default_rng(17513)
+    program = compile_delta_reads(rng.random((4, 5)), rng.normal(size=(4, 3)),
+                                  rng.normal(size=(4, 5)), [4, 1, 3, 0], .75, .2)
+    gradient = rng.normal(size=(2, 6, 4, 3))
+    key, value = rng.normal(size=5), rng.normal(size=3)
+    shift = program.edit_shift(key[:, None], value[None, :])
+    expected = np.sum(gradient * shift, axis=(-1, -2))
+    np.testing.assert_allclose(program.pullback_edit_key(gradient, value) @ key, expected, atol=1e-14, rtol=0)
+    np.testing.assert_allclose(program.pullback_edit_value(gradient, key) @ value, expected, atol=1e-14, rtol=0)
+    with pytest.raises(ValueError, match="value vector"):
+        program.pullback_edit_key(gradient, value[:, None])

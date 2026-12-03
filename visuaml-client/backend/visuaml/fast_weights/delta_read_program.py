@@ -38,6 +38,31 @@ class DeltaReadProgram:
             raise ValueError("Edit factors must have compatible finite key, rank, and value axes.")
         return (self.influence @ left) @ right
 
+    def pullback_edit_key(self, read_gradient, value_direction):
+        """Map downstream read gradients to the key factor of a rank-one edit.
+
+        Leading axes of read_gradient index any batch of scalar objectives.
+        Its last two axes are selected read and value. The value factor
+        is fixed, so the returned gradients only span the key dimension.
+        """
+        gradient = np.asarray(read_gradient, dtype=np.float64)
+        value = np.asarray(value_direction, dtype=np.float64)
+        if (gradient.ndim < 2 or gradient.shape[-2:] != self.offset.shape
+                or value.shape != (self.offset.shape[1],)
+                or not np.isfinite(gradient).all() or not np.isfinite(value).all()):
+            raise ValueError("Use finite read gradients and one value vector of the program's dimensions.")
+        return (gradient @ value) @ self.influence
+
+    def pullback_edit_value(self, read_gradient, key_direction):
+        """Map downstream read gradients to the value factor with a fixed key."""
+        gradient = np.asarray(read_gradient, dtype=np.float64)
+        key = np.asarray(key_direction, dtype=np.float64)
+        if (gradient.ndim < 2 or gradient.shape[-2:] != self.offset.shape
+                or key.shape != (self.influence.shape[1],)
+                or not np.isfinite(gradient).all() or not np.isfinite(key).all()):
+            raise ValueError("Use finite read gradients and one key vector of the program's dimensions.")
+        return gradient.swapaxes(-2, -1) @ (self.influence @ key)
+
 
 def compile_delta_reads(keys, values, queries, steps, decays=1., betas=1.):
     """Compile queries at the listed number of completed writes.

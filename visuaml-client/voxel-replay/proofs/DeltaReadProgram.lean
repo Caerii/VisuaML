@@ -24,4 +24,10 @@ theorem orthogonal_read_unchanged (read overlap value : Int) (zero : overlap = 0
     read + overlap * value = read := by
   simp [zero]
 
+/-- A coordinate of a factored edit can contract the downstream gradient
+with the fixed value factor before transporting the key influence. -/
+theorem rank_one_key_pullback_coordinate (gradient address key value : Int) :
+    gradient * ((address * key) * value) = ((gradient * value) * address) * key := by
+  ac_rfl
+
 end VisuaML
