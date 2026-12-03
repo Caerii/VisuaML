@@ -145,6 +145,18 @@ The one-plane, noiseless-intervention scope is recorded alongside the
 results. A composition study should measure how the preimages of those
 boundaries change with the rollout horizon and the available state probes.
 
+The [recurrent line study](RECURRENT_LINE_REGIONS.md) computes those
+preimages exactly for piecewise-affine cells on a fixed state line and
+control schedule. It distinguishes internal gate subdivisions, actual
+state regions, and agreement with a teacher's switching geometry.
+Default learners can collapse to one region and a bias intervention can
+restore switches at the wrong locations. When testing architecture or
+optimizer changes, measure matched boundaries and unmatched learned
+boundaries, guard future behavior with rollout error, and use a
+fixed-feature solve to distinguish feature discovery from coefficient
+optimization. A multi-dimensional or nonlinear recurrence requires
+separate evidence and a stronger representation budget.
+
 A confirmatory native trial should separate these five probe sets in its
 manifest. Only the first two may enter the editor or acceptance decision.
 

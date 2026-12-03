@@ -1,0 +1,2829 @@
+{
+  "format": "visuaml-recurrent-line-regions-v1",
+  "torch": "2.9.1+cu128",
+  "controls": {
+    "fold": {
+      "counts": [
+        {
+          "gate_regions": 2,
+          "output_regions": 2
+        },
+        {
+          "gate_regions": 4,
+          "output_regions": 4
+        },
+        {
+          "gate_regions": 8,
+          "output_regions": 8
+        },
+        {
+          "gate_regions": 16,
+          "output_regions": 16
+        },
+        {
+          "gate_regions": 32,
+          "output_regions": 32
+        },
+        {
+          "gate_regions": 64,
+          "output_regions": 64
+        },
+        {
+          "gate_regions": 128,
+          "output_regions": 128
+        },
+        {
+          "gate_regions": 256,
+          "output_regions": 256
+        },
+        {
+          "gate_regions": 512,
+          "output_regions": 512
+        },
+        {
+          "gate_regions": 1024,
+          "output_regions": 1024
+        },
+        {
+          "gate_regions": 2048,
+          "output_regions": 2048
+        },
+        {
+          "gate_regions": 4096,
+          "output_regions": 4096
+        }
+      ],
+      "checks": 672
+    },
+    "contracting": {
+      "counts": [
+        {
+          "gate_regions": 2,
+          "output_regions": 2
+        },
+        {
+          "gate_regions": 3,
+          "output_regions": 3
+        },
+        {
+          "gate_regions": 3,
+          "output_regions": 3
+        },
+        {
+          "gate_regions": 3,
+          "output_regions": 3
+        },
+        {
+          "gate_regions": 3,
+          "output_regions": 3
+        },
+        {
+          "gate_regions": 3,
+          "output_regions": 3
+        },
+        {
+          "gate_regions": 3,
+          "output_regions": 3
+        },
+        {
+          "gate_regions": 3,
+          "output_regions": 3
+        },
+        {
+          "gate_regions": 3,
+          "output_regions": 3
+        },
+        {
+          "gate_regions": 3,
+          "output_regions": 3
+        },
+        {
+          "gate_regions": 3,
+          "output_regions": 3
+        },
+        {
+          "gate_regions": 3,
+          "output_regions": 3
+        }
+      ],
+      "checks": 166
+    },
+    "cancelled_gate": {
+      "counts": [
+        {
+          "gate_regions": 2,
+          "output_regions": 1
+        },
+        {
+          "gate_regions": 2,
+          "output_regions": 1
+        },
+        {
+          "gate_regions": 2,
+          "output_regions": 1
+        },
+        {
+          "gate_regions": 2,
+          "output_regions": 1
+        },
+        {
+          "gate_regions": 2,
+          "output_regions": 1
+        },
+        {
+          "gate_regions": 2,
+          "output_regions": 1
+        },
+        {
+          "gate_regions": 2,
+          "output_regions": 1
+        },
+        {
+          "gate_regions": 2,
+          "output_regions": 1
+        },
+        {
+          "gate_regions": 2,
+          "output_regions": 1
+        },
+        {
+          "gate_regions": 2,
+          "output_regions": 1
+        },
+        {
+          "gate_regions": 2,
+          "output_regions": 1
+        },
+        {
+          "gate_regions": 2,
+          "output_regions": 1
+        }
+      ],
+      "checks": 162
+    },
+    "budget_stop": {
+      "step": 6,
+      "limit": 63
+    }
+  },
+  "learned": [
+    {
+      "family": "folding",
+      "width": 2,
+      "seed": 17,
+      "one_step_rmse": 0.15693271160125732,
+      "runs": [
+        {
+          "line": "forward",
+          "schedule": "steady",
+          "checks": 35,
+          "counts": [
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            }
+          ],
+          "native_max_error": 5.551115123125783e-17,
+          "teacher_rollout_rmse": 0.14812074705633843,
+          "single_region_rmse": 2.5138531440839215e-17,
+          "build_seconds": 0.001907499972730875,
+          "direct_seconds": 0.17426634998992085,
+          "indexed_seconds": 0.0042262500210199505,
+          "queries": 256
+        },
+        {
+          "line": "forward",
+          "schedule": "alternating",
+          "checks": 35,
+          "counts": [
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            }
+          ],
+          "native_max_error": 5.551115123125783e-17,
+          "teacher_rollout_rmse": 0.13399908188091544,
+          "single_region_rmse": 2.619375006920454e-17,
+          "build_seconds": 0.002068699977826327,
+          "direct_seconds": 0.18045024998718873,
+          "indexed_seconds": 0.004399349971208721,
+          "queries": 256
+        },
+        {
+          "line": "forward",
+          "schedule": "shifted",
+          "checks": 35,
+          "counts": [
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            }
+          ],
+          "native_max_error": 1.1102230246251565e-16,
+          "teacher_rollout_rmse": 0.16935082640314625,
+          "single_region_rmse": 3.546650525394225e-17,
+          "build_seconds": 0.00217510003130883,
+          "direct_seconds": 0.18079559999750927,
+          "indexed_seconds": 0.004224299977067858,
+          "queries": 256
+        },
+        {
+          "line": "reverse",
+          "schedule": "steady",
+          "checks": 35,
+          "counts": [
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            }
+          ],
+          "native_max_error": 5.551115123125783e-17,
+          "teacher_rollout_rmse": 0.146444885196918,
+          "single_region_rmse": 2.584679766352734e-17,
+          "build_seconds": 0.0020058999652974308,
+          "direct_seconds": 0.1697452499938663,
+          "indexed_seconds": 0.004418050026288256,
+          "queries": 256
+        },
+        {
+          "line": "reverse",
+          "schedule": "alternating",
+          "checks": 35,
+          "counts": [
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            }
+          ],
+          "native_max_error": 5.551115123125783e-17,
+          "teacher_rollout_rmse": 0.13527064541332692,
+          "single_region_rmse": 2.7097246932071044e-17,
+          "build_seconds": 0.0017656999989412725,
+          "direct_seconds": 0.18360464996658266,
+          "indexed_seconds": 0.004339950013672933,
+          "queries": 256
+        },
+        {
+          "line": "reverse",
+          "schedule": "shifted",
+          "checks": 35,
+          "counts": [
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            }
+          ],
+          "native_max_error": 1.1102230246251565e-16,
+          "teacher_rollout_rmse": 0.16365040312488618,
+          "single_region_rmse": 4.0086753389967865e-17,
+          "build_seconds": 0.0020887000137008727,
+          "direct_seconds": 0.18188584997551516,
+          "indexed_seconds": 0.004108850000193343,
+          "queries": 256
+        }
+      ],
+      "weights": {
+        "skip": [
+          [
+            "-13578233/134217728",
+            "-6268487/16777216",
+            "8131609/16777216",
+            "2387369/4194304"
+          ],
+          [
+            "4189127/16777216",
+            "14775659/33554432",
+            "-6690635/536870912",
+            "4747103/67108864"
+          ]
+        ],
+        "gates": [
+          [
+            "-307267/8388608",
+            "-2338509/4194304",
+            "-9272111/16777216",
+            "-5643643/33554432"
+          ],
+          [
+            "-5175333/33554432",
+            "-5708151/16777216",
+            "-5961825/16777216",
+            "-10928157/33554432"
+          ]
+        ],
+        "mix": [
+          [
+            "-5930387/8388608",
+            "-8528159/16777216"
+          ],
+          [
+            "148711/1048576",
+            "1560647/16777216"
+          ]
+        ]
+      }
+    },
+    {
+      "family": "folding",
+      "width": 2,
+      "seed": 89,
+      "one_step_rmse": 0.15711553394794464,
+      "runs": [
+        {
+          "line": "forward",
+          "schedule": "steady",
+          "checks": 35,
+          "counts": [
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            }
+          ],
+          "native_max_error": 1.1102230246251565e-16,
+          "teacher_rollout_rmse": 0.14708196897758413,
+          "single_region_rmse": 3.808498377794898e-17,
+          "build_seconds": 0.002057400008197874,
+          "direct_seconds": 0.22109410000848584,
+          "indexed_seconds": 0.005340499978046864,
+          "queries": 256
+        },
+        {
+          "line": "forward",
+          "schedule": "alternating",
+          "checks": 35,
+          "counts": [
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            }
+          ],
+          "native_max_error": 1.1102230246251565e-16,
+          "teacher_rollout_rmse": 0.1307768191802345,
+          "single_region_rmse": 3.894444544739273e-17,
+          "build_seconds": 0.0024885000311769545,
+          "direct_seconds": 0.2309825500124134,
+          "indexed_seconds": 0.005559100012760609,
+          "queries": 256
+        },
+        {
+          "line": "forward",
+          "schedule": "shifted",
+          "checks": 35,
+          "counts": [
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            }
+          ],
+          "native_max_error": 1.1102230246251565e-16,
+          "teacher_rollout_rmse": 0.16767642858870052,
+          "single_region_rmse": 5.238750013840908e-17,
+          "build_seconds": 0.0024160000029951334,
+          "direct_seconds": 0.23377854999853298,
+          "indexed_seconds": 0.0050504500104580075,
+          "queries": 256
+        },
+        {
+          "line": "reverse",
+          "schedule": "steady",
+          "checks": 35,
+          "counts": [
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            }
+          ],
+          "native_max_error": 1.1102230246251565e-16,
+          "teacher_rollout_rmse": 0.1453862870742669,
+          "single_region_rmse": 3.784719799586234e-17,
+          "build_seconds": 0.002432700013741851,
+          "direct_seconds": 0.22160874999826774,
+          "indexed_seconds": 0.005711649981094524,
+          "queries": 256
+        },
+        {
+          "line": "reverse",
+          "schedule": "alternating",
+          "checks": 35,
+          "counts": [
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            }
+          ],
+          "native_max_error": 1.1102230246251565e-16,
+          "teacher_rollout_rmse": 0.13199277880843502,
+          "single_region_rmse": 3.8711939217460003e-17,
+          "build_seconds": 0.002381599973887205,
+          "direct_seconds": 0.2318348000117112,
+          "indexed_seconds": 0.005723199981730431,
+          "queries": 256
+        },
+        {
+          "line": "reverse",
+          "schedule": "shifted",
+          "checks": 35,
+          "counts": [
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            }
+          ],
+          "native_max_error": 1.6653345369377348e-16,
+          "teacher_rollout_rmse": 0.1620652076023593,
+          "single_region_rmse": 4.9249040840534905e-17,
+          "build_seconds": 0.002477999951224774,
+          "direct_seconds": 0.23183745000278577,
+          "indexed_seconds": 0.005271300004096702,
+          "queries": 256
+        }
+      ],
+      "weights": {
+        "skip": [
+          [
+            "-15078347/134217728",
+            "-8907415/33554432",
+            "15400565/33554432",
+            "11301837/33554432"
+          ],
+          [
+            "2406181/8388608",
+            "-15505731/268435456",
+            "11558961/134217728",
+            "963865/8388608"
+          ]
+        ],
+        "gates": [
+          [
+            "-5380373/134217728",
+            "6845665/16777216",
+            "-7835839/33554432",
+            "4565585/8388608"
+          ],
+          [
+            "4985171/268435456",
+            "-9616761/16777216",
+            "-9688399/536870912",
+            "9036271/16777216"
+          ]
+        ],
+        "mix": [
+          [
+            "1906123/16777216",
+            "5985299/16777216"
+          ],
+          [
+            "15682675/33554432",
+            "-1180331/2097152"
+          ]
+        ]
+      }
+    },
+    {
+      "family": "folding",
+      "width": 4,
+      "seed": 17,
+      "one_step_rmse": 0.15693271160125732,
+      "runs": [
+        {
+          "line": "forward",
+          "schedule": "steady",
+          "checks": 35,
+          "counts": [
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            }
+          ],
+          "native_max_error": 5.551115123125783e-17,
+          "teacher_rollout_rmse": 0.14812074705633843,
+          "single_region_rmse": 2.5138531440839215e-17,
+          "build_seconds": 0.002959400007966906,
+          "direct_seconds": 0.2556883499782998,
+          "indexed_seconds": 0.004137499985517934,
+          "queries": 256
+        },
+        {
+          "line": "forward",
+          "schedule": "alternating",
+          "checks": 35,
+          "counts": [
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            }
+          ],
+          "native_max_error": 5.551115123125783e-17,
+          "teacher_rollout_rmse": 0.13399908188091544,
+          "single_region_rmse": 2.619375006920454e-17,
+          "build_seconds": 0.002940800040960312,
+          "direct_seconds": 0.26469254997209646,
+          "indexed_seconds": 0.004495700006373227,
+          "queries": 256
+        },
+        {
+          "line": "forward",
+          "schedule": "shifted",
+          "checks": 35,
+          "counts": [
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            }
+          ],
+          "native_max_error": 1.1102230246251565e-16,
+          "teacher_rollout_rmse": 0.16935082640314625,
+          "single_region_rmse": 3.546650525394225e-17,
+          "build_seconds": 0.0029733000556007028,
+          "direct_seconds": 0.26772010000422597,
+          "indexed_seconds": 0.004260149988112971,
+          "queries": 256
+        },
+        {
+          "line": "reverse",
+          "schedule": "steady",
+          "checks": 35,
+          "counts": [
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            }
+          ],
+          "native_max_error": 5.551115123125783e-17,
+          "teacher_rollout_rmse": 0.146444885196918,
+          "single_region_rmse": 2.584679766352734e-17,
+          "build_seconds": 0.002973700000438839,
+          "direct_seconds": 0.25900629998068325,
+          "indexed_seconds": 0.004385449981782585,
+          "queries": 256
+        },
+        {
+          "line": "reverse",
+          "schedule": "alternating",
+          "checks": 35,
+          "counts": [
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            }
+          ],
+          "native_max_error": 5.551115123125783e-17,
+          "teacher_rollout_rmse": 0.13527064541332692,
+          "single_region_rmse": 2.7097246932071044e-17,
+          "build_seconds": 0.0033168999943882227,
+          "direct_seconds": 0.2662077500135638,
+          "indexed_seconds": 0.0041924999677576125,
+          "queries": 256
+        },
+        {
+          "line": "reverse",
+          "schedule": "shifted",
+          "checks": 35,
+          "counts": [
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            }
+          ],
+          "native_max_error": 1.1102230246251565e-16,
+          "teacher_rollout_rmse": 0.16365040312488618,
+          "single_region_rmse": 4.0086753389967865e-17,
+          "build_seconds": 0.0029393999720923603,
+          "direct_seconds": 0.2634453999635298,
+          "indexed_seconds": 0.004134400020120665,
+          "queries": 256
+        }
+      ],
+      "weights": {
+        "skip": [
+          [
+            "-13578233/134217728",
+            "-6268487/16777216",
+            "8131609/16777216",
+            "2387369/4194304"
+          ],
+          [
+            "4189127/16777216",
+            "14775659/33554432",
+            "-6690635/536870912",
+            "4747103/67108864"
+          ]
+        ],
+        "gates": [
+          [
+            "-307267/8388608",
+            "-2338509/4194304",
+            "-9272111/16777216",
+            "-15695923/33554432"
+          ],
+          [
+            "-5175333/33554432",
+            "-5708151/16777216",
+            "-5961825/16777216",
+            "-7808101/16777216"
+          ],
+          [
+            "-5643643/33554432",
+            "-10928157/33554432",
+            "-4842141/8388608",
+            "-4981205/33554432"
+          ],
+          [
+            "-13926425/33554432",
+            "60711/524288",
+            "1274263/16777216",
+            "-9166291/16777216"
+          ]
+        ],
+        "mix": [
+          [
+            "-2560381/8388608",
+            "4767707/16777216",
+            "724563/8388608",
+            "-5513253/16777216"
+          ],
+          [
+            "-6617303/16777216",
+            "5329593/16777216",
+            "-4033521/8388608",
+            "5246225/16777216"
+          ]
+        ]
+      }
+    },
+    {
+      "family": "folding",
+      "width": 4,
+      "seed": 89,
+      "one_step_rmse": 0.15828731656074524,
+      "runs": [
+        {
+          "line": "forward",
+          "schedule": "steady",
+          "checks": 35,
+          "counts": [
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            }
+          ],
+          "native_max_error": 1.1102230246251565e-16,
+          "teacher_rollout_rmse": 0.1557497193365052,
+          "single_region_rmse": 4.24918736097037e-17,
+          "build_seconds": 0.0034505000221543014,
+          "direct_seconds": 0.32565845001954585,
+          "indexed_seconds": 0.005699549976270646,
+          "queries": 256
+        },
+        {
+          "line": "forward",
+          "schedule": "alternating",
+          "checks": 35,
+          "counts": [
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            }
+          ],
+          "native_max_error": 1.1102230246251565e-16,
+          "teacher_rollout_rmse": 0.13753756795026767,
+          "single_region_rmse": 3.760790878139034e-17,
+          "build_seconds": 0.0030488999909721315,
+          "direct_seconds": 0.34128140000393614,
+          "indexed_seconds": 0.005692100035957992,
+          "queries": 256
+        },
+        {
+          "line": "forward",
+          "schedule": "shifted",
+          "checks": 35,
+          "counts": [
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            }
+          ],
+          "native_max_error": 1.1102230246251565e-16,
+          "teacher_rollout_rmse": 0.17001022481239575,
+          "single_region_rmse": 5.1518658800561366e-17,
+          "build_seconds": 0.0037418000283651054,
+          "direct_seconds": 0.33952675000182353,
+          "indexed_seconds": 0.005703350005205721,
+          "queries": 256
+        },
+        {
+          "line": "reverse",
+          "schedule": "steady",
+          "checks": 35,
+          "counts": [
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            }
+          ],
+          "native_max_error": 1.1102230246251565e-16,
+          "teacher_rollout_rmse": 0.1540803829235188,
+          "single_region_rmse": 4.3885418357208765e-17,
+          "build_seconds": 0.0034844999900087714,
+          "direct_seconds": 0.3314788000425324,
+          "indexed_seconds": 0.005636950023472309,
+          "queries": 256
+        },
+        {
+          "line": "reverse",
+          "schedule": "alternating",
+          "checks": 35,
+          "counts": [
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            }
+          ],
+          "native_max_error": 1.1102230246251565e-16,
+          "teacher_rollout_rmse": 0.13871913055416316,
+          "single_region_rmse": 3.74475331731872e-17,
+          "build_seconds": 0.0034747000318020582,
+          "direct_seconds": 0.34406044997740537,
+          "indexed_seconds": 0.005549700028495863,
+          "queries": 256
+        },
+        {
+          "line": "reverse",
+          "schedule": "shifted",
+          "checks": 35,
+          "counts": [
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            }
+          ],
+          "native_max_error": 1.1102230246251565e-16,
+          "teacher_rollout_rmse": 0.1646165370155037,
+          "single_region_rmse": 5.2958809290937725e-17,
+          "build_seconds": 0.003704099974129349,
+          "direct_seconds": 0.346476899983827,
+          "indexed_seconds": 0.005692900012945756,
+          "queries": 256
+        }
+      ],
+      "weights": {
+        "skip": [
+          [
+            "-6844219/536870912",
+            "-1710585/8388608",
+            "6885643/16777216",
+            "10210883/16777216"
+          ],
+          [
+            "-6213919/268435456",
+            "-14061325/67108864",
+            "-11678385/536870912",
+            "12602541/268435456"
+          ]
+        ],
+        "gates": [
+          [
+            "844379/33554432",
+            "-5265237/16777216",
+            "-3497125/8388608",
+            "11836131/33554432"
+          ],
+          [
+            "1738629/16777216",
+            "-4219575/8388608",
+            "3032367/16777216",
+            "-3725133/16777216"
+          ],
+          [
+            "12283211/33554432",
+            "11942447/16777216",
+            "-3865373/67108864",
+            "2052407/8388608"
+          ],
+          [
+            "1142381/4194304",
+            "33301/65536",
+            "-9231121/33554432",
+            "6528309/67108864"
+          ]
+        ],
+        "mix": [
+          [
+            "5481339/67108864",
+            "244935/2097152",
+            "-5434925/33554432",
+            "-5982361/33554432"
+          ],
+          [
+            "-6397295/16777216",
+            "-4884289/16777216",
+            "7065721/16777216",
+            "1973541/4194304"
+          ]
+        ]
+      }
+    },
+    {
+      "family": "contracting",
+      "width": 2,
+      "seed": 17,
+      "one_step_rmse": 0.023902134969830513,
+      "runs": [
+        {
+          "line": "forward",
+          "schedule": "steady",
+          "checks": 35,
+          "counts": [
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            }
+          ],
+          "native_max_error": 5.551115123125783e-17,
+          "teacher_rollout_rmse": 0.017597925980344504,
+          "single_region_rmse": 2.3658473959398572e-17,
+          "build_seconds": 0.0020252999966032803,
+          "direct_seconds": 0.17306684999493882,
+          "indexed_seconds": 0.004086699977051467,
+          "queries": 256
+        },
+        {
+          "line": "forward",
+          "schedule": "alternating",
+          "checks": 35,
+          "counts": [
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            }
+          ],
+          "native_max_error": 5.551115123125783e-17,
+          "teacher_rollout_rmse": 0.023481207901832668,
+          "single_region_rmse": 2.1805135978035058e-17,
+          "build_seconds": 0.0017794999876059592,
+          "direct_seconds": 0.18034624998108484,
+          "indexed_seconds": 0.004022950015496463,
+          "queries": 256
+        },
+        {
+          "line": "forward",
+          "schedule": "shifted",
+          "checks": 35,
+          "counts": [
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            }
+          ],
+          "native_max_error": 5.551115123125783e-17,
+          "teacher_rollout_rmse": 0.003022910120236829,
+          "single_region_rmse": 2.138710737318089e-17,
+          "build_seconds": 0.002057699952274561,
+          "direct_seconds": 0.18176435001078062,
+          "indexed_seconds": 0.004254949977621436,
+          "queries": 256
+        },
+        {
+          "line": "reverse",
+          "schedule": "steady",
+          "checks": 35,
+          "counts": [
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            }
+          ],
+          "native_max_error": 5.551115123125783e-17,
+          "teacher_rollout_rmse": 0.017435205866255393,
+          "single_region_rmse": 2.1666689270499745e-17,
+          "build_seconds": 0.0018813000060617924,
+          "direct_seconds": 0.1789390000340063,
+          "indexed_seconds": 0.004514200001722202,
+          "queries": 256
+        },
+        {
+          "line": "reverse",
+          "schedule": "alternating",
+          "checks": 35,
+          "counts": [
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            }
+          ],
+          "native_max_error": 5.551115123125783e-17,
+          "teacher_rollout_rmse": 0.023336228328835563,
+          "single_region_rmse": 2.3013707539344673e-17,
+          "build_seconds": 0.002101499994751066,
+          "direct_seconds": 0.18441029998939484,
+          "indexed_seconds": 0.004418900003656745,
+          "queries": 256
+        },
+        {
+          "line": "reverse",
+          "schedule": "shifted",
+          "checks": 35,
+          "counts": [
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            }
+          ],
+          "native_max_error": 5.551115123125783e-17,
+          "teacher_rollout_rmse": 0.0031707788702016204,
+          "single_region_rmse": 2.1942709178604383e-17,
+          "build_seconds": 0.002226600016001612,
+          "direct_seconds": 0.18709130000206642,
+          "indexed_seconds": 0.004402899998240173,
+          "queries": 256
+        }
+      ],
+      "weights": {
+        "skip": [
+          [
+            "9184167/33554432",
+            "-3941053/33554432",
+            "12995405/67108864",
+            "8689621/33554432"
+          ],
+          [
+            "4189127/16777216",
+            "14775659/33554432",
+            "-6690635/536870912",
+            "4747103/67108864"
+          ]
+        ],
+        "gates": [
+          [
+            "-307267/8388608",
+            "-2338509/4194304",
+            "-9272111/16777216",
+            "-5643643/33554432"
+          ],
+          [
+            "-5175333/33554432",
+            "-5708151/16777216",
+            "-5961825/16777216",
+            "-10928157/33554432"
+          ]
+        ],
+        "mix": [
+          [
+            "-5930387/8388608",
+            "-8528159/16777216"
+          ],
+          [
+            "148711/1048576",
+            "1560647/16777216"
+          ]
+        ]
+      }
+    },
+    {
+      "family": "contracting",
+      "width": 2,
+      "seed": 89,
+      "one_step_rmse": 0.024234477430582047,
+      "runs": [
+        {
+          "line": "forward",
+          "schedule": "steady",
+          "checks": 35,
+          "counts": [
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            }
+          ],
+          "native_max_error": 1.1102230246251565e-16,
+          "teacher_rollout_rmse": 0.02015187768485305,
+          "single_region_rmse": 3.5804289117824333e-17,
+          "build_seconds": 0.0025177000206895173,
+          "direct_seconds": 0.23196805000770837,
+          "indexed_seconds": 0.00612339997314848,
+          "queries": 256
+        },
+        {
+          "line": "forward",
+          "schedule": "alternating",
+          "checks": 35,
+          "counts": [
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            }
+          ],
+          "native_max_error": 1.1102230246251565e-16,
+          "teacher_rollout_rmse": 0.024884160586903785,
+          "single_region_rmse": 3.696223145725506e-17,
+          "build_seconds": 0.002509300014935434,
+          "direct_seconds": 0.23758950000046752,
+          "indexed_seconds": 0.005879099975572899,
+          "queries": 256
+        },
+        {
+          "line": "forward",
+          "schedule": "shifted",
+          "checks": 35,
+          "counts": [
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            }
+          ],
+          "native_max_error": 1.1102230246251565e-16,
+          "teacher_rollout_rmse": 0.005584359327066415,
+          "single_region_rmse": 3.5381555418772973e-17,
+          "build_seconds": 0.0025378999998793006,
+          "direct_seconds": 0.24421935001737438,
+          "indexed_seconds": 0.06627305000438355,
+          "queries": 256
+        },
+        {
+          "line": "reverse",
+          "schedule": "steady",
+          "checks": 35,
+          "counts": [
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            }
+          ],
+          "native_max_error": 1.1102230246251565e-16,
+          "teacher_rollout_rmse": 0.019944593437685565,
+          "single_region_rmse": 3.555125210177728e-17,
+          "build_seconds": 0.0026673999964259565,
+          "direct_seconds": 0.2310035000264179,
+          "indexed_seconds": 0.006018499989295378,
+          "queries": 256
+        },
+        {
+          "line": "reverse",
+          "schedule": "alternating",
+          "checks": 35,
+          "counts": [
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            }
+          ],
+          "native_max_error": 1.1102230246251565e-16,
+          "teacher_rollout_rmse": 0.024704132424849878,
+          "single_region_rmse": 3.469446951953614e-17,
+          "build_seconds": 0.002565600036177784,
+          "direct_seconds": 0.23841959997662343,
+          "indexed_seconds": 0.005632800020975992,
+          "queries": 256
+        },
+        {
+          "line": "reverse",
+          "schedule": "shifted",
+          "checks": 35,
+          "counts": [
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            }
+          ],
+          "native_max_error": 1.1102230246251565e-16,
+          "teacher_rollout_rmse": 0.005445650066672517,
+          "single_region_rmse": 3.588823832830143e-17,
+          "build_seconds": 0.0025539000052958727,
+          "direct_seconds": 0.23692524997750297,
+          "indexed_seconds": 0.005817299970658496,
+          "queries": 256
+        }
+      ],
+      "weights": {
+        "skip": [
+          [
+            "8966505/33554432",
+            "-9739951/134217728",
+            "12398345/67108864",
+            "6457059/33554432"
+          ],
+          [
+            "4486185/16777216",
+            "-12702059/268435456",
+            "12764333/134217728",
+            "12989523/134217728"
+          ]
+        ],
+        "gates": [
+          [
+            "5325617/268435456",
+            "3714853/8388608",
+            "-7517967/33554432",
+            "9074553/16777216"
+          ],
+          [
+            "9235491/268435456",
+            "-4472029/8388608",
+            "7790493/536870912",
+            "2112865/4194304"
+          ]
+        ],
+        "mix": [
+          [
+            "16010081/1073741824",
+            "15638727/134217728"
+          ],
+          [
+            "15298301/33554432",
+            "-9346603/16777216"
+          ]
+        ]
+      }
+    },
+    {
+      "family": "contracting",
+      "width": 4,
+      "seed": 17,
+      "one_step_rmse": 0.023902134969830513,
+      "runs": [
+        {
+          "line": "forward",
+          "schedule": "steady",
+          "checks": 35,
+          "counts": [
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            }
+          ],
+          "native_max_error": 5.551115123125783e-17,
+          "teacher_rollout_rmse": 0.017597925980344504,
+          "single_region_rmse": 2.3658473959398572e-17,
+          "build_seconds": 0.002919799997471273,
+          "direct_seconds": 0.25804559999960475,
+          "indexed_seconds": 0.00406914998893626,
+          "queries": 256
+        },
+        {
+          "line": "forward",
+          "schedule": "alternating",
+          "checks": 35,
+          "counts": [
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            }
+          ],
+          "native_max_error": 5.551115123125783e-17,
+          "teacher_rollout_rmse": 0.023481207901832668,
+          "single_region_rmse": 2.1805135978035058e-17,
+          "build_seconds": 0.0031476999865844846,
+          "direct_seconds": 0.2650579500186723,
+          "indexed_seconds": 0.0039052999927662313,
+          "queries": 256
+        },
+        {
+          "line": "forward",
+          "schedule": "shifted",
+          "checks": 35,
+          "counts": [
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            }
+          ],
+          "native_max_error": 5.551115123125783e-17,
+          "teacher_rollout_rmse": 0.003022910120236829,
+          "single_region_rmse": 2.138710737318089e-17,
+          "build_seconds": 0.0026697000139392912,
+          "direct_seconds": 0.27411205001408234,
+          "indexed_seconds": 0.004343250009696931,
+          "queries": 256
+        },
+        {
+          "line": "reverse",
+          "schedule": "steady",
+          "checks": 35,
+          "counts": [
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            }
+          ],
+          "native_max_error": 5.551115123125783e-17,
+          "teacher_rollout_rmse": 0.017435205866255393,
+          "single_region_rmse": 2.1666689270499745e-17,
+          "build_seconds": 0.0030537000275216997,
+          "direct_seconds": 0.26088985000387765,
+          "indexed_seconds": 0.004340000014053658,
+          "queries": 256
+        },
+        {
+          "line": "reverse",
+          "schedule": "alternating",
+          "checks": 35,
+          "counts": [
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            }
+          ],
+          "native_max_error": 5.551115123125783e-17,
+          "teacher_rollout_rmse": 0.023336228328835563,
+          "single_region_rmse": 2.3013707539344673e-17,
+          "build_seconds": 0.003417500003706664,
+          "direct_seconds": 0.27355270003317855,
+          "indexed_seconds": 0.004385199979878962,
+          "queries": 256
+        },
+        {
+          "line": "reverse",
+          "schedule": "shifted",
+          "checks": 35,
+          "counts": [
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            }
+          ],
+          "native_max_error": 5.551115123125783e-17,
+          "teacher_rollout_rmse": 0.0031707788702016204,
+          "single_region_rmse": 2.1942709178604383e-17,
+          "build_seconds": 0.003070900042075664,
+          "direct_seconds": 0.273734999995213,
+          "indexed_seconds": 0.004263599985279143,
+          "queries": 256
+        }
+      ],
+      "weights": {
+        "skip": [
+          [
+            "9184167/33554432",
+            "-3941053/33554432",
+            "12995405/67108864",
+            "8689621/33554432"
+          ],
+          [
+            "4189127/16777216",
+            "14775659/33554432",
+            "-6690635/536870912",
+            "4747103/67108864"
+          ]
+        ],
+        "gates": [
+          [
+            "-307267/8388608",
+            "-2338509/4194304",
+            "-9272111/16777216",
+            "-15695923/33554432"
+          ],
+          [
+            "-5175333/33554432",
+            "-5708151/16777216",
+            "-5961825/16777216",
+            "-7808101/16777216"
+          ],
+          [
+            "-5643643/33554432",
+            "-10928157/33554432",
+            "-4842141/8388608",
+            "-4981205/33554432"
+          ],
+          [
+            "-13926425/33554432",
+            "60711/524288",
+            "1274263/16777216",
+            "-9166291/16777216"
+          ]
+        ],
+        "mix": [
+          [
+            "-2560381/8388608",
+            "4767707/16777216",
+            "724563/8388608",
+            "-5513253/16777216"
+          ],
+          [
+            "-6617303/16777216",
+            "5329593/16777216",
+            "-4033521/8388608",
+            "5246225/16777216"
+          ]
+        ]
+      }
+    },
+    {
+      "family": "contracting",
+      "width": 4,
+      "seed": 89,
+      "one_step_rmse": 0.024210631847381592,
+      "runs": [
+        {
+          "line": "forward",
+          "schedule": "steady",
+          "checks": 35,
+          "counts": [
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            }
+          ],
+          "native_max_error": 1.1102230246251565e-16,
+          "teacher_rollout_rmse": 0.02136010203542109,
+          "single_region_rmse": 3.8399741062557666e-17,
+          "build_seconds": 0.0036069999914616346,
+          "direct_seconds": 0.33142890001181513,
+          "indexed_seconds": 0.005653850006638095,
+          "queries": 256
+        },
+        {
+          "line": "forward",
+          "schedule": "alternating",
+          "checks": 35,
+          "counts": [
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            }
+          ],
+          "native_max_error": 1.1102230246251565e-16,
+          "teacher_rollout_rmse": 0.026096633054679526,
+          "single_region_rmse": 3.8163916471489756e-17,
+          "build_seconds": 0.0033177000004798174,
+          "direct_seconds": 0.3402052999881562,
+          "indexed_seconds": 0.005582349986070767,
+          "queries": 256
+        },
+        {
+          "line": "forward",
+          "schedule": "shifted",
+          "checks": 35,
+          "counts": [
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            }
+          ],
+          "native_max_error": 1.1102230246251565e-16,
+          "teacher_rollout_rmse": 0.005301372791938061,
+          "single_region_rmse": 3.9098681478502165e-17,
+          "build_seconds": 0.0036856000078842044,
+          "direct_seconds": 0.33747980001498945,
+          "indexed_seconds": 0.005520699982298538,
+          "queries": 256
+        },
+        {
+          "line": "reverse",
+          "schedule": "steady",
+          "checks": 35,
+          "counts": [
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            }
+          ],
+          "native_max_error": 1.1102230246251565e-16,
+          "teacher_rollout_rmse": 0.021142176870922534,
+          "single_region_rmse": 3.925231146709438e-17,
+          "build_seconds": 0.003276799980085343,
+          "direct_seconds": 0.33017664999351837,
+          "indexed_seconds": 0.005638100003125146,
+          "queries": 256
+        },
+        {
+          "line": "reverse",
+          "schedule": "alternating",
+          "checks": 35,
+          "counts": [
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            }
+          ],
+          "native_max_error": 1.1102230246251565e-16,
+          "teacher_rollout_rmse": 0.02590475736070088,
+          "single_region_rmse": 3.925231146709438e-17,
+          "build_seconds": 0.003882999997586012,
+          "direct_seconds": 0.343320699990727,
+          "indexed_seconds": 0.0055191999999806285,
+          "queries": 256
+        },
+        {
+          "line": "reverse",
+          "schedule": "shifted",
+          "checks": 35,
+          "counts": [
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            },
+            {
+              "gate_regions": 1,
+              "output_regions": 1
+            }
+          ],
+          "native_max_error": 1.1102230246251565e-16,
+          "teacher_rollout_rmse": 0.005154628577396625,
+          "single_region_rmse": 3.655289179967359e-17,
+          "build_seconds": 0.0033236999879591167,
+          "direct_seconds": 0.35600639999029227,
+          "indexed_seconds": 0.00570334997610189,
+          "queries": 256
+        }
+      ],
+      "weights": {
+        "skip": [
+          [
+            "2765119/8388608",
+            "-8705297/134217728",
+            "15078167/134217728",
+            "1463963/4194304"
+          ],
+          [
+            "-11617797/1073741824",
+            "-15450623/67108864",
+            "-15624535/134217728",
+            "14707635/536870912"
+          ]
+        ],
+        "gates": [
+          [
+            "10402585/268435456",
+            "-1269727/4194304",
+            "-4094679/8388608",
+            "6989917/16777216"
+          ],
+          [
+            "1738629/16777216",
+            "-4219575/8388608",
+            "3032367/16777216",
+            "-3725133/16777216"
+          ],
+          [
+            "766597/2097152",
+            "12627833/16777216",
+            "16074735/268435456",
+            "10803591/33554432"
+          ],
+          [
+            "9585119/33554432",
+            "8956011/16777216",
+            "-8042491/33554432",
+            "10248609/67108864"
+          ]
+        ],
+        "mix": [
+          [
+            "-4366397/33554432",
+            "244935/2097152",
+            "-12167339/134217728",
+            "-16087765/268435456"
+          ],
+          [
+            "-848897/2097152",
+            "-4884289/16777216",
+            "6903653/16777216",
+            "15586327/33554432"
+          ]
+        ]
+      }
+    }
+  ],
+  "runner_sha256": "f2731ecd4772ca638c7e6d2d8ccadba8469afdca7b0c25e490d80c87790cb81d",
+  "compiler_sha256": "733b37dbc9f6ad99cbabdeb6c0c416fe00cdf1629bf4b1ac0b250e7b61c09211"
+}

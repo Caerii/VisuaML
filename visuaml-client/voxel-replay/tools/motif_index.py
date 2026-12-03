@@ -47,6 +47,11 @@ RECURRENT_ROLLBACK_SIGNATURE = ("f64[recurrent-state]", "edit:writable-port", "f
 PIECEWISE_TRANSITION_RECEIPT = "piecewise-motif-discovery.json"
 PIECEWISE_TRANSITION_SIGNATURE = ("f64[state:2]", "f64:control", "probe:boundary-normal",
                                   "->", "evidence:local-transition-and-boundary")
+RECURRENT_LINE_RECEIPT = "recurrent-line-regions.json"
+RECURRENT_GATE_LEARNING_RECEIPT = "recurrent-gate-learning.json"
+RECURRENT_FEATURE_SOLVE_RECEIPT = "recurrent-feature-solve.json"
+RECURRENT_LINE_SIGNATURE = ("rational:initial-state-line", "rational:fixed-control-schedule",
+                            "->", "evidence:exact-affine-state-regions")
 LATENT_GEOMETRY_RECEIPT = "latent-polar-geometry.json"
 LATENT_GEOMETRY_SIGNATURE = ("f64[latent:plane]", "probe:origin-jacobian",
                              "->", "evidence:validated-polar-chart")
@@ -838,6 +843,72 @@ def _piecewise_transition_records(root):
                           ("synthetic-reference", f"scope:{scope}", f"selected:{chosen}", f"local-order:{order}",
                            f"reference:{reference}", f"seeds:{len(seeds)}"),
                           f"{path}#{fragment}")
+
+
+def _recurrent_line_records(root):
+    path = RECURRENT_LINE_RECEIPT
+    receipt = _read(root, path)
+    if receipt.get("format") != "visuaml-recurrent-line-regions-v1":
+        raise ValueError(f"{path}: unsupported receipt format")
+    for key in ("fold", "contracting", "cancelled_gate"):
+        counts = receipt["controls"][key]["counts"]
+        if not all(1 <= c["output_regions"] <= c["gate_regions"] for c in counts):
+            raise ValueError(f"{path}: inconsistent region counts")
+        yield MotifRecord(f"recurrent-line:control:{key}", "recurrent-line-composition", RECURRENT_LINE_SIGNATURE,
+                          ("gate-preimage", "state-region-coalescing", "exact-replay"),
+                          ("constructed-reference", f"horizon:{len(counts)}",
+                           f"terminal-state-regions:{counts[-1]['output_regions']}"), f"{path}#controls:{key}")
+    learned = defaultdict(list)
+    for model in receipt["learned"]:
+        learned[model["family"]].extend(model["runs"])
+    for family, runs in sorted(learned.items()):
+        if not all(0 <= run["native_max_error"] <= 1e-10 for run in runs):
+            raise ValueError(f"{path}: inconsistent native replay audit")
+        regions = max(run["counts"][-1]["output_regions"] for run in runs)
+        yield MotifRecord(f"recurrent-line:learned:{family}", "recurrent-line-composition", RECURRENT_LINE_SIGNATURE,
+                          ("gate-preimage", "state-region-coalescing", "exact-replay"),
+                          ("synthetic-trained-model", f"runs:{len(runs)}", f"max-terminal-state-regions:{regions}"),
+                          f"{path}#learned:{family}")
+
+
+def _recurrent_gate_learning_records(root):
+    path = RECURRENT_GATE_LEARNING_RECEIPT
+    receipt = _read(root, path)
+    if receipt.get("format") != "visuaml-recurrent-gate-learning-v1":
+        raise ValueError(f"{path}: unsupported receipt format")
+    learned = defaultdict(list)
+    for model in receipt["models"]:
+        learned[model["family"], model["arm"]].extend(model["runs"])
+    for (family, arm), runs in sorted(learned.items()):
+        for run in runs:
+            count = run["boundaries"]
+            if not 0 <= count["matched"] <= min(count["teacher"], count["learned"]):
+                raise ValueError(f"{path}: inconsistent boundary matches")
+        switched = sum(run["regions"][-1] > 1 for run in runs)
+        yield MotifRecord(f"recurrent-gate-learning:{family}:{arm}", "recurrent-gate-learning",
+                          RECURRENT_LINE_SIGNATURE, ("matched-optimizer-updates", "held-out-boundary-audit"),
+                          ("synthetic-trained-model", f"arm:{arm}", f"runs:{len(runs)}", f"switched-rollout:{switched}"),
+                          f"{path}#models:{family}:{arm}")
+
+
+def _recurrent_feature_solve_records(root):
+    path = RECURRENT_FEATURE_SOLVE_RECEIPT
+    receipt = _read(root, path)
+    if receipt.get("format") != "visuaml-recurrent-feature-solve-v1":
+        raise ValueError(f"{path}: unsupported receipt format")
+    grouped = defaultdict(list)
+    for row in receipt["rows"]:
+        grouped[row["family"]].append(row["fits"])
+    for family, runs in sorted(grouped.items()):
+        if not all(0 < values["rank"] and 0 <= values["heldout_rmse"]
+                   for fit in runs for values in fit.values()):
+            raise ValueError(f"{path}: invalid fit evidence")
+        yield MotifRecord(f"recurrent-feature-solve:{family}", "recurrent-gate-learning",
+                          ("f64:one-step-transition-samples", "features:frozen-gate",
+                           "->", "evidence:readout-span-and-fit-error"),
+                          ("rank-revealing-least-squares", "frozen-feature-comparison"),
+                          ("oracle-gate-control", f"runs:{len(runs)}", f"samples:{receipt['training_samples']}"),
+                          f"{path}#rows:{family}")
 
 
 def _latent_geometry_records(root):
@@ -2143,6 +2214,15 @@ def load_catalog(evidence_root=None):
 
     if (root / PIECEWISE_TRANSITION_RECEIPT).is_file():
         found.extend(_piecewise_transition_records(root))
+
+    if (root / RECURRENT_LINE_RECEIPT).is_file():
+        found.extend(_recurrent_line_records(root))
+
+    if (root / RECURRENT_GATE_LEARNING_RECEIPT).is_file():
+        found.extend(_recurrent_gate_learning_records(root))
+
+    if (root / RECURRENT_FEATURE_SOLVE_RECEIPT).is_file():
+        found.extend(_recurrent_feature_solve_records(root))
 
     if (root / LATENT_GEOMETRY_RECEIPT).is_file():
         found.extend(_latent_geometry_records(root))

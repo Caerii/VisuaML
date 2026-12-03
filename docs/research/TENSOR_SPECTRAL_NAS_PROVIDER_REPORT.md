@@ -352,6 +352,18 @@ search. The scope is a single planar surface with noiseless active
 probes, alongside explicit controls for a jump in slope versus a jump
 in curvature. [Piecewise motif discovery and known-boundary checks](PIECEWISE_MOTIF_DISCOVERY.md)
 
+The recurrent line compiler makes composition and learning separately
+auditable. A constructed fold reached 4,096 state regions in 12 steps,
+while the sampled contracting control stabilized at three. A matched
+gate-bias intervention during learning raised the folding teacher's
+boundary recovery from 490/2,940 to 1,885/2,940 and left 1,101 unmatched
+learned boundaries. Centering the contracting learner produced 60
+boundaries with zero matches. In a separate frozen-feature control,
+default gate features left the sampled design rank at four. Supplying
+the known gate raised it to five and gave numerical-precision one-step
+recovery under a direct solve. The scope is controlled recurrent cells
+on fixed input schedules and state lines. [Composition, gate learning, and feature solve](RECURRENT_LINE_REGIONS.md)
+
 [Scientist-guided protocol](FUNCTIONAL_DISCOVERY_NEXT_PHASE.md)
 
 The desired end state is a library whose entries earn reuse: a mechanism
