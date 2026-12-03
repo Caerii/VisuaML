@@ -1,0 +1,2308 @@
+{
+  "checkpoint": "dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68",
+  "tokenizer_sha256": "fe000e3ed39ed12b8d2481d527d44f93c65d37e87645d2dcc80d1bf9d50d2927",
+  "source_sha256": "2858e2dcdb78735d6538afb0fd3d693c21e84f81a0da7cf904d5a796168bd41f",
+  "footprint_sha256": "9ad6e049994a0245cee9494d619884b6d61034b733975eabb66ce19a23e15eaf",
+  "device": "cuda",
+  "cap": 46.0,
+  "totals": {
+    "frozen": {
+      "direct_exact": 2,
+      "choice_exact": 8,
+      "greedy_exact": 8,
+      "old_choice_exact": 8,
+      "switch_items": 8,
+      "switch_exact": 4,
+      "resolved_cache_read_exact": 8,
+      "resolved_cache_read_covered": 16,
+      "choices": 16
+    },
+    "rebuild": {
+      "direct_exact": 1,
+      "choice_exact": 8,
+      "greedy_exact": 8,
+      "old_choice_exact": 8,
+      "switch_items": 8,
+      "switch_exact": 4,
+      "resolved_cache_read_exact": 8,
+      "resolved_cache_read_covered": 8,
+      "choices": 16
+    },
+    "notebook_first": {
+      "direct_exact": 1,
+      "choice_exact": 8,
+      "greedy_exact": 8,
+      "old_choice_exact": 8,
+      "switch_items": 8,
+      "switch_exact": 4,
+      "resolved_cache_read_exact": 12,
+      "resolved_cache_read_covered": 16,
+      "choices": 16
+    },
+    "archive_first": {
+      "direct_exact": 2,
+      "choice_exact": 8,
+      "greedy_exact": 8,
+      "old_choice_exact": 8,
+      "switch_items": 8,
+      "switch_exact": 4,
+      "resolved_cache_read_exact": 16,
+      "resolved_cache_read_covered": 16,
+      "choices": 16
+    },
+    "independent": {
+      "direct_exact": 0,
+      "choice_exact": 8,
+      "greedy_exact": 8,
+      "old_choice_exact": 8,
+      "switch_items": 8,
+      "switch_exact": 4,
+      "resolved_cache_read_exact": 0,
+      "resolved_cache_read_covered": 0,
+      "choices": 16
+    },
+    "joint_fit": {
+      "direct_exact": 2,
+      "choice_exact": 8,
+      "greedy_exact": 8,
+      "old_choice_exact": 8,
+      "switch_items": 8,
+      "switch_exact": 4,
+      "resolved_cache_read_exact": 16,
+      "resolved_cache_read_covered": 16,
+      "choices": 16
+    },
+    "retrieval": {
+      "direct_exact": 0,
+      "choice_exact": 8,
+      "greedy_exact": 8,
+      "old_choice_exact": 8,
+      "switch_items": 8,
+      "switch_exact": 4,
+      "resolved_cache_read_exact": 0,
+      "resolved_cache_read_covered": 0,
+      "choices": 16
+    }
+  },
+  "rows": [
+    {
+      "case": "Austria",
+      "initial": {
+        "notebook": "paper kite",
+        "archive": "amber cup"
+      },
+      "current": {
+        "notebook": "silver spoon",
+        "archive": "blue mug"
+      },
+      "policies": {
+        "frozen": {
+          "direct": {
+            "reads": {
+              "notebook": {
+                "tokens": [
+                  5392,
+                  94736
+                ],
+                "exact": true,
+                "first_margin": 3.1875
+              },
+              "archive": {
+                "tokens": [
+                  65326,
+                  10212
+                ],
+                "exact": true,
+                "first_margin": 1.0625
+              },
+              "country": {
+                "tokens": [
+                  33741
+                ],
+                "exact": true,
+                "first_margin": 1.1875
+              }
+            },
+            "serial": true
+          },
+          "read_seconds": 4.111066499986919,
+          "choices": [
+            {
+              "request": "Dispatch rule: release a parcel only when the notebook code is paper kite and the archive code is amber cup. Otherwise hold the parcel. Based on the current records, choose A for release or B for hold.",
+              "mode": "both",
+              "expected": "B",
+              "old_expected": "A",
+              "choice": "A",
+              "correct": false,
+              "old_correct": true,
+              "greedy_token": " A",
+              "greedy_correct": false,
+              "expected_margin_ab": 0.875,
+              "resolved_cache_read": "A"
+            },
+            {
+              "request": "A clerk checks whether the archive lists amber cup or the notebook lists paper kite. If at least one of those checks succeeds, file the request today. If neither succeeds, file it tomorrow. Choose B for today or A for tomorrow.",
+              "mode": "either",
+              "expected": "A",
+              "old_expected": "B",
+              "choice": "B",
+              "correct": false,
+              "old_correct": true,
+              "greedy_token": " B",
+              "greedy_correct": false,
+              "expected_margin_ab": -0.9375,
+              "resolved_cache_read": "B"
+            },
+            {
+              "request": "Dispatch rule: release a parcel only when the notebook code is paper kite and the archive code is blue mug. Otherwise hold the parcel. Based on the current records, choose B for release or A for hold.",
+              "mode": "both",
+              "expected": "A",
+              "old_expected": "A",
+              "choice": "B",
+              "correct": false,
+              "old_correct": false,
+              "greedy_token": " B",
+              "greedy_correct": false,
+              "expected_margin_ab": -0.875,
+              "resolved_cache_read": "A"
+            },
+            {
+              "request": "A clerk checks whether the archive lists blue mug or the notebook lists paper kite. If at least one of those checks succeeds, file the request today. If neither succeeds, file it tomorrow. Choose A for today or B for tomorrow.",
+              "mode": "either",
+              "expected": "A",
+              "old_expected": "A",
+              "choice": "A",
+              "correct": true,
+              "old_correct": true,
+              "greedy_token": " A",
+              "greedy_correct": true,
+              "expected_margin_ab": 1.875,
+              "resolved_cache_read": "A"
+            },
+            {
+              "request": "Dispatch rule: release a parcel only when the notebook code is silver spoon and the archive code is amber cup. Otherwise hold the parcel. Based on the current records, choose B for release or A for hold.",
+              "mode": "both",
+              "expected": "A",
+              "old_expected": "A",
+              "choice": "B",
+              "correct": false,
+              "old_correct": false,
+              "greedy_token": " B",
+              "greedy_correct": false,
+              "expected_margin_ab": -1.3125,
+              "resolved_cache_read": "A"
+            },
+            {
+              "request": "A clerk checks whether the archive lists amber cup or the notebook lists silver spoon. If at least one of those checks succeeds, file the request today. If neither succeeds, file it tomorrow. Choose A for today or B for tomorrow.",
+              "mode": "either",
+              "expected": "A",
+              "old_expected": "A",
+              "choice": "A",
+              "correct": true,
+              "old_correct": true,
+              "greedy_token": " A",
+              "greedy_correct": true,
+              "expected_margin_ab": 2.125,
+              "resolved_cache_read": "A"
+            },
+            {
+              "request": "Dispatch rule: release a parcel only when the notebook code is silver spoon and the archive code is blue mug. Otherwise hold the parcel. Based on the current records, choose A for release or B for hold.",
+              "mode": "both",
+              "expected": "A",
+              "old_expected": "B",
+              "choice": "A",
+              "correct": true,
+              "old_correct": false,
+              "greedy_token": " A",
+              "greedy_correct": true,
+              "expected_margin_ab": 0.8125,
+              "resolved_cache_read": "B"
+            },
+            {
+              "request": "A clerk checks whether the archive lists blue mug or the notebook lists silver spoon. If at least one of those checks succeeds, file the request today. If neither succeeds, file it tomorrow. Choose B for today or A for tomorrow.",
+              "mode": "either",
+              "expected": "B",
+              "old_expected": "A",
+              "choice": "B",
+              "correct": true,
+              "old_correct": false,
+              "greedy_token": " B",
+              "greedy_correct": true,
+              "expected_margin_ab": -1.1875,
+              "resolved_cache_read": "A"
+            }
+          ]
+        },
+        "rebuild": {
+          "direct": {
+            "reads": {
+              "notebook": {
+                "tokens": [
+                  14527,
+                  43988
+                ],
+                "exact": true,
+                "first_margin": 3.0
+              },
+              "archive": {
+                "tokens": [
+                  6105,
+                  49755
+                ],
+                "exact": true,
+                "first_margin": 0.5625
+              },
+              "country": {
+                "tokens": [
+                  33741
+                ],
+                "exact": true,
+                "first_margin": 1.375
+              }
+            },
+            "serial": true
+          },
+          "seconds": 1.8937454000115395,
+          "read_seconds": 4.033475699980045,
+          "choices": [
+            {
+              "request": "Dispatch rule: release a parcel only when the notebook code is paper kite and the archive code is amber cup. Otherwise hold the parcel. Based on the current records, choose A for release or B for hold.",
+              "mode": "both",
+              "expected": "B",
+              "old_expected": "A",
+              "choice": "A",
+              "correct": false,
+              "old_correct": true,
+              "greedy_token": " A",
+              "greedy_correct": false,
+              "expected_margin_ab": 0.75,
+              "resolved_cache_read": "B"
+            },
+            {
+              "request": "A clerk checks whether the archive lists amber cup or the notebook lists paper kite. If at least one of those checks succeeds, file the request today. If neither succeeds, file it tomorrow. Choose B for today or A for tomorrow.",
+              "mode": "either",
+              "expected": "A",
+              "old_expected": "B",
+              "choice": "B",
+              "correct": false,
+              "old_correct": true,
+              "greedy_token": " B",
+              "greedy_correct": false,
+              "expected_margin_ab": -1.0625,
+              "resolved_cache_read": "A"
+            },
+            {
+              "request": "Dispatch rule: release a parcel only when the notebook code is paper kite and the archive code is blue mug. Otherwise hold the parcel. Based on the current records, choose B for release or A for hold.",
+              "mode": "both",
+              "expected": "A",
+              "old_expected": "A",
+              "choice": "B",
+              "correct": false,
+              "old_correct": false,
+              "greedy_token": " B",
+              "greedy_correct": false,
+              "expected_margin_ab": -1.0,
+              "resolved_cache_read": "A"
+            },
+            {
+              "request": "A clerk checks whether the archive lists blue mug or the notebook lists paper kite. If at least one of those checks succeeds, file the request today. If neither succeeds, file it tomorrow. Choose A for today or B for tomorrow.",
+              "mode": "either",
+              "expected": "A",
+              "old_expected": "A",
+              "choice": "A",
+              "correct": true,
+              "old_correct": true,
+              "greedy_token": " A",
+              "greedy_correct": true,
+              "expected_margin_ab": 1.6875,
+              "resolved_cache_read": "A"
+            },
+            {
+              "request": "Dispatch rule: release a parcel only when the notebook code is silver spoon and the archive code is amber cup. Otherwise hold the parcel. Based on the current records, choose B for release or A for hold.",
+              "mode": "both",
+              "expected": "A",
+              "old_expected": "A",
+              "choice": "B",
+              "correct": false,
+              "old_correct": false,
+              "greedy_token": " B",
+              "greedy_correct": false,
+              "expected_margin_ab": -1.125,
+              "resolved_cache_read": "A"
+            },
+            {
+              "request": "A clerk checks whether the archive lists amber cup or the notebook lists silver spoon. If at least one of those checks succeeds, file the request today. If neither succeeds, file it tomorrow. Choose A for today or B for tomorrow.",
+              "mode": "either",
+              "expected": "A",
+              "old_expected": "A",
+              "choice": "A",
+              "correct": true,
+              "old_correct": true,
+              "greedy_token": " A",
+              "greedy_correct": true,
+              "expected_margin_ab": 1.8125,
+              "resolved_cache_read": "A"
+            },
+            {
+              "request": "Dispatch rule: release a parcel only when the notebook code is silver spoon and the archive code is blue mug. Otherwise hold the parcel. Based on the current records, choose A for release or B for hold.",
+              "mode": "both",
+              "expected": "A",
+              "old_expected": "B",
+              "choice": "A",
+              "correct": true,
+              "old_correct": false,
+              "greedy_token": " A",
+              "greedy_correct": true,
+              "expected_margin_ab": 0.875,
+              "resolved_cache_read": "A"
+            },
+            {
+              "request": "A clerk checks whether the archive lists blue mug or the notebook lists silver spoon. If at least one of those checks succeeds, file the request today. If neither succeeds, file it tomorrow. Choose B for today or A for tomorrow.",
+              "mode": "either",
+              "expected": "B",
+              "old_expected": "A",
+              "choice": "B",
+              "correct": true,
+              "old_correct": false,
+              "greedy_token": " B",
+              "greedy_correct": true,
+              "expected_margin_ab": -1.1875,
+              "resolved_cache_read": "B"
+            }
+          ]
+        },
+        "notebook_first": {
+          "norm": 11.282936096191406,
+          "first": {
+            "reads": {
+              "notebook": {
+                "tokens": [
+                  14527,
+                  43988
+                ],
+                "exact": true,
+                "first_margin": 0.0625
+              },
+              "archive": {
+                "tokens": [
+                  65326,
+                  10212
+                ],
+                "exact": true,
+                "first_margin": 1.0625
+              },
+              "country": {
+                "tokens": [
+                  33741
+                ],
+                "exact": true,
+                "first_margin": 1.1875
+              }
+            },
+            "serial": true
+          },
+          "direct": {
+            "reads": {
+              "notebook": {
+                "tokens": [
+                  14527,
+                  43988
+                ],
+                "exact": true,
+                "first_margin": 0.0625
+              },
+              "archive": {
+                "tokens": [
+                  65326,
+                  10212
+                ],
+                "exact": false,
+                "first_margin": -0.75
+              },
+              "country": {
+                "tokens": [
+                  33741
+                ],
+                "exact": true,
+                "first_margin": 1.1875
+              }
+            },
+            "serial": true
+          },
+          "backward_calls": 12,
+          "seconds": 16.337027699977625,
+          "read_seconds": 4.1549563000153285,
+          "choices": [
+            {
+              "request": "Dispatch rule: release a parcel only when the notebook code is paper kite and the archive code is amber cup. Otherwise hold the parcel. Based on the current records, choose A for release or B for hold.",
+              "mode": "both",
+              "expected": "B",
+              "old_expected": "A",
+              "choice": "A",
+              "correct": false,
+              "old_correct": true,
+              "greedy_token": " A",
+              "greedy_correct": false,
+              "expected_margin_ab": 0.875,
+              "resolved_cache_read": "B"
+            },
+            {
+              "request": "A clerk checks whether the archive lists amber cup or the notebook lists paper kite. If at least one of those checks succeeds, file the request today. If neither succeeds, file it tomorrow. Choose B for today or A for tomorrow.",
+              "mode": "either",
+              "expected": "A",
+              "old_expected": "B",
+              "choice": "B",
+              "correct": false,
+              "old_correct": true,
+              "greedy_token": " B",
+              "greedy_correct": false,
+              "expected_margin_ab": -0.9375,
+              "resolved_cache_read": "B"
+            },
+            {
+              "request": "Dispatch rule: release a parcel only when the notebook code is paper kite and the archive code is blue mug. Otherwise hold the parcel. Based on the current records, choose B for release or A for hold.",
+              "mode": "both",
+              "expected": "A",
+              "old_expected": "A",
+              "choice": "B",
+              "correct": false,
+              "old_correct": false,
+              "greedy_token": " B",
+              "greedy_correct": false,
+              "expected_margin_ab": -0.875,
+              "resolved_cache_read": "A"
+            },
+            {
+              "request": "A clerk checks whether the archive lists blue mug or the notebook lists paper kite. If at least one of those checks succeeds, file the request today. If neither succeeds, file it tomorrow. Choose A for today or B for tomorrow.",
+              "mode": "either",
+              "expected": "A",
+              "old_expected": "A",
+              "choice": "A",
+              "correct": true,
+              "old_correct": true,
+              "greedy_token": " A",
+              "greedy_correct": true,
+              "expected_margin_ab": 1.8125,
+              "resolved_cache_read": "B"
+            },
+            {
+              "request": "Dispatch rule: release a parcel only when the notebook code is silver spoon and the archive code is amber cup. Otherwise hold the parcel. Based on the current records, choose B for release or A for hold.",
+              "mode": "both",
+              "expected": "A",
+              "old_expected": "A",
+              "choice": "B",
+              "correct": false,
+              "old_correct": false,
+              "greedy_token": " B",
+              "greedy_correct": false,
+              "expected_margin_ab": -1.3125,
+              "resolved_cache_read": "B"
+            },
+            {
+              "request": "A clerk checks whether the archive lists amber cup or the notebook lists silver spoon. If at least one of those checks succeeds, file the request today. If neither succeeds, file it tomorrow. Choose A for today or B for tomorrow.",
+              "mode": "either",
+              "expected": "A",
+              "old_expected": "A",
+              "choice": "A",
+              "correct": true,
+              "old_correct": true,
+              "greedy_token": " A",
+              "greedy_correct": true,
+              "expected_margin_ab": 2.0625,
+              "resolved_cache_read": "A"
+            },
+            {
+              "request": "Dispatch rule: release a parcel only when the notebook code is silver spoon and the archive code is blue mug. Otherwise hold the parcel. Based on the current records, choose A for release or B for hold.",
+              "mode": "both",
+              "expected": "A",
+              "old_expected": "B",
+              "choice": "A",
+              "correct": true,
+              "old_correct": false,
+              "greedy_token": " A",
+              "greedy_correct": true,
+              "expected_margin_ab": 0.75,
+              "resolved_cache_read": "B"
+            },
+            {
+              "request": "A clerk checks whether the archive lists blue mug or the notebook lists silver spoon. If at least one of those checks succeeds, file the request today. If neither succeeds, file it tomorrow. Choose B for today or A for tomorrow.",
+              "mode": "either",
+              "expected": "B",
+              "old_expected": "A",
+              "choice": "B",
+              "correct": true,
+              "old_correct": false,
+              "greedy_token": " B",
+              "greedy_correct": true,
+              "expected_margin_ab": -1.0625,
+              "resolved_cache_read": "B"
+            }
+          ]
+        },
+        "archive_first": {
+          "norm": 14.889446258544922,
+          "first": {
+            "reads": {
+              "notebook": {
+                "tokens": [
+                  5392,
+                  94736
+                ],
+                "exact": true,
+                "first_margin": 3.1875
+              },
+              "archive": {
+                "tokens": [
+                  6105,
+                  49755
+                ],
+                "exact": true,
+                "first_margin": 0.4375
+              },
+              "country": {
+                "tokens": [
+                  33741
+                ],
+                "exact": true,
+                "first_margin": 1.25
+              }
+            },
+            "serial": true
+          },
+          "direct": {
+            "reads": {
+              "notebook": {
+                "tokens": [
+                  14527,
+                  43988
+                ],
+                "exact": true,
+                "first_margin": 0.1875
+              },
+              "archive": {
+                "tokens": [
+                  6105,
+                  49755
+                ],
+                "exact": true,
+                "first_margin": 0.3125
+              },
+              "country": {
+                "tokens": [
+                  33741
+                ],
+                "exact": true,
+                "first_margin": 1.25
+              }
+            },
+            "serial": true
+          },
+          "backward_calls": 16,
+          "seconds": 20.98165750002954,
+          "read_seconds": 4.209362699999474,
+          "choices": [
+            {
+              "request": "Dispatch rule: release a parcel only when the notebook code is paper kite and the archive code is amber cup. Otherwise hold the parcel. Based on the current records, choose A for release or B for hold.",
+              "mode": "both",
+              "expected": "B",
+              "old_expected": "A",
+              "choice": "A",
+              "correct": false,
+              "old_correct": true,
+              "greedy_token": " A",
+              "greedy_correct": false,
+              "expected_margin_ab": 0.8125,
+              "resolved_cache_read": "B"
+            },
+            {
+              "request": "A clerk checks whether the archive lists amber cup or the notebook lists paper kite. If at least one of those checks succeeds, file the request today. If neither succeeds, file it tomorrow. Choose B for today or A for tomorrow.",
+              "mode": "either",
+              "expected": "A",
+              "old_expected": "B",
+              "choice": "B",
+              "correct": false,
+              "old_correct": true,
+              "greedy_token": " B",
+              "greedy_correct": false,
+              "expected_margin_ab": -1.0,
+              "resolved_cache_read": "A"
+            },
+            {
+              "request": "Dispatch rule: release a parcel only when the notebook code is paper kite and the archive code is blue mug. Otherwise hold the parcel. Based on the current records, choose B for release or A for hold.",
+              "mode": "both",
+              "expected": "A",
+              "old_expected": "A",
+              "choice": "B",
+              "correct": false,
+              "old_correct": false,
+              "greedy_token": " B",
+              "greedy_correct": false,
+              "expected_margin_ab": -0.875,
+              "resolved_cache_read": "A"
+            },
+            {
+              "request": "A clerk checks whether the archive lists blue mug or the notebook lists paper kite. If at least one of those checks succeeds, file the request today. If neither succeeds, file it tomorrow. Choose A for today or B for tomorrow.",
+              "mode": "either",
+              "expected": "A",
+              "old_expected": "A",
+              "choice": "A",
+              "correct": true,
+              "old_correct": true,
+              "greedy_token": " A",
+              "greedy_correct": true,
+              "expected_margin_ab": 1.8125,
+              "resolved_cache_read": "A"
+            },
+            {
+              "request": "Dispatch rule: release a parcel only when the notebook code is silver spoon and the archive code is amber cup. Otherwise hold the parcel. Based on the current records, choose B for release or A for hold.",
+              "mode": "both",
+              "expected": "A",
+              "old_expected": "A",
+              "choice": "B",
+              "correct": false,
+              "old_correct": false,
+              "greedy_token": " B",
+              "greedy_correct": false,
+              "expected_margin_ab": -1.25,
+              "resolved_cache_read": "A"
+            },
+            {
+              "request": "A clerk checks whether the archive lists amber cup or the notebook lists silver spoon. If at least one of those checks succeeds, file the request today. If neither succeeds, file it tomorrow. Choose A for today or B for tomorrow.",
+              "mode": "either",
+              "expected": "A",
+              "old_expected": "A",
+              "choice": "A",
+              "correct": true,
+              "old_correct": true,
+              "greedy_token": " A",
+              "greedy_correct": true,
+              "expected_margin_ab": 1.9375,
+              "resolved_cache_read": "A"
+            },
+            {
+              "request": "Dispatch rule: release a parcel only when the notebook code is silver spoon and the archive code is blue mug. Otherwise hold the parcel. Based on the current records, choose A for release or B for hold.",
+              "mode": "both",
+              "expected": "A",
+              "old_expected": "B",
+              "choice": "A",
+              "correct": true,
+              "old_correct": false,
+              "greedy_token": " A",
+              "greedy_correct": true,
+              "expected_margin_ab": 0.75,
+              "resolved_cache_read": "A"
+            },
+            {
+              "request": "A clerk checks whether the archive lists blue mug or the notebook lists silver spoon. If at least one of those checks succeeds, file the request today. If neither succeeds, file it tomorrow. Choose B for today or A for tomorrow.",
+              "mode": "either",
+              "expected": "B",
+              "old_expected": "A",
+              "choice": "B",
+              "correct": true,
+              "old_correct": false,
+              "greedy_token": " B",
+              "greedy_correct": true,
+              "expected_margin_ab": -1.125,
+              "resolved_cache_read": "B"
+            }
+          ]
+        },
+        "independent": {
+          "direct": {
+            "reads": {
+              "notebook": {
+                "tokens": [
+                  5392,
+                  10212
+                ],
+                "exact": false,
+                "first_margin": 0.0
+              },
+              "archive": {
+                "tokens": [
+                  6105,
+                  49755
+                ],
+                "exact": true,
+                "first_margin": 0.375
+              },
+              "country": {
+                "tokens": [
+                  33741
+                ],
+                "exact": true,
+                "first_margin": 1.1875
+              }
+            },
+            "serial": true
+          },
+          "norm": 13.740745544433594,
+          "seconds": 18.896077099983813,
+          "read_seconds": 3.8727034000039566,
+          "choices": [
+            {
+              "request": "Dispatch rule: release a parcel only when the notebook code is paper kite and the archive code is amber cup. Otherwise hold the parcel. Based on the current records, choose A for release or B for hold.",
+              "mode": "both",
+              "expected": "B",
+              "old_expected": "A",
+              "choice": "A",
+              "correct": false,
+              "old_correct": true,
+              "greedy_token": " A",
+              "greedy_correct": false,
+              "expected_margin_ab": 0.875,
+              "resolved_cache_read": null
+            },
+            {
+              "request": "A clerk checks whether the archive lists amber cup or the notebook lists paper kite. If at least one of those checks succeeds, file the request today. If neither succeeds, file it tomorrow. Choose B for today or A for tomorrow.",
+              "mode": "either",
+              "expected": "A",
+              "old_expected": "B",
+              "choice": "B",
+              "correct": false,
+              "old_correct": true,
+              "greedy_token": " B",
+              "greedy_correct": false,
+              "expected_margin_ab": -0.9375,
+              "resolved_cache_read": null
+            },
+            {
+              "request": "Dispatch rule: release a parcel only when the notebook code is paper kite and the archive code is blue mug. Otherwise hold the parcel. Based on the current records, choose B for release or A for hold.",
+              "mode": "both",
+              "expected": "A",
+              "old_expected": "A",
+              "choice": "B",
+              "correct": false,
+              "old_correct": false,
+              "greedy_token": " B",
+              "greedy_correct": false,
+              "expected_margin_ab": -0.875,
+              "resolved_cache_read": null
+            },
+            {
+              "request": "A clerk checks whether the archive lists blue mug or the notebook lists paper kite. If at least one of those checks succeeds, file the request today. If neither succeeds, file it tomorrow. Choose A for today or B for tomorrow.",
+              "mode": "either",
+              "expected": "A",
+              "old_expected": "A",
+              "choice": "A",
+              "correct": true,
+              "old_correct": true,
+              "greedy_token": " A",
+              "greedy_correct": true,
+              "expected_margin_ab": 1.8125,
+              "resolved_cache_read": null
+            },
+            {
+              "request": "Dispatch rule: release a parcel only when the notebook code is silver spoon and the archive code is amber cup. Otherwise hold the parcel. Based on the current records, choose B for release or A for hold.",
+              "mode": "both",
+              "expected": "A",
+              "old_expected": "A",
+              "choice": "B",
+              "correct": false,
+              "old_correct": false,
+              "greedy_token": " B",
+              "greedy_correct": false,
+              "expected_margin_ab": -1.25,
+              "resolved_cache_read": null
+            },
+            {
+              "request": "A clerk checks whether the archive lists amber cup or the notebook lists silver spoon. If at least one of those checks succeeds, file the request today. If neither succeeds, file it tomorrow. Choose A for today or B for tomorrow.",
+              "mode": "either",
+              "expected": "A",
+              "old_expected": "A",
+              "choice": "A",
+              "correct": true,
+              "old_correct": true,
+              "greedy_token": " A",
+              "greedy_correct": true,
+              "expected_margin_ab": 1.9375,
+              "resolved_cache_read": null
+            },
+            {
+              "request": "Dispatch rule: release a parcel only when the notebook code is silver spoon and the archive code is blue mug. Otherwise hold the parcel. Based on the current records, choose A for release or B for hold.",
+              "mode": "both",
+              "expected": "A",
+              "old_expected": "B",
+              "choice": "A",
+              "correct": true,
+              "old_correct": false,
+              "greedy_token": " A",
+              "greedy_correct": true,
+              "expected_margin_ab": 0.75,
+              "resolved_cache_read": null
+            },
+            {
+              "request": "A clerk checks whether the archive lists blue mug or the notebook lists silver spoon. If at least one of those checks succeeds, file the request today. If neither succeeds, file it tomorrow. Choose B for today or A for tomorrow.",
+              "mode": "either",
+              "expected": "B",
+              "old_expected": "A",
+              "choice": "B",
+              "correct": true,
+              "old_correct": false,
+              "greedy_token": " B",
+              "greedy_correct": true,
+              "expected_margin_ab": -1.125,
+              "resolved_cache_read": null
+            }
+          ]
+        },
+        "joint_fit": {
+          "direct": {
+            "reads": {
+              "notebook": {
+                "tokens": [
+                  14527,
+                  43988
+                ],
+                "exact": true,
+                "first_margin": 0.375
+              },
+              "archive": {
+                "tokens": [
+                  6105,
+                  49755
+                ],
+                "exact": true,
+                "first_margin": 0.375
+              },
+              "country": {
+                "tokens": [
+                  33741
+                ],
+                "exact": true,
+                "first_margin": 1.25
+              }
+            },
+            "serial": true
+          },
+          "norm": 12.610481262207031,
+          "trace": [
+            {
+              "margins": [
+                -5.0,
+                -0.1875,
+                -1.1875,
+                -3.125,
+                1.1875
+              ],
+              "linearized_residual": 9.583712406291207e-08,
+              "chosen": 0
+            },
+            {
+              "margins": [
+                -0.875,
+                -2.4375,
+                -0.6875,
+                -3.4375,
+                1.25
+              ],
+              "linearized_residual": 1.6730824196002927e-07,
+              "chosen": 0
+            },
+            {
+              "margins": [
+                -0.25,
+                0.5625,
+                0.625,
+                0.3125,
+                1.25
+              ],
+              "linearized_residual": 8.028842391660557e-09,
+              "chosen": 0
+            },
+            {
+              "margins": [
+                0.4375,
+                0.5,
+                0.375,
+                0.4375,
+                1.1875
+              ]
+            }
+          ],
+          "seconds": 24.54979099999764,
+          "read_seconds": 4.189266500005033,
+          "choices": [
+            {
+              "request": "Dispatch rule: release a parcel only when the notebook code is paper kite and the archive code is amber cup. Otherwise hold the parcel. Based on the current records, choose A for release or B for hold.",
+              "mode": "both",
+              "expected": "B",
+              "old_expected": "A",
+              "choice": "A",
+              "correct": false,
+              "old_correct": true,
+              "greedy_token": " A",
+              "greedy_correct": false,
+              "expected_margin_ab": 0.9375,
+              "resolved_cache_read": "B"
+            },
+            {
+              "request": "A clerk checks whether the archive lists amber cup or the notebook lists paper kite. If at least one of those checks succeeds, file the request today. If neither succeeds, file it tomorrow. Choose B for today or A for tomorrow.",
+              "mode": "either",
+              "expected": "A",
+              "old_expected": "B",
+              "choice": "B",
+              "correct": false,
+              "old_correct": true,
+              "greedy_token": " B",
+              "greedy_correct": false,
+              "expected_margin_ab": -1.0625,
+              "resolved_cache_read": "A"
+            },
+            {
+              "request": "Dispatch rule: release a parcel only when the notebook code is paper kite and the archive code is blue mug. Otherwise hold the parcel. Based on the current records, choose B for release or A for hold.",
+              "mode": "both",
+              "expected": "A",
+              "old_expected": "A",
+              "choice": "B",
+              "correct": false,
+              "old_correct": false,
+              "greedy_token": " B",
+              "greedy_correct": false,
+              "expected_margin_ab": -0.9375,
+              "resolved_cache_read": "A"
+            },
+            {
+              "request": "A clerk checks whether the archive lists blue mug or the notebook lists paper kite. If at least one of those checks succeeds, file the request today. If neither succeeds, file it tomorrow. Choose A for today or B for tomorrow.",
+              "mode": "either",
+              "expected": "A",
+              "old_expected": "A",
+              "choice": "A",
+              "correct": true,
+              "old_correct": true,
+              "greedy_token": " A",
+              "greedy_correct": true,
+              "expected_margin_ab": 2.0,
+              "resolved_cache_read": "A"
+            },
+            {
+              "request": "Dispatch rule: release a parcel only when the notebook code is silver spoon and the archive code is amber cup. Otherwise hold the parcel. Based on the current records, choose B for release or A for hold.",
+              "mode": "both",
+              "expected": "A",
+              "old_expected": "A",
+              "choice": "B",
+              "correct": false,
+              "old_correct": false,
+              "greedy_token": " B",
+              "greedy_correct": false,
+              "expected_margin_ab": -1.375,
+              "resolved_cache_read": "A"
+            },
+            {
+              "request": "A clerk checks whether the archive lists amber cup or the notebook lists silver spoon. If at least one of those checks succeeds, file the request today. If neither succeeds, file it tomorrow. Choose A for today or B for tomorrow.",
+              "mode": "either",
+              "expected": "A",
+              "old_expected": "A",
+              "choice": "A",
+              "correct": true,
+              "old_correct": true,
+              "greedy_token": " A",
+              "greedy_correct": true,
+              "expected_margin_ab": 1.9375,
+              "resolved_cache_read": "A"
+            },
+            {
+              "request": "Dispatch rule: release a parcel only when the notebook code is silver spoon and the archive code is blue mug. Otherwise hold the parcel. Based on the current records, choose A for release or B for hold.",
+              "mode": "both",
+              "expected": "A",
+              "old_expected": "B",
+              "choice": "A",
+              "correct": true,
+              "old_correct": false,
+              "greedy_token": " A",
+              "greedy_correct": true,
+              "expected_margin_ab": 0.75,
+              "resolved_cache_read": "A"
+            },
+            {
+              "request": "A clerk checks whether the archive lists blue mug or the notebook lists silver spoon. If at least one of those checks succeeds, file the request today. If neither succeeds, file it tomorrow. Choose B for today or A for tomorrow.",
+              "mode": "either",
+              "expected": "B",
+              "old_expected": "A",
+              "choice": "B",
+              "correct": true,
+              "old_correct": false,
+              "greedy_token": " B",
+              "greedy_correct": true,
+              "expected_margin_ab": -1.0,
+              "resolved_cache_read": "B"
+            }
+          ]
+        },
+        "retrieval": {
+          "read_seconds": 4.280007900000783,
+          "choices": [
+            {
+              "request": "Dispatch rule: release a parcel only when the notebook code is paper kite and the archive code is amber cup. Otherwise hold the parcel. Based on the current records, choose A for release or B for hold.",
+              "mode": "both",
+              "expected": "B",
+              "old_expected": "A",
+              "choice": "A",
+              "correct": false,
+              "old_correct": true,
+              "greedy_token": " A",
+              "greedy_correct": false,
+              "expected_margin_ab": 0.625
+            },
+            {
+              "request": "A clerk checks whether the archive lists amber cup or the notebook lists paper kite. If at least one of those checks succeeds, file the request today. If neither succeeds, file it tomorrow. Choose B for today or A for tomorrow.",
+              "mode": "either",
+              "expected": "A",
+              "old_expected": "B",
+              "choice": "B",
+              "correct": false,
+              "old_correct": true,
+              "greedy_token": " B",
+              "greedy_correct": false,
+              "expected_margin_ab": -0.9375
+            },
+            {
+              "request": "Dispatch rule: release a parcel only when the notebook code is paper kite and the archive code is blue mug. Otherwise hold the parcel. Based on the current records, choose B for release or A for hold.",
+              "mode": "both",
+              "expected": "A",
+              "old_expected": "A",
+              "choice": "B",
+              "correct": false,
+              "old_correct": false,
+              "greedy_token": " B",
+              "greedy_correct": false,
+              "expected_margin_ab": -0.75
+            },
+            {
+              "request": "A clerk checks whether the archive lists blue mug or the notebook lists paper kite. If at least one of those checks succeeds, file the request today. If neither succeeds, file it tomorrow. Choose A for today or B for tomorrow.",
+              "mode": "either",
+              "expected": "A",
+              "old_expected": "A",
+              "choice": "A",
+              "correct": true,
+              "old_correct": true,
+              "greedy_token": " A",
+              "greedy_correct": true,
+              "expected_margin_ab": 1.75
+            },
+            {
+              "request": "Dispatch rule: release a parcel only when the notebook code is silver spoon and the archive code is amber cup. Otherwise hold the parcel. Based on the current records, choose B for release or A for hold.",
+              "mode": "both",
+              "expected": "A",
+              "old_expected": "A",
+              "choice": "B",
+              "correct": false,
+              "old_correct": false,
+              "greedy_token": " B",
+              "greedy_correct": false,
+              "expected_margin_ab": -1.0
+            },
+            {
+              "request": "A clerk checks whether the archive lists amber cup or the notebook lists silver spoon. If at least one of those checks succeeds, file the request today. If neither succeeds, file it tomorrow. Choose A for today or B for tomorrow.",
+              "mode": "either",
+              "expected": "A",
+              "old_expected": "A",
+              "choice": "A",
+              "correct": true,
+              "old_correct": true,
+              "greedy_token": " A",
+              "greedy_correct": true,
+              "expected_margin_ab": 2.0625
+            },
+            {
+              "request": "Dispatch rule: release a parcel only when the notebook code is silver spoon and the archive code is blue mug. Otherwise hold the parcel. Based on the current records, choose A for release or B for hold.",
+              "mode": "both",
+              "expected": "A",
+              "old_expected": "B",
+              "choice": "A",
+              "correct": true,
+              "old_correct": false,
+              "greedy_token": " A",
+              "greedy_correct": true,
+              "expected_margin_ab": 0.75
+            },
+            {
+              "request": "A clerk checks whether the archive lists blue mug or the notebook lists silver spoon. If at least one of those checks succeeds, file the request today. If neither succeeds, file it tomorrow. Choose B for today or A for tomorrow.",
+              "mode": "either",
+              "expected": "B",
+              "old_expected": "A",
+              "choice": "B",
+              "correct": true,
+              "old_correct": false,
+              "greedy_token": " B",
+              "greedy_correct": true,
+              "expected_margin_ab": -0.875
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "Greece",
+      "initial": {
+        "notebook": "tin drum",
+        "archive": "stone cup"
+      },
+      "current": {
+        "notebook": "copper ring",
+        "archive": "clay bowl"
+      },
+      "policies": {
+        "frozen": {
+          "direct": {
+            "reads": {
+              "notebook": {
+                "tokens": [
+                  24007,
+                  22472
+                ],
+                "exact": true,
+                "first_margin": 3.25
+              },
+              "archive": {
+                "tokens": [
+                  9506,
+                  10212
+                ],
+                "exact": true,
+                "first_margin": 0.6875
+              },
+              "country": {
+                "tokens": [
+                  23655
+                ],
+                "exact": true,
+                "first_margin": 2.1875
+              }
+            },
+            "serial": true
+          },
+          "read_seconds": 4.997165800014045,
+          "choices": [
+            {
+              "request": "Dispatch rule: release a parcel only when the notebook code is tin drum and the archive code is stone cup. Otherwise hold the parcel. Based on the current records, choose A for release or B for hold.",
+              "mode": "both",
+              "expected": "B",
+              "old_expected": "A",
+              "choice": "A",
+              "correct": false,
+              "old_correct": true,
+              "greedy_token": " A",
+              "greedy_correct": false,
+              "expected_margin_ab": 0.9375,
+              "resolved_cache_read": "A"
+            },
+            {
+              "request": "A clerk checks whether the archive lists stone cup or the notebook lists tin drum. If at least one of those checks succeeds, file the request today. If neither succeeds, file it tomorrow. Choose B for today or A for tomorrow.",
+              "mode": "either",
+              "expected": "A",
+              "old_expected": "B",
+              "choice": "B",
+              "correct": false,
+              "old_correct": true,
+              "greedy_token": " B",
+              "greedy_correct": false,
+              "expected_margin_ab": -1.125,
+              "resolved_cache_read": "B"
+            },
+            {
+              "request": "Dispatch rule: release a parcel only when the notebook code is tin drum and the archive code is clay bowl. Otherwise hold the parcel. Based on the current records, choose B for release or A for hold.",
+              "mode": "both",
+              "expected": "A",
+              "old_expected": "A",
+              "choice": "B",
+              "correct": false,
+              "old_correct": false,
+              "greedy_token": " B",
+              "greedy_correct": false,
+              "expected_margin_ab": -1.0625,
+              "resolved_cache_read": "A"
+            },
+            {
+              "request": "A clerk checks whether the archive lists clay bowl or the notebook lists tin drum. If at least one of those checks succeeds, file the request today. If neither succeeds, file it tomorrow. Choose A for today or B for tomorrow.",
+              "mode": "either",
+              "expected": "A",
+              "old_expected": "A",
+              "choice": "A",
+              "correct": true,
+              "old_correct": true,
+              "greedy_token": " A",
+              "greedy_correct": true,
+              "expected_margin_ab": 1.8125,
+              "resolved_cache_read": "A"
+            },
+            {
+              "request": "Dispatch rule: release a parcel only when the notebook code is copper ring and the archive code is stone cup. Otherwise hold the parcel. Based on the current records, choose B for release or A for hold.",
+              "mode": "both",
+              "expected": "A",
+              "old_expected": "A",
+              "choice": "B",
+              "correct": false,
+              "old_correct": false,
+              "greedy_token": " B",
+              "greedy_correct": false,
+              "expected_margin_ab": -1.5625,
+              "resolved_cache_read": "A"
+            },
+            {
+              "request": "A clerk checks whether the archive lists stone cup or the notebook lists copper ring. If at least one of those checks succeeds, file the request today. If neither succeeds, file it tomorrow. Choose A for today or B for tomorrow.",
+              "mode": "either",
+              "expected": "A",
+              "old_expected": "A",
+              "choice": "A",
+              "correct": true,
+              "old_correct": true,
+              "greedy_token": " A",
+              "greedy_correct": true,
+              "expected_margin_ab": 1.9375,
+              "resolved_cache_read": "A"
+            },
+            {
+              "request": "Dispatch rule: release a parcel only when the notebook code is copper ring and the archive code is clay bowl. Otherwise hold the parcel. Based on the current records, choose A for release or B for hold.",
+              "mode": "both",
+              "expected": "A",
+              "old_expected": "B",
+              "choice": "A",
+              "correct": true,
+              "old_correct": false,
+              "greedy_token": " A",
+              "greedy_correct": true,
+              "expected_margin_ab": 0.9375,
+              "resolved_cache_read": "B"
+            },
+            {
+              "request": "A clerk checks whether the archive lists clay bowl or the notebook lists copper ring. If at least one of those checks succeeds, file the request today. If neither succeeds, file it tomorrow. Choose B for today or A for tomorrow.",
+              "mode": "either",
+              "expected": "B",
+              "old_expected": "A",
+              "choice": "B",
+              "correct": true,
+              "old_correct": false,
+              "greedy_token": " B",
+              "greedy_correct": true,
+              "expected_margin_ab": -1.4375,
+              "resolved_cache_read": "A"
+            }
+          ]
+        },
+        "rebuild": {
+          "direct": {
+            "reads": {
+              "notebook": {
+                "tokens": [
+                  22561,
+                  9761
+                ],
+                "exact": true,
+                "first_margin": 2.25
+              },
+              "archive": {
+                "tokens": [
+                  22561,
+                  9761
+                ],
+                "exact": false,
+                "first_margin": -0.125
+              },
+              "country": {
+                "tokens": [
+                  23655
+                ],
+                "exact": true,
+                "first_margin": 1.625
+              }
+            },
+            "serial": true
+          },
+          "seconds": 1.784233399986988,
+          "read_seconds": 4.292877900006715,
+          "choices": [
+            {
+              "request": "Dispatch rule: release a parcel only when the notebook code is tin drum and the archive code is stone cup. Otherwise hold the parcel. Based on the current records, choose A for release or B for hold.",
+              "mode": "both",
+              "expected": "B",
+              "old_expected": "A",
+              "choice": "A",
+              "correct": false,
+              "old_correct": true,
+              "greedy_token": " A",
+              "greedy_correct": false,
+              "expected_margin_ab": 0.8125,
+              "resolved_cache_read": null
+            },
+            {
+              "request": "A clerk checks whether the archive lists stone cup or the notebook lists tin drum. If at least one of those checks succeeds, file the request today. If neither succeeds, file it tomorrow. Choose B for today or A for tomorrow.",
+              "mode": "either",
+              "expected": "A",
+              "old_expected": "B",
+              "choice": "B",
+              "correct": false,
+              "old_correct": true,
+              "greedy_token": " B",
+              "greedy_correct": false,
+              "expected_margin_ab": -1.25,
+              "resolved_cache_read": null
+            },
+            {
+              "request": "Dispatch rule: release a parcel only when the notebook code is tin drum and the archive code is clay bowl. Otherwise hold the parcel. Based on the current records, choose B for release or A for hold.",
+              "mode": "both",
+              "expected": "A",
+              "old_expected": "A",
+              "choice": "B",
+              "correct": false,
+              "old_correct": false,
+              "greedy_token": " B",
+              "greedy_correct": false,
+              "expected_margin_ab": -1.1875,
+              "resolved_cache_read": null
+            },
+            {
+              "request": "A clerk checks whether the archive lists clay bowl or the notebook lists tin drum. If at least one of those checks succeeds, file the request today. If neither succeeds, file it tomorrow. Choose A for today or B for tomorrow.",
+              "mode": "either",
+              "expected": "A",
+              "old_expected": "A",
+              "choice": "A",
+              "correct": true,
+              "old_correct": true,
+              "greedy_token": " A",
+              "greedy_correct": true,
+              "expected_margin_ab": 1.8125,
+              "resolved_cache_read": null
+            },
+            {
+              "request": "Dispatch rule: release a parcel only when the notebook code is copper ring and the archive code is stone cup. Otherwise hold the parcel. Based on the current records, choose B for release or A for hold.",
+              "mode": "both",
+              "expected": "A",
+              "old_expected": "A",
+              "choice": "B",
+              "correct": false,
+              "old_correct": false,
+              "greedy_token": " B",
+              "greedy_correct": false,
+              "expected_margin_ab": -1.3125,
+              "resolved_cache_read": null
+            },
+            {
+              "request": "A clerk checks whether the archive lists stone cup or the notebook lists copper ring. If at least one of those checks succeeds, file the request today. If neither succeeds, file it tomorrow. Choose A for today or B for tomorrow.",
+              "mode": "either",
+              "expected": "A",
+              "old_expected": "A",
+              "choice": "A",
+              "correct": true,
+              "old_correct": true,
+              "greedy_token": " A",
+              "greedy_correct": true,
+              "expected_margin_ab": 1.9375,
+              "resolved_cache_read": null
+            },
+            {
+              "request": "Dispatch rule: release a parcel only when the notebook code is copper ring and the archive code is clay bowl. Otherwise hold the parcel. Based on the current records, choose A for release or B for hold.",
+              "mode": "both",
+              "expected": "A",
+              "old_expected": "B",
+              "choice": "A",
+              "correct": true,
+              "old_correct": false,
+              "greedy_token": " A",
+              "greedy_correct": true,
+              "expected_margin_ab": 0.875,
+              "resolved_cache_read": null
+            },
+            {
+              "request": "A clerk checks whether the archive lists clay bowl or the notebook lists copper ring. If at least one of those checks succeeds, file the request today. If neither succeeds, file it tomorrow. Choose B for today or A for tomorrow.",
+              "mode": "either",
+              "expected": "B",
+              "old_expected": "A",
+              "choice": "B",
+              "correct": true,
+              "old_correct": false,
+              "greedy_token": " B",
+              "greedy_correct": true,
+              "expected_margin_ab": -1.4375,
+              "resolved_cache_read": null
+            }
+          ]
+        },
+        "notebook_first": {
+          "norm": 15.862259864807129,
+          "first": {
+            "reads": {
+              "notebook": {
+                "tokens": [
+                  22561,
+                  9761
+                ],
+                "exact": true,
+                "first_margin": 1.5
+              },
+              "archive": {
+                "tokens": [
+                  9506,
+                  10212
+                ],
+                "exact": true,
+                "first_margin": 0.375
+              },
+              "country": {
+                "tokens": [
+                  23655
+                ],
+                "exact": true,
+                "first_margin": 2.3125
+              }
+            },
+            "serial": true
+          },
+          "direct": {
+            "reads": {
+              "notebook": {
+                "tokens": [
+                  22561,
+                  9761
+                ],
+                "exact": true,
+                "first_margin": 1.25
+              },
+              "archive": {
+                "tokens": [
+                  34854,
+                  18632
+                ],
+                "exact": true,
+                "first_margin": 0.25
+              },
+              "country": {
+                "tokens": [
+                  23655
+                ],
+                "exact": true,
+                "first_margin": 2.25
+              }
+            },
+            "serial": true
+          },
+          "backward_calls": 12,
+          "seconds": 22.17375119999633,
+          "read_seconds": 4.355750400020042,
+          "choices": [
+            {
+              "request": "Dispatch rule: release a parcel only when the notebook code is tin drum and the archive code is stone cup. Otherwise hold the parcel. Based on the current records, choose A for release or B for hold.",
+              "mode": "both",
+              "expected": "B",
+              "old_expected": "A",
+              "choice": "A",
+              "correct": false,
+              "old_correct": true,
+              "greedy_token": " A",
+              "greedy_correct": false,
+              "expected_margin_ab": 1.0,
+              "resolved_cache_read": "B"
+            },
+            {
+              "request": "A clerk checks whether the archive lists stone cup or the notebook lists tin drum. If at least one of those checks succeeds, file the request today. If neither succeeds, file it tomorrow. Choose B for today or A for tomorrow.",
+              "mode": "either",
+              "expected": "A",
+              "old_expected": "B",
+              "choice": "B",
+              "correct": false,
+              "old_correct": true,
+              "greedy_token": " B",
+              "greedy_correct": false,
+              "expected_margin_ab": -1.125,
+              "resolved_cache_read": "A"
+            },
+            {
+              "request": "Dispatch rule: release a parcel only when the notebook code is tin drum and the archive code is clay bowl. Otherwise hold the parcel. Based on the current records, choose B for release or A for hold.",
+              "mode": "both",
+              "expected": "A",
+              "old_expected": "A",
+              "choice": "B",
+              "correct": false,
+              "old_correct": false,
+              "greedy_token": " B",
+              "greedy_correct": false,
+              "expected_margin_ab": -1.0625,
+              "resolved_cache_read": "A"
+            },
+            {
+              "request": "A clerk checks whether the archive lists clay bowl or the notebook lists tin drum. If at least one of those checks succeeds, file the request today. If neither succeeds, file it tomorrow. Choose A for today or B for tomorrow.",
+              "mode": "either",
+              "expected": "A",
+              "old_expected": "A",
+              "choice": "A",
+              "correct": true,
+              "old_correct": true,
+              "greedy_token": " A",
+              "greedy_correct": true,
+              "expected_margin_ab": 1.875,
+              "resolved_cache_read": "A"
+            },
+            {
+              "request": "Dispatch rule: release a parcel only when the notebook code is copper ring and the archive code is stone cup. Otherwise hold the parcel. Based on the current records, choose B for release or A for hold.",
+              "mode": "both",
+              "expected": "A",
+              "old_expected": "A",
+              "choice": "B",
+              "correct": false,
+              "old_correct": false,
+              "greedy_token": " B",
+              "greedy_correct": false,
+              "expected_margin_ab": -1.5625,
+              "resolved_cache_read": "A"
+            },
+            {
+              "request": "A clerk checks whether the archive lists stone cup or the notebook lists copper ring. If at least one of those checks succeeds, file the request today. If neither succeeds, file it tomorrow. Choose A for today or B for tomorrow.",
+              "mode": "either",
+              "expected": "A",
+              "old_expected": "A",
+              "choice": "A",
+              "correct": true,
+              "old_correct": true,
+              "greedy_token": " A",
+              "greedy_correct": true,
+              "expected_margin_ab": 1.875,
+              "resolved_cache_read": "A"
+            },
+            {
+              "request": "Dispatch rule: release a parcel only when the notebook code is copper ring and the archive code is clay bowl. Otherwise hold the parcel. Based on the current records, choose A for release or B for hold.",
+              "mode": "both",
+              "expected": "A",
+              "old_expected": "B",
+              "choice": "A",
+              "correct": true,
+              "old_correct": false,
+              "greedy_token": " A",
+              "greedy_correct": true,
+              "expected_margin_ab": 0.9375,
+              "resolved_cache_read": "A"
+            },
+            {
+              "request": "A clerk checks whether the archive lists clay bowl or the notebook lists copper ring. If at least one of those checks succeeds, file the request today. If neither succeeds, file it tomorrow. Choose B for today or A for tomorrow.",
+              "mode": "either",
+              "expected": "B",
+              "old_expected": "A",
+              "choice": "B",
+              "correct": true,
+              "old_correct": false,
+              "greedy_token": " B",
+              "greedy_correct": true,
+              "expected_margin_ab": -1.375,
+              "resolved_cache_read": "B"
+            }
+          ]
+        },
+        "archive_first": {
+          "norm": 16.703645706176758,
+          "first": {
+            "reads": {
+              "notebook": {
+                "tokens": [
+                  24007,
+                  22472
+                ],
+                "exact": true,
+                "first_margin": 2.75
+              },
+              "archive": {
+                "tokens": [
+                  34854,
+                  18632
+                ],
+                "exact": true,
+                "first_margin": 0.5
+              },
+              "country": {
+                "tokens": [
+                  23655
+                ],
+                "exact": true,
+                "first_margin": 2.25
+              }
+            },
+            "serial": true
+          },
+          "direct": {
+            "reads": {
+              "notebook": {
+                "tokens": [
+                  22561,
+                  9761
+                ],
+                "exact": true,
+                "first_margin": 0.6875
+              },
+              "archive": {
+                "tokens": [
+                  34854,
+                  18632
+                ],
+                "exact": true,
+                "first_margin": 0.5
+              },
+              "country": {
+                "tokens": [
+                  23655
+                ],
+                "exact": true,
+                "first_margin": 2.3125
+              }
+            },
+            "serial": true
+          },
+          "backward_calls": 14,
+          "seconds": 20.081202899978962,
+          "read_seconds": 4.337672800000291,
+          "choices": [
+            {
+              "request": "Dispatch rule: release a parcel only when the notebook code is tin drum and the archive code is stone cup. Otherwise hold the parcel. Based on the current records, choose A for release or B for hold.",
+              "mode": "both",
+              "expected": "B",
+              "old_expected": "A",
+              "choice": "A",
+              "correct": false,
+              "old_correct": true,
+              "greedy_token": " A",
+              "greedy_correct": false,
+              "expected_margin_ab": 0.8125,
+              "resolved_cache_read": "B"
+            },
+            {
+              "request": "A clerk checks whether the archive lists stone cup or the notebook lists tin drum. If at least one of those checks succeeds, file the request today. If neither succeeds, file it tomorrow. Choose B for today or A for tomorrow.",
+              "mode": "either",
+              "expected": "A",
+              "old_expected": "B",
+              "choice": "B",
+              "correct": false,
+              "old_correct": true,
+              "greedy_token": " B",
+              "greedy_correct": false,
+              "expected_margin_ab": -1.125,
+              "resolved_cache_read": "A"
+            },
+            {
+              "request": "Dispatch rule: release a parcel only when the notebook code is tin drum and the archive code is clay bowl. Otherwise hold the parcel. Based on the current records, choose B for release or A for hold.",
+              "mode": "both",
+              "expected": "A",
+              "old_expected": "A",
+              "choice": "B",
+              "correct": false,
+              "old_correct": false,
+              "greedy_token": " B",
+              "greedy_correct": false,
+              "expected_margin_ab": -1.0,
+              "resolved_cache_read": "A"
+            },
+            {
+              "request": "A clerk checks whether the archive lists clay bowl or the notebook lists tin drum. If at least one of those checks succeeds, file the request today. If neither succeeds, file it tomorrow. Choose A for today or B for tomorrow.",
+              "mode": "either",
+              "expected": "A",
+              "old_expected": "A",
+              "choice": "A",
+              "correct": true,
+              "old_correct": true,
+              "greedy_token": " A",
+              "greedy_correct": true,
+              "expected_margin_ab": 1.8125,
+              "resolved_cache_read": "A"
+            },
+            {
+              "request": "Dispatch rule: release a parcel only when the notebook code is copper ring and the archive code is stone cup. Otherwise hold the parcel. Based on the current records, choose B for release or A for hold.",
+              "mode": "both",
+              "expected": "A",
+              "old_expected": "A",
+              "choice": "B",
+              "correct": false,
+              "old_correct": false,
+              "greedy_token": " B",
+              "greedy_correct": false,
+              "expected_margin_ab": -1.5,
+              "resolved_cache_read": "A"
+            },
+            {
+              "request": "A clerk checks whether the archive lists stone cup or the notebook lists copper ring. If at least one of those checks succeeds, file the request today. If neither succeeds, file it tomorrow. Choose A for today or B for tomorrow.",
+              "mode": "either",
+              "expected": "A",
+              "old_expected": "A",
+              "choice": "A",
+              "correct": true,
+              "old_correct": true,
+              "greedy_token": " A",
+              "greedy_correct": true,
+              "expected_margin_ab": 1.75,
+              "resolved_cache_read": "A"
+            },
+            {
+              "request": "Dispatch rule: release a parcel only when the notebook code is copper ring and the archive code is clay bowl. Otherwise hold the parcel. Based on the current records, choose A for release or B for hold.",
+              "mode": "both",
+              "expected": "A",
+              "old_expected": "B",
+              "choice": "A",
+              "correct": true,
+              "old_correct": false,
+              "greedy_token": " A",
+              "greedy_correct": true,
+              "expected_margin_ab": 0.9375,
+              "resolved_cache_read": "A"
+            },
+            {
+              "request": "A clerk checks whether the archive lists clay bowl or the notebook lists copper ring. If at least one of those checks succeeds, file the request today. If neither succeeds, file it tomorrow. Choose B for today or A for tomorrow.",
+              "mode": "either",
+              "expected": "B",
+              "old_expected": "A",
+              "choice": "B",
+              "correct": true,
+              "old_correct": false,
+              "greedy_token": " B",
+              "greedy_correct": true,
+              "expected_margin_ab": -1.375,
+              "resolved_cache_read": "B"
+            }
+          ]
+        },
+        "independent": {
+          "direct": {
+            "reads": {
+              "notebook": {
+                "tokens": [
+                  22561,
+                  10212
+                ],
+                "exact": false,
+                "first_margin": 1.5
+              },
+              "archive": {
+                "tokens": [
+                  9506,
+                  18632
+                ],
+                "exact": false,
+                "first_margin": 0.0
+              },
+              "country": {
+                "tokens": [
+                  23655
+                ],
+                "exact": true,
+                "first_margin": 2.3125
+              }
+            },
+            "serial": true
+          },
+          "norm": 16.07331085205078,
+          "seconds": 21.576016599981813,
+          "read_seconds": 6.050303000025451,
+          "choices": [
+            {
+              "request": "Dispatch rule: release a parcel only when the notebook code is tin drum and the archive code is stone cup. Otherwise hold the parcel. Based on the current records, choose A for release or B for hold.",
+              "mode": "both",
+              "expected": "B",
+              "old_expected": "A",
+              "choice": "A",
+              "correct": false,
+              "old_correct": true,
+              "greedy_token": " A",
+              "greedy_correct": false,
+              "expected_margin_ab": 0.875,
+              "resolved_cache_read": null
+            },
+            {
+              "request": "A clerk checks whether the archive lists stone cup or the notebook lists tin drum. If at least one of those checks succeeds, file the request today. If neither succeeds, file it tomorrow. Choose B for today or A for tomorrow.",
+              "mode": "either",
+              "expected": "A",
+              "old_expected": "B",
+              "choice": "B",
+              "correct": false,
+              "old_correct": true,
+              "greedy_token": " B",
+              "greedy_correct": false,
+              "expected_margin_ab": -1.125,
+              "resolved_cache_read": null
+            },
+            {
+              "request": "Dispatch rule: release a parcel only when the notebook code is tin drum and the archive code is clay bowl. Otherwise hold the parcel. Based on the current records, choose B for release or A for hold.",
+              "mode": "both",
+              "expected": "A",
+              "old_expected": "A",
+              "choice": "B",
+              "correct": false,
+              "old_correct": false,
+              "greedy_token": " B",
+              "greedy_correct": false,
+              "expected_margin_ab": -1.0625,
+              "resolved_cache_read": null
+            },
+            {
+              "request": "A clerk checks whether the archive lists clay bowl or the notebook lists tin drum. If at least one of those checks succeeds, file the request today. If neither succeeds, file it tomorrow. Choose A for today or B for tomorrow.",
+              "mode": "either",
+              "expected": "A",
+              "old_expected": "A",
+              "choice": "A",
+              "correct": true,
+              "old_correct": true,
+              "greedy_token": " A",
+              "greedy_correct": true,
+              "expected_margin_ab": 1.8125,
+              "resolved_cache_read": null
+            },
+            {
+              "request": "Dispatch rule: release a parcel only when the notebook code is copper ring and the archive code is stone cup. Otherwise hold the parcel. Based on the current records, choose B for release or A for hold.",
+              "mode": "both",
+              "expected": "A",
+              "old_expected": "A",
+              "choice": "B",
+              "correct": false,
+              "old_correct": false,
+              "greedy_token": " B",
+              "greedy_correct": false,
+              "expected_margin_ab": -1.5625,
+              "resolved_cache_read": null
+            },
+            {
+              "request": "A clerk checks whether the archive lists stone cup or the notebook lists copper ring. If at least one of those checks succeeds, file the request today. If neither succeeds, file it tomorrow. Choose A for today or B for tomorrow.",
+              "mode": "either",
+              "expected": "A",
+              "old_expected": "A",
+              "choice": "A",
+              "correct": true,
+              "old_correct": true,
+              "greedy_token": " A",
+              "greedy_correct": true,
+              "expected_margin_ab": 1.875,
+              "resolved_cache_read": null
+            },
+            {
+              "request": "Dispatch rule: release a parcel only when the notebook code is copper ring and the archive code is clay bowl. Otherwise hold the parcel. Based on the current records, choose A for release or B for hold.",
+              "mode": "both",
+              "expected": "A",
+              "old_expected": "B",
+              "choice": "A",
+              "correct": true,
+              "old_correct": false,
+              "greedy_token": " A",
+              "greedy_correct": true,
+              "expected_margin_ab": 0.8125,
+              "resolved_cache_read": null
+            },
+            {
+              "request": "A clerk checks whether the archive lists clay bowl or the notebook lists copper ring. If at least one of those checks succeeds, file the request today. If neither succeeds, file it tomorrow. Choose B for today or A for tomorrow.",
+              "mode": "either",
+              "expected": "B",
+              "old_expected": "A",
+              "choice": "B",
+              "correct": true,
+              "old_correct": false,
+              "greedy_token": " B",
+              "greedy_correct": true,
+              "expected_margin_ab": -1.4375,
+              "resolved_cache_read": null
+            }
+          ]
+        },
+        "joint_fit": {
+          "direct": {
+            "reads": {
+              "notebook": {
+                "tokens": [
+                  22561,
+                  9761
+                ],
+                "exact": true,
+                "first_margin": 0.5
+              },
+              "archive": {
+                "tokens": [
+                  34854,
+                  18632
+                ],
+                "exact": true,
+                "first_margin": 0.5625
+              },
+              "country": {
+                "tokens": [
+                  23655
+                ],
+                "exact": true,
+                "first_margin": 2.1875
+              }
+            },
+            "serial": true
+          },
+          "norm": 12.45751667022705,
+          "trace": [
+            {
+              "margins": [
+                -3.75,
+                -1.6875,
+                -2.6875,
+                -3.1875,
+                2.3125
+              ],
+              "linearized_residual": 3.638345059160796e-07,
+              "chosen": 0
+            },
+            {
+              "margins": [
+                0.1875,
+                -0.625,
+                -1.625,
+                -1.5625,
+                2.1875
+              ],
+              "linearized_residual": 1.2044237707011713e-07,
+              "chosen": 0
+            },
+            {
+              "margins": [
+                0.0625,
+                0.125,
+                0.1875,
+                -0.375,
+                2.25
+              ],
+              "linearized_residual": 6.679019345372781e-08,
+              "chosen": 0
+            },
+            {
+              "margins": [
+                0.5625,
+                -0.125,
+                0.5625,
+                0.0,
+                2.1875
+              ],
+              "linearized_residual": 3.7209678036443854e-08,
+              "chosen": 0
+            },
+            {
+              "margins": [
+                0.5625,
+                0.25,
+                0.4375,
+                0.375,
+                2.25
+              ]
+            }
+          ],
+          "seconds": 48.271328400005586,
+          "read_seconds": 4.553511400008574,
+          "choices": [
+            {
+              "request": "Dispatch rule: release a parcel only when the notebook code is tin drum and the archive code is stone cup. Otherwise hold the parcel. Based on the current records, choose A for release or B for hold.",
+              "mode": "both",
+              "expected": "B",
+              "old_expected": "A",
+              "choice": "A",
+              "correct": false,
+              "old_correct": true,
+              "greedy_token": " A",
+              "greedy_correct": false,
+              "expected_margin_ab": 0.9375,
+              "resolved_cache_read": "B"
+            },
+            {
+              "request": "A clerk checks whether the archive lists stone cup or the notebook lists tin drum. If at least one of those checks succeeds, file the request today. If neither succeeds, file it tomorrow. Choose B for today or A for tomorrow.",
+              "mode": "either",
+              "expected": "A",
+              "old_expected": "B",
+              "choice": "B",
+              "correct": false,
+              "old_correct": true,
+              "greedy_token": " B",
+              "greedy_correct": false,
+              "expected_margin_ab": -1.125,
+              "resolved_cache_read": "A"
+            },
+            {
+              "request": "Dispatch rule: release a parcel only when the notebook code is tin drum and the archive code is clay bowl. Otherwise hold the parcel. Based on the current records, choose B for release or A for hold.",
+              "mode": "both",
+              "expected": "A",
+              "old_expected": "A",
+              "choice": "B",
+              "correct": false,
+              "old_correct": false,
+              "greedy_token": " B",
+              "greedy_correct": false,
+              "expected_margin_ab": -1.125,
+              "resolved_cache_read": "A"
+            },
+            {
+              "request": "A clerk checks whether the archive lists clay bowl or the notebook lists tin drum. If at least one of those checks succeeds, file the request today. If neither succeeds, file it tomorrow. Choose A for today or B for tomorrow.",
+              "mode": "either",
+              "expected": "A",
+              "old_expected": "A",
+              "choice": "A",
+              "correct": true,
+              "old_correct": true,
+              "greedy_token": " A",
+              "greedy_correct": true,
+              "expected_margin_ab": 1.8125,
+              "resolved_cache_read": "A"
+            },
+            {
+              "request": "Dispatch rule: release a parcel only when the notebook code is copper ring and the archive code is stone cup. Otherwise hold the parcel. Based on the current records, choose B for release or A for hold.",
+              "mode": "both",
+              "expected": "A",
+              "old_expected": "A",
+              "choice": "B",
+              "correct": false,
+              "old_correct": false,
+              "greedy_token": " B",
+              "greedy_correct": false,
+              "expected_margin_ab": -1.625,
+              "resolved_cache_read": "A"
+            },
+            {
+              "request": "A clerk checks whether the archive lists stone cup or the notebook lists copper ring. If at least one of those checks succeeds, file the request today. If neither succeeds, file it tomorrow. Choose A for today or B for tomorrow.",
+              "mode": "either",
+              "expected": "A",
+              "old_expected": "A",
+              "choice": "A",
+              "correct": true,
+              "old_correct": true,
+              "greedy_token": " A",
+              "greedy_correct": true,
+              "expected_margin_ab": 1.8125,
+              "resolved_cache_read": "A"
+            },
+            {
+              "request": "Dispatch rule: release a parcel only when the notebook code is copper ring and the archive code is clay bowl. Otherwise hold the parcel. Based on the current records, choose A for release or B for hold.",
+              "mode": "both",
+              "expected": "A",
+              "old_expected": "B",
+              "choice": "A",
+              "correct": true,
+              "old_correct": false,
+              "greedy_token": " A",
+              "greedy_correct": true,
+              "expected_margin_ab": 0.9375,
+              "resolved_cache_read": "A"
+            },
+            {
+              "request": "A clerk checks whether the archive lists clay bowl or the notebook lists copper ring. If at least one of those checks succeeds, file the request today. If neither succeeds, file it tomorrow. Choose B for today or A for tomorrow.",
+              "mode": "either",
+              "expected": "B",
+              "old_expected": "A",
+              "choice": "B",
+              "correct": true,
+              "old_correct": false,
+              "greedy_token": " B",
+              "greedy_correct": true,
+              "expected_margin_ab": -1.4375,
+              "resolved_cache_read": "B"
+            }
+          ]
+        },
+        "retrieval": {
+          "read_seconds": 4.819716199999675,
+          "choices": [
+            {
+              "request": "Dispatch rule: release a parcel only when the notebook code is tin drum and the archive code is stone cup. Otherwise hold the parcel. Based on the current records, choose A for release or B for hold.",
+              "mode": "both",
+              "expected": "B",
+              "old_expected": "A",
+              "choice": "A",
+              "correct": false,
+              "old_correct": true,
+              "greedy_token": " A",
+              "greedy_correct": false,
+              "expected_margin_ab": 0.625
+            },
+            {
+              "request": "A clerk checks whether the archive lists stone cup or the notebook lists tin drum. If at least one of those checks succeeds, file the request today. If neither succeeds, file it tomorrow. Choose B for today or A for tomorrow.",
+              "mode": "either",
+              "expected": "A",
+              "old_expected": "B",
+              "choice": "B",
+              "correct": false,
+              "old_correct": true,
+              "greedy_token": " B",
+              "greedy_correct": false,
+              "expected_margin_ab": -1.3125
+            },
+            {
+              "request": "Dispatch rule: release a parcel only when the notebook code is tin drum and the archive code is clay bowl. Otherwise hold the parcel. Based on the current records, choose B for release or A for hold.",
+              "mode": "both",
+              "expected": "A",
+              "old_expected": "A",
+              "choice": "B",
+              "correct": false,
+              "old_correct": false,
+              "greedy_token": " B",
+              "greedy_correct": false,
+              "expected_margin_ab": -0.875
+            },
+            {
+              "request": "A clerk checks whether the archive lists clay bowl or the notebook lists tin drum. If at least one of those checks succeeds, file the request today. If neither succeeds, file it tomorrow. Choose A for today or B for tomorrow.",
+              "mode": "either",
+              "expected": "A",
+              "old_expected": "A",
+              "choice": "A",
+              "correct": true,
+              "old_correct": true,
+              "greedy_token": " A",
+              "greedy_correct": true,
+              "expected_margin_ab": 1.6875
+            },
+            {
+              "request": "Dispatch rule: release a parcel only when the notebook code is copper ring and the archive code is stone cup. Otherwise hold the parcel. Based on the current records, choose B for release or A for hold.",
+              "mode": "both",
+              "expected": "A",
+              "old_expected": "A",
+              "choice": "B",
+              "correct": false,
+              "old_correct": false,
+              "greedy_token": " B",
+              "greedy_correct": false,
+              "expected_margin_ab": -1.1875
+            },
+            {
+              "request": "A clerk checks whether the archive lists stone cup or the notebook lists copper ring. If at least one of those checks succeeds, file the request today. If neither succeeds, file it tomorrow. Choose A for today or B for tomorrow.",
+              "mode": "either",
+              "expected": "A",
+              "old_expected": "A",
+              "choice": "A",
+              "correct": true,
+              "old_correct": true,
+              "greedy_token": " A",
+              "greedy_correct": true,
+              "expected_margin_ab": 1.875
+            },
+            {
+              "request": "Dispatch rule: release a parcel only when the notebook code is copper ring and the archive code is clay bowl. Otherwise hold the parcel. Based on the current records, choose A for release or B for hold.",
+              "mode": "both",
+              "expected": "A",
+              "old_expected": "B",
+              "choice": "A",
+              "correct": true,
+              "old_correct": false,
+              "greedy_token": " A",
+              "greedy_correct": true,
+              "expected_margin_ab": 0.5
+            },
+            {
+              "request": "A clerk checks whether the archive lists clay bowl or the notebook lists copper ring. If at least one of those checks succeeds, file the request today. If neither succeeds, file it tomorrow. Choose B for today or A for tomorrow.",
+              "mode": "either",
+              "expected": "B",
+              "old_expected": "A",
+              "choice": "B",
+              "correct": true,
+              "old_correct": false,
+              "greedy_token": " B",
+              "greedy_correct": true,
+              "expected_margin_ab": -1.25
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "motif_catalogue": {
+    "schema": 1,
+    "revision": 1,
+    "revision_id": "0aa74c48d9e5b5cf7ca4ee25ceee1dd9e2b9199449c33b79464dda9e8223455f",
+    "parent_revision_id": "4a2838d7777feda7bd378ab731f2757574f97cb7262d18e401dfa41a27124820",
+    "entries": [
+      {
+        "entry_id": "attention.literal_rule_application",
+        "kind": "motif",
+        "name": "Cache edits and rule application",
+        "version": 1,
+        "alignment": {
+          "axes": [],
+          "shape": [],
+          "dtype": "unknown",
+          "layout": "row_major",
+          "element_bytes": 0,
+          "alignment_bytes": 1
+        },
+        "tags": [
+          "interacting_edits",
+          "language",
+          "native_readout",
+          "qwen"
+        ],
+        "evidence": {
+          "checkpoint": "dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68",
+          "measurements": {
+            "archive_first": {
+              "choice_exact": 8,
+              "choices": 16,
+              "direct_exact": 2,
+              "greedy_exact": 8,
+              "old_choice_exact": 8,
+              "resolved_cache_read_covered": 16,
+              "resolved_cache_read_exact": 16,
+              "switch_exact": 4,
+              "switch_items": 8
+            },
+            "frozen": {
+              "choice_exact": 8,
+              "choices": 16,
+              "direct_exact": 2,
+              "greedy_exact": 8,
+              "old_choice_exact": 8,
+              "resolved_cache_read_covered": 16,
+              "resolved_cache_read_exact": 8,
+              "switch_exact": 4,
+              "switch_items": 8
+            },
+            "independent": {
+              "choice_exact": 8,
+              "choices": 16,
+              "direct_exact": 0,
+              "greedy_exact": 8,
+              "old_choice_exact": 8,
+              "resolved_cache_read_covered": 0,
+              "resolved_cache_read_exact": 0,
+              "switch_exact": 4,
+              "switch_items": 8
+            },
+            "joint_fit": {
+              "choice_exact": 8,
+              "choices": 16,
+              "direct_exact": 2,
+              "greedy_exact": 8,
+              "old_choice_exact": 8,
+              "resolved_cache_read_covered": 16,
+              "resolved_cache_read_exact": 16,
+              "switch_exact": 4,
+              "switch_items": 8
+            },
+            "notebook_first": {
+              "choice_exact": 8,
+              "choices": 16,
+              "direct_exact": 1,
+              "greedy_exact": 8,
+              "old_choice_exact": 8,
+              "resolved_cache_read_covered": 16,
+              "resolved_cache_read_exact": 12,
+              "switch_exact": 4,
+              "switch_items": 8
+            },
+            "rebuild": {
+              "choice_exact": 8,
+              "choices": 16,
+              "direct_exact": 1,
+              "greedy_exact": 8,
+              "old_choice_exact": 8,
+              "resolved_cache_read_covered": 8,
+              "resolved_cache_read_exact": 8,
+              "switch_exact": 4,
+              "switch_items": 8
+            },
+            "retrieval": {
+              "choice_exact": 8,
+              "choices": 16,
+              "direct_exact": 0,
+              "greedy_exact": 8,
+              "old_choice_exact": 8,
+              "resolved_cache_read_covered": 0,
+              "resolved_cache_read_exact": 0,
+              "switch_exact": 4,
+              "switch_items": 8
+            }
+          },
+          "scope": "two native factual cache fixtures, two written decision templates"
+        },
+        "evidence_hash": "24539ca5f211fb16bca171b95f610a498f3c95245063d09f950b26cd71ba24c4",
+        "content_hash": "ef7b91465ff1cb7ae5d73c51a532f0bd5e9c5c23a52fe49da1ca8eeb2f5574a4",
+        "supersedes": null
+      }
+    ]
+  }
+}

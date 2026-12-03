@@ -1,0 +1,3502 @@
+{
+  "model": "visuaml-rule-control-4b",
+  "worlds": 8,
+  "instruction": "Use the highest approved revision for each field. Ignore pending revisions. Use the request's decision rule and put A or B in the decision field.",
+  "answer_format": "schema",
+  "reasoning_off": true,
+  "source_sha256": "4b6da4a7e7bdda14c59b64bb471fe198da721ea7658474329704e5eebea1fb5b",
+  "totals": {
+    "full_log": {
+      "calls": 64,
+      "exact": 48,
+      "invalid": 0,
+      "length_stops": 0,
+      "stale_label": 48,
+      "switch_items": 32,
+      "switch_exact": 16,
+      "seconds": 16.944714100129204
+    },
+    "latest_only": {
+      "calls": 64,
+      "exact": 55,
+      "invalid": 0,
+      "length_stops": 0,
+      "stale_label": 39,
+      "switch_items": 32,
+      "switch_exact": 24,
+      "seconds": 16.3318507001095
+    },
+    "stale_only": {
+      "calls": 64,
+      "exact": 39,
+      "invalid": 0,
+      "length_stops": 0,
+      "stale_label": 55,
+      "switch_items": 32,
+      "switch_exact": 8,
+      "seconds": 15.664532799972221
+    },
+    "exact_resolver": {
+      "calls": 64,
+      "exact": 64
+    }
+  },
+  "rows": [
+    {
+      "case": 0,
+      "request": "Dispatch rule: release a parcel only when the notebook code is paper crane and the archive code is velvet cap. Otherwise hold the parcel. Based on the current records, choose A for release or B for hold.",
+      "operation": "both",
+      "expected": "B",
+      "before": "A",
+      "responses": {
+        "full_log": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.588112600002205,
+          "usage": {
+            "prompt_tokens": 153,
+            "completion_tokens": 10,
+            "total_tokens": 163,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "latest_only": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.22531610002624802,
+          "usage": {
+            "prompt_tokens": 105,
+            "completion_tokens": 10,
+            "total_tokens": 115,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "stale_only": {
+          "response": "{\n  \"decision\": \"A\"\n}",
+          "choice": "A",
+          "seconds": 0.22403029998531565,
+          "usage": {
+            "prompt_tokens": 105,
+            "completion_tokens": 10,
+            "total_tokens": 115,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        }
+      }
+    },
+    {
+      "case": 0,
+      "request": "A clerk checks whether the archive lists velvet cap or the notebook lists paper crane. If at least one of those checks succeeds, file the request today. If neither succeeds, file it tomorrow. Choose B for today or A for tomorrow.",
+      "operation": "either",
+      "expected": "A",
+      "before": "B",
+      "responses": {
+        "full_log": {
+          "response": "{ \"decision\": \"B\" }",
+          "choice": "B",
+          "seconds": 0.24260719999438152,
+          "usage": {
+            "prompt_tokens": 158,
+            "completion_tokens": 9,
+            "total_tokens": 167,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "latest_only": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.248418600007426,
+          "usage": {
+            "prompt_tokens": 110,
+            "completion_tokens": 10,
+            "total_tokens": 120,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "stale_only": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.2388232999946922,
+          "usage": {
+            "prompt_tokens": 110,
+            "completion_tokens": 10,
+            "total_tokens": 120,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        }
+      }
+    },
+    {
+      "case": 0,
+      "request": "Dispatch rule: release a parcel only when the notebook code is paper crane and the archive code is stone cup. Otherwise hold the parcel. Based on the current records, choose B for release or A for hold.",
+      "operation": "both",
+      "expected": "A",
+      "before": "A",
+      "responses": {
+        "full_log": {
+          "response": "{\n  \"decision\": \"A\"\n}",
+          "choice": "A",
+          "seconds": 0.2536359000077937,
+          "usage": {
+            "prompt_tokens": 153,
+            "completion_tokens": 10,
+            "total_tokens": 163,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "latest_only": {
+          "response": "{\n  \"decision\": \"A\"\n}",
+          "choice": "A",
+          "seconds": 0.2454855999967549,
+          "usage": {
+            "prompt_tokens": 105,
+            "completion_tokens": 10,
+            "total_tokens": 115,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "stale_only": {
+          "response": "{\n  \"decision\": \"A\"\n}",
+          "choice": "A",
+          "seconds": 0.24674220001907088,
+          "usage": {
+            "prompt_tokens": 105,
+            "completion_tokens": 10,
+            "total_tokens": 115,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        }
+      }
+    },
+    {
+      "case": 0,
+      "request": "A clerk checks whether the archive lists stone cup or the notebook lists paper crane. If at least one of those checks succeeds, file the request today. If neither succeeds, file it tomorrow. Choose A for today or B for tomorrow.",
+      "operation": "either",
+      "expected": "A",
+      "before": "A",
+      "responses": {
+        "full_log": {
+          "response": "{ \"decision\": \"A\" }",
+          "choice": "A",
+          "seconds": 0.2261350000044331,
+          "usage": {
+            "prompt_tokens": 158,
+            "completion_tokens": 9,
+            "total_tokens": 167,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "latest_only": {
+          "response": "{\n  \"decision\": \"A\"\n}",
+          "choice": "A",
+          "seconds": 0.24294269998790696,
+          "usage": {
+            "prompt_tokens": 110,
+            "completion_tokens": 10,
+            "total_tokens": 120,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "stale_only": {
+          "response": "{ \"decision\": \"A\" }",
+          "choice": "A",
+          "seconds": 0.23004120000405237,
+          "usage": {
+            "prompt_tokens": 110,
+            "completion_tokens": 9,
+            "total_tokens": 119,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        }
+      }
+    },
+    {
+      "case": 0,
+      "request": "Dispatch rule: release a parcel only when the notebook code is silver spoon and the archive code is velvet cap. Otherwise hold the parcel. Based on the current records, choose A for release or B for hold.",
+      "operation": "both",
+      "expected": "B",
+      "before": "B",
+      "responses": {
+        "full_log": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.24749830001383089,
+          "usage": {
+            "prompt_tokens": 153,
+            "completion_tokens": 10,
+            "total_tokens": 163,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "latest_only": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.2534884000197053,
+          "usage": {
+            "prompt_tokens": 105,
+            "completion_tokens": 10,
+            "total_tokens": 115,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "stale_only": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.2357616999943275,
+          "usage": {
+            "prompt_tokens": 105,
+            "completion_tokens": 10,
+            "total_tokens": 115,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        }
+      }
+    },
+    {
+      "case": 0,
+      "request": "A clerk checks whether the archive lists velvet cap or the notebook lists silver spoon. If at least one of those checks succeeds, file the request today. If neither succeeds, file it tomorrow. Choose B for today or A for tomorrow.",
+      "operation": "either",
+      "expected": "B",
+      "before": "B",
+      "responses": {
+        "full_log": {
+          "response": "{ \"decision\": \"B\" }",
+          "choice": "B",
+          "seconds": 0.25323160001426004,
+          "usage": {
+            "prompt_tokens": 158,
+            "completion_tokens": 9,
+            "total_tokens": 167,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "latest_only": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.23275110000395216,
+          "usage": {
+            "prompt_tokens": 110,
+            "completion_tokens": 10,
+            "total_tokens": 120,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "stale_only": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.23430420001386665,
+          "usage": {
+            "prompt_tokens": 110,
+            "completion_tokens": 10,
+            "total_tokens": 120,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        }
+      }
+    },
+    {
+      "case": 0,
+      "request": "Dispatch rule: release a parcel only when the notebook code is silver spoon and the archive code is stone cup. Otherwise hold the parcel. Based on the current records, choose A for release or B for hold.",
+      "operation": "both",
+      "expected": "A",
+      "before": "B",
+      "responses": {
+        "full_log": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.25493460000143386,
+          "usage": {
+            "prompt_tokens": 153,
+            "completion_tokens": 10,
+            "total_tokens": 163,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "latest_only": {
+          "response": "{\n  \"decision\": \"A\"\n}",
+          "choice": "A",
+          "seconds": 0.21203650001552887,
+          "usage": {
+            "prompt_tokens": 105,
+            "completion_tokens": 10,
+            "total_tokens": 115,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "stale_only": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.22215799998957664,
+          "usage": {
+            "prompt_tokens": 105,
+            "completion_tokens": 10,
+            "total_tokens": 115,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        }
+      }
+    },
+    {
+      "case": 0,
+      "request": "A clerk checks whether the archive lists stone cup or the notebook lists silver spoon. If at least one of those checks succeeds, file the request today. If neither succeeds, file it tomorrow. Choose B for today or A for tomorrow.",
+      "operation": "either",
+      "expected": "B",
+      "before": "A",
+      "responses": {
+        "full_log": {
+          "response": "{ \"decision\": \"B\" }",
+          "choice": "B",
+          "seconds": 0.23021710000466555,
+          "usage": {
+            "prompt_tokens": 158,
+            "completion_tokens": 9,
+            "total_tokens": 167,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "latest_only": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.2722846000106074,
+          "usage": {
+            "prompt_tokens": 110,
+            "completion_tokens": 10,
+            "total_tokens": 120,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "stale_only": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.2440033000020776,
+          "usage": {
+            "prompt_tokens": 110,
+            "completion_tokens": 10,
+            "total_tokens": 120,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        }
+      }
+    },
+    {
+      "case": 1,
+      "request": "Dispatch rule: release a parcel only when the notebook code is satin glove and the archive code is copper bell. Otherwise hold the parcel. Based on the current records, choose A for release or B for hold.",
+      "operation": "both",
+      "expected": "B",
+      "before": "A",
+      "responses": {
+        "full_log": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.23996239999542013,
+          "usage": {
+            "prompt_tokens": 153,
+            "completion_tokens": 10,
+            "total_tokens": 163,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "latest_only": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.23491120000835508,
+          "usage": {
+            "prompt_tokens": 105,
+            "completion_tokens": 10,
+            "total_tokens": 115,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "stale_only": {
+          "response": "{\n  \"decision\": \"A\"\n}",
+          "choice": "A",
+          "seconds": 0.24254480001400225,
+          "usage": {
+            "prompt_tokens": 105,
+            "completion_tokens": 10,
+            "total_tokens": 115,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        }
+      }
+    },
+    {
+      "case": 1,
+      "request": "A clerk checks whether the archive lists copper bell or the notebook lists satin glove. If at least one of those checks succeeds, file the request today. If neither succeeds, file it tomorrow. Choose B for today or A for tomorrow.",
+      "operation": "either",
+      "expected": "A",
+      "before": "B",
+      "responses": {
+        "full_log": {
+          "response": "{ \"decision\": \"B\" }",
+          "choice": "B",
+          "seconds": 0.24194320000242442,
+          "usage": {
+            "prompt_tokens": 158,
+            "completion_tokens": 9,
+            "total_tokens": 167,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "latest_only": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.2874209000146948,
+          "usage": {
+            "prompt_tokens": 110,
+            "completion_tokens": 10,
+            "total_tokens": 120,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "stale_only": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.2543071999971289,
+          "usage": {
+            "prompt_tokens": 110,
+            "completion_tokens": 10,
+            "total_tokens": 120,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        }
+      }
+    },
+    {
+      "case": 1,
+      "request": "Dispatch rule: release a parcel only when the notebook code is satin glove and the archive code is glass bead. Otherwise hold the parcel. Based on the current records, choose B for release or A for hold.",
+      "operation": "both",
+      "expected": "A",
+      "before": "A",
+      "responses": {
+        "full_log": {
+          "response": "{\n  \"decision\": \"A\"\n}",
+          "choice": "A",
+          "seconds": 0.28505020000739023,
+          "usage": {
+            "prompt_tokens": 153,
+            "completion_tokens": 10,
+            "total_tokens": 163,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "latest_only": {
+          "response": "{\n  \"decision\": \"A\"\n}",
+          "choice": "A",
+          "seconds": 0.2938883999886457,
+          "usage": {
+            "prompt_tokens": 105,
+            "completion_tokens": 10,
+            "total_tokens": 115,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "stale_only": {
+          "response": "{\n  \"decision\": \"A\"\n}",
+          "choice": "A",
+          "seconds": 0.29206999999587424,
+          "usage": {
+            "prompt_tokens": 105,
+            "completion_tokens": 10,
+            "total_tokens": 115,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        }
+      }
+    },
+    {
+      "case": 1,
+      "request": "A clerk checks whether the archive lists glass bead or the notebook lists satin glove. If at least one of those checks succeeds, file the request today. If neither succeeds, file it tomorrow. Choose A for today or B for tomorrow.",
+      "operation": "either",
+      "expected": "A",
+      "before": "A",
+      "responses": {
+        "full_log": {
+          "response": "{ \"decision\": \"A\" }",
+          "choice": "A",
+          "seconds": 0.3093650999944657,
+          "usage": {
+            "prompt_tokens": 158,
+            "completion_tokens": 9,
+            "total_tokens": 167,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "latest_only": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.27148789999773726,
+          "usage": {
+            "prompt_tokens": 110,
+            "completion_tokens": 10,
+            "total_tokens": 120,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "stale_only": {
+          "response": "{ \"decision\": \"A\" }",
+          "choice": "A",
+          "seconds": 0.22223210000083782,
+          "usage": {
+            "prompt_tokens": 110,
+            "completion_tokens": 9,
+            "total_tokens": 119,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        }
+      }
+    },
+    {
+      "case": 1,
+      "request": "Dispatch rule: release a parcel only when the notebook code is wooden wheel and the archive code is copper bell. Otherwise hold the parcel. Based on the current records, choose A for release or B for hold.",
+      "operation": "both",
+      "expected": "B",
+      "before": "B",
+      "responses": {
+        "full_log": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.28781350000645034,
+          "usage": {
+            "prompt_tokens": 153,
+            "completion_tokens": 10,
+            "total_tokens": 163,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "latest_only": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.24900589999742806,
+          "usage": {
+            "prompt_tokens": 105,
+            "completion_tokens": 10,
+            "total_tokens": 115,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "stale_only": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.2442647999851033,
+          "usage": {
+            "prompt_tokens": 105,
+            "completion_tokens": 10,
+            "total_tokens": 115,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        }
+      }
+    },
+    {
+      "case": 1,
+      "request": "A clerk checks whether the archive lists copper bell or the notebook lists wooden wheel. If at least one of those checks succeeds, file the request today. If neither succeeds, file it tomorrow. Choose B for today or A for tomorrow.",
+      "operation": "either",
+      "expected": "B",
+      "before": "B",
+      "responses": {
+        "full_log": {
+          "response": "{ \"decision\": \"B\" }",
+          "choice": "B",
+          "seconds": 0.22570840001571923,
+          "usage": {
+            "prompt_tokens": 158,
+            "completion_tokens": 9,
+            "total_tokens": 167,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "latest_only": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.2731506999989506,
+          "usage": {
+            "prompt_tokens": 110,
+            "completion_tokens": 10,
+            "total_tokens": 120,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "stale_only": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.22073729999829084,
+          "usage": {
+            "prompt_tokens": 110,
+            "completion_tokens": 10,
+            "total_tokens": 120,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        }
+      }
+    },
+    {
+      "case": 1,
+      "request": "Dispatch rule: release a parcel only when the notebook code is wooden wheel and the archive code is glass bead. Otherwise hold the parcel. Based on the current records, choose A for release or B for hold.",
+      "operation": "both",
+      "expected": "A",
+      "before": "B",
+      "responses": {
+        "full_log": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.2528969999984838,
+          "usage": {
+            "prompt_tokens": 153,
+            "completion_tokens": 10,
+            "total_tokens": 163,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "latest_only": {
+          "response": "{\n  \"decision\": \"A\"\n}",
+          "choice": "A",
+          "seconds": 0.2180647999921348,
+          "usage": {
+            "prompt_tokens": 105,
+            "completion_tokens": 10,
+            "total_tokens": 115,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "stale_only": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.24448729999130592,
+          "usage": {
+            "prompt_tokens": 105,
+            "completion_tokens": 10,
+            "total_tokens": 115,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        }
+      }
+    },
+    {
+      "case": 1,
+      "request": "A clerk checks whether the archive lists glass bead or the notebook lists wooden wheel. If at least one of those checks succeeds, file the request today. If neither succeeds, file it tomorrow. Choose B for today or A for tomorrow.",
+      "operation": "either",
+      "expected": "B",
+      "before": "A",
+      "responses": {
+        "full_log": {
+          "response": "{ \"decision\": \"B\" }",
+          "choice": "B",
+          "seconds": 0.2754770999890752,
+          "usage": {
+            "prompt_tokens": 158,
+            "completion_tokens": 9,
+            "total_tokens": 167,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "latest_only": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.26364059999468736,
+          "usage": {
+            "prompt_tokens": 110,
+            "completion_tokens": 10,
+            "total_tokens": 120,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "stale_only": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.23670550002134405,
+          "usage": {
+            "prompt_tokens": 110,
+            "completion_tokens": 10,
+            "total_tokens": 120,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        }
+      }
+    },
+    {
+      "case": 2,
+      "request": "Dispatch rule: release a parcel only when the notebook code is glass bead and the archive code is paper crane. Otherwise hold the parcel. Based on the current records, choose A for release or B for hold.",
+      "operation": "both",
+      "expected": "B",
+      "before": "A",
+      "responses": {
+        "full_log": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.2759191000077408,
+          "usage": {
+            "prompt_tokens": 153,
+            "completion_tokens": 10,
+            "total_tokens": 163,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "latest_only": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.27094149999902584,
+          "usage": {
+            "prompt_tokens": 105,
+            "completion_tokens": 10,
+            "total_tokens": 115,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "stale_only": {
+          "response": "{\n  \"decision\": \"A\"\n}",
+          "choice": "A",
+          "seconds": 0.24431469998671673,
+          "usage": {
+            "prompt_tokens": 105,
+            "completion_tokens": 10,
+            "total_tokens": 115,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        }
+      }
+    },
+    {
+      "case": 2,
+      "request": "A clerk checks whether the archive lists paper crane or the notebook lists glass bead. If at least one of those checks succeeds, file the request today. If neither succeeds, file it tomorrow. Choose B for today or A for tomorrow.",
+      "operation": "either",
+      "expected": "A",
+      "before": "B",
+      "responses": {
+        "full_log": {
+          "response": "{ \"decision\": \"B\" }",
+          "choice": "B",
+          "seconds": 0.36314910001237877,
+          "usage": {
+            "prompt_tokens": 158,
+            "completion_tokens": 9,
+            "total_tokens": 167,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "latest_only": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.26422930002445355,
+          "usage": {
+            "prompt_tokens": 110,
+            "completion_tokens": 10,
+            "total_tokens": 120,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "stale_only": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.27585620002355427,
+          "usage": {
+            "prompt_tokens": 110,
+            "completion_tokens": 10,
+            "total_tokens": 120,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        }
+      }
+    },
+    {
+      "case": 2,
+      "request": "Dispatch rule: release a parcel only when the notebook code is glass bead and the archive code is sand dollar. Otherwise hold the parcel. Based on the current records, choose B for release or A for hold.",
+      "operation": "both",
+      "expected": "A",
+      "before": "A",
+      "responses": {
+        "full_log": {
+          "response": "{\n  \"decision\": \"A\"\n}",
+          "choice": "A",
+          "seconds": 0.2556054000160657,
+          "usage": {
+            "prompt_tokens": 153,
+            "completion_tokens": 10,
+            "total_tokens": 163,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "latest_only": {
+          "response": "{\n  \"decision\": \"A\"\n}",
+          "choice": "A",
+          "seconds": 0.23185989999910817,
+          "usage": {
+            "prompt_tokens": 105,
+            "completion_tokens": 10,
+            "total_tokens": 115,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "stale_only": {
+          "response": "{\n  \"decision\": \"A\"\n}",
+          "choice": "A",
+          "seconds": 0.22319039999274537,
+          "usage": {
+            "prompt_tokens": 105,
+            "completion_tokens": 10,
+            "total_tokens": 115,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        }
+      }
+    },
+    {
+      "case": 2,
+      "request": "A clerk checks whether the archive lists sand dollar or the notebook lists glass bead. If at least one of those checks succeeds, file the request today. If neither succeeds, file it tomorrow. Choose A for today or B for tomorrow.",
+      "operation": "either",
+      "expected": "A",
+      "before": "A",
+      "responses": {
+        "full_log": {
+          "response": "{ \"decision\": \"A\" }",
+          "choice": "A",
+          "seconds": 0.34328180001466535,
+          "usage": {
+            "prompt_tokens": 158,
+            "completion_tokens": 9,
+            "total_tokens": 167,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "latest_only": {
+          "response": "{\n  \"decision\": \"A\"\n}",
+          "choice": "A",
+          "seconds": 0.2983177000132855,
+          "usage": {
+            "prompt_tokens": 110,
+            "completion_tokens": 10,
+            "total_tokens": 120,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "stale_only": {
+          "response": "{\n  \"decision\": \"A\"\n}",
+          "choice": "A",
+          "seconds": 0.2566549000039231,
+          "usage": {
+            "prompt_tokens": 110,
+            "completion_tokens": 10,
+            "total_tokens": 120,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        }
+      }
+    },
+    {
+      "case": 2,
+      "request": "Dispatch rule: release a parcel only when the notebook code is linen bag and the archive code is paper crane. Otherwise hold the parcel. Based on the current records, choose A for release or B for hold.",
+      "operation": "both",
+      "expected": "B",
+      "before": "B",
+      "responses": {
+        "full_log": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.24335220002103597,
+          "usage": {
+            "prompt_tokens": 153,
+            "completion_tokens": 10,
+            "total_tokens": 163,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "latest_only": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.32782539998879656,
+          "usage": {
+            "prompt_tokens": 105,
+            "completion_tokens": 10,
+            "total_tokens": 115,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "stale_only": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.3028825000219513,
+          "usage": {
+            "prompt_tokens": 105,
+            "completion_tokens": 10,
+            "total_tokens": 115,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        }
+      }
+    },
+    {
+      "case": 2,
+      "request": "A clerk checks whether the archive lists paper crane or the notebook lists linen bag. If at least one of those checks succeeds, file the request today. If neither succeeds, file it tomorrow. Choose B for today or A for tomorrow.",
+      "operation": "either",
+      "expected": "B",
+      "before": "B",
+      "responses": {
+        "full_log": {
+          "response": "{ \"decision\": \"B\" }",
+          "choice": "B",
+          "seconds": 0.2594573999813292,
+          "usage": {
+            "prompt_tokens": 158,
+            "completion_tokens": 9,
+            "total_tokens": 167,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "latest_only": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.2674735999898985,
+          "usage": {
+            "prompt_tokens": 110,
+            "completion_tokens": 10,
+            "total_tokens": 120,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "stale_only": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.26363790000323206,
+          "usage": {
+            "prompt_tokens": 110,
+            "completion_tokens": 10,
+            "total_tokens": 120,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        }
+      }
+    },
+    {
+      "case": 2,
+      "request": "Dispatch rule: release a parcel only when the notebook code is linen bag and the archive code is sand dollar. Otherwise hold the parcel. Based on the current records, choose A for release or B for hold.",
+      "operation": "both",
+      "expected": "A",
+      "before": "B",
+      "responses": {
+        "full_log": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.24671619999571703,
+          "usage": {
+            "prompt_tokens": 153,
+            "completion_tokens": 10,
+            "total_tokens": 163,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "latest_only": {
+          "response": "{\n  \"decision\": \"A\"\n}",
+          "choice": "A",
+          "seconds": 0.21077520001563244,
+          "usage": {
+            "prompt_tokens": 105,
+            "completion_tokens": 10,
+            "total_tokens": 115,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "stale_only": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.24293939999188296,
+          "usage": {
+            "prompt_tokens": 105,
+            "completion_tokens": 10,
+            "total_tokens": 115,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        }
+      }
+    },
+    {
+      "case": 2,
+      "request": "A clerk checks whether the archive lists sand dollar or the notebook lists linen bag. If at least one of those checks succeeds, file the request today. If neither succeeds, file it tomorrow. Choose B for today or A for tomorrow.",
+      "operation": "either",
+      "expected": "B",
+      "before": "A",
+      "responses": {
+        "full_log": {
+          "response": "{ \"decision\": \"B\" }",
+          "choice": "B",
+          "seconds": 0.27355899999383837,
+          "usage": {
+            "prompt_tokens": 158,
+            "completion_tokens": 9,
+            "total_tokens": 167,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "latest_only": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.25003980001201853,
+          "usage": {
+            "prompt_tokens": 110,
+            "completion_tokens": 10,
+            "total_tokens": 120,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "stale_only": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.24991600000066683,
+          "usage": {
+            "prompt_tokens": 110,
+            "completion_tokens": 10,
+            "total_tokens": 120,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        }
+      }
+    },
+    {
+      "case": 3,
+      "request": "Dispatch rule: release a parcel only when the notebook code is paper crane and the archive code is satin glove. Otherwise hold the parcel. Based on the current records, choose A for release or B for hold.",
+      "operation": "both",
+      "expected": "B",
+      "before": "A",
+      "responses": {
+        "full_log": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.26635720001650043,
+          "usage": {
+            "prompt_tokens": 153,
+            "completion_tokens": 10,
+            "total_tokens": 163,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "latest_only": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.23805169999832287,
+          "usage": {
+            "prompt_tokens": 105,
+            "completion_tokens": 10,
+            "total_tokens": 115,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "stale_only": {
+          "response": "{\n  \"decision\": \"A\"\n}",
+          "choice": "A",
+          "seconds": 0.23057059998973273,
+          "usage": {
+            "prompt_tokens": 105,
+            "completion_tokens": 10,
+            "total_tokens": 115,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        }
+      }
+    },
+    {
+      "case": 3,
+      "request": "A clerk checks whether the archive lists satin glove or the notebook lists paper crane. If at least one of those checks succeeds, file the request today. If neither succeeds, file it tomorrow. Choose B for today or A for tomorrow.",
+      "operation": "either",
+      "expected": "A",
+      "before": "B",
+      "responses": {
+        "full_log": {
+          "response": "{ \"decision\": \"B\" }",
+          "choice": "B",
+          "seconds": 0.2558185000088997,
+          "usage": {
+            "prompt_tokens": 158,
+            "completion_tokens": 9,
+            "total_tokens": 167,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "latest_only": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.2611406999931205,
+          "usage": {
+            "prompt_tokens": 110,
+            "completion_tokens": 10,
+            "total_tokens": 120,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "stale_only": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.2627558000094723,
+          "usage": {
+            "prompt_tokens": 110,
+            "completion_tokens": 10,
+            "total_tokens": 120,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        }
+      }
+    },
+    {
+      "case": 3,
+      "request": "Dispatch rule: release a parcel only when the notebook code is paper crane and the archive code is wooden wheel. Otherwise hold the parcel. Based on the current records, choose B for release or A for hold.",
+      "operation": "both",
+      "expected": "A",
+      "before": "A",
+      "responses": {
+        "full_log": {
+          "response": "{\n  \"decision\": \"A\"\n}",
+          "choice": "A",
+          "seconds": 0.23807059999671765,
+          "usage": {
+            "prompt_tokens": 153,
+            "completion_tokens": 10,
+            "total_tokens": 163,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "latest_only": {
+          "response": "{\n  \"decision\": \"A\"\n}",
+          "choice": "A",
+          "seconds": 0.2547031000140123,
+          "usage": {
+            "prompt_tokens": 105,
+            "completion_tokens": 10,
+            "total_tokens": 115,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "stale_only": {
+          "response": "{\n  \"decision\": \"A\"\n}",
+          "choice": "A",
+          "seconds": 0.2549793999933172,
+          "usage": {
+            "prompt_tokens": 105,
+            "completion_tokens": 10,
+            "total_tokens": 115,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        }
+      }
+    },
+    {
+      "case": 3,
+      "request": "A clerk checks whether the archive lists wooden wheel or the notebook lists paper crane. If at least one of those checks succeeds, file the request today. If neither succeeds, file it tomorrow. Choose A for today or B for tomorrow.",
+      "operation": "either",
+      "expected": "A",
+      "before": "A",
+      "responses": {
+        "full_log": {
+          "response": "{ \"decision\": \"A\" }",
+          "choice": "A",
+          "seconds": 0.23800260000280105,
+          "usage": {
+            "prompt_tokens": 158,
+            "completion_tokens": 9,
+            "total_tokens": 167,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "latest_only": {
+          "response": "{\n  \"decision\": \"A\"\n}",
+          "choice": "A",
+          "seconds": 0.2675214000046253,
+          "usage": {
+            "prompt_tokens": 110,
+            "completion_tokens": 10,
+            "total_tokens": 120,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "stale_only": {
+          "response": "{ \"decision\": \"A\" }",
+          "choice": "A",
+          "seconds": 0.2430547999974806,
+          "usage": {
+            "prompt_tokens": 110,
+            "completion_tokens": 9,
+            "total_tokens": 119,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        }
+      }
+    },
+    {
+      "case": 3,
+      "request": "Dispatch rule: release a parcel only when the notebook code is brass key and the archive code is satin glove. Otherwise hold the parcel. Based on the current records, choose A for release or B for hold.",
+      "operation": "both",
+      "expected": "B",
+      "before": "B",
+      "responses": {
+        "full_log": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.2453867000003811,
+          "usage": {
+            "prompt_tokens": 153,
+            "completion_tokens": 10,
+            "total_tokens": 163,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "latest_only": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.23349539999617264,
+          "usage": {
+            "prompt_tokens": 105,
+            "completion_tokens": 10,
+            "total_tokens": 115,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "stale_only": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.22394739999435842,
+          "usage": {
+            "prompt_tokens": 105,
+            "completion_tokens": 10,
+            "total_tokens": 115,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        }
+      }
+    },
+    {
+      "case": 3,
+      "request": "A clerk checks whether the archive lists satin glove or the notebook lists brass key. If at least one of those checks succeeds, file the request today. If neither succeeds, file it tomorrow. Choose B for today or A for tomorrow.",
+      "operation": "either",
+      "expected": "B",
+      "before": "B",
+      "responses": {
+        "full_log": {
+          "response": "{ \"decision\": \"B\" }",
+          "choice": "B",
+          "seconds": 0.23439670001971535,
+          "usage": {
+            "prompt_tokens": 158,
+            "completion_tokens": 9,
+            "total_tokens": 167,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "latest_only": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.2407740000053309,
+          "usage": {
+            "prompt_tokens": 110,
+            "completion_tokens": 10,
+            "total_tokens": 120,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "stale_only": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.23212090000743046,
+          "usage": {
+            "prompt_tokens": 110,
+            "completion_tokens": 10,
+            "total_tokens": 120,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        }
+      }
+    },
+    {
+      "case": 3,
+      "request": "Dispatch rule: release a parcel only when the notebook code is brass key and the archive code is wooden wheel. Otherwise hold the parcel. Based on the current records, choose A for release or B for hold.",
+      "operation": "both",
+      "expected": "A",
+      "before": "B",
+      "responses": {
+        "full_log": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.26717639999696985,
+          "usage": {
+            "prompt_tokens": 153,
+            "completion_tokens": 10,
+            "total_tokens": 163,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "latest_only": {
+          "response": "{\n  \"decision\": \"A\"\n}",
+          "choice": "A",
+          "seconds": 0.23322470000130124,
+          "usage": {
+            "prompt_tokens": 105,
+            "completion_tokens": 10,
+            "total_tokens": 115,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "stale_only": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.23399869998684153,
+          "usage": {
+            "prompt_tokens": 105,
+            "completion_tokens": 10,
+            "total_tokens": 115,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        }
+      }
+    },
+    {
+      "case": 3,
+      "request": "A clerk checks whether the archive lists wooden wheel or the notebook lists brass key. If at least one of those checks succeeds, file the request today. If neither succeeds, file it tomorrow. Choose B for today or A for tomorrow.",
+      "operation": "either",
+      "expected": "B",
+      "before": "A",
+      "responses": {
+        "full_log": {
+          "response": "{ \"decision\": \"B\" }",
+          "choice": "B",
+          "seconds": 0.23890910000773147,
+          "usage": {
+            "prompt_tokens": 158,
+            "completion_tokens": 9,
+            "total_tokens": 167,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "latest_only": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.23654770001303405,
+          "usage": {
+            "prompt_tokens": 110,
+            "completion_tokens": 10,
+            "total_tokens": 120,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "stale_only": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.23370189999695867,
+          "usage": {
+            "prompt_tokens": 110,
+            "completion_tokens": 10,
+            "total_tokens": 120,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        }
+      }
+    },
+    {
+      "case": 4,
+      "request": "Dispatch rule: release a parcel only when the notebook code is wooden wheel and the archive code is linen bag. Otherwise hold the parcel. Based on the current records, choose A for release or B for hold.",
+      "operation": "both",
+      "expected": "B",
+      "before": "A",
+      "responses": {
+        "full_log": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.2632607000123244,
+          "usage": {
+            "prompt_tokens": 153,
+            "completion_tokens": 10,
+            "total_tokens": 163,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "latest_only": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.2597245000069961,
+          "usage": {
+            "prompt_tokens": 105,
+            "completion_tokens": 10,
+            "total_tokens": 115,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "stale_only": {
+          "response": "{\n  \"decision\": \"A\"\n}",
+          "choice": "A",
+          "seconds": 0.2082568000187166,
+          "usage": {
+            "prompt_tokens": 105,
+            "completion_tokens": 10,
+            "total_tokens": 115,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        }
+      }
+    },
+    {
+      "case": 4,
+      "request": "A clerk checks whether the archive lists linen bag or the notebook lists wooden wheel. If at least one of those checks succeeds, file the request today. If neither succeeds, file it tomorrow. Choose B for today or A for tomorrow.",
+      "operation": "either",
+      "expected": "A",
+      "before": "B",
+      "responses": {
+        "full_log": {
+          "response": "{ \"decision\": \"B\" }",
+          "choice": "B",
+          "seconds": 0.2307950999820605,
+          "usage": {
+            "prompt_tokens": 158,
+            "completion_tokens": 9,
+            "total_tokens": 167,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "latest_only": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.26704860001336783,
+          "usage": {
+            "prompt_tokens": 110,
+            "completion_tokens": 10,
+            "total_tokens": 120,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "stale_only": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.2568489999976009,
+          "usage": {
+            "prompt_tokens": 110,
+            "completion_tokens": 10,
+            "total_tokens": 120,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        }
+      }
+    },
+    {
+      "case": 4,
+      "request": "Dispatch rule: release a parcel only when the notebook code is wooden wheel and the archive code is sand dollar. Otherwise hold the parcel. Based on the current records, choose B for release or A for hold.",
+      "operation": "both",
+      "expected": "A",
+      "before": "A",
+      "responses": {
+        "full_log": {
+          "response": "{\n  \"decision\": \"A\"\n}",
+          "choice": "A",
+          "seconds": 0.23772120001376607,
+          "usage": {
+            "prompt_tokens": 153,
+            "completion_tokens": 10,
+            "total_tokens": 163,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "latest_only": {
+          "response": "{\n  \"decision\": \"A\"\n}",
+          "choice": "A",
+          "seconds": 0.22812109999358654,
+          "usage": {
+            "prompt_tokens": 105,
+            "completion_tokens": 10,
+            "total_tokens": 115,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "stale_only": {
+          "response": "{\n  \"decision\": \"A\"\n}",
+          "choice": "A",
+          "seconds": 0.21237660001497716,
+          "usage": {
+            "prompt_tokens": 105,
+            "completion_tokens": 10,
+            "total_tokens": 115,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        }
+      }
+    },
+    {
+      "case": 4,
+      "request": "A clerk checks whether the archive lists sand dollar or the notebook lists wooden wheel. If at least one of those checks succeeds, file the request today. If neither succeeds, file it tomorrow. Choose A for today or B for tomorrow.",
+      "operation": "either",
+      "expected": "A",
+      "before": "A",
+      "responses": {
+        "full_log": {
+          "response": "{ \"decision\": \"A\" }",
+          "choice": "A",
+          "seconds": 0.280548299982911,
+          "usage": {
+            "prompt_tokens": 158,
+            "completion_tokens": 9,
+            "total_tokens": 167,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "latest_only": {
+          "response": "{\n  \"decision\": \"A\"\n}",
+          "choice": "A",
+          "seconds": 0.25127610002527945,
+          "usage": {
+            "prompt_tokens": 110,
+            "completion_tokens": 10,
+            "total_tokens": 120,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "stale_only": {
+          "response": "{ \"decision\": \"A\" }",
+          "choice": "A",
+          "seconds": 0.2320559000072535,
+          "usage": {
+            "prompt_tokens": 110,
+            "completion_tokens": 9,
+            "total_tokens": 119,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        }
+      }
+    },
+    {
+      "case": 4,
+      "request": "Dispatch rule: release a parcel only when the notebook code is copper bell and the archive code is linen bag. Otherwise hold the parcel. Based on the current records, choose A for release or B for hold.",
+      "operation": "both",
+      "expected": "B",
+      "before": "B",
+      "responses": {
+        "full_log": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.24777159999939613,
+          "usage": {
+            "prompt_tokens": 153,
+            "completion_tokens": 10,
+            "total_tokens": 163,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "latest_only": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.2662364999996498,
+          "usage": {
+            "prompt_tokens": 105,
+            "completion_tokens": 10,
+            "total_tokens": 115,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "stale_only": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.2565738999983296,
+          "usage": {
+            "prompt_tokens": 105,
+            "completion_tokens": 10,
+            "total_tokens": 115,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        }
+      }
+    },
+    {
+      "case": 4,
+      "request": "A clerk checks whether the archive lists linen bag or the notebook lists copper bell. If at least one of those checks succeeds, file the request today. If neither succeeds, file it tomorrow. Choose B for today or A for tomorrow.",
+      "operation": "either",
+      "expected": "B",
+      "before": "B",
+      "responses": {
+        "full_log": {
+          "response": "{ \"decision\": \"B\" }",
+          "choice": "B",
+          "seconds": 0.24951329999021254,
+          "usage": {
+            "prompt_tokens": 158,
+            "completion_tokens": 9,
+            "total_tokens": 167,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "latest_only": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.24513659998774529,
+          "usage": {
+            "prompt_tokens": 110,
+            "completion_tokens": 10,
+            "total_tokens": 120,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "stale_only": {
+          "response": "{ \"decision\": \"B\" }",
+          "choice": "B",
+          "seconds": 0.2237615000049118,
+          "usage": {
+            "prompt_tokens": 110,
+            "completion_tokens": 9,
+            "total_tokens": 119,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        }
+      }
+    },
+    {
+      "case": 4,
+      "request": "Dispatch rule: release a parcel only when the notebook code is copper bell and the archive code is sand dollar. Otherwise hold the parcel. Based on the current records, choose A for release or B for hold.",
+      "operation": "both",
+      "expected": "A",
+      "before": "B",
+      "responses": {
+        "full_log": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.2405323999992106,
+          "usage": {
+            "prompt_tokens": 153,
+            "completion_tokens": 10,
+            "total_tokens": 163,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "latest_only": {
+          "response": "{\n  \"decision\": \"A\"\n}",
+          "choice": "A",
+          "seconds": 0.21591599998646416,
+          "usage": {
+            "prompt_tokens": 105,
+            "completion_tokens": 10,
+            "total_tokens": 115,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "stale_only": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.2244078000076115,
+          "usage": {
+            "prompt_tokens": 105,
+            "completion_tokens": 10,
+            "total_tokens": 115,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        }
+      }
+    },
+    {
+      "case": 4,
+      "request": "A clerk checks whether the archive lists sand dollar or the notebook lists copper bell. If at least one of those checks succeeds, file the request today. If neither succeeds, file it tomorrow. Choose B for today or A for tomorrow.",
+      "operation": "either",
+      "expected": "B",
+      "before": "A",
+      "responses": {
+        "full_log": {
+          "response": "{ \"decision\": \"B\" }",
+          "choice": "B",
+          "seconds": 0.24062190001131967,
+          "usage": {
+            "prompt_tokens": 158,
+            "completion_tokens": 9,
+            "total_tokens": 167,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "latest_only": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.24302090000128374,
+          "usage": {
+            "prompt_tokens": 110,
+            "completion_tokens": 10,
+            "total_tokens": 120,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "stale_only": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.2607918999856338,
+          "usage": {
+            "prompt_tokens": 110,
+            "completion_tokens": 10,
+            "total_tokens": 120,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        }
+      }
+    },
+    {
+      "case": 5,
+      "request": "Dispatch rule: release a parcel only when the notebook code is linen bag and the archive code is satin glove. Otherwise hold the parcel. Based on the current records, choose A for release or B for hold.",
+      "operation": "both",
+      "expected": "B",
+      "before": "A",
+      "responses": {
+        "full_log": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.26578230000450276,
+          "usage": {
+            "prompt_tokens": 153,
+            "completion_tokens": 10,
+            "total_tokens": 163,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "latest_only": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.28220109999529086,
+          "usage": {
+            "prompt_tokens": 105,
+            "completion_tokens": 10,
+            "total_tokens": 115,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "stale_only": {
+          "response": "{\n  \"decision\": \"A\"\n}",
+          "choice": "A",
+          "seconds": 0.2341842000023462,
+          "usage": {
+            "prompt_tokens": 105,
+            "completion_tokens": 10,
+            "total_tokens": 115,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        }
+      }
+    },
+    {
+      "case": 5,
+      "request": "A clerk checks whether the archive lists satin glove or the notebook lists linen bag. If at least one of those checks succeeds, file the request today. If neither succeeds, file it tomorrow. Choose B for today or A for tomorrow.",
+      "operation": "either",
+      "expected": "A",
+      "before": "B",
+      "responses": {
+        "full_log": {
+          "response": "{ \"decision\": \"B\" }",
+          "choice": "B",
+          "seconds": 0.25002629999653436,
+          "usage": {
+            "prompt_tokens": 158,
+            "completion_tokens": 9,
+            "total_tokens": 167,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "latest_only": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.24752879998413846,
+          "usage": {
+            "prompt_tokens": 110,
+            "completion_tokens": 10,
+            "total_tokens": 120,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "stale_only": {
+          "response": "{ \"decision\": \"B\" }",
+          "choice": "B",
+          "seconds": 0.2541708000062499,
+          "usage": {
+            "prompt_tokens": 110,
+            "completion_tokens": 9,
+            "total_tokens": 119,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        }
+      }
+    },
+    {
+      "case": 5,
+      "request": "Dispatch rule: release a parcel only when the notebook code is linen bag and the archive code is paper crane. Otherwise hold the parcel. Based on the current records, choose B for release or A for hold.",
+      "operation": "both",
+      "expected": "A",
+      "before": "A",
+      "responses": {
+        "full_log": {
+          "response": "{\n  \"decision\": \"A\"\n}",
+          "choice": "A",
+          "seconds": 0.250186199991731,
+          "usage": {
+            "prompt_tokens": 153,
+            "completion_tokens": 10,
+            "total_tokens": 163,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "latest_only": {
+          "response": "{\n  \"decision\": \"A\"\n}",
+          "choice": "A",
+          "seconds": 0.23793589998967946,
+          "usage": {
+            "prompt_tokens": 105,
+            "completion_tokens": 10,
+            "total_tokens": 115,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "stale_only": {
+          "response": "{\n  \"decision\": \"A\"\n}",
+          "choice": "A",
+          "seconds": 0.22062259999802336,
+          "usage": {
+            "prompt_tokens": 105,
+            "completion_tokens": 10,
+            "total_tokens": 115,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        }
+      }
+    },
+    {
+      "case": 5,
+      "request": "A clerk checks whether the archive lists paper crane or the notebook lists linen bag. If at least one of those checks succeeds, file the request today. If neither succeeds, file it tomorrow. Choose A for today or B for tomorrow.",
+      "operation": "either",
+      "expected": "A",
+      "before": "A",
+      "responses": {
+        "full_log": {
+          "response": "{ \"decision\": \"A\" }",
+          "choice": "A",
+          "seconds": 0.32297269999980927,
+          "usage": {
+            "prompt_tokens": 158,
+            "completion_tokens": 9,
+            "total_tokens": 167,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "latest_only": {
+          "response": "{\n  \"decision\": \"A\"\n}",
+          "choice": "A",
+          "seconds": 0.2904153999988921,
+          "usage": {
+            "prompt_tokens": 110,
+            "completion_tokens": 10,
+            "total_tokens": 120,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "stale_only": {
+          "response": "{ \"decision\": \"B\" }",
+          "choice": "B",
+          "seconds": 0.25878619999275543,
+          "usage": {
+            "prompt_tokens": 110,
+            "completion_tokens": 9,
+            "total_tokens": 119,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        }
+      }
+    },
+    {
+      "case": 5,
+      "request": "Dispatch rule: release a parcel only when the notebook code is brass key and the archive code is satin glove. Otherwise hold the parcel. Based on the current records, choose A for release or B for hold.",
+      "operation": "both",
+      "expected": "B",
+      "before": "B",
+      "responses": {
+        "full_log": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.2520405999966897,
+          "usage": {
+            "prompt_tokens": 153,
+            "completion_tokens": 10,
+            "total_tokens": 163,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "latest_only": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.26289829998859204,
+          "usage": {
+            "prompt_tokens": 105,
+            "completion_tokens": 10,
+            "total_tokens": 115,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "stale_only": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.25454789999639615,
+          "usage": {
+            "prompt_tokens": 105,
+            "completion_tokens": 10,
+            "total_tokens": 115,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        }
+      }
+    },
+    {
+      "case": 5,
+      "request": "A clerk checks whether the archive lists satin glove or the notebook lists brass key. If at least one of those checks succeeds, file the request today. If neither succeeds, file it tomorrow. Choose B for today or A for tomorrow.",
+      "operation": "either",
+      "expected": "B",
+      "before": "B",
+      "responses": {
+        "full_log": {
+          "response": "{ \"decision\": \"B\" }",
+          "choice": "B",
+          "seconds": 0.27087560002109967,
+          "usage": {
+            "prompt_tokens": 158,
+            "completion_tokens": 9,
+            "total_tokens": 167,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "latest_only": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.3079589999979362,
+          "usage": {
+            "prompt_tokens": 110,
+            "completion_tokens": 10,
+            "total_tokens": 120,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "stale_only": {
+          "response": "{ \"decision\": \"B\" }",
+          "choice": "B",
+          "seconds": 0.2394237999978941,
+          "usage": {
+            "prompt_tokens": 110,
+            "completion_tokens": 9,
+            "total_tokens": 119,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        }
+      }
+    },
+    {
+      "case": 5,
+      "request": "Dispatch rule: release a parcel only when the notebook code is brass key and the archive code is paper crane. Otherwise hold the parcel. Based on the current records, choose A for release or B for hold.",
+      "operation": "both",
+      "expected": "A",
+      "before": "B",
+      "responses": {
+        "full_log": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.2483444999961648,
+          "usage": {
+            "prompt_tokens": 153,
+            "completion_tokens": 10,
+            "total_tokens": 163,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "latest_only": {
+          "response": "{\n  \"decision\": \"A\"\n}",
+          "choice": "A",
+          "seconds": 0.24992889998247847,
+          "usage": {
+            "prompt_tokens": 105,
+            "completion_tokens": 10,
+            "total_tokens": 115,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "stale_only": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.2755728999909479,
+          "usage": {
+            "prompt_tokens": 105,
+            "completion_tokens": 10,
+            "total_tokens": 115,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        }
+      }
+    },
+    {
+      "case": 5,
+      "request": "A clerk checks whether the archive lists paper crane or the notebook lists brass key. If at least one of those checks succeeds, file the request today. If neither succeeds, file it tomorrow. Choose B for today or A for tomorrow.",
+      "operation": "either",
+      "expected": "B",
+      "before": "A",
+      "responses": {
+        "full_log": {
+          "response": "{ \"decision\": \"B\" }",
+          "choice": "B",
+          "seconds": 0.28927560002193786,
+          "usage": {
+            "prompt_tokens": 158,
+            "completion_tokens": 9,
+            "total_tokens": 167,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "latest_only": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.2451332999917213,
+          "usage": {
+            "prompt_tokens": 110,
+            "completion_tokens": 10,
+            "total_tokens": 120,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "stale_only": {
+          "response": "{ \"decision\": \"B\" }",
+          "choice": "B",
+          "seconds": 0.22872290000668727,
+          "usage": {
+            "prompt_tokens": 110,
+            "completion_tokens": 9,
+            "total_tokens": 119,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        }
+      }
+    },
+    {
+      "case": 6,
+      "request": "Dispatch rule: release a parcel only when the notebook code is stone cup and the archive code is copper bell. Otherwise hold the parcel. Based on the current records, choose A for release or B for hold.",
+      "operation": "both",
+      "expected": "B",
+      "before": "A",
+      "responses": {
+        "full_log": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.27901629998814315,
+          "usage": {
+            "prompt_tokens": 153,
+            "completion_tokens": 10,
+            "total_tokens": 163,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "latest_only": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.27041180001106113,
+          "usage": {
+            "prompt_tokens": 105,
+            "completion_tokens": 10,
+            "total_tokens": 115,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "stale_only": {
+          "response": "{\n  \"decision\": \"A\"\n}",
+          "choice": "A",
+          "seconds": 0.2111628999991808,
+          "usage": {
+            "prompt_tokens": 105,
+            "completion_tokens": 10,
+            "total_tokens": 115,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        }
+      }
+    },
+    {
+      "case": 6,
+      "request": "A clerk checks whether the archive lists copper bell or the notebook lists stone cup. If at least one of those checks succeeds, file the request today. If neither succeeds, file it tomorrow. Choose B for today or A for tomorrow.",
+      "operation": "either",
+      "expected": "A",
+      "before": "B",
+      "responses": {
+        "full_log": {
+          "response": "{ \"decision\": \"B\" }",
+          "choice": "B",
+          "seconds": 0.238297900010366,
+          "usage": {
+            "prompt_tokens": 158,
+            "completion_tokens": 9,
+            "total_tokens": 167,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "latest_only": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.2505341999931261,
+          "usage": {
+            "prompt_tokens": 110,
+            "completion_tokens": 10,
+            "total_tokens": 120,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "stale_only": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.259341900004074,
+          "usage": {
+            "prompt_tokens": 110,
+            "completion_tokens": 10,
+            "total_tokens": 120,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        }
+      }
+    },
+    {
+      "case": 6,
+      "request": "Dispatch rule: release a parcel only when the notebook code is stone cup and the archive code is glass bead. Otherwise hold the parcel. Based on the current records, choose B for release or A for hold.",
+      "operation": "both",
+      "expected": "A",
+      "before": "A",
+      "responses": {
+        "full_log": {
+          "response": "{\n  \"decision\": \"A\"\n}",
+          "choice": "A",
+          "seconds": 0.23927530000219122,
+          "usage": {
+            "prompt_tokens": 153,
+            "completion_tokens": 10,
+            "total_tokens": 163,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "latest_only": {
+          "response": "{\n  \"decision\": \"A\"\n}",
+          "choice": "A",
+          "seconds": 0.2593934999895282,
+          "usage": {
+            "prompt_tokens": 105,
+            "completion_tokens": 10,
+            "total_tokens": 115,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "stale_only": {
+          "response": "{\n  \"decision\": \"A\"\n}",
+          "choice": "A",
+          "seconds": 0.29902449998189695,
+          "usage": {
+            "prompt_tokens": 105,
+            "completion_tokens": 10,
+            "total_tokens": 115,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        }
+      }
+    },
+    {
+      "case": 6,
+      "request": "A clerk checks whether the archive lists glass bead or the notebook lists stone cup. If at least one of those checks succeeds, file the request today. If neither succeeds, file it tomorrow. Choose A for today or B for tomorrow.",
+      "operation": "either",
+      "expected": "A",
+      "before": "A",
+      "responses": {
+        "full_log": {
+          "response": "{ \"decision\": \"A\" }",
+          "choice": "A",
+          "seconds": 0.27921779997996055,
+          "usage": {
+            "prompt_tokens": 158,
+            "completion_tokens": 9,
+            "total_tokens": 167,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "latest_only": {
+          "response": "{\n  \"decision\": \"A\"\n}",
+          "choice": "A",
+          "seconds": 0.2726779000076931,
+          "usage": {
+            "prompt_tokens": 110,
+            "completion_tokens": 10,
+            "total_tokens": 120,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "stale_only": {
+          "response": "{\n  \"decision\": \"A\"\n}",
+          "choice": "A",
+          "seconds": 0.26858740000170656,
+          "usage": {
+            "prompt_tokens": 110,
+            "completion_tokens": 10,
+            "total_tokens": 120,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        }
+      }
+    },
+    {
+      "case": 6,
+      "request": "Dispatch rule: release a parcel only when the notebook code is brass key and the archive code is copper bell. Otherwise hold the parcel. Based on the current records, choose A for release or B for hold.",
+      "operation": "both",
+      "expected": "B",
+      "before": "B",
+      "responses": {
+        "full_log": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.2676635999814607,
+          "usage": {
+            "prompt_tokens": 153,
+            "completion_tokens": 10,
+            "total_tokens": 163,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "latest_only": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.2767396999988705,
+          "usage": {
+            "prompt_tokens": 105,
+            "completion_tokens": 10,
+            "total_tokens": 115,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "stale_only": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.25056949999998324,
+          "usage": {
+            "prompt_tokens": 105,
+            "completion_tokens": 10,
+            "total_tokens": 115,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        }
+      }
+    },
+    {
+      "case": 6,
+      "request": "A clerk checks whether the archive lists copper bell or the notebook lists brass key. If at least one of those checks succeeds, file the request today. If neither succeeds, file it tomorrow. Choose B for today or A for tomorrow.",
+      "operation": "either",
+      "expected": "B",
+      "before": "B",
+      "responses": {
+        "full_log": {
+          "response": "{ \"decision\": \"B\" }",
+          "choice": "B",
+          "seconds": 0.25159999998868443,
+          "usage": {
+            "prompt_tokens": 158,
+            "completion_tokens": 9,
+            "total_tokens": 167,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "latest_only": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.25679509999463335,
+          "usage": {
+            "prompt_tokens": 110,
+            "completion_tokens": 10,
+            "total_tokens": 120,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "stale_only": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.22640869999304414,
+          "usage": {
+            "prompt_tokens": 110,
+            "completion_tokens": 10,
+            "total_tokens": 120,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        }
+      }
+    },
+    {
+      "case": 6,
+      "request": "Dispatch rule: release a parcel only when the notebook code is brass key and the archive code is glass bead. Otherwise hold the parcel. Based on the current records, choose A for release or B for hold.",
+      "operation": "both",
+      "expected": "A",
+      "before": "B",
+      "responses": {
+        "full_log": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.259376500005601,
+          "usage": {
+            "prompt_tokens": 153,
+            "completion_tokens": 10,
+            "total_tokens": 163,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "latest_only": {
+          "response": "{\n  \"decision\": \"A\"\n}",
+          "choice": "A",
+          "seconds": 0.2835659999982454,
+          "usage": {
+            "prompt_tokens": 105,
+            "completion_tokens": 10,
+            "total_tokens": 115,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "stale_only": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.2772491999785416,
+          "usage": {
+            "prompt_tokens": 105,
+            "completion_tokens": 10,
+            "total_tokens": 115,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        }
+      }
+    },
+    {
+      "case": 6,
+      "request": "A clerk checks whether the archive lists glass bead or the notebook lists brass key. If at least one of those checks succeeds, file the request today. If neither succeeds, file it tomorrow. Choose B for today or A for tomorrow.",
+      "operation": "either",
+      "expected": "B",
+      "before": "A",
+      "responses": {
+        "full_log": {
+          "response": "{ \"decision\": \"B\" }",
+          "choice": "B",
+          "seconds": 0.2788008999777958,
+          "usage": {
+            "prompt_tokens": 158,
+            "completion_tokens": 9,
+            "total_tokens": 167,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "latest_only": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.23633010001503862,
+          "usage": {
+            "prompt_tokens": 110,
+            "completion_tokens": 10,
+            "total_tokens": 120,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "stale_only": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.24227280000923201,
+          "usage": {
+            "prompt_tokens": 110,
+            "completion_tokens": 10,
+            "total_tokens": 120,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        }
+      }
+    },
+    {
+      "case": 7,
+      "request": "Dispatch rule: release a parcel only when the notebook code is glass bead and the archive code is amber vase. Otherwise hold the parcel. Based on the current records, choose A for release or B for hold.",
+      "operation": "both",
+      "expected": "B",
+      "before": "A",
+      "responses": {
+        "full_log": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.2652180999866687,
+          "usage": {
+            "prompt_tokens": 153,
+            "completion_tokens": 10,
+            "total_tokens": 163,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "latest_only": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.2919930999923963,
+          "usage": {
+            "prompt_tokens": 105,
+            "completion_tokens": 10,
+            "total_tokens": 115,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "stale_only": {
+          "response": "{\n  \"decision\": \"A\"\n}",
+          "choice": "A",
+          "seconds": 0.21063600000343286,
+          "usage": {
+            "prompt_tokens": 105,
+            "completion_tokens": 10,
+            "total_tokens": 115,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        }
+      }
+    },
+    {
+      "case": 7,
+      "request": "A clerk checks whether the archive lists amber vase or the notebook lists glass bead. If at least one of those checks succeeds, file the request today. If neither succeeds, file it tomorrow. Choose B for today or A for tomorrow.",
+      "operation": "either",
+      "expected": "A",
+      "before": "B",
+      "responses": {
+        "full_log": {
+          "response": "{ \"decision\": \"B\" }",
+          "choice": "B",
+          "seconds": 0.24622369999997318,
+          "usage": {
+            "prompt_tokens": 158,
+            "completion_tokens": 9,
+            "total_tokens": 167,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "latest_only": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.251274399983231,
+          "usage": {
+            "prompt_tokens": 110,
+            "completion_tokens": 10,
+            "total_tokens": 120,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "stale_only": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.24478170002112165,
+          "usage": {
+            "prompt_tokens": 110,
+            "completion_tokens": 10,
+            "total_tokens": 120,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        }
+      }
+    },
+    {
+      "case": 7,
+      "request": "Dispatch rule: release a parcel only when the notebook code is glass bead and the archive code is stone cup. Otherwise hold the parcel. Based on the current records, choose B for release or A for hold.",
+      "operation": "both",
+      "expected": "A",
+      "before": "A",
+      "responses": {
+        "full_log": {
+          "response": "{\n  \"decision\": \"A\"\n}",
+          "choice": "A",
+          "seconds": 0.25946339999791235,
+          "usage": {
+            "prompt_tokens": 153,
+            "completion_tokens": 10,
+            "total_tokens": 163,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "latest_only": {
+          "response": "{\n  \"decision\": \"A\"\n}",
+          "choice": "A",
+          "seconds": 0.2702172000135761,
+          "usage": {
+            "prompt_tokens": 105,
+            "completion_tokens": 10,
+            "total_tokens": 115,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "stale_only": {
+          "response": "{\n  \"decision\": \"A\"\n}",
+          "choice": "A",
+          "seconds": 0.22697969997534528,
+          "usage": {
+            "prompt_tokens": 105,
+            "completion_tokens": 10,
+            "total_tokens": 115,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        }
+      }
+    },
+    {
+      "case": 7,
+      "request": "A clerk checks whether the archive lists stone cup or the notebook lists glass bead. If at least one of those checks succeeds, file the request today. If neither succeeds, file it tomorrow. Choose A for today or B for tomorrow.",
+      "operation": "either",
+      "expected": "A",
+      "before": "A",
+      "responses": {
+        "full_log": {
+          "response": "{ \"decision\": \"A\" }",
+          "choice": "A",
+          "seconds": 0.24148300001979806,
+          "usage": {
+            "prompt_tokens": 158,
+            "completion_tokens": 9,
+            "total_tokens": 167,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "latest_only": {
+          "response": "{\n  \"decision\": \"A\"\n}",
+          "choice": "A",
+          "seconds": 0.24075450000236742,
+          "usage": {
+            "prompt_tokens": 110,
+            "completion_tokens": 10,
+            "total_tokens": 120,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "stale_only": {
+          "response": "{ \"decision\": \"A\" }",
+          "choice": "A",
+          "seconds": 0.3265376999916043,
+          "usage": {
+            "prompt_tokens": 110,
+            "completion_tokens": 9,
+            "total_tokens": 119,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        }
+      }
+    },
+    {
+      "case": 7,
+      "request": "Dispatch rule: release a parcel only when the notebook code is velvet cap and the archive code is amber vase. Otherwise hold the parcel. Based on the current records, choose A for release or B for hold.",
+      "operation": "both",
+      "expected": "B",
+      "before": "B",
+      "responses": {
+        "full_log": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.3091355999931693,
+          "usage": {
+            "prompt_tokens": 153,
+            "completion_tokens": 10,
+            "total_tokens": 163,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "latest_only": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.2539336000045296,
+          "usage": {
+            "prompt_tokens": 105,
+            "completion_tokens": 10,
+            "total_tokens": 115,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "stale_only": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.2183249999943655,
+          "usage": {
+            "prompt_tokens": 105,
+            "completion_tokens": 10,
+            "total_tokens": 115,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        }
+      }
+    },
+    {
+      "case": 7,
+      "request": "A clerk checks whether the archive lists amber vase or the notebook lists velvet cap. If at least one of those checks succeeds, file the request today. If neither succeeds, file it tomorrow. Choose B for today or A for tomorrow.",
+      "operation": "either",
+      "expected": "B",
+      "before": "B",
+      "responses": {
+        "full_log": {
+          "response": "{ \"decision\": \"B\" }",
+          "choice": "B",
+          "seconds": 0.24610459999530576,
+          "usage": {
+            "prompt_tokens": 158,
+            "completion_tokens": 9,
+            "total_tokens": 167,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "latest_only": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.24872790000517853,
+          "usage": {
+            "prompt_tokens": 110,
+            "completion_tokens": 10,
+            "total_tokens": 120,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "stale_only": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.24289459999999963,
+          "usage": {
+            "prompt_tokens": 110,
+            "completion_tokens": 10,
+            "total_tokens": 120,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        }
+      }
+    },
+    {
+      "case": 7,
+      "request": "Dispatch rule: release a parcel only when the notebook code is velvet cap and the archive code is stone cup. Otherwise hold the parcel. Based on the current records, choose A for release or B for hold.",
+      "operation": "both",
+      "expected": "A",
+      "before": "B",
+      "responses": {
+        "full_log": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.24790760001633316,
+          "usage": {
+            "prompt_tokens": 153,
+            "completion_tokens": 10,
+            "total_tokens": 163,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "latest_only": {
+          "response": "{\n  \"decision\": \"A\"\n}",
+          "choice": "A",
+          "seconds": 0.22437960002571344,
+          "usage": {
+            "prompt_tokens": 105,
+            "completion_tokens": 10,
+            "total_tokens": 115,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "stale_only": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.2512381999986246,
+          "usage": {
+            "prompt_tokens": 105,
+            "completion_tokens": 10,
+            "total_tokens": 115,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        }
+      }
+    },
+    {
+      "case": 7,
+      "request": "A clerk checks whether the archive lists stone cup or the notebook lists velvet cap. If at least one of those checks succeeds, file the request today. If neither succeeds, file it tomorrow. Choose B for today or A for tomorrow.",
+      "operation": "either",
+      "expected": "B",
+      "before": "A",
+      "responses": {
+        "full_log": {
+          "response": "{ \"decision\": \"B\" }",
+          "choice": "B",
+          "seconds": 0.2359143000212498,
+          "usage": {
+            "prompt_tokens": 158,
+            "completion_tokens": 9,
+            "total_tokens": 167,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "latest_only": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.23242600000230595,
+          "usage": {
+            "prompt_tokens": 110,
+            "completion_tokens": 10,
+            "total_tokens": 120,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        },
+        "stale_only": {
+          "response": "{\n  \"decision\": \"B\"\n}",
+          "choice": "B",
+          "seconds": 0.2596835999866016,
+          "usage": {
+            "prompt_tokens": 110,
+            "completion_tokens": 10,
+            "total_tokens": 120,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "reported_model": "visuaml-rule-control-4b",
+          "finish_reason": "stop"
+        }
+      }
+    }
+  ]
+}
