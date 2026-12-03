@@ -1,0 +1,73 @@
+{
+  "checkpoint": "C:\\Users\\locke\\.cache\\huggingface\\hub\\models--Qwen--Qwen3.5-0.8B-Base\\snapshots\\dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68",
+  "layer": 16,
+  "key_heads": 16,
+  "head_width": 128,
+  "torch": "2.11.0+cpu",
+  "transformers": "5.5.4",
+  "device": "cpu",
+  "dtype": "float32",
+  "train": "The archive code is red moon.",
+  "warmup_loss": 7.817910671234131,
+  "after_one_update_losses": {
+    "native": 6.944553852081299,
+    "migrated": 6.944554805755615,
+    "stale_optimizer": 6.944554805755615
+  },
+  "cases": [
+    {
+      "prefix": "A botanist opened the old greenhouse before sunrise.",
+      "continuation": " The",
+      "token_count": 11,
+      "before": {
+        "translated_gap": 7.152557373046875e-06,
+        "untranslated_gap": 2.813649892807007,
+        "rebuilt_gap": 6.67572021484375e-06
+      },
+      "translation_seconds": [
+        0.012625899980776012,
+        0.009128499979851767,
+        0.011016300006303936
+      ],
+      "prefill_seconds": [
+        0.6830436000018381,
+        0.4764755000069272,
+        0.6388030999805778
+      ],
+      "after": {
+        "translated_model_rebuilt_gap": 8.106231689453125e-06,
+        "stale_optimizer_rebuilt_gap": 0.07573038339614868,
+        "native_old_cache_vs_rebuilt": 0.11214828491210938,
+        "translated_old_cache_vs_rebuilt": 0.11214399337768555
+      }
+    },
+    {
+      "prefix": "The aircraft approached the runway through heavy rain.",
+      "continuation": " After",
+      "token_count": 9,
+      "before": {
+        "translated_gap": 7.152557373046875e-06,
+        "untranslated_gap": 4.464014053344727,
+        "rebuilt_gap": 6.67572021484375e-06
+      },
+      "translation_seconds": [
+        0.009467700001550838,
+        0.008042300003580749,
+        0.009760599990841001
+      ],
+      "prefill_seconds": [
+        0.5269952000235207,
+        0.49730499999714084,
+        0.5007392000115942
+      ],
+      "after": {
+        "translated_model_rebuilt_gap": 8.344650268554688e-06,
+        "stale_optimizer_rebuilt_gap": 0.06264495849609375,
+        "native_old_cache_vs_rebuilt": 0.09482431411743164,
+        "translated_old_cache_vs_rebuilt": 0.09482145309448242
+      }
+    }
+  ],
+  "timing_note": "one warmup and three alternating-order measurements; excludes decode, validation and setup",
+  "source_sha256": "52fb18efba1de48bbc12803702c176cff2daa37af1008edc229e3bb1134b6614"
+}
