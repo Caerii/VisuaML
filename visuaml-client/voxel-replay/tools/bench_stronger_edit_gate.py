@@ -38,7 +38,7 @@ def run(checkpoint, seed_offset=388427):
                 anchor = model.prefill(item.keys, initial, item.chart_a)
                 offset = torch.zeros_like(anchor.recurrent)
                 counts["prefills"] += 1
-                for (slot, wanted, noise, _, _), extra_chart in zip(events, extra, strict=True):
+                for index, ((slot, wanted, noise, _, _), extra_chart) in enumerate(zip(events, extra, strict=True)):
                     readers = model.encode(item.keys.expand(len(noise), -1), noise)
                     if name == "rebuild":
                         candidate = None
@@ -57,6 +57,7 @@ def run(checkpoint, seed_offset=388427):
                     correct = logits(model, anchor, readers[1:], offset[0]).argmax(-1).eq(wanted)
                     counts["reads"] += len(correct)
                     counts["joint"] += int(correct.all(-1).sum())
+                    counts[f"step_{index + 1}_joint"] += int(correct.all(-1).sum())
                     counts["older_fail"] += int((~correct[:, :slot].all(-1)).sum())
                 counts["seconds"] += perf_counter() - start
         by_seed[str(seed)] = seed_results
