@@ -48,22 +48,13 @@ def proposals(delta, code_count):
 
 
 @torch.inference_mode()
-def run(args):
-    torch.set_num_threads(4)
-    raw = args.prior.read_bytes()
-    prior = json.loads(raw)
-    tokenizer = sha256((args.checkpoint / "tokenizer.json").read_bytes()).hexdigest()
-    if (args.checkpoint.name, tokenizer) != (prior["checkpoint"], prior["tokenizer_sha256"]):
-        raise ValueError("Checkpoint differs from position discovery.")
-    exp = Experiment(args.checkpoint, args.device)
-    layers = prior["attention_layers"]
-    wordings = matched_queries(exp)
+def measure_cases(exp, layers, wordings, cases, distractor, build_writes):
     queries = {name: exp.ids(text) for name, text in wordings.items()}
     rows = []
-    for entity, previous, updated in CASES:
+    for entity, previous, updated in cases:
         row = {"entity": entity, "old": previous, "new": updated}
         rows.append(row)
-        case = prepare(exp, entity, previous, updated, DISTRACTOR)
+        case = prepare(exp, entity, previous, updated, distractor)
         if case is None:
             row["excluded"] = "prefix token alignment"
             continue
@@ -79,7 +70,7 @@ def run(args):
         original = cache_matrix(base, layers, window).cpu().double()
         desired = cache_matrix(donor, layers, window).cpu().double()
         delta = (desired - original).flatten(1)
-        writes = proposals(delta, code_count)
+        writes = build_writes(delta, code_count)
         batch = exp.repeat_cache(base, len(writes))
         for index, write in enumerate(writes.values()):
             patch = original + write.reshape_as(original)
@@ -104,6 +95,21 @@ def run(args):
                                   "norm": float(write.norm()), "error": float((write - delta).norm())}
                            for name, write in writes.items()})
         print(entity, flush=True)
+    return rows
+
+
+@torch.inference_mode()
+def run(args):
+    torch.set_num_threads(4)
+    raw = args.prior.read_bytes()
+    prior = json.loads(raw)
+    tokenizer = sha256((args.checkpoint / "tokenizer.json").read_bytes()).hexdigest()
+    if (args.checkpoint.name, tokenizer) != (prior["checkpoint"], prior["tokenizer_sha256"]):
+        raise ValueError("Checkpoint differs from position discovery.")
+    exp = Experiment(args.checkpoint, args.device)
+    layers = prior["attention_layers"]
+    wordings = matched_queries(exp)
+    rows = measure_cases(exp, layers, wordings, CASES, DISTRACTOR, proposals)
     return {"checkpoint": args.checkpoint.name, "tokenizer_sha256": tokenizer,
             "prior_sha256": sha256(raw).hexdigest(),
             "runner_sha256": sha256(Path(__file__).read_bytes()).hexdigest(),
