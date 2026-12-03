@@ -81,7 +81,7 @@ def read(exp, cue, cache, count, expected, identifiers, warm):
     else:
         output = exp.replay(cue, live, count)
     margins = output.logits[:, -1, identifiers].float().tolist()
-    generations = generate_from_output(exp, output, expected, count)
+    generations = generate_from_output(exp, output, expected)
     return [dict(generated, logits=values) for generated, values in zip(generations, margins, strict=True)]
 
 
