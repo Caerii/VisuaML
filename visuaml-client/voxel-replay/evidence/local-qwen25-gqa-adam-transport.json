@@ -1,0 +1,57 @@
+{
+  "checkpoint": "C:\\Users\\locke\\.cache\\huggingface\\hub\\models--Qwen--Qwen2.5-0.5B\\snapshots\\060db6499f32faf8b98477b0a26969ef7d8b9987",
+  "device": "cpu",
+  "dtype": "float32",
+  "torch": "2.9.1+cu128",
+  "layer": 0,
+  "query_heads": 14,
+  "kv_heads": 2,
+  "head_width": 64,
+  "value_bias": true,
+  "scale_min": 0.5,
+  "scale_max": 2.0,
+  "steps": 2,
+  "train": [
+    "The small bird landed on the",
+    "A glass of water was placed on the"
+  ],
+  "heldout": [
+    "The scientist wrote the result in a",
+    "A bicycle was leaning against the"
+  ],
+  "traces": [
+    {
+      "step": 0,
+      "max_heldout_logit_gaps": {
+        "ordinary": 1.9073486328125e-05,
+        "transported": 1.9073486328125e-05
+      },
+      "train_loss": {
+        "native": 3.8079845905303955,
+        "ordinary": 3.807983636856079,
+        "transported": 3.807983636856079
+      }
+    },
+    {
+      "step": 1,
+      "max_heldout_logit_gaps": {
+        "ordinary": 0.11367988586425781,
+        "transported": 8.20159912109375e-05
+      },
+      "train_loss": {
+        "native": 3.3654723167419434,
+        "ordinary": 3.3308308124542236,
+        "transported": 3.365474224090576
+      }
+    },
+    {
+      "step": 2,
+      "max_heldout_logit_gaps": {
+        "ordinary": 0.2244734764099121,
+        "transported": 9.012222290039062e-05
+      },
+      "train_loss": {}
+    }
+  ],
+  "source_sha256": "aa427bcec78cb0807ee16e08f484fe79af2870122aa1da0941a6982f08e4b041"
+}
