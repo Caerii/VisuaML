@@ -50,4 +50,21 @@ theorem repeated_region_expansion_bound {α : Type} (split : α → List α) (re
       _ ≤ maxChildren * (maxChildren^n * regions.length) := Nat.mul_le_mul_left _ ih
       _ = _ := by rw [Nat.pow_succ]; ac_rfl
 
+/-- Replacing a cut with its least representable ceiling preserves inclusion
+for every representable query, even when multiple cuts have the same ceiling. -/
+theorem representable_ceiling_preserves_cut
+    (representable : Int → Prop) (cut ceiling query : Int)
+    (above : cut ≤ ceiling) (query_ok : representable query)
+    (least : ∀ x, representable x → cut ≤ x → ceiling ≤ x) :
+    cut ≤ query ↔ ceiling ≤ query := by
+  exact ⟨least query query_ok, Int.le_trans above⟩
+
+/-- If a direct batch costs the compiled batch plus its saving, setup pays
+back exactly when cumulative savings strictly exceed the setup cost. -/
+theorem repeated_readout_break_even (setup batches recurrent compiled saving : Nat)
+    (cost : recurrent = compiled + saving) :
+    setup + batches * compiled < batches * recurrent ↔ setup < batches * saving := by
+  rw [cost, Nat.mul_add]
+  omega
+
 end VisuaML
