@@ -13,3 +13,18 @@ Nine trained hybrid checkpoints receive one, two, four, or eight sequential boun
 The guard set gets smaller as the number of writes grows, so its counts should not be read as a constant-difficulty trend. Clean recall under the fresh chart was 557/576 for cross-context and local training and 543/576 for recall-only. This is a fixed-dose synthetic workload with no admission gate or reconstruction baseline. It shows where joint success falls, and motivates measuring whether verification and repair can recover the gap at an acceptable total cost.
 
 From the voxel replay directory, run `python tools/bench_edit_scaling.py evidence/local-x6-hybrid.pt scaling.json`. [Receipt and indexed motifs](../../visuaml-client/voxel-replay/evidence/local-edit-scaling.json)
+
+## Verified writes and fallback
+
+A separate run uses 72 fresh streams across the three cross-context checkpoints. Each stream changes eight distinct records, including a deletion marker. An authoritative version store rejects stale writes. After each accepted write, the editor tries up to three doses and verifies all records on the source and one calibration chart. Three separate charts measure the result. The patch-only arm retains its old cache after rejection. The fallback arm rebuilds from the current authoritative values when no patch verifies.
+
+| Policy | Complete held-out reads | Full prefills | Timed work |
+| --- | ---: | ---: | ---: |
+| Verified patch only | 985/1,728 | 72 | 1.09 s |
+| Rebuild on rejection | 1,618/1,728 | 135 | 1.13 s |
+| Rebuild every write | 1,716/1,728 | 648 | 1.56 s |
+| Exact versioned retrieval | 1,728/1,728 | 0 | 0.48 s |
+
+Fallback reduced prefills but left 98 more complete-read failures than rebuilding. Its timing includes candidate fitting, verification, rebuilding, and reads. Version-store construction and natural-language use of the records are outside these timings. These are synthetic CPU results, not an end-to-end language-model measurement.
+
+Run `python tools/bench_eight_edit_repair.py evidence/local-x6-hybrid.pt repair.json`. [Repair receipt](../../visuaml-client/voxel-replay/evidence/local-eight-edit-repair.json)
