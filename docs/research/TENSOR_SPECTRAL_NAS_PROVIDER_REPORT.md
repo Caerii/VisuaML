@@ -403,6 +403,16 @@ constructed folding control exhausted the region cap at step 11, exposing
 the cost of building a specialized readout that can never be used.
 [Batched final-state evaluation and break-even](RECURRENT_LINE_READOUT.md)
 
+The next experiment verified when a short recurrent block returns to its
+starting state line. Its proof allows repetitions and switching among
+individually certified blocks. Four learned folding cells exceeded the
+regional cap on 48-step compilation, while their four-step blocks achieved
+a 10.22× median warm speedup against sequential NumPy and paid for setup
+within 2–8 batches of 4,096. All eight archived unconstrained cells failed
+closure on the tested line. A direct formula for the exact folding
+control ran 13.05× faster than generic block reuse.
+[Closed recurrent blocks and stronger baselines](CLOSED_RECURRENT_BLOCKS.md)
+
 [Scientist-guided protocol](FUNCTIONAL_DISCOVERY_NEXT_PHASE.md)
 
 The desired end state is a library whose entries earn reuse: a mechanism

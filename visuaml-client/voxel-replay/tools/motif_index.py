@@ -49,6 +49,8 @@ PIECEWISE_TRANSITION_SIGNATURE = ("f64[state:2]", "f64:control", "probe:boundary
                                   "->", "evidence:local-transition-and-boundary")
 RECURRENT_LINE_RECEIPT = "recurrent-line-regions.json"
 RECURRENT_LINE_READOUT_RECEIPT = "recurrent-line-readout.json"
+CLOSED_RECURRENT_BLOCK_RECEIPT = "closed-recurrent-blocks.json"
+CLOSED_RECURRENT_BASELINE_RECEIPT = "closed-recurrent-baselines.json"
 RECURRENT_GATE_LEARNING_RECEIPT = "recurrent-gate-learning.json"
 RECURRENT_FEATURE_SOLVE_RECEIPT = "recurrent-feature-solve.json"
 RECURRENT_BOUNDARY_TRANSFER_RECEIPT = "recurrent-boundary-transfer.json"
@@ -918,6 +920,57 @@ def _recurrent_line_readout_records(root):
                           RECURRENT_LINE_SIGNATURE, ("batched-final-state", "compile-cost-amortization"),
                           (f"family:{family}", f"training:{training}", f"outcome:{outcome}", f"cases:{count}"),
                           f"{path}#rows")
+
+
+def _closed_recurrent_block_records(root):
+    path = CLOSED_RECURRENT_BLOCK_RECEIPT
+    receipt = _read(root, path)
+    if receipt.get("format") != "visuaml-closed-recurrent-blocks-v1":
+        raise ValueError(f"{path}: unsupported receipt format")
+    counts = defaultdict(int)
+    for row in receipt["rows"]:
+        for block in row["blocks"]:
+            status = block["status"]
+            if block["block_steps"] * block["repeats"] != receipt["horizon"]:
+                raise ValueError(f"{path}: block count does not cover the horizon")
+            if status in ("audited", "numeric_rejection"):
+                error = max(block["max_exact_error"], block["max_native_difference"], row["native_exact_error"])
+                if ((error <= receipt["endpoint_tolerance"]) != (status == "audited")
+                        or not 1 <= block["regions"] <= receipt["region_limit"]):
+                    raise ValueError(f"{path}: inconsistent closed-block audit")
+            elif status != "region_limit":
+                raise ValueError(f"{path}: unsupported block outcome")
+            counts[row["family"], status] += 1
+    for (family, status), count in sorted(counts.items()):
+        yield MotifRecord(f"closed-recurrent-block:{family}:{status}", "closed-recurrent-block",
+                          RECURRENT_LINE_SIGNATURE, ("invariant-line-check", "periodic-block-reuse"),
+                          (f"family:{family}", f"outcome:{status}", f"blocks:{count}",
+                           f"horizon:{receipt['horizon']}"), f"{path}#rows")
+    off_line = sum(row["outcome"] != "closed" for row in receipt["archived_closure"])
+    yield MotifRecord("closed-recurrent-block:archived:closure-screen", "closed-recurrent-block",
+                      RECURRENT_LINE_SIGNATURE, ("invariant-line-check",),
+                      ("archived-trained-models", f"rejected:{off_line}/{len(receipt['archived_closure'])}"),
+                      f"{path}#archived_closure")
+
+
+def _closed_recurrent_baseline_records(root):
+    path = CLOSED_RECURRENT_BASELINE_RECEIPT
+    receipt = _read(root, path)
+    if receipt.get("format") != "visuaml-closed-recurrent-baselines-v1":
+        raise ValueError(f"{path}: unsupported receipt format")
+    fold = receipt["fold"]
+    if not fold["bitwise_equal"] or not 0 < fold["formula_seconds"] or not 0 < fold["repeat_seconds"]:
+        raise ValueError(f"{path}: inconsistent analytic folding comparison")
+    for row in receipt["contracting"]:
+        if not (0 <= row["max_gap"] <= 1e-8 and row["whole_setup"] > 0 and row["repeat_setup"] > 0
+                and row["whole_seconds"] > 0 and row["repeat_seconds"] > 0):
+            raise ValueError(f"{path}: inconsistent whole-readout comparison")
+    yield MotifRecord("closed-recurrent-block:fold:analytic-baseline", "closed-recurrent-block",
+                      RECURRENT_LINE_SIGNATURE, ("triangle-wave-readout", "bitwise-comparison"),
+                      ("constructed-reference", f"batch:{receipt['batch']}"), f"{path}#fold")
+    yield MotifRecord("closed-recurrent-block:contracting:whole-readout-baseline", "closed-recurrent-block",
+                      RECURRENT_LINE_SIGNATURE, ("whole-schedule-readout", "compile-cost-amortization"),
+                      (f"cases:{len(receipt['contracting'])}", f"batch:{receipt['batch']}"), f"{path}#contracting")
 
 
 def _recurrent_gate_learning_records(root):
@@ -2379,6 +2432,12 @@ def load_catalog(evidence_root=None):
 
     if (root / RECURRENT_LINE_READOUT_RECEIPT).is_file():
         found.extend(_recurrent_line_readout_records(root))
+
+    if (root / CLOSED_RECURRENT_BLOCK_RECEIPT).is_file():
+        found.extend(_closed_recurrent_block_records(root))
+
+    if (root / CLOSED_RECURRENT_BASELINE_RECEIPT).is_file():
+        found.extend(_closed_recurrent_baseline_records(root))
 
     if (root / RECURRENT_GATE_LEARNING_RECEIPT).is_file():
         found.extend(_recurrent_gate_learning_records(root))
