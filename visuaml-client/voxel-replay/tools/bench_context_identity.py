@@ -75,6 +75,14 @@ def run(checkpoint):
                         majority_read = logits(model, source, majority_queries[0],
                                                torch.zeros_like(source.recurrent[0])).argmax(-1)
                         counts["three_observations_both_exact"] += int(majority_read.eq(labels[0]).all())
+                        correlated = F.normalize(.8 * noise + .6 * extra_noise, dim=-1)
+                        shared_samples = torch.cat((noise, correlated), dim=0)
+                        shared_projections = ((chart + scale * shared_samples) * direction).sum(-1)
+                        shared_majority = shared_projections.sign().sum(0).sign()[None, :, None] * direction
+                        shared_queries = model.encode(key, shared_majority)
+                        shared_read = logits(model, source, shared_queries[0],
+                                             torch.zeros_like(source.recurrent[0])).argmax(-1)
+                        counts["correlated_observations_both_exact"] += int(shared_read.eq(labels[0]).all())
     return {"checkpoint_sha256": sha256(checkpoint.read_bytes()).hexdigest(),
             "source_sha256": sha256(Path(__file__).read_bytes()).hexdigest(), "results": results,
             "scope": "two equal keys, distinct labels, opposing synthetic scope directions"}
