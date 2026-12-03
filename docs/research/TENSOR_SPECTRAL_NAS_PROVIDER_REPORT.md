@@ -433,6 +433,18 @@ every candidate incurred enough profiling cost to reduce its speedups to
 short-workload default in this cohort.
 [Cold attractor dispatch and full cost ledger](ATTRACTOR_DISPATCH.md)
 
+The Qwen3.5-0.8B and 2B Base experiments apply composition to actual
+gated-delta memory operands. Compiling selected reads into an affine map
+of incoming memory reproduced native prefill and counterfactual state
+replays across 24 head-and-prompt cases. At 32 candidates per batch it
+evaluated rank-one edit proposals 3.05× faster than forward factor
+transport over 20 batches, including compilation. At matched dose,
+guarding three earlier reads retained median target gain of 27.20%
+and 23.24% on the two checkpoints. Four live interventions verified the
+selected head reads. Their downstream next-token distributions still
+changed, with one top-token change.
+[Qwen fixed-stream read programs and native edits](QWEN_DELTA_READ_PROGRAM.md)
+
 [Scientist-guided protocol](FUNCTIONAL_DISCOVERY_NEXT_PHASE.md)
 
 The desired end state is a library whose entries earn reuse: a mechanism

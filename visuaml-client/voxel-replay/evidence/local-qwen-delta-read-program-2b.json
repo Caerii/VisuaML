@@ -1,0 +1,595 @@
+{
+  "format": "visuaml-qwen-delta-read-program-v1",
+  "checkpoint": "models--Qwen--Qwen3.5-2B-Base",
+  "revision": "b1485b2fa6dfa1287294f269f5fb618e03d52d7c",
+  "transformers": "5.5.4",
+  "torch": "2.9.1+cpu",
+  "openblas_threads": "1",
+  "texts": [
+    "After the final bell, Mara took a folding ruler and a blue notebook to the workshop. She measured the width of the window, drew a sketch of the frame, and compared the joints with yesterday's markings.",
+    "The observatory opened its archive at dawn. An assistant carried a crate of numbered plates upstairs, logged the time in the register, and asked the new guide to check which cabinet still needed a key."
+  ],
+  "prefix_steps": 24,
+  "steps": [
+    1,
+    2,
+    4,
+    5,
+    6,
+    8
+  ],
+  "protected_steps": [
+    1,
+    2,
+    5
+  ],
+  "target_step": 8,
+  "dose": 0.25,
+  "tolerance": 5e-06,
+  "rows": [
+    {
+      "text_index": 0,
+      "layer": 0,
+      "head": 0,
+      "model_prefill_max_error": 6.763496186045935e-11,
+      "max_native_read_error": 4.702741608674302e-11,
+      "setup_seconds": 0.00030749995494261384,
+      "initial_target_influence": 2.5740642788326125e-45,
+      "suffix_target_influence": 1.3575555262783593e-12,
+      "edit_status": "insufficient_influence",
+      "timing": [
+        {
+          "edit_batch": 1,
+          "forward_seconds": 0.00017790001584216952,
+          "program_seconds": 2.3300002794712782e-05,
+          "setup_seconds": 0.00030749995494261384,
+          "total_speedup_at_20_batches": 4.599871062695783
+        },
+        {
+          "edit_batch": 32,
+          "forward_seconds": 0.00033179999445565045,
+          "program_seconds": 9.139999747276306e-05,
+          "setup_seconds": 0.00030749995494261384,
+          "total_speedup_at_20_batches": 3.1074690640101403
+        },
+        {
+          "edit_batch": 256,
+          "forward_seconds": 0.002019549981923774,
+          "program_seconds": 0.0012183500220999122,
+          "setup_seconds": 0.00030749995494261384,
+          "total_speedup_at_20_batches": 1.636953088763781
+        }
+      ]
+    },
+    {
+      "text_index": 0,
+      "layer": 0,
+      "head": 7,
+      "model_prefill_max_error": 9.994260904977459e-09,
+      "max_native_read_error": 5.264945451832759e-09,
+      "setup_seconds": 0.00029469997389242053,
+      "initial_target_influence": 0.07721751375705269,
+      "suffix_target_influence": 0.08472840948669799,
+      "edit_status": "audited",
+      "retained_target_fraction": 0.2619031018342129,
+      "arms": {
+        "unconstrained": {
+          "protected_peak": 0.02092507918810893,
+          "held_out_peak": 0.017436830949714165,
+          "target_shift": 0.021182102781396185
+        },
+        "protected": {
+          "protected_peak": 7.662831338122878e-09,
+          "held_out_peak": 0.005138377912551203,
+          "target_shift": 0.005547658184752323
+        }
+      },
+      "timing": [
+        {
+          "edit_batch": 1,
+          "forward_seconds": 0.00015059998258948326,
+          "program_seconds": 1.724998583085835e-05,
+          "setup_seconds": 0.00029469997389242053,
+          "total_speedup_at_20_batches": 4.708458822905312
+        },
+        {
+          "edit_batch": 32,
+          "forward_seconds": 0.00031129998387768865,
+          "program_seconds": 9.560000034980476e-05,
+          "setup_seconds": 0.00029469997389242053,
+          "total_speedup_at_20_batches": 2.821407409922081
+        },
+        {
+          "edit_batch": 256,
+          "forward_seconds": 0.0022536000178661197,
+          "program_seconds": 0.0013416500005405396,
+          "setup_seconds": 0.00029469997389242053,
+          "total_speedup_at_20_batches": 1.6614751852437777
+        }
+      ]
+    },
+    {
+      "text_index": 0,
+      "layer": 8,
+      "head": 0,
+      "model_prefill_max_error": 1.2315401441698182e-09,
+      "max_native_read_error": 9.224424505488438e-10,
+      "setup_seconds": 0.0002657999866642058,
+      "initial_target_influence": 0.0036100169541162085,
+      "suffix_target_influence": 0.06167952362235756,
+      "edit_status": "audited",
+      "retained_target_fraction": 0.5073548104221836,
+      "arms": {
+        "unconstrained": {
+          "protected_peak": 0.0170173530892873,
+          "held_out_peak": 0.012826699613198336,
+          "target_shift": 0.015419880568250877
+        },
+        "protected": {
+          "protected_peak": 7.406387602467042e-10,
+          "held_out_peak": 0.0010285201646158028,
+          "target_shift": 0.007823350730950172
+        }
+      },
+      "timing": [
+        {
+          "edit_batch": 1,
+          "forward_seconds": 0.00015174999134615064,
+          "program_seconds": 1.8049991922453046e-05,
+          "setup_seconds": 0.0002657999866642058,
+          "total_speedup_at_20_batches": 4.842055956819339
+        },
+        {
+          "edit_batch": 32,
+          "forward_seconds": 0.0003182999789714813,
+          "program_seconds": 8.9899986051023e-05,
+          "setup_seconds": 0.0002657999866642058,
+          "total_speedup_at_20_batches": 3.084601454165099
+        },
+        {
+          "edit_batch": 256,
+          "forward_seconds": 0.0019306500034872442,
+          "program_seconds": 0.001230100024258718,
+          "setup_seconds": 0.0002657999866642058,
+          "total_speedup_at_20_batches": 1.552730814028849
+        }
+      ]
+    },
+    {
+      "text_index": 0,
+      "layer": 8,
+      "head": 7,
+      "model_prefill_max_error": 1.7937937078641233e-10,
+      "max_native_read_error": 9.724758481127749e-10,
+      "setup_seconds": 0.0002443999983370304,
+      "initial_target_influence": 0.0013363283178611802,
+      "suffix_target_influence": 0.04302756714200838,
+      "edit_status": "audited",
+      "retained_target_fraction": 0.2028193932082752,
+      "arms": {
+        "unconstrained": {
+          "protected_peak": 0.02068816643642807,
+          "held_out_peak": 0.011168159188978908,
+          "target_shift": 0.01075689194371058
+        },
+        "protected": {
+          "protected_peak": 3.691347896820075e-10,
+          "held_out_peak": 0.0011208429659026473,
+          "target_shift": 0.0021817062876377832
+        }
+      },
+      "timing": [
+        {
+          "edit_batch": 1,
+          "forward_seconds": 0.00012914999388158321,
+          "program_seconds": 1.925000105984509e-05,
+          "setup_seconds": 0.0002443999983370304,
+          "total_speedup_at_20_batches": 4.103908162482047
+        },
+        {
+          "edit_batch": 32,
+          "forward_seconds": 0.0002786499971989542,
+          "program_seconds": 7.210002513602376e-05,
+          "setup_seconds": 0.0002443999983370304,
+          "total_speedup_at_20_batches": 3.3046716604296402
+        },
+        {
+          "edit_batch": 256,
+          "forward_seconds": 0.0020415500039234757,
+          "program_seconds": 0.0012299000227358192,
+          "setup_seconds": 0.0002443999983370304,
+          "total_speedup_at_20_batches": 1.6436012355420717
+        }
+      ]
+    },
+    {
+      "text_index": 0,
+      "layer": 16,
+      "head": 0,
+      "model_prefill_max_error": 2.8600770536624243e-09,
+      "max_native_read_error": 1.4661539551874547e-09,
+      "setup_seconds": 0.000270900025498122,
+      "initial_target_influence": 0.06886748829811269,
+      "suffix_target_influence": 0.08731186579464455,
+      "edit_status": "audited",
+      "retained_target_fraction": 0.11958217415474703,
+      "arms": {
+        "unconstrained": {
+          "protected_peak": 0.0218985018808502,
+          "held_out_peak": 0.021732135462643975,
+          "target_shift": 0.021827966903016322
+        },
+        "protected": {
+          "protected_peak": 2.581561099516855e-09,
+          "held_out_peak": 0.0015407984404736304,
+          "target_shift": 0.002610235767827527
+        }
+      },
+      "timing": [
+        {
+          "edit_batch": 1,
+          "forward_seconds": 0.0001078000059351325,
+          "program_seconds": 1.5550001990050077e-05,
+          "setup_seconds": 0.000270900025498122,
+          "total_speedup_at_20_batches": 3.705103757969792
+        },
+        {
+          "edit_batch": 32,
+          "forward_seconds": 0.0002865999995265156,
+          "program_seconds": 8.010002784430981e-05,
+          "setup_seconds": 0.000270900025498122,
+          "total_speedup_at_20_batches": 3.060493463691021
+        },
+        {
+          "edit_batch": 256,
+          "forward_seconds": 0.0021243999944999814,
+          "program_seconds": 0.0011880499951075763,
+          "setup_seconds": 0.000270900025498122,
+          "total_speedup_at_20_batches": 1.7679833894912116
+        }
+      ]
+    },
+    {
+      "text_index": 0,
+      "layer": 16,
+      "head": 7,
+      "model_prefill_max_error": 5.835298091949603e-09,
+      "max_native_read_error": 1.2473187743083924e-09,
+      "setup_seconds": 0.0002694000140763819,
+      "initial_target_influence": 0.06954666013830763,
+      "suffix_target_influence": 0.08683820864971441,
+      "edit_status": "audited",
+      "retained_target_fraction": 0.10394781964426472,
+      "arms": {
+        "unconstrained": {
+          "protected_peak": 0.021682176275550743,
+          "held_out_peak": 0.02120056951729489,
+          "target_shift": 0.02170955181610015
+        },
+        "protected": {
+          "protected_peak": 1.1296381863228677e-09,
+          "held_out_peak": 0.0019008312731491517,
+          "target_shift": 0.0022566605305652542
+        }
+      },
+      "timing": [
+        {
+          "edit_batch": 1,
+          "forward_seconds": 0.00013460003538057208,
+          "program_seconds": 1.7350015696138144e-05,
+          "setup_seconds": 0.0002694000140763819,
+          "total_speedup_at_20_batches": 4.367292789005746
+        },
+        {
+          "edit_batch": 32,
+          "forward_seconds": 0.00026430003345012665,
+          "program_seconds": 9.424996096640825e-05,
+          "setup_seconds": 0.0002694000140763819,
+          "total_speedup_at_20_batches": 2.453584547859864
+        },
+        {
+          "edit_batch": 256,
+          "forward_seconds": 0.0017499499954283237,
+          "program_seconds": 0.001052850013365969,
+          "setup_seconds": 0.0002694000140763819,
+          "total_speedup_at_20_batches": 1.6411114602916883
+        }
+      ]
+    },
+    {
+      "text_index": 1,
+      "layer": 0,
+      "head": 0,
+      "model_prefill_max_error": 8.3846599097364e-11,
+      "max_native_read_error": 4.900412448874056e-11,
+      "setup_seconds": 0.0002832000027410686,
+      "initial_target_influence": 6.135209975515455e-43,
+      "suffix_target_influence": 1.1871912467471191e-11,
+      "edit_status": "insufficient_influence",
+      "timing": [
+        {
+          "edit_batch": 1,
+          "forward_seconds": 0.00011264998465776443,
+          "program_seconds": 1.4450022717937827e-05,
+          "setup_seconds": 0.0002832000027410686,
+          "total_speedup_at_20_batches": 3.9374307818181875
+        },
+        {
+          "edit_batch": 32,
+          "forward_seconds": 0.0003580499906092882,
+          "program_seconds": 7.355000707320869e-05,
+          "setup_seconds": 0.0002832000027410686,
+          "total_speedup_at_20_batches": 4.082202270841863
+        },
+        {
+          "edit_batch": 256,
+          "forward_seconds": 0.0015146000077947974,
+          "program_seconds": 0.0009919500153046101,
+          "setup_seconds": 0.0002832000027410686,
+          "total_speedup_at_20_batches": 1.5054019784604928
+        }
+      ]
+    },
+    {
+      "text_index": 1,
+      "layer": 0,
+      "head": 7,
+      "model_prefill_max_error": 7.642881563740822e-09,
+      "max_native_read_error": 5.768342387080239e-09,
+      "setup_seconds": 0.00014900002861395478,
+      "initial_target_influence": 0.07168839959295144,
+      "suffix_target_influence": 0.08432716512105205,
+      "edit_status": "audited",
+      "retained_target_fraction": 0.3461838609230135,
+      "arms": {
+        "unconstrained": {
+          "protected_peak": 0.0196172188574311,
+          "held_out_peak": 0.01658950048696731,
+          "target_shift": 0.021081791243556722
+        },
+        "protected": {
+          "protected_peak": 1.2594606970053048e-09,
+          "held_out_peak": 0.002578339413342824,
+          "target_shift": 0.007298176013045198
+        }
+      },
+      "timing": [
+        {
+          "edit_batch": 1,
+          "forward_seconds": 0.00011764999362640083,
+          "program_seconds": 1.479999627918005e-05,
+          "setup_seconds": 0.00014900002861395478,
+          "total_speedup_at_20_batches": 5.287640707224461
+        },
+        {
+          "edit_batch": 32,
+          "forward_seconds": 0.0002442999975755811,
+          "program_seconds": 7.075001485645771e-05,
+          "setup_seconds": 0.00014900002861395478,
+          "total_speedup_at_20_batches": 3.124040239051817
+        },
+        {
+          "edit_batch": 256,
+          "forward_seconds": 0.0017135500092990696,
+          "program_seconds": 0.001079099951311946,
+          "setup_seconds": 0.00014900002861395478,
+          "total_speedup_at_20_batches": 1.5770558960255507
+        }
+      ]
+    },
+    {
+      "text_index": 1,
+      "layer": 8,
+      "head": 0,
+      "model_prefill_max_error": 4.860193159386683e-10,
+      "max_native_read_error": 1.2368119393230126e-09,
+      "setup_seconds": 0.00033160002203658223,
+      "initial_target_influence": 0.004215788325427153,
+      "suffix_target_influence": 0.05925903941936592,
+      "edit_status": "audited",
+      "retained_target_fraction": 0.7749707815119622,
+      "arms": {
+        "unconstrained": {
+          "protected_peak": 0.012831716964764147,
+          "held_out_peak": 0.007761515968236283,
+          "target_shift": 0.01481475966105783
+        },
+        "protected": {
+          "protected_peak": 6.468330299325978e-10,
+          "held_out_peak": 0.0033631706028771384,
+          "target_shift": 0.011481006083030874
+        }
+      },
+      "timing": [
+        {
+          "edit_batch": 1,
+          "forward_seconds": 0.00013929998385719955,
+          "program_seconds": 1.7749989638105035e-05,
+          "setup_seconds": 0.00033160002203658223,
+          "total_speedup_at_20_batches": 4.057676126756414
+        },
+        {
+          "edit_batch": 32,
+          "forward_seconds": 0.00018010000349022448,
+          "program_seconds": 4.910002462565899e-05,
+          "setup_seconds": 0.00033160002203658223,
+          "total_speedup_at_20_batches": 2.7420818048621722
+        },
+        {
+          "edit_batch": 256,
+          "forward_seconds": 0.0017632999806664884,
+          "program_seconds": 0.0010034999868366867,
+          "setup_seconds": 0.00033160002203658223,
+          "total_speedup_at_20_batches": 1.7285899160025178
+        }
+      ]
+    },
+    {
+      "text_index": 1,
+      "layer": 8,
+      "head": 7,
+      "model_prefill_max_error": 6.076789501284485e-10,
+      "max_native_read_error": 7.988379836093573e-10,
+      "setup_seconds": 0.00029499997617676854,
+      "initial_target_influence": 0.001124558335059231,
+      "suffix_target_influence": 0.05103260616006051,
+      "edit_status": "audited",
+      "retained_target_fraction": 0.26742652415648654,
+      "arms": {
+        "unconstrained": {
+          "protected_peak": 0.01937794067676249,
+          "held_out_peak": 0.014664149236113378,
+          "target_shift": 0.012758151315003973
+        },
+        "protected": {
+          "protected_peak": 9.88613079747937e-10,
+          "held_out_peak": 0.0004105533199634102,
+          "target_shift": 0.0034118681460210245
+        }
+      },
+      "timing": [
+        {
+          "edit_batch": 1,
+          "forward_seconds": 0.00012885002070106566,
+          "program_seconds": 1.650000922381878e-05,
+          "setup_seconds": 0.00029499997617676854,
+          "total_speedup_at_20_batches": 4.1231996025861335
+        },
+        {
+          "edit_batch": 32,
+          "forward_seconds": 0.00027084999601356685,
+          "program_seconds": 7.414998253807425e-05,
+          "setup_seconds": 0.00029499997617676854,
+          "total_speedup_at_20_batches": 3.046682259208066
+        },
+        {
+          "edit_batch": 256,
+          "forward_seconds": 0.0015491000085603446,
+          "program_seconds": 0.0009685999830253422,
+          "setup_seconds": 0.00029499997617676854,
+          "total_speedup_at_20_batches": 1.5753292695149148
+        }
+      ]
+    },
+    {
+      "text_index": 1,
+      "layer": 16,
+      "head": 0,
+      "model_prefill_max_error": 2.1065498258514975e-09,
+      "max_native_read_error": 1.487513712032651e-09,
+      "setup_seconds": 0.0002935999655164778,
+      "initial_target_influence": 0.055244191999769404,
+      "suffix_target_influence": 0.08572618514249329,
+      "edit_status": "audited",
+      "retained_target_fraction": 0.12077880866195678,
+      "arms": {
+        "unconstrained": {
+          "protected_peak": 0.021826370746848674,
+          "held_out_peak": 0.02130681260819795,
+          "target_shift": 0.021431546898071138
+        },
+        "protected": {
+          "protected_peak": 2.727929295038722e-09,
+          "held_out_peak": 0.0010428629028674783,
+          "target_shift": 0.002588476740038157
+        }
+      },
+      "timing": [
+        {
+          "edit_batch": 1,
+          "forward_seconds": 0.00013944998499937356,
+          "program_seconds": 1.8799968529492617e-05,
+          "setup_seconds": 0.0002935999655164778,
+          "total_speedup_at_20_batches": 4.165176919387786
+        },
+        {
+          "edit_batch": 32,
+          "forward_seconds": 0.00025854998966678977,
+          "program_seconds": 7.310000364668667e-05,
+          "setup_seconds": 0.0002935999655164778,
+          "total_speedup_at_20_batches": 2.945431578994833
+        },
+        {
+          "edit_batch": 256,
+          "forward_seconds": 0.001973800011910498,
+          "program_seconds": 0.001449400035198778,
+          "setup_seconds": 0.0002935999655164778,
+          "total_speedup_at_20_batches": 1.348150351607632
+        }
+      ]
+    },
+    {
+      "text_index": 1,
+      "layer": 16,
+      "head": 7,
+      "model_prefill_max_error": 3.907286258431064e-09,
+      "max_native_read_error": 2.1796357357883878e-09,
+      "setup_seconds": 0.00032220000866800547,
+      "initial_target_influence": 0.07164351964796417,
+      "suffix_target_influence": 0.08727878832261045,
+      "edit_status": "audited",
+      "retained_target_fraction": 0.14162427188893903,
+      "arms": {
+        "unconstrained": {
+          "protected_peak": 0.02157604231561193,
+          "held_out_peak": 0.019698119736202925,
+          "target_shift": 0.02181969769321613
+        },
+        "protected": {
+          "protected_peak": 1.161680657148624e-09,
+          "held_out_peak": 0.0014718886361733575,
+          "target_shift": 0.003090198828692689
+        }
+      },
+      "timing": [
+        {
+          "edit_batch": 1,
+          "forward_seconds": 0.00013639999087899923,
+          "program_seconds": 1.8999999156221747e-05,
+          "setup_seconds": 0.00032220000866800547,
+          "total_speedup_at_20_batches": 3.884932853127033
+        },
+        {
+          "edit_batch": 32,
+          "forward_seconds": 0.000311699986923486,
+          "program_seconds": 8.53999808896333e-05,
+          "setup_seconds": 0.00032220000866800547,
+          "total_speedup_at_20_batches": 3.0706338712797923
+        },
+        {
+          "edit_batch": 256,
+          "forward_seconds": 0.0018433500081300735,
+          "program_seconds": 0.0010675000376068056,
+          "setup_seconds": 0.00032220000866800547,
+          "total_speedup_at_20_batches": 1.7011193542133638
+        }
+      ]
+    }
+  ],
+  "live": [
+    {
+      "text_index": 0,
+      "layer": 8,
+      "head": 7,
+      "max_error": 2.910383048543983e-10,
+      "protected_peak": 4.994545372766859e-10,
+      "target_shift": 0.0021817065261670143,
+      "next_token_same": true,
+      "next_token_tv": 0.024978780862422303,
+      "sham_vs_prefill_tv": 4.230719907542421e-07
+    },
+    {
+      "text_index": 1,
+      "layer": 8,
+      "head": 7,
+      "max_error": 2.3283064391877546e-10,
+      "protected_peak": 4.218510315456903e-10,
+      "target_shift": 0.0034118681495573754,
+      "next_token_same": false,
+      "next_token_tv": 0.13727730793903853,
+      "sham_vs_prefill_tv": 8.076434495848785e-07
+    }
+  ],
+  "runner_sha256": "c749099d5f6e228a30628e2034ee8a30ed9e0b86b12ce62ab1ad497c36287449",
+  "library_sha256": "faa703fa3f98a3b278511d45e51206277d4f9aacbb13b8ac303ae437a4da7e6c"
+}

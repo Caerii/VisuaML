@@ -54,6 +54,9 @@ CLOSED_RECURRENT_BASELINE_RECEIPT = "closed-recurrent-baselines.json"
 RECURRENT_ATTRACTOR_RECEIPT = "recurrent-attractors.json"
 RECURRENT_ATTRACTOR_SENSITIVITY_RECEIPT = "recurrent-attractor-sensitivity.json"
 ATTRACTOR_DISPATCH_RECEIPT = "attractor-dispatch.json"
+QWEN_DELTA_READ_PROGRAM_RECEIPTS = ("local-qwen-delta-read-program-08b.json", "local-qwen-delta-read-program-2b.json")
+DELTA_READ_PROGRAM_SIGNATURE = ("state:key-by-value", "writes:fixed-gated-delta",
+                                "queries:time-indexed", "->", "evidence:affine-read-map")
 RECURRENT_ATTRACTOR_SIGNATURE = ("state:full-dimensional-box", "control:periodic",
                                  "->", "evidence:affine-return-map")
 RECURRENT_GATE_LEARNING_RECEIPT = "recurrent-gate-learning.json"
@@ -1055,6 +1058,35 @@ def _attractor_dispatch_records(root):
         yield MotifRecord("attractor-dispatch:no-certificate", "attractor-dispatch",
                           RECURRENT_ATTRACTOR_SIGNATURE, ("native-replay",),
                           (f"cases:{misses}", "certificate-unavailable"), f"{path}#rows")
+
+
+def _qwen_delta_read_program_records(root, path):
+    receipt = _read(root, path)
+    if receipt.get("format") != "visuaml-qwen-delta-read-program-v1":
+        raise ValueError(f"{path}: unsupported Qwen read program receipt")
+    groups = defaultdict(list)
+    for row in receipt["rows"]:
+        if not 0 <= max(row["max_native_read_error"], row["model_prefill_max_error"]) <= receipt["tolerance"]:
+            raise ValueError(f"{path}: the native read audit exceeds its tolerance")
+        status = row["edit_status"]
+        if status == "audited":
+            if not 0 <= row["retained_target_fraction"] <= 1 + 1e-12:
+                raise ValueError(f"{path}: invalid protected read gain")
+        elif status != "insufficient_influence":
+            raise ValueError(f"{path}: unsupported Qwen read program outcome")
+        groups[status].append(row)
+    for row in receipt["live"]:
+        if not 0 <= row["max_error"] <= receipt["tolerance"]:
+            raise ValueError(f"{path}: the live read audit exceeds its tolerance")
+    tags = (f"checkpoint:{receipt['checkpoint']}", f"revision:{receipt['revision']}", "recorded-drive")
+    for status, rows in sorted(groups.items()):
+        yield MotifRecord(f"delta-read-program:{receipt['revision']}:{status}", "qwen-delta-read-program",
+                          DELTA_READ_PROGRAM_SIGNATURE, ("adjoint-read-transport", "rank-one-edit-replay"),
+                          (*tags, f"outcome:{status}", f"cases:{len(rows)}"), f"{path}#rows")
+    if receipt["live"]:
+        yield MotifRecord(f"delta-read-program:{receipt['revision']}:live", "qwen-delta-read-program",
+                          DELTA_READ_PROGRAM_SIGNATURE, ("live-memory-intervention", "matched-split-sham"),
+                          (*tags, f"cases:{len(receipt['live'])}"), f"{path}#live")
 
 
 def _recurrent_gate_learning_records(root):
@@ -2531,6 +2563,10 @@ def load_catalog(evidence_root=None):
 
     if (root / ATTRACTOR_DISPATCH_RECEIPT).is_file():
         found.extend(_attractor_dispatch_records(root))
+
+    for path in QWEN_DELTA_READ_PROGRAM_RECEIPTS:
+        if (root / path).is_file():
+            found.extend(_qwen_delta_read_program_records(root, path))
 
     if (root / RECURRENT_GATE_LEARNING_RECEIPT).is_file():
         found.extend(_recurrent_gate_learning_records(root))
