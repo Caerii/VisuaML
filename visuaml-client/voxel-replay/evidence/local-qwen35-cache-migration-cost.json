@@ -1,0 +1,84 @@
+{
+  "checkpoint": "C:\\Users\\locke\\.cache\\huggingface\\hub\\models--Qwen--Qwen3.5-0.8B-Base\\snapshots\\dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68",
+  "device": "cpu",
+  "dtype": "float32",
+  "torch": "2.11.0+cpu",
+  "transformers": "5.5.4",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "threads": 4,
+  "repeats": 3,
+  "order": "alternating, both paths warmed",
+  "timing_scope": "full cache copy and two tensor permutations versus full prefill; excludes model rewrite, initial cache creation, and decode",
+  "rows": [
+    {
+      "prefix_tokens": 16,
+      "seconds": {
+        "migration": [
+          0.00823459998355247,
+          0.015313600015360862,
+          0.02884370001265779
+        ],
+        "rebuild": [
+          0.5977836999809369,
+          0.654260700015584,
+          0.5827991999976803
+        ]
+      },
+      "median_seconds": {
+        "migration": 0.015313600015360862,
+        "rebuild": 0.5977836999809369
+      },
+      "migrated_vs_native_logit_max_abs": 6.9141387939453125e-06,
+      "rebuilt_vs_native_logit_max_abs": 7.867813110351562e-06,
+      "migrated_vs_rebuilt_logit_max_abs": 7.62939453125e-06,
+      "greedy_tokens_agree": true
+    },
+    {
+      "prefix_tokens": 64,
+      "seconds": {
+        "migration": [
+          0.009465300012379885,
+          0.009404700016602874,
+          0.010729600006015971
+        ],
+        "rebuild": [
+          0.7579541000013705,
+          0.7941392999782693,
+          1.1718828000011854
+        ]
+      },
+      "median_seconds": {
+        "migration": 0.009465300012379885,
+        "rebuild": 0.7941392999782693
+      },
+      "migrated_vs_native_logit_max_abs": 1.049041748046875e-05,
+      "rebuilt_vs_native_logit_max_abs": 9.5367431640625e-06,
+      "migrated_vs_rebuilt_logit_max_abs": 1.1444091796875e-05,
+      "greedy_tokens_agree": true
+    },
+    {
+      "prefix_tokens": 128,
+      "seconds": {
+        "migration": [
+          0.008665699977427721,
+          0.009468300006119534,
+          0.009024800005136058
+        ],
+        "rebuild": [
+          1.227190800011158,
+          1.030833700002404,
+          1.0481348000175785
+        ]
+      },
+      "median_seconds": {
+        "migration": 0.009024800005136058,
+        "rebuild": 1.0481348000175785
+      },
+      "migrated_vs_native_logit_max_abs": 8.106231689453125e-06,
+      "rebuilt_vs_native_logit_max_abs": 1.049041748046875e-05,
+      "migrated_vs_rebuilt_logit_max_abs": 9.059906005859375e-06,
+      "greedy_tokens_agree": true
+    }
+  ],
+  "source_sha256": "dd66fc9832b65989c4f4c49cb9377c0fdf47349926f0210f95c26bc468fbfba1"
+}
