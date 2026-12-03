@@ -73,6 +73,7 @@ def run(checkpoint,prior_path):
         rows.append({'case':item['case'],'label_position':label,'sequence_length':ids['code'].shape[-1],
           'code_margin':baseline,'color_margin':donor,'gap':gap,'arms':arms})
         print(f'Completed head-read decomposition {item["case"]+1}/8',flush=True)
+    print(f'Checks: replay={max_replay:.9g}, decomposition={max_decomposition:.9g}, full_patch={max_full_patch:.9g}, sham={max_sham:.9g}, prefix={max_prefix_values:.9g}',flush=True)
     if max(max_replay,max_decomposition,max_full_patch,max_sham,max_prefix_values)>TOL:
         raise RuntimeError('replay, decomposition, prefix-causality or patch check failed')
     return {'checkpoint':str(checkpoint),'torch':torch.__version__,'transformers':transformers.__version__,
