@@ -19,7 +19,7 @@ def run(checkpoint, seed_offset=388427):
     torch.set_num_threads(1)
     stream.WRITES, stream.TOUCHED = 8, 8
     weights = torch.load(checkpoint, weights_only=True, map_location="cpu")
-    results = {name: Counter() for name in ("one", "two", "late", "rebuild")}
+    results = {name: Counter() for name in ("one", "two", "late", "state", "rebuild")}
     by_seed = {}
     for seed in SEEDS:
         seed_results = {name: Counter() for name in results}
@@ -31,8 +31,8 @@ def run(checkpoint, seed_offset=388427):
             initial, events, _ = stream.fixture(item, generator)
             extra = [1.25 * F.normalize(torch.randn(1, stream.RECORDS, item.chart_a.shape[-1],
                                                     generator=generator), dim=-1) for _ in events]
-            names = ("one", "two", "late", "rebuild")
-            for name in names[trial % 4:] + names[:trial % 4]:
+            names = ("one", "two", "late", "state", "rebuild")
+            for name in names[trial % 5:] + names[:trial % 5]:
                 counts = seed_results[name]
                 start = perf_counter()
                 anchor = model.prefill(item.keys, initial, item.chart_a)
@@ -44,8 +44,10 @@ def run(checkpoint, seed_offset=388427):
                         candidate = None
                     else:
                         calibration = readers[:1]
-                        if name == "two" or (name == "late" and index >= 4):
+                        if (name == "two" or (name == "late" and index >= 4)
+                                or (name == "state" and float(offset.norm()) >= 1.0)):
                             calibration = torch.cat((calibration, model.encode(item.keys, extra_chart)))
+                            counts["extra_checks"] += 1
                         candidate = stream.patch(model, anchor, offset, slot, wanted, calibration, counts)
                     if candidate is None:
                         anchor = model.prefill(item.keys, wanted[None], item.chart_a)
