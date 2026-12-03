@@ -117,3 +117,39 @@ class MonomialAdam:
             absolute_scale = scale.abs()
             denom = second.sqrt()/(1-b2**t)**.5 + self.eps/absolute_scale
             parameter.add_(-self.lr/(1-b1**t)*absolute_scale*first/denom)
+
+
+class MonomialAdamW(MonomialAdam):
+    """Transport AdamW through a signed permutation and per-coordinate scaling.
+
+    Decoupled decay acts on parameters, so it commutes with this linear map.
+    The learning-rate and epsilon corrections inherited from MonomialAdam apply
+    only to the adaptive gradient update; decay uses the source learning rate.
+    Like MonomialAdam, this is a fixed-basis, single-group research adapter.
+    """
+
+    def __init__(self, optimizer, source, executable, basis):
+        if not isinstance(optimizer, torch.optim.AdamW) or len(optimizer.param_groups) != 1:
+            raise ValueError('expected one AdamW parameter group')
+        config = optimizer.param_groups[0]
+        if config['amsgrad'] or config['maximize'] or config['differentiable']:
+            raise ValueError('AMSGrad, maximize and differentiable mode are unsupported')
+        owned = config['params']
+        if len(owned) != len(source) or any(a is not b for a, b in zip(owned, source, strict=True)):
+            raise ValueError('source must match the optimizer parameters')
+        # Reuse the Adam state migration without modifying the supplied optimizer.
+        # Adam and AdamW have the same state layout; the temporary Adam config
+        # contains only metadata and is not used to perform an update.
+        shadow = torch.optim.Adam(source, lr=config['lr'], betas=config['betas'],
+                                  eps=config['eps'], weight_decay=0)
+        shadow.state.update(optimizer.state)
+        super().__init__(shadow, source, executable, basis)
+        self.weight_decay = config['weight_decay']
+
+    @torch.no_grad()
+    def step(self):
+        if any(parameter.grad is None for parameter in self.parameters):
+            raise ValueError('all executable parameters require a gradient')
+        for parameter in self.parameters:
+            parameter.mul_(1 - self.lr * self.weight_decay)
+        super().step()

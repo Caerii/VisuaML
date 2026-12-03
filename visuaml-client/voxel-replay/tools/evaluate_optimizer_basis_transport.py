@@ -10,7 +10,7 @@ import torch
 
 import evaluate_trained_motif_transfer as trained
 from evaluate_learning_motif_transport import attention_outputs, change_of_basis
-from optimizer_basis_transport import ChannelBasis, MonomialAdam, SourceBasisOptimizer
+from optimizer_basis_transport import ChannelBasis, MonomialAdam, MonomialAdamW, SourceBasisOptimizer
 
 OUT = trained.OUT.parent / "optimizer-basis-transport.json"
 WARMUP = 7
@@ -25,6 +25,9 @@ def parameters(values):
 def optimizer_for(algorithm, values):
     if algorithm == "momentum":
         return torch.optim.SGD(values, lr=.025, momentum=.81, nesterov=True)
+    if algorithm == "adamw":
+        return torch.optim.AdamW(values, lr=.018, betas=(.81, .94), eps=EPS,
+                                 weight_decay=.1, foreach=False)
     return torch.optim.Adam(values, lr=.018, betas=(.81, .94), eps=EPS, foreach=False)
 
 
@@ -72,7 +75,7 @@ def run_case(initial, rng, algorithm, kind):
     assert torch.allclose(forward(warm_values, held), forward(moved, held), atol=1e-12, rtol=1e-12)
     second_basis = ChannelBasis.from_matrix(change_of_basis(width, "anisotropic", rng))
     arms = ("native", "ordinary_copied_state", "ordinary_reset", "source_state", "source_state_two_rewrites")
-    if algorithm == "adam" and kind == "monomial":
+    if algorithm in ("adam", "adamw") and kind == "monomial":
         arms += ("migrated_diagonal",)
     traces = {}
     for arm in arms:
@@ -84,7 +87,7 @@ def run_case(initial, rng, algorithm, kind):
             if arm.startswith("source_state"):
                 update = SourceBasisOptimizer(optimizer, source, run, basis)
             else:
-                update = MonomialAdam(optimizer, source, run, basis)
+                update = (MonomialAdamW if algorithm == "adamw" else MonomialAdam)(optimizer, source, run, basis)
         else:
             update = optimizer_for(algorithm, run)
             if arm != "ordinary_reset":

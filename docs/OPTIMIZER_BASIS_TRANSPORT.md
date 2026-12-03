@@ -41,3 +41,21 @@ lean +leanprover/lean4:v4.35.0 visuaml-client/voxel-replay/proofs/OptimizerBasis
 Each case reports the largest absolute held-out output difference across the continuation. The two control columns take the median of those case-level gaps. All 36 direct Adam migrations across signed permutations and scalings matched within 2.0e-15. The experiments verify reproducibility of the original trajectory. They do not compare eventual task accuracy or the runtime of the optimizers.
 
 [The motif index](MOTIF_INDEX.md) distinguishes the directly migratable diagonal state from the dense case, which keeps the optimizer in its source coordinates.
+
+## AdamW and decoupled weight decay
+
+The direct signed-permutation and scaling adapter now also supports a single AdamW parameter group with nonzero decoupled weight decay. If the rewritten parameter is `θ' = tθ`, the decay part of the source step maps exactly because `t(1 − ηλ)θ = (1 − ηλ)θ'`. The adaptive part still needs the per-coordinate learning-rate and epsilon corrections described above. In particular, applying the adjusted adaptive learning rate to weight decay too would change the decay and break this correspondence. The [implementation](../visuaml-client/voxel-replay/tools/optimizer_basis_transport.py) uses the original learning rate for decay. It rejects AMSGrad, maximize and differentiable mode; the basis and learning rate remain fixed, and every executable parameter must have a gradient.
+
+A new seeded evaluation uses all 18 trained switching checkpoints, each as a linear expert and as part of a softmax attention circuit. Seven stock PyTorch AdamW warmup steps precede a basis rewrite and a target change; 16 updates follow. Both signed-permutation and dense bases are tested, with a second dense rewrite in one source-coordinate arm. Across 72 cases, the largest held-out output gap for retaining source coordinates was 4.89e-15, including two rewrites. Direct state migration was tested in the 36 signed-permutation cases and had maximum gap 2.22e-15. The copied-state and reset-state controls had median case-level maximum gaps 0.503 and 0.663, respectively. These are float64 trajectory comparisons, not measures of quality, training speed or generalization to full pretrained models. Each circuit uses simulated inputs and targets derived from perturbed factors; cases share the 18 original checkpoints.
+
+An independent focused test compares migrated steps against stock PyTorch AdamW with unequal signed scales, nonzero epsilon, nonzero decay, four warmup steps and five different continuation batches. This checks parameter correspondence directly as well as output equality. The replay records input-archive and source hashes and library versions. It can be reproduced with:
+
+```powershell
+$env:OMP_NUM_THREADS = '1'
+$env:MKL_NUM_THREADS = '1'
+$env:OPENBLAS_NUM_THREADS = '1'
+python -m unittest discover -s visuaml-client/voxel-replay/tools -p test_monomial_adamw.py
+python visuaml-client/voxel-replay/tools/evaluate_adamw_basis_transport.py --reload
+```
+
+[AdamW replay receipt](../visuaml-client/voxel-replay/evidence/adamw-basis-transport.json)
