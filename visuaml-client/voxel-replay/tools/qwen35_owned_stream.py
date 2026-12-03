@@ -17,6 +17,12 @@ class OwnedStreamingPartialPrefill(StreamingPartialPrefill):
         if not self._valid:
             raise RuntimeError('cache invalidated by failed decode; recapture required')
 
+    def _stage_activation(self, observed):
+        return torch.cat((self._snapshot._activation, observed), dim=1)
+
+    def _commit_activation(self, activation):
+        self._snapshot._activation = activation
+
     @torch.no_grad()
     def advance(self, token):
         self._require_valid()
@@ -36,10 +42,10 @@ class OwnedStreamingPartialPrefill(StreamingPartialPrefill):
             out = self._model(input_ids=token, past_key_values=self._cache, use_cache=True, logits_to_keep=1)
             if len(observed) != 1 or observed[0].shape[1] != 1:
                 raise RuntimeError('boundary did not execute once for one token')
-            activation = torch.cat((self._snapshot._activation, observed[0]), dim=1)
+            activation = self._stage_activation(observed[0])
             self._cache = out.past_key_values
             self._snapshot._cache = self._cache
-            self._snapshot._activation = activation
+            self._commit_activation(activation)
             logits = out.logits.detach()
             self._valid = True
             return logits
