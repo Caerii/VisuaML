@@ -37,6 +37,8 @@ The boundary size depends on the rule, not just its number of inputs. A conjunct
 
 Every count is checked against the implementation. Larger audits will need symbolic boundary generation, rule factorizations, or stronger structural contracts. A rule containing an isolated exception can defeat the signed-monotone certificate unless the exception is represented as a separate domain or the full comparison can prove it is absent.
 
+The library now constructs signed conjunction boundaries directly from the required-input mask. A 100-input conjunction yields 101 boundary rows without enumerating its 2¹⁰⁰ inputs. Exhaustive comparisons cover every conjunction and polarity assignment through five inputs, including irrelevant inputs and the empty conjunction. This routine assumes the candidate really is the supplied conjunction and the target satisfies the independently established direction contract.
+
 ## Reproduce
 
 From `visuaml-client/voxel-replay`, load the required local model into LM Studio and put the backend on the Python path.

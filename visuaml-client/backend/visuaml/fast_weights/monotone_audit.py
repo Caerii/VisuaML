@@ -13,6 +13,23 @@ class MonotoneBoundary:
         return tuple(sorted((*self.minimal_true, *self.maximal_false)))
 
 
+def conjunction_boundary(width: int, required: int, negative: int = 0) -> MonotoneBoundary:
+    """Construct the boundary of a signed conjunction without enumerating rows.
+
+    Required bits refer to inputs after reversing the declared negative bits.
+    The empty conjunction is true for every input.
+    """
+    if type(width) is not int or width < 1:
+        raise ValueError("Width must be positive.")
+    limit = 1 << width
+    if any(type(value) is not int or not 0 <= value < limit for value in (required, negative)):
+        raise ValueError("Input masks must fit the row width.")
+    top = limit - 1
+    maximal = tuple(sorted(((top ^ (1 << i)) ^ negative)
+                           for i in range(width) if required & (1 << i)))
+    return MonotoneBoundary((required ^ negative,), maximal)
+
+
 def monotone_boundary(mask: int, width: int, negative: int = 0) -> MonotoneBoundary:
     """Verify the candidate polarity and return the boundary in raw row order.
 

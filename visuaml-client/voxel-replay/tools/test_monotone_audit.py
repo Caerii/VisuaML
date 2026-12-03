@@ -3,10 +3,25 @@
 import unittest
 
 from visuaml.fast_weights.boolean_rule import compile_boolean_mask, compile_infix_mask, compile_logic_aliases
-from visuaml.fast_weights.monotone_audit import monotone_boundary
+from visuaml.fast_weights.monotone_audit import conjunction_boundary, monotone_boundary
 
 
 class MonotoneAuditTests(unittest.TestCase):
+    def test_symbolic_conjunction_matches_exhaustive_with_signed_irrelevant_inputs(self):
+        for width in range(1, 6):
+            size = 1 << width
+            for required in range(size):
+                mask = sum(1 << row for row in range(size) if row & required == required)
+                for negative in range(size):
+                    signed = sum(1 << (row ^ negative) for row in range(size) if mask & (1 << row))
+                    self.assertEqual(conjunction_boundary(width, required, negative),
+                                     monotone_boundary(signed, width, negative))
+
+    def test_large_conjunction_boundary_has_one_row_per_required_input(self):
+        boundary = conjunction_boundary(100, (1 << 100) - 1)
+        self.assertEqual(len(boundary.minimal_true), 1)
+        self.assertEqual(len(boundary.maximal_false), 100)
+
     def test_three_input_parser_agrees_with_generalized_parser(self):
         for text in ("n and not a", "exactly_one(n, a, d)", "(n ^ a) or not d"):
             with self.subTest(text=text):
