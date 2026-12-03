@@ -31,16 +31,71 @@ class BatchedAttractorReadout:
     def contains(self, states):
         return self._inside(self._points(states))
 
+    def _project(self, points):
+        return self._center + (points - self._center) @ self._power.T
+
     def __call__(self, states, *, fallback=None):
         points = self._points(states)
         inside = self._inside(points)
         if inside.all():
-            return self._center + (points - self._center) @ self._power.T
+            return self._project(points)
         if fallback is None:
             raise ValueError("A state is outside the certified attractor box.")
         if not inside.any():
             return fallback(points)
         result = np.empty_like(points)
-        result[inside] = self._center + (points[inside] - self._center) @ self._power.T
+        result[inside] = self._project(points[inside])
         result[~inside] = fallback(points[~inside])
         return result
+
+
+class GuardedAttractorReplay:
+    """Run native blocks up to each checkpoint, then jump admitted states.
+
+    The native callable takes a batch and a count of complete control
+    periods. It must execute the same periodic transition as the
+    certificate and preserve the row order. Inputs outside the certificate
+    at all checkpoints finish through this callable.
+    """
+
+    def __init__(self, certificate, blocks, checkpoints, native):
+        checkpoints = tuple(checkpoints)
+        if (type(blocks) is not int or not checkpoints
+                or any(type(k) is not int or not 0 <= k < blocks for k in checkpoints)
+                or any(a >= b for a, b in zip(checkpoints[:-1], checkpoints[1:], strict=True))):
+            raise ValueError("Expected increasing integer checkpoints before the end of replay.")
+        self._readouts = tuple((k, BatchedAttractorReadout(certificate, blocks - k)) for k in checkpoints)
+        self._blocks = blocks
+        self._native = native
+
+    def __call__(self, states):
+        current = self._readouts[0][1]._points(states)
+        if not len(current):
+            return current.copy()
+        pending = None
+        finished = None
+        cursor = 0
+        for checkpoint, readout in self._readouts:
+            if checkpoint > cursor:
+                current = self._native(current, checkpoint - cursor)
+                cursor = checkpoint
+            inside = readout._inside(current)
+            if inside.all():
+                output = readout._project(current)
+                if finished is None:
+                    return output
+                finished[pending] = output
+                return finished
+            if inside.any():
+                if pending is None:
+                    pending = np.arange(len(current))
+                    finished = np.empty_like(current)
+                finished[pending[inside]] = readout._project(current[inside])
+                outside = ~inside
+                pending = pending[outside]
+                current = current[outside]
+        tail = self._native(current, self._blocks - cursor)
+        if finished is None:
+            return tail
+        finished[pending] = tail
+        return finished
