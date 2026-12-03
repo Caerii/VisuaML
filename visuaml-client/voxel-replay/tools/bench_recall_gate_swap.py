@@ -16,23 +16,27 @@ def run(checkpoint):
     torch.set_num_threads(1)
     stream.WRITES, stream.TOUCHED = 8, 3
     weights = torch.load(checkpoint, weights_only=True, map_location="cpu")
-    results = {name: Counter() for name in ("native_recall", "recall_with_edit_gate", "cross_context")}
+    results = {name: Counter() for name in ("native_recall", "recall_with_edit_gate",
+                                           "recall_with_context", "recall_with_both", "cross_context")}
     for seed in SEEDS:
         recall = weights[f"{seed}:recall"]
         cross = weights[f"{seed}:cross_context"]
         models = {}
         for name, state in (("native_recall", recall),
                             ("recall_with_edit_gate", {**recall, "attention_weight": cross["attention_weight"]}),
+                            ("recall_with_context", {**recall, "nuisance": cross["nuisance"]}),
+                            ("recall_with_both", {**recall, "attention_weight": cross["attention_weight"],
+                                                  "nuisance": cross["nuisance"]}),
                             ("cross_context", cross)):
             model = HybridMemory().eval()
             model.load_state_dict(state)
             models[name] = model
-        generator = torch.Generator().manual_seed(seed + 3749821)
+        generator = torch.Generator().manual_seed(seed + 3978211)
         for trial in range(24):
             item = episode(generator, stream.RECORDS, .65, batch=1)
             initial, events, store = stream.fixture(item, generator)
             names = tuple(models)
-            for name in names[trial % 3:] + names[:trial % 3]:
+            for name in names[trial % len(names):] + names[:trial % len(names)]:
                 row = stream.read_stream(models[name], item, initial, events, store, "repair_rebuild")
                 maximum = row.pop("max_offset_norm")
                 results[name].update(row)
