@@ -58,6 +58,7 @@ QWEN_DELTA_READ_PROGRAM_RECEIPTS = ("local-qwen-delta-read-program-08b.json", "l
 QWEN_DELTA_DOWNSTREAM_RECEIPTS = ("local-qwen-delta-downstream-guards-08b.json",
                                  "local-qwen-delta-downstream-guards-2b.json")
 QWEN_GUARD_REFINEMENT_RECEIPTS = ("local-qwen-guard-refinement-08b.json", "local-qwen-guard-refinement-2b.json")
+QWEN_GUARD_BANK_RECEIPTS = ("local-qwen-guard-bank-08b.json", "local-qwen-guard-bank-2b.json")
 DELTA_READ_PROGRAM_SIGNATURE = ("state:key-by-value", "writes:fixed-gated-delta",
                                 "queries:time-indexed", "->", "evidence:affine-read-map")
 RECURRENT_ATTRACTOR_SIGNATURE = ("state:full-dimensional-box", "control:periodic",
@@ -1150,6 +1151,43 @@ def _qwen_guard_refinement_records(root, path):
                                                          "held-out-continuation"),
                           (f"checkpoint:{receipt['checkpoint']}", f"outcome:{outcome}", f"cases:{count}"),
                           f"{path}#rows")
+
+
+def _qwen_guard_bank_records(root, path):
+    receipt = _read(root, path)
+    if receipt.get("format") != "visuaml-qwen-guard-bank-v1":
+        raise ValueError(f"{path}: unsupported value guard bank")
+    bank = receipt["basis"]
+    if len(bank) != receipt["rank"] or any(len(row) != len(receipt["reference_value"]) for row in bank):
+        raise ValueError(f"{path}: inconsistent value-space dimensions")
+    for i, left in enumerate(bank):
+        for j, right in enumerate(bank):
+            overlap = sum(x * y for x, y in zip(left, right, strict=True))
+            if not abs(overlap - int(i == j)) < 1e-10:
+                raise ValueError(f"{path}: guard bank is not orthonormal")
+    totals = defaultdict(int)
+    longer = shorter = 0
+    for row in receipt["rows"]:
+        outcome = row["status"]
+        if outcome == "audited":
+            for arm in row["arms"].values():
+                if (not 0 <= arm["read_error"] <= 5e-6 or abs(arm["dose"] - receipt["dose"]) > 1e-5
+                        or abs(arm["target_scalar"] - row["target_scale"]) > 5e-6):
+                    raise ValueError(f"{path}: invalid matched native read audit")
+            baseline = row["arms"]["local_only"]["greedy"]["shared_prefix"]
+            frozen = row["arms"]["frozen_bank"]["greedy"]["shared_prefix"]
+            longer += int(frozen > baseline)
+            shorter += int(frozen < baseline)
+        elif outcome not in ("insufficient_target_gain", "short_clean_generation"):
+            raise ValueError(f"{path}: unsupported guard bank outcome")
+        totals[outcome] += 1
+    for outcome, count in sorted(totals.items()):
+        yield MotifRecord(f"qwen-guard-bank:{receipt['revision']}:{outcome}", "qwen-guard-bank",
+                          DELTA_READ_PROGRAM_SIGNATURE, ("frozen-value-guard-basis", "held-out-native-generation"),
+                          (f"checkpoint:{receipt['checkpoint']}", f"layer:{receipt['layer']}", f"head:{receipt['head']}",
+                           f"rank:{receipt['rank']}", f"outcome:{outcome}", f"test-prompts:{count}",
+                           f"longer-greedy-prefix:{longer}", f"shorter-greedy-prefix:{shorter}"),
+                          f"{path}#basis")
 
 
 def _recurrent_gate_learning_records(root):
@@ -2638,6 +2676,10 @@ def load_catalog(evidence_root=None):
     for path in QWEN_GUARD_REFINEMENT_RECEIPTS:
         if (root / path).is_file():
             found.extend(_qwen_guard_refinement_records(root, path))
+
+    for path in QWEN_GUARD_BANK_RECEIPTS:
+        if (root / path).is_file():
+            found.extend(_qwen_guard_bank_records(root, path))
 
     if (root / RECURRENT_GATE_LEARNING_RECEIPT).is_file():
         found.extend(_recurrent_gate_learning_records(root))

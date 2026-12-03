@@ -467,6 +467,16 @@ The benefit of observing the edited-state derivative is larger on
 the margins it directly constrains than on later forced positions.
 [Continuation correction and held-out results](QWEN_GUARD_REFINEMENT.md)
 
+Frozen rank-four value banks reduced per-prompt planning cost but showed
+little behavioral transfer in native greedy decoding. They captured a
+median 5.58% of held-out gradient energy versus 3.19% for rank-matched
+random banks. At equal dose and target gain, the fitted banks lengthened
+no greedy prefix relative to local guarding, tied seven, and shortened
+one. Fresh gradients lengthened one of seven comparable prefixes.
+The saved, checkpoint-bound value bases and the negative behavioral
+results are both indexed.
+[Frozen value guard banks and live greedy comparisons](QWEN_GUARD_BANK.md)
+
 [Scientist-guided protocol](FUNCTIONAL_DISCOVERY_NEXT_PHASE.md)
 
 The desired end state is a library whose entries earn reuse: a mechanism
