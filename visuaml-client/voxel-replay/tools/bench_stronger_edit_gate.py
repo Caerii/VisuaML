@@ -28,6 +28,7 @@ def run(checkpoint, seed_offset=388427, touched=8, holdout_scale=1.0):
     stream.WRITES, stream.TOUCHED = 8, touched
     weights = torch.load(checkpoint, weights_only=True, map_location="cpu")
     results = {name: Counter() for name in ("one", "two", "hard", "late", "state", "state_hard", "rebuild")}
+    paired = {name: Counter() for name in ("hard_vs_two", "state_hard_vs_state")}
     by_seed = {}
     for seed in SEEDS:
         seed_results = {name: Counter() for name in results}
@@ -35,6 +36,7 @@ def run(checkpoint, seed_offset=388427, touched=8, holdout_scale=1.0):
         model.load_state_dict(weights[f"{seed}:cross_context"])
         generator = torch.Generator().manual_seed(seed + seed_offset)
         for trial in range(24):
+            outcomes = {}
             item = episode(generator, stream.RECORDS, .65, batch=1)
             initial, events, _ = stream.fixture(item, generator)
             events = [(slot, wanted, torch.cat((noise[:1], noise[1:] * holdout_scale)), rejected, tick)
@@ -44,6 +46,7 @@ def run(checkpoint, seed_offset=388427, touched=8, holdout_scale=1.0):
             names = ("one", "two", "hard", "late", "state", "state_hard", "rebuild")
             for name in names[trial % 7:] + names[:trial % 7]:
                 counts = seed_results[name]
+                outcomes[name] = []
                 start = perf_counter()
                 anchor = model.prefill(item.keys, initial, item.chart_a)
                 offset = torch.zeros_like(anchor.recurrent)
@@ -71,18 +74,24 @@ def run(checkpoint, seed_offset=388427, touched=8, holdout_scale=1.0):
                     correct = logits(model, anchor, readers[1:], offset[0]).argmax(-1).eq(wanted)
                     counts["reads"] += len(correct)
                     counts["joint"] += int(correct.all(-1).sum())
+                    outcomes[name].extend(correct.all(-1).tolist())
                     for chart, ok in enumerate(correct.all(-1)):
                         counts[f"chart_{chart + 1}_joint"] += int(ok)
                     counts[f"step_{index + 1}_joint"] += int(correct.all(-1).sum())
                     counts["older_fail"] += older_failures(correct, previously_written, slot)
                     previously_written.add(slot)
                 counts["seconds"] += perf_counter() - start
+            for label, first, second in (("hard_vs_two", "hard", "two"),
+                                         ("state_hard_vs_state", "state_hard", "state")):
+                for a, b in zip(outcomes[first], outcomes[second], strict=True):
+                    paired[label].update(both=int(a and b), gained=int(a and not b),
+                                         lost=int(b and not a), neither=int(not a and not b))
         by_seed[str(seed)] = seed_results
         for name in results:
             results[name].update(seed_results[name])
     return {"checkpoint_sha256": sha256(checkpoint.read_bytes()).hexdigest(),
             "source_sha256": sha256(Path(__file__).read_bytes()).hexdigest(), "results": results,
-            "by_seed": by_seed, "seed_offset": seed_offset, "touched": touched, "holdout_scale": holdout_scale}
+            "by_seed": by_seed, "paired": paired, "seed_offset": seed_offset, "touched": touched, "holdout_scale": holdout_scale}
 
 
 if __name__ == "__main__":
