@@ -122,6 +122,70 @@ def _as_vector(values: Any, name: str, size: int | None = None) -> np.ndarray:
     return vector
 
 
+def response_weighted_step(target_jacobian, target_change, guard_jacobian, *,
+                           radius, guard_weight=1., ridge=1e-6):
+    """Fit a response-weighted edit in an orthonormal coordinate space.
+
+    Minimize squared target response error plus weighted squared guard
+    drift and ridge, with an L2 radius. The guard penalty is not a hard
+    guard constraint. For a matrix edit represented as U @ X with
+    orthonormal columns in U, the radius bounds its Frobenius norm.
+    """
+    targets = _finite_rows(target_jacobian, "target_jacobian").astype(np.float64, copy=False)
+    guards = _finite_rows(guard_jacobian, "guard_jacobian").astype(np.float64, copy=False)
+    change = _as_vector(target_change, "target_change", len(targets))
+    radius, guard_weight, ridge = map(float, (radius, guard_weight, ridge))
+    if targets.shape[1] != guards.shape[1] or not len(targets):
+        raise ValueError("At least one target and a shared coordinate width are required.")
+    if not np.isfinite([radius, guard_weight, ridge]).all() or radius < 0 or guard_weight < 0 or ridge <= 0:
+        raise ValueError("Require a nonnegative radius and guard weight, and positive ridge.")
+    design = np.concatenate((targets, np.sqrt(guard_weight) * guards))
+    desired = np.concatenate((change, np.zeros(len(guards))))
+    rhs = design.T @ desired
+    if not np.isfinite(rhs).all():
+        raise ValueError("The supplied responses exceed the numeric range of the solver.")
+    shift = ridge
+    if radius == 0 or not np.any(rhs):
+        step = np.zeros(targets.shape[1])
+    else:
+        # The normal equations are solved in response space, not edit space.
+        gram = design @ design.T
+        if not np.isfinite(gram).all():
+            raise ValueError("The supplied Jacobians exceed the numeric range of the solver.")
+        eigenvalues, vectors = np.linalg.eigh(gram)
+        eigenvalues = np.maximum(eigenvalues, 0.)
+        projected = vectors.T @ desired
+        spectral_rhs = np.sqrt(eigenvalues) * projected
+
+        def radius_at(value):
+            return np.linalg.norm(spectral_rhs / (eigenvalues + value))
+
+        if radius_at(ridge) > radius:
+            lo, hi = ridge, ridge + np.linalg.norm(spectral_rhs) / radius
+            if not np.isfinite(hi):
+                raise ValueError("The supplied scales exceed the numeric range of the solver.")
+            for _ in range(72):
+                mid = lo + (hi - lo) / 2
+                if radius_at(mid) > radius:
+                    lo = mid
+                else:
+                    hi = mid
+            shift = hi
+        step = design.T @ (vectors @ (projected / (eigenvalues + shift)))
+        norm = np.linalg.norm(step)
+        if norm > radius:
+            # Enforce the radius against roundoff in the dual reconstruction.
+            step *= radius / norm
+    target_error = float(np.linalg.norm(targets @ step - change))
+    guard_drift = float(np.linalg.norm(guards @ step))
+    norm = float(np.linalg.norm(step))
+    if not np.isfinite([target_error, guard_drift, norm]).all():
+        raise ValueError("The solution exceeds the numeric range of the solver.")
+    return step, {"target_error": target_error, "guard_drift": guard_drift,
+                  "step_norm": norm, "dual_shift": shift, "gram_width": len(design),
+                  "objective": target_error ** 2 + guard_weight * guard_drift ** 2 + ridge * norm ** 2}
+
+
 def _jacobian(gradients: Callable[[np.ndarray], Any], point: np.ndarray, name: str, rows: int) -> np.ndarray:
     matrix = _finite_rows(gradients(point), name).astype(np.float64, copy=False)
     if matrix.shape != (int(rows), int(point.shape[0])):
