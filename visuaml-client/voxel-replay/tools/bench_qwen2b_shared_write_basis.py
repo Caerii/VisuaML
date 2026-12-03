@@ -38,6 +38,21 @@ def fit_bases(matrices):
     return position_basis[:, :4], feature_right[:4].T, position_singular, feature_singular
 
 
+def collect_training_matrices(exp, layers):
+    matrices = []
+    for entity, old, new in rank_writes.CASES:
+        case = prepare(exp, entity, old, new, rank_writes.DISTRACTOR)
+        if case is None:
+            raise RuntimeError(f"Training cache alignment changed for {entity}")
+        _, prefixes, _, _, _, spans = case
+        window = slice(spans["code"].start, spans["distractor"].start)
+        base, donor = (exp.prefill(prefix) for prefix in prefixes)
+        original = rank_writes.cache_matrix(base, layers, window).cpu().double()
+        desired = rank_writes.cache_matrix(donor, layers, window).cpu().double()
+        matrices.append((desired - original).flatten(1))
+    return matrices
+
+
 @torch.inference_mode()
 def run(args):
     torch.set_num_threads(4)
@@ -54,17 +69,7 @@ def run(args):
     layers = [i for i, kind in enumerate(exp.model.config.text_config.layer_types) if kind == "full_attention"]
     wordings = matched_queries(exp)
     started = perf_counter()
-    matrices = []
-    for entity, old, new in rank_writes.CASES:
-        case = prepare(exp, entity, old, new, rank_writes.DISTRACTOR)
-        if case is None:
-            raise RuntimeError(f"Training cache alignment changed for {entity}")
-        _, prefixes, _, _, _, spans = case
-        window = slice(spans["code"].start, spans["distractor"].start)
-        base, donor = (exp.prefill(prefix) for prefix in prefixes)
-        original = rank_writes.cache_matrix(base, layers, window).cpu().double()
-        desired = rank_writes.cache_matrix(donor, layers, window).cpu().double()
-        matrices.append((desired - original).flatten(1))
+    matrices = collect_training_matrices(exp, layers)
     position, feature, pos_s, feat_s = fit_bases(matrices)
     fit_seconds = perf_counter() - started
     rng = torch.Generator().manual_seed(RANDOM_SEED)
