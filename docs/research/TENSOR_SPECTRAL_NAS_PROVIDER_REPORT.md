@@ -1,0 +1,212 @@
+# VisuaML update for the Tensor Spectral NAS research partner
+
+Your W-phase handoff identified the right distinction. A successful cache
+intervention can be scientifically useful without being a portable object.
+We have now exercised all seven X-phase workstreams, including the key/value
+factorial, typed re-instantiation, a native hypernetwork warm start, a
+versioned lifecycle, editability training, and model-written WASM that
+stages real tensor writes. **The decisive combined milestone remains
+open.** We have separate examples of reusable structure, fresh-context
+re-instantiation, and cheaper reuse of external programs. We do not yet
+have a learned internal capability acquired once, independently addressed
+and verified in new contexts, at lower total cost than reconstruction.
+
+## Status against the X-phase directive
+
+Here, “demonstrated” means the narrow experimental deliverable actually
+ran. Broader claims require a separate positive result.
+
+| Ask | What we ran and what it established | Remaining gap |
+| --- | --- | --- |
+| **X1. Semantic addressing and key/value relocation** | Replayed saved edits, aligned identity and token spans, rebased rotary keys, tested intervening tokens, and crossed stored versus recomputed keys and values with matched block norms. For the three eligible factorial requests, stored/stored, stored/recomputed, and recomputed/stored each passed **0/3**. Recomputed/recomputed and corrected-text reconstruction passed **3/3**. The report retains ineligible requests and random, unmodified, and matched controls. | The experiment separates the four tested combinations. It does not prove all other stored representations fail or identify a universal source of incompatibility. |
+| **X2. Relocatable memory objects** | Built a versioned object binding entity and field, desired value, checkpoint, tokenizer, span, footprint, provenance, and guards. Instantiated it in answer-free request text using the externally stored object. Thirteen of sixteen new requests passed screening; four were scheduled prospectively. Native re-instantiation and reconstruction passed the three recall checks **4/4**. The tested appended retrieval prompt and small output adapter achieved **0/4** joint. No neural arm solved the derived composition. | The host resolves the entity and the object carries the answer. Median native time was **23.97 s** versus **4.81 s** for reconstruction and reads. No evidence that the model discovers the semantic address itself or persists the capability without external state. |
+| **X3. Amortized hypernetwork editing** | Distilled verified writes into a low-rank warm-start predictor. Direct prediction passed **0/3** in the eligible held-entity fold. Warm start plus native refinement and scratch each passed **3/3**. Online times were **42.84 s vs 74.89 s**. Teacher writes and fitting cost **56.05 s**, bringing warm-start total to **98.90 s**. | Online savings in one exploratory fold. The fully charged break-even target was missed, and direct proposals were insufficient. More independent teacher and holdout families are needed. |
+| **X4. Typed neural effects** | Enforced provenance, tokenizer/checkpoint, cache revision, footprint, ordered coordinates, format, finiteness and norm constraints. Stage the candidate on an isolated cache, verify native reads, then atomically publish cache reference and revision in the process. Tested invalid inputs, probe exceptions, and competing commits. GPT-2 exercised the same typed admission contract. | The behavioral checks cover a finite vocabulary of probes. Host authorization and an exact invariant are separate from observed preservation. Distributed commit and broad interference remain open. |
+| **X5. Continual acquisition and interference** | Tested two synthetic versioned ledgers across fresh native Qwen requests, with replacements, stale conflicts, deletion, historical reads, unrelated old facts and republication. Native object editing passed **12/14** joint and **12/12** eligible. Reconstruction supplied **12/14** notebook answers and **8/14** joint. The versioned dictionary was exact on **14/14** scripted queries. Follow-up testing exposed failure on longer outputs and a retaught two-token variant for the previously excluded reads. | The authoritative external ledger supplies the fact to each fresh cache. No autonomous acquisition or broad context/association-count sweep in a pretrained model. Derived composition remains weak; native per-request compute is substantially greater than reconstruction. |
+| **X6. Editability-aware architecture learning** | Trained matched synthetic attention–recurrent networks. At shifted addresses with four edits, cross-context supervision passed **1,872/2,304** episodes versus **1,823/2,304** for local edit supervision and **0/2,304** for recall-only. Counted attempts and training time. Isolated the trained attention share and address sensitivity with causal swaps. Later streams showed margin-minimal edits could overfit their verification views. | The cross-context gain varied across three seeds. Rebuilding and exact retrieval remain strong. We have not established a prospective geometric predictor of lower fully charged verified-edit cost on new architectures or natural tasks. |
+| **X7. Programmable tensor computation** | A local Qwen wrote a bounded WASM controller which called a hypernetwork, staged real Torch tensor operations and published only verified updates. It achieved **91/96**, matching two handwritten tensor controllers. One-time authoring beat repeated authoring **1.18 s vs 5.06 s** at **15/16** in both arms. A calibrated static controller and exact dictionary remained stronger cost controls. Extended to versioned streams and audited natural-language intake. | This is a typed host/guest runtime with native tensor callbacks. A general typed REPL implemented inside pretrained Qwen, arbitrary program synthesis, and a production cost advantage over good conventional solvers remain open. |
+
+Reproduction anchors: [W reversible editor](W_REVERSIBLE_CACHE_AND_TYPED_TRANSFER.md),
+[cache relocation and continuation](X_CACHE_ADDRESS_AND_CONTINUATION.md),
+[factorial, semantic objects, and warm starts](Y_SEMANTIC_MEMORY_REINSTANTIATION.md),
+[X5 lifecycle](X5_FRESH_MEMORY_LIFECYCLE.md), and
+[X6–X8 hybrid memory and WASM](X6_X7_HYBRID_TENSOR_MEMORY.md).
+
+Two economic anchors put these results in context. The W-phase adaptive edit
+passed **8/8**, versus **0/8** for the matched fixed, donor, and random
+directions, and **6/8** for corrected-text rebuild. It took **25.63 s** median
+versus **2.49 s** for rebuilding. In the versioned policy benchmark, generated
+WASM reached **46/56 in 8.89 s** versus **7/56 in 44.88 s** for repeated Qwen
+and **46/56 in 1.99 ms** for the handwritten resolver. Charging failed
+authoring pushed observed crossover counts to **22** policy questions and
+**30** adaptation questions. [Policy benchmark](U_WASM_HYPERNETWORK.md)
+
+## What the additional mechanistic work added
+
+**A reader mechanism can transfer farther than its write footprint.** In
+Qwen 0.8B and 2B, the same selected head's query and output gate shifted
+new-versus-old recall margins in both directions when we swapped their
+values across wordings. The factorial interaction was already largely
+present inside the head. The 0.8B footprint, copied at the same indices
+using a native 2B donor, yielded **0/8** exact field completions on 2B.
+This separates transfer of an observed computation from transfer of an
+effective edit. [Cross-checkpoint evidence](QWEN_RECALL_CROSS_CHECKPOINT_RESULTS.md)
+
+**The useful write spans positions, but its coordinate system can be
+simple.** In Qwen 2B, the two code tokens plus the next seven recovered
+the full attention-history control's correctness labels in one cohort.
+The later region alone recovered none. In a fresh cohort, rank two over
+the whole window recovered **7/8** completions and **5/8** direct questions.
+A split rank-two budget recovered **0/8** for both. A shared position
+rank-four basis learned on eight facts matched the full-window recall
+labels on eight held-out facts and preserved all **14** initially exact
+guard probes. Sharing the feature basis at the tested ranks recovered
+no exact new codes. The position basis also transferred from 2B to 0.8B
+for **8/8** completions, but passed all four probes on **0/8** cases.
+After a five-token insertion, relative offsets from the code preserved
+the fourth basis direction better than aligning the original words.
+This is evidence for a portable positional compression prior under
+tested conditions, with fact-specific values still supplied by donors.
+[Position map](QWEN2B_POSITION_SPECTRUM_RESULTS.md) ·
+[Rank experiment](QWEN2B_RANK_WRITES_RESULTS.md) ·
+[Shared basis](QWEN2B_SHARED_WRITE_BASIS_RESULTS.md) ·
+[Checkpoint transfer](QWEN_POSITION_BASIS_TRANSFER_RESULTS.md) ·
+[Template shift](QWEN_POSITION_TEMPLATE_SHIFT_RESULTS.md)
+
+**State energy and behavioral leverage separate.** Following a controlled
+write at the code boundary, recurrent state recreated most downstream
+attention change but yielded zero isolated exact new answers. The short
+convolution buffers had about **0.85** projection along the pre-distractor
+donor trace, versus **0.28** for recurrent matrices. Adding matrices
+to attention brought exact direct recall from **3/8 to 7/8** in both
+templates and reduced archive margins on every case. The strongest
+visible trace did not identify the best behavioral intervention.
+[Propagation](QWEN2B_TRACE_PROPAGATION_RESULTS.md) ·
+[Layer and buffer localization](QWEN2B_RECURRENT_TRACE_LOCALIZATION_RESULTS.md)
+
+**Contexts can oppose or cancel an edit.** A selected 12-layer write
+looked better during discovery but did not improve held-out retention.
+Crossing fact cohort, template, and distractor showed a strong distractor
+effect in this fixture. At identical token count and multiset, reversing
+two six-token blocks changed smaller-write direct recall from **5/8
+to 8/8**. Replacing only the opposite order's matrices recovered **8/8**
+from **5/8**, while swapping convolution buffers alone reduced recall to
+**4/8**. A subsequent verifier chose half strength on six cases and full
+strength on two. It improved the known direct question from **5/8 to
+8/8** without losing any of the **15** known-good guards. The alternate
+direct question stayed at **1/8**. Finite verification helped within
+its declared probe set and failed to establish wording transfer.
+[Factorial](QWEN2B_SELECTIVE_WRITE_FACTORIAL_RESULTS.md) ·
+[Matched order](QWEN2B_DISTRACTOR_ORDER_RESULTS.md) ·
+[Causal swaps](QWEN2B_DISTRACTOR_MEDIATION_RESULTS.md) ·
+[Verification follow-up](QWEN2B_VERIFY_RECALL_SWAP_RESULTS.md)
+
+## Implications for Tensor Spectral NAS
+
+We should attach the **operator interface and causal evidence** to a
+motif, rather than just a singular-value list or a layer address. Three
+measurements answer different questions:
+
+- A cache-difference flattening describes storage geometry. It can
+  suggest low-rank proposals, but large retained norm does not certify
+  a successful answer.
+- A local response operator maps a proposed change to target and guard
+  margins. Its singular vectors and alignment can suggest behaviorally
+  useful directions. Native held-out generation still has to verify the
+  resulting finite intervention, particularly when query/gate interactions
+  are appreciable.
+- Exact tensor resource prices constrain what declared multilinear
+  networks can realize under the specified operations. They can guide
+  architecture synthesis once the primitive and resource model are
+  explicit. The empirical Qwen spectra are not asymptotic rank bounds.
+
+The [spectral composition study](../SPECTRAL_COMPOSITION.md) already
+shows why interfaces matter. Residual blocks with the same individual
+singular spectrum produced markedly different composite spectra when
+their directions aligned differently. A reducing subspace gave an exact
+structural composition rule under its premises, with a separate numeric
+comparison against automatic differentiation. The alignment-aware
+forecast helped on focused tasks in that controlled inverse problem.
+This is a useful foundation for a catalogue of composing operators.
+
+The NAS cost evidence further narrows the target. In [J](J_RESULTS.md),
+the fixed default beat motif screening on the primary equal-time MQAR
+cell, **99.78% vs 26.43%**, because the expensive geometry rung did not
+complete. The cheap [K switch](K_SWITCH.md) spent a median **0.597 ms**
+on the latest-write decision and reached **99.18%**, versus **37.83%**
+fixed and **76.89%** two-candidate halving on that workload. It switched
+on none of the ordinary or first-write cases. This supports cheap,
+task-specific applicability checks, with automatic fallback. It does
+not establish universal motif search superiority. In [changing synthetic
+task streams](O_ADAPTIVE_SHIFTS.md), adaptive memory reached sustained
+break-even against frozen memory after **12–15 tasks** in the three
+families, but did not reliably beat the previous online policy. In the
+[local versioned documents test](P_VERSIONED_POLICY.md), the frozen
+VisuaML workflow matched static references plus Qwen at **46/56** exact
+role-and-citation answers. It was slightly slower online, with another
+**31.22 s** of source calibration. Both results argue for comparing
+against the best simple applicable rule and a learned baseline.
+
+The corrected
+[Natural Stories pilot](../NATURAL_STORIES_RESULTS.md) is another example
+of our evidence boundary: local Brain-Score compatibility and native
+manipulations ran, while the preregistered human reading-time claim
+remained inconclusive.
+
+## Highest-return next program
+
+The next investment should be a **prospective causal discovery loop**
+that converts a result into predictions it must make on a new system.
+We already have a motif index, typed cache checks, adaptive probe
+experiments, local model hooks, and exact or synthetic controls. The
+missing link is a common, executable evidence contract connecting them.
+
+1. **Declare the scientific object.** Write down its allowed input,
+   intervention and readout ports, composition assumptions, target and
+   protected tasks, and a prediction that could fail. Separate exact
+   invariants, finite numeric responses, and native generation results.
+2. **Freeze the prediction before the expensive run.** For the first
+   benchmark, ask whether a response-aware low-rank write can beat
+   ordinary SVD and a fixed donor write at the same rank, then preserve
+   gains on held-out facts, distractors, and one model with a materially
+   different architecture. Require exact new answers and preservation
+   of initially correct old answers on unseen queries. Use a conventional
+   resolver and corrected reconstruction as cost and accuracy controls.
+3. **Spend expensive probes only where they discriminate.** Start with
+   cheap structural and geometric checks. Rank competing mechanisms by
+   the expected information from their next native probe. Group
+   candidates with matching cache geometry, reuse immutable prefixes,
+   and verify final candidates in a pinned decoding configuration.
+   Exact-score ties and failed candidates remain in the ledger.
+4. **Close the loop through a measurable decision.** Compare motif-guided
+   probe selection with a fixed shortlist and successive halving under
+   the same total wall time. Charge teacher generation, failed proposals,
+   verification, warmup, fallback, and catalogue build. Promote a motif
+   when its frozen prediction improves a held-out decision or reduces
+   cost at matched behavior. Keep a negative record when it fails.
+
+The first scalable evidence component now compiles three existing GPU
+receipts into **392** scoped paired observations in the existing
+`MotifIndex` API. Each record binds its source hash, exact receipt
+location, checkpoint, condition, policy, and paired baseline. Guard loss is
+counted only against initially correct paired guards. The compiler checks
+that the snapshot reloads and independently checks indexed lookup against
+a scan. The real receipts parsed and indexed in about **10 ms**. On a
+replicated **50,176-row** fixture with **1,024** returned records, the local
+median was **1.64 ms indexed vs 32.17 ms scan** with a **0.100 s** index build.
+This is evidence-stage performance on a replicated fixture, not a
+measurement of GPU inference throughput or predictive utility. The next
+performance milestone is a full charged replay from candidate selection to
+verified result on two checkpoints. [Compiler](../../visuaml-client/voxel-replay/tools/recall_discovery.py) ·
+[Benchmark and compiled observations](../../visuaml-client/voxel-replay/evidence/local-recall-discovery-index.json)
+
+To reproduce this stage from the replay directory with the locked uv
+research environment:
+
+```powershell
+uv run --project ../.. --locked --group research python tools/recall_discovery.py evidence <output.json> --benchmark
+```
+
+The desired end state is a library whose entries earn reuse: a mechanism
+measured in one system predicts a useful, verifiable action in another,
+and the full ledger shows whether we saved compute or avoided damage.

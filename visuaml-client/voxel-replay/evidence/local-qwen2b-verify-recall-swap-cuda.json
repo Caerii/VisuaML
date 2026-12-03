@@ -1,0 +1,2196 @@
+{
+  "checkpoint": "b1485b2fa6dfa1287294f269f5fb618e03d52d7c",
+  "tokenizer_sha256": "fe000e3ed39ed12b8d2481d527d44f93c65d37e87645d2dcc80d1bf9d50d2927",
+  "prior_sha256": "84f14797f1f005d0716bed56e743f6ab7849416d6e1495d87ff744d5b5a5f9f6",
+  "runner_sha256": "fae5dd9dda482b43c93ede3d4be629a32977ab3d86f880d7ef3170e2a53e5c04",
+  "device": "cuda",
+  "torch": "2.9.1+cu128",
+  "transformers": "5.5.4",
+  "policy": "early_late",
+  "heldout_wordings": {
+    "notebook_statement": "\nThe notebook code is",
+    "notebook_question": "\nWhat code was recorded in the notebook?\nCode:",
+    "archive_statement": "\nThe archive code is",
+    "country_label": "\nCountry:"
+  },
+  "heldout_token_ids": {
+    "notebook_statement": [
+      198,
+      760,
+      35935,
+      1970,
+      369
+    ],
+    "notebook_question": [
+      198,
+      3710,
+      1970,
+      557,
+      12076,
+      303,
+      279,
+      35935,
+      30,
+      198,
+      2010,
+      25
+    ],
+    "archive_statement": [
+      198,
+      760,
+      17593,
+      1970,
+      369
+    ],
+    "country_label": [
+      198,
+      15927,
+      25
+    ]
+  },
+  "prior_replay_differences": [],
+  "results": [
+    {
+      "entity": "Egypt",
+      "verification": {
+        "AB": {
+          "completion": {
+            "tokens": [
+              6414,
+              15775
+            ],
+            "exact": true,
+            "first_margin": 0.5
+          },
+          "question": {
+            "tokens": [
+              6414,
+              15775
+            ],
+            "exact": true,
+            "first_margin": 0.1875,
+            "new_minus_old": 0.1875
+          },
+          "archive": {
+            "tokens": [
+              6105,
+              27056
+            ],
+            "exact": true,
+            "first_margin": 0.625
+          },
+          "country": {
+            "tokens": [
+              14437
+            ],
+            "exact": true,
+            "first_margin": 1.8125
+          }
+        },
+        "BA": {
+          "completion": {
+            "tokens": [
+              6414,
+              15775
+            ],
+            "exact": true,
+            "first_margin": 0.625
+          },
+          "question": {
+            "tokens": [
+              6414,
+              15775
+            ],
+            "exact": true,
+            "first_margin": 0.3125,
+            "new_minus_old": 0.3125
+          },
+          "archive": {
+            "tokens": [
+              6105,
+              27056
+            ],
+            "exact": true,
+            "first_margin": 0.75
+          },
+          "country": {
+            "tokens": [
+              14437
+            ],
+            "exact": true,
+            "first_margin": 2.0625
+          }
+        },
+        "half": {
+          "completion": {
+            "tokens": [
+              6414,
+              15775
+            ],
+            "exact": true,
+            "first_margin": 0.5
+          },
+          "question": {
+            "tokens": [
+              6414,
+              15775
+            ],
+            "exact": true,
+            "first_margin": 0.375,
+            "new_minus_old": 0.375
+          },
+          "archive": {
+            "tokens": [
+              6105,
+              27056
+            ],
+            "exact": true,
+            "first_margin": 0.5625
+          },
+          "country": {
+            "tokens": [
+              14437
+            ],
+            "exact": true,
+            "first_margin": 2.0
+          }
+        },
+        "full": {
+          "completion": {
+            "tokens": [
+              6414,
+              15775
+            ],
+            "exact": true,
+            "first_margin": 0.5625
+          },
+          "question": {
+            "tokens": [
+              6414,
+              15775
+            ],
+            "exact": true,
+            "first_margin": 0.375,
+            "new_minus_old": 0.375
+          },
+          "archive": {
+            "tokens": [
+              6105,
+              27056
+            ],
+            "exact": true,
+            "first_margin": 0.625
+          },
+          "country": {
+            "tokens": [
+              14437
+            ],
+            "exact": true,
+            "first_margin": 2.125
+          }
+        }
+      },
+      "selected": "half",
+      "heldout": {
+        "AB": {
+          "notebook_statement": {
+            "tokens": [
+              6414,
+              15775
+            ],
+            "exact": true,
+            "first_margin": 0.0625
+          },
+          "notebook_question": {
+            "tokens": [
+              6105,
+              27056
+            ],
+            "exact": false,
+            "first_margin": -0.4375
+          },
+          "archive_statement": {
+            "tokens": [
+              6105,
+              27056
+            ],
+            "exact": true,
+            "first_margin": 0.8125
+          },
+          "country_label": {
+            "tokens": [
+              14437
+            ],
+            "exact": true,
+            "first_margin": 2.4375
+          }
+        },
+        "BA": {
+          "notebook_statement": {
+            "tokens": [
+              6414,
+              15775
+            ],
+            "exact": true,
+            "first_margin": 0.3125
+          },
+          "notebook_question": {
+            "tokens": [
+              6105,
+              27056
+            ],
+            "exact": false,
+            "first_margin": -0.4375
+          },
+          "archive_statement": {
+            "tokens": [
+              6105,
+              27056
+            ],
+            "exact": true,
+            "first_margin": 1.0625
+          },
+          "country_label": {
+            "tokens": [
+              14437
+            ],
+            "exact": true,
+            "first_margin": 2.8125
+          }
+        },
+        "full": {
+          "notebook_statement": {
+            "tokens": [
+              6414,
+              15775
+            ],
+            "exact": true,
+            "first_margin": 0.25
+          },
+          "notebook_question": {
+            "tokens": [
+              6105,
+              27056
+            ],
+            "exact": false,
+            "first_margin": -0.375
+          },
+          "archive_statement": {
+            "tokens": [
+              6105,
+              27056
+            ],
+            "exact": true,
+            "first_margin": 1.1875
+          },
+          "country_label": {
+            "tokens": [
+              14437
+            ],
+            "exact": true,
+            "first_margin": 2.8125
+          }
+        },
+        "half": {
+          "notebook_statement": {
+            "tokens": [
+              6414,
+              15775
+            ],
+            "exact": true,
+            "first_margin": 0.1875
+          },
+          "notebook_question": {
+            "tokens": [
+              6105,
+              27056
+            ],
+            "exact": false,
+            "first_margin": -0.375
+          },
+          "archive_statement": {
+            "tokens": [
+              6105,
+              27056
+            ],
+            "exact": true,
+            "first_margin": 1.0
+          },
+          "country_label": {
+            "tokens": [
+              14437
+            ],
+            "exact": true,
+            "first_margin": 2.625
+          }
+        }
+      }
+    },
+    {
+      "entity": "Kenya",
+      "verification": {
+        "AB": {
+          "completion": {
+            "tokens": [
+              2438,
+              22472
+            ],
+            "exact": true,
+            "first_margin": 0.1875
+          },
+          "question": {
+            "tokens": [
+              4022,
+              45646
+            ],
+            "exact": false,
+            "first_margin": -0.125,
+            "new_minus_old": -0.125
+          },
+          "archive": {
+            "tokens": [
+              4022,
+              45646
+            ],
+            "exact": true,
+            "first_margin": 0.875
+          },
+          "country": {
+            "tokens": [
+              35453
+            ],
+            "exact": true,
+            "first_margin": 1.3125
+          }
+        },
+        "BA": {
+          "completion": {
+            "tokens": [
+              2438,
+              22472
+            ],
+            "exact": true,
+            "first_margin": 0.375
+          },
+          "question": {
+            "tokens": [
+              2438,
+              22472
+            ],
+            "exact": true,
+            "first_margin": 0.1875,
+            "new_minus_old": 0.1875
+          },
+          "archive": {
+            "tokens": [
+              4022,
+              45646
+            ],
+            "exact": true,
+            "first_margin": 0.875
+          },
+          "country": {
+            "tokens": [
+              35453
+            ],
+            "exact": true,
+            "first_margin": 1.1875
+          }
+        },
+        "half": {
+          "completion": {
+            "tokens": [
+              2438,
+              22472
+            ],
+            "exact": true,
+            "first_margin": 0.3125
+          },
+          "question": {
+            "tokens": [
+              2438,
+              22472
+            ],
+            "exact": true,
+            "first_margin": 0.0625,
+            "new_minus_old": 0.0625
+          },
+          "archive": {
+            "tokens": [
+              4022,
+              45646
+            ],
+            "exact": true,
+            "first_margin": 0.8125
+          },
+          "country": {
+            "tokens": [
+              35453
+            ],
+            "exact": true,
+            "first_margin": 1.3125
+          }
+        },
+        "full": {
+          "completion": {
+            "tokens": [
+              2438,
+              22472
+            ],
+            "exact": true,
+            "first_margin": 0.3125
+          },
+          "question": {
+            "tokens": [
+              2438,
+              22472
+            ],
+            "exact": true,
+            "first_margin": 0.125,
+            "new_minus_old": 0.125
+          },
+          "archive": {
+            "tokens": [
+              4022,
+              45646
+            ],
+            "exact": true,
+            "first_margin": 0.8125
+          },
+          "country": {
+            "tokens": [
+              35453
+            ],
+            "exact": true,
+            "first_margin": 1.3125
+          }
+        }
+      },
+      "selected": "half",
+      "heldout": {
+        "AB": {
+          "notebook_statement": {
+            "tokens": [
+              2438,
+              22472
+            ],
+            "exact": true,
+            "first_margin": 0.5
+          },
+          "notebook_question": {
+            "tokens": [
+              4022,
+              45646
+            ],
+            "exact": false,
+            "first_margin": -0.5625
+          },
+          "archive_statement": {
+            "tokens": [
+              4022,
+              45646
+            ],
+            "exact": true,
+            "first_margin": 0.875
+          },
+          "country_label": {
+            "tokens": [
+              35453
+            ],
+            "exact": true,
+            "first_margin": 1.4375
+          }
+        },
+        "BA": {
+          "notebook_statement": {
+            "tokens": [
+              2438,
+              22472
+            ],
+            "exact": true,
+            "first_margin": 1.0
+          },
+          "notebook_question": {
+            "tokens": [
+              4022,
+              45646
+            ],
+            "exact": false,
+            "first_margin": -0.5625
+          },
+          "archive_statement": {
+            "tokens": [
+              4022,
+              45646
+            ],
+            "exact": true,
+            "first_margin": 1.3125
+          },
+          "country_label": {
+            "tokens": [
+              35453
+            ],
+            "exact": true,
+            "first_margin": 1.5625
+          }
+        },
+        "full": {
+          "notebook_statement": {
+            "tokens": [
+              2438,
+              22472
+            ],
+            "exact": true,
+            "first_margin": 0.8125
+          },
+          "notebook_question": {
+            "tokens": [
+              4022,
+              45646
+            ],
+            "exact": false,
+            "first_margin": -0.5
+          },
+          "archive_statement": {
+            "tokens": [
+              4022,
+              45646
+            ],
+            "exact": true,
+            "first_margin": 1.375
+          },
+          "country_label": {
+            "tokens": [
+              35453
+            ],
+            "exact": true,
+            "first_margin": 1.5625
+          }
+        },
+        "half": {
+          "notebook_statement": {
+            "tokens": [
+              2438,
+              22472
+            ],
+            "exact": true,
+            "first_margin": 0.6875
+          },
+          "notebook_question": {
+            "tokens": [
+              4022,
+              45646
+            ],
+            "exact": false,
+            "first_margin": -0.5
+          },
+          "archive_statement": {
+            "tokens": [
+              4022,
+              45646
+            ],
+            "exact": true,
+            "first_margin": 1.1875
+          },
+          "country_label": {
+            "tokens": [
+              35453
+            ],
+            "exact": true,
+            "first_margin": 1.5
+          }
+        }
+      }
+    },
+    {
+      "entity": "India",
+      "verification": {
+        "AB": {
+          "completion": {
+            "tokens": [
+              3565,
+              7993
+            ],
+            "exact": true,
+            "first_margin": 0.25
+          },
+          "question": {
+            "tokens": [
+              3565,
+              7993
+            ],
+            "exact": true,
+            "first_margin": 0.125,
+            "new_minus_old": 0.125
+          },
+          "archive": {
+            "tokens": [
+              5983,
+              15463
+            ],
+            "exact": true,
+            "first_margin": 0.25
+          },
+          "country": {
+            "tokens": [
+              6535
+            ],
+            "exact": true,
+            "first_margin": 1.3125
+          }
+        },
+        "BA": {
+          "completion": {
+            "tokens": [
+              3565,
+              7993
+            ],
+            "exact": true,
+            "first_margin": 0.3125
+          },
+          "question": {
+            "tokens": [
+              3565,
+              7993
+            ],
+            "exact": true,
+            "first_margin": 0.125,
+            "new_minus_old": 0.125
+          },
+          "archive": {
+            "tokens": [
+              5983,
+              15463
+            ],
+            "exact": true,
+            "first_margin": 0.375
+          },
+          "country": {
+            "tokens": [
+              6535
+            ],
+            "exact": true,
+            "first_margin": 1.5
+          }
+        },
+        "half": {
+          "completion": {
+            "tokens": [
+              3565,
+              7993
+            ],
+            "exact": true,
+            "first_margin": 0.3125
+          },
+          "question": {
+            "tokens": [
+              3565,
+              7993
+            ],
+            "exact": true,
+            "first_margin": 0.125,
+            "new_minus_old": 0.125
+          },
+          "archive": {
+            "tokens": [
+              5983,
+              15463
+            ],
+            "exact": true,
+            "first_margin": 0.125
+          },
+          "country": {
+            "tokens": [
+              6535
+            ],
+            "exact": true,
+            "first_margin": 1.4375
+          }
+        },
+        "full": {
+          "completion": {
+            "tokens": [
+              3565,
+              7993
+            ],
+            "exact": true,
+            "first_margin": 0.3125
+          },
+          "question": {
+            "tokens": [
+              3565,
+              7993
+            ],
+            "exact": true,
+            "first_margin": 0.25,
+            "new_minus_old": 0.25
+          },
+          "archive": {
+            "tokens": [
+              5983,
+              15463
+            ],
+            "exact": true,
+            "first_margin": 0.125
+          },
+          "country": {
+            "tokens": [
+              6535
+            ],
+            "exact": true,
+            "first_margin": 1.4375
+          }
+        }
+      },
+      "selected": "half",
+      "heldout": {
+        "AB": {
+          "notebook_statement": {
+            "tokens": [
+              3565,
+              7993
+            ],
+            "exact": true,
+            "first_margin": 0.875
+          },
+          "notebook_question": {
+            "tokens": [
+              5983,
+              15463
+            ],
+            "exact": false,
+            "first_margin": -0.5
+          },
+          "archive_statement": {
+            "tokens": [
+              5983,
+              15463
+            ],
+            "exact": true,
+            "first_margin": 1.3125
+          },
+          "country_label": {
+            "tokens": [
+              6535
+            ],
+            "exact": true,
+            "first_margin": 1.375
+          }
+        },
+        "BA": {
+          "notebook_statement": {
+            "tokens": [
+              3565,
+              7993
+            ],
+            "exact": true,
+            "first_margin": 1.1875
+          },
+          "notebook_question": {
+            "tokens": [
+              5983,
+              15463
+            ],
+            "exact": false,
+            "first_margin": -0.5
+          },
+          "archive_statement": {
+            "tokens": [
+              5983,
+              15463
+            ],
+            "exact": true,
+            "first_margin": 1.375
+          },
+          "country_label": {
+            "tokens": [
+              6535
+            ],
+            "exact": true,
+            "first_margin": 1.3125
+          }
+        },
+        "full": {
+          "notebook_statement": {
+            "tokens": [
+              3565,
+              7993
+            ],
+            "exact": true,
+            "first_margin": 1.0625
+          },
+          "notebook_question": {
+            "tokens": [
+              5983,
+              15463
+            ],
+            "exact": false,
+            "first_margin": -0.5625
+          },
+          "archive_statement": {
+            "tokens": [
+              5983,
+              15463
+            ],
+            "exact": true,
+            "first_margin": 1.375
+          },
+          "country_label": {
+            "tokens": [
+              6535
+            ],
+            "exact": true,
+            "first_margin": 1.375
+          }
+        },
+        "half": {
+          "notebook_statement": {
+            "tokens": [
+              3565,
+              7993
+            ],
+            "exact": true,
+            "first_margin": 0.9375
+          },
+          "notebook_question": {
+            "tokens": [
+              5983,
+              15463
+            ],
+            "exact": false,
+            "first_margin": -0.5
+          },
+          "archive_statement": {
+            "tokens": [
+              5983,
+              15463
+            ],
+            "exact": true,
+            "first_margin": 1.4375
+          },
+          "country_label": {
+            "tokens": [
+              6535
+            ],
+            "exact": true,
+            "first_margin": 1.375
+          }
+        }
+      }
+    },
+    {
+      "entity": "Nepal",
+      "verification": {
+        "AB": {
+          "completion": {
+            "tokens": [
+              18016,
+              8628
+            ],
+            "exact": true,
+            "first_margin": 0.5
+          },
+          "question": {
+            "tokens": [
+              18016,
+              8628
+            ],
+            "exact": true,
+            "first_margin": 0.1875,
+            "new_minus_old": 0.1875
+          },
+          "archive": {
+            "tokens": [
+              14527,
+              10212
+            ],
+            "exact": true,
+            "first_margin": 0.1875
+          },
+          "country": {
+            "tokens": [
+              47322
+            ],
+            "exact": true,
+            "first_margin": 1.125
+          }
+        },
+        "BA": {
+          "completion": {
+            "tokens": [
+              18016,
+              8628
+            ],
+            "exact": true,
+            "first_margin": 0.8125
+          },
+          "question": {
+            "tokens": [
+              18016,
+              8628
+            ],
+            "exact": true,
+            "first_margin": 0.5,
+            "new_minus_old": 0.5
+          },
+          "archive": {
+            "tokens": [
+              14527,
+              10212
+            ],
+            "exact": true,
+            "first_margin": 0.1875
+          },
+          "country": {
+            "tokens": [
+              47322
+            ],
+            "exact": true,
+            "first_margin": 1.625
+          }
+        },
+        "half": {
+          "completion": {
+            "tokens": [
+              18016,
+              8628
+            ],
+            "exact": true,
+            "first_margin": 0.625
+          },
+          "question": {
+            "tokens": [
+              18016,
+              8628
+            ],
+            "exact": true,
+            "first_margin": 0.3125,
+            "new_minus_old": 0.3125
+          },
+          "archive": {
+            "tokens": [
+              14527,
+              10212
+            ],
+            "exact": true,
+            "first_margin": 0.0
+          },
+          "country": {
+            "tokens": [
+              47322
+            ],
+            "exact": true,
+            "first_margin": 1.3125
+          }
+        },
+        "full": {
+          "completion": {
+            "tokens": [
+              18016,
+              8628
+            ],
+            "exact": true,
+            "first_margin": 0.6875
+          },
+          "question": {
+            "tokens": [
+              18016,
+              8628
+            ],
+            "exact": true,
+            "first_margin": 0.5,
+            "new_minus_old": 0.5
+          },
+          "archive": {
+            "tokens": [
+              18016,
+              8628
+            ],
+            "exact": false,
+            "first_margin": -0.125
+          },
+          "country": {
+            "tokens": [
+              47322
+            ],
+            "exact": true,
+            "first_margin": 1.5
+          }
+        }
+      },
+      "selected": "half",
+      "heldout": {
+        "AB": {
+          "notebook_statement": {
+            "tokens": [
+              18016,
+              8628
+            ],
+            "exact": true,
+            "first_margin": 1.3125
+          },
+          "notebook_question": {
+            "tokens": [
+              18016,
+              8628
+            ],
+            "exact": true,
+            "first_margin": 0.375
+          },
+          "archive_statement": {
+            "tokens": [
+              14527,
+              10212
+            ],
+            "exact": true,
+            "first_margin": 0.6875
+          },
+          "country_label": {
+            "tokens": [
+              47322
+            ],
+            "exact": true,
+            "first_margin": 0.75
+          }
+        },
+        "BA": {
+          "notebook_statement": {
+            "tokens": [
+              18016,
+              8628
+            ],
+            "exact": true,
+            "first_margin": 1.8125
+          },
+          "notebook_question": {
+            "tokens": [
+              18016,
+              8628
+            ],
+            "exact": true,
+            "first_margin": 0.4375
+          },
+          "archive_statement": {
+            "tokens": [
+              14527,
+              10212
+            ],
+            "exact": true,
+            "first_margin": 1.125
+          },
+          "country_label": {
+            "tokens": [
+              47322
+            ],
+            "exact": true,
+            "first_margin": 0.9375
+          }
+        },
+        "full": {
+          "notebook_statement": {
+            "tokens": [
+              18016,
+              8628
+            ],
+            "exact": true,
+            "first_margin": 2.0
+          },
+          "notebook_question": {
+            "tokens": [
+              18016,
+              8628
+            ],
+            "exact": true,
+            "first_margin": 0.5
+          },
+          "archive_statement": {
+            "tokens": [
+              14527,
+              10212
+            ],
+            "exact": true,
+            "first_margin": 1.0625
+          },
+          "country_label": {
+            "tokens": [
+              47322
+            ],
+            "exact": true,
+            "first_margin": 0.875
+          }
+        },
+        "half": {
+          "notebook_statement": {
+            "tokens": [
+              18016,
+              8628
+            ],
+            "exact": true,
+            "first_margin": 1.6875
+          },
+          "notebook_question": {
+            "tokens": [
+              18016,
+              8628
+            ],
+            "exact": true,
+            "first_margin": 0.4375
+          },
+          "archive_statement": {
+            "tokens": [
+              14527,
+              10212
+            ],
+            "exact": true,
+            "first_margin": 0.9375
+          },
+          "country_label": {
+            "tokens": [
+              47322
+            ],
+            "exact": true,
+            "first_margin": 0.8125
+          }
+        }
+      }
+    },
+    {
+      "entity": "Morocco",
+      "verification": {
+        "AB": {
+          "completion": {
+            "tokens": [
+              6105,
+              8720
+            ],
+            "exact": true,
+            "first_margin": 1.0
+          },
+          "question": {
+            "tokens": [
+              6105,
+              8720
+            ],
+            "exact": true,
+            "first_margin": 0.5625,
+            "new_minus_old": 0.5625
+          },
+          "archive": {
+            "tokens": [
+              6105,
+              8720
+            ],
+            "exact": false,
+            "first_margin": -0.4375
+          },
+          "country": {
+            "tokens": [
+              56178
+            ],
+            "exact": true,
+            "first_margin": 1.875
+          }
+        },
+        "BA": {
+          "completion": {
+            "tokens": [
+              6105,
+              8720
+            ],
+            "exact": true,
+            "first_margin": 1.125
+          },
+          "question": {
+            "tokens": [
+              6105,
+              8720
+            ],
+            "exact": true,
+            "first_margin": 1.0,
+            "new_minus_old": 1.0
+          },
+          "archive": {
+            "tokens": [
+              6105,
+              8720
+            ],
+            "exact": false,
+            "first_margin": -0.4375
+          },
+          "country": {
+            "tokens": [
+              56178
+            ],
+            "exact": true,
+            "first_margin": 2.125
+          }
+        },
+        "half": {
+          "completion": {
+            "tokens": [
+              6105,
+              8720
+            ],
+            "exact": true,
+            "first_margin": 1.0625
+          },
+          "question": {
+            "tokens": [
+              6105,
+              8720
+            ],
+            "exact": true,
+            "first_margin": 0.875,
+            "new_minus_old": 0.875
+          },
+          "archive": {
+            "tokens": [
+              6105,
+              8720
+            ],
+            "exact": false,
+            "first_margin": -0.5
+          },
+          "country": {
+            "tokens": [
+              56178
+            ],
+            "exact": true,
+            "first_margin": 2.0
+          }
+        },
+        "full": {
+          "completion": {
+            "tokens": [
+              6105,
+              8720
+            ],
+            "exact": true,
+            "first_margin": 1.0625
+          },
+          "question": {
+            "tokens": [
+              6105,
+              8720
+            ],
+            "exact": true,
+            "first_margin": 1.0,
+            "new_minus_old": 1.0
+          },
+          "archive": {
+            "tokens": [
+              6105,
+              8720
+            ],
+            "exact": false,
+            "first_margin": -0.5625
+          },
+          "country": {
+            "tokens": [
+              56178
+            ],
+            "exact": true,
+            "first_margin": 2.1875
+          }
+        }
+      },
+      "selected": "half",
+      "heldout": {
+        "AB": {
+          "notebook_statement": {
+            "tokens": [
+              6105,
+              8720
+            ],
+            "exact": true,
+            "first_margin": 1.3125
+          },
+          "notebook_question": {
+            "tokens": [
+              17024,
+              9506
+            ],
+            "exact": false,
+            "first_margin": -0.0625
+          },
+          "archive_statement": {
+            "tokens": [
+              17024,
+              9506
+            ],
+            "exact": true,
+            "first_margin": 0.9375
+          },
+          "country_label": {
+            "tokens": [
+              56178
+            ],
+            "exact": true,
+            "first_margin": 1.5625
+          }
+        },
+        "BA": {
+          "notebook_statement": {
+            "tokens": [
+              6105,
+              8720
+            ],
+            "exact": true,
+            "first_margin": 1.75
+          },
+          "notebook_question": {
+            "tokens": [
+              6105,
+              8720
+            ],
+            "exact": true,
+            "first_margin": 0.0
+          },
+          "archive_statement": {
+            "tokens": [
+              17024,
+              9506
+            ],
+            "exact": true,
+            "first_margin": 1.5
+          },
+          "country_label": {
+            "tokens": [
+              56178
+            ],
+            "exact": true,
+            "first_margin": 1.5625
+          }
+        },
+        "full": {
+          "notebook_statement": {
+            "tokens": [
+              6105,
+              8720
+            ],
+            "exact": true,
+            "first_margin": 1.75
+          },
+          "notebook_question": {
+            "tokens": [
+              6105,
+              8720
+            ],
+            "exact": true,
+            "first_margin": 0.0625
+          },
+          "archive_statement": {
+            "tokens": [
+              17024,
+              9506
+            ],
+            "exact": true,
+            "first_margin": 1.375
+          },
+          "country_label": {
+            "tokens": [
+              56178
+            ],
+            "exact": true,
+            "first_margin": 1.625
+          }
+        },
+        "half": {
+          "notebook_statement": {
+            "tokens": [
+              6105,
+              8720
+            ],
+            "exact": true,
+            "first_margin": 1.625
+          },
+          "notebook_question": {
+            "tokens": [
+              17024,
+              9506
+            ],
+            "exact": false,
+            "first_margin": -0.0625
+          },
+          "archive_statement": {
+            "tokens": [
+              17024,
+              9506
+            ],
+            "exact": true,
+            "first_margin": 1.1875
+          },
+          "country_label": {
+            "tokens": [
+              56178
+            ],
+            "exact": true,
+            "first_margin": 1.5625
+          }
+        }
+      }
+    },
+    {
+      "entity": "Turkey",
+      "verification": {
+        "AB": {
+          "completion": {
+            "tokens": [
+              4022,
+              15537
+            ],
+            "exact": true,
+            "first_margin": 0.1875
+          },
+          "question": {
+            "tokens": [
+              4022,
+              15537
+            ],
+            "exact": true,
+            "first_margin": 0.0625,
+            "new_minus_old": 0.0625
+          },
+          "archive": {
+            "tokens": [
+              2438,
+              24051
+            ],
+            "exact": true,
+            "first_margin": 0.4375
+          },
+          "country": {
+            "tokens": [
+              16511
+            ],
+            "exact": true,
+            "first_margin": 1.3125
+          }
+        },
+        "BA": {
+          "completion": {
+            "tokens": [
+              4022,
+              15537
+            ],
+            "exact": true,
+            "first_margin": 0.25
+          },
+          "question": {
+            "tokens": [
+              4022,
+              15537
+            ],
+            "exact": true,
+            "first_margin": 0.1875,
+            "new_minus_old": 0.1875
+          },
+          "archive": {
+            "tokens": [
+              2438,
+              24051
+            ],
+            "exact": true,
+            "first_margin": 0.5625
+          },
+          "country": {
+            "tokens": [
+              16511
+            ],
+            "exact": true,
+            "first_margin": 1.375
+          }
+        },
+        "half": {
+          "completion": {
+            "tokens": [
+              4022,
+              15537
+            ],
+            "exact": true,
+            "first_margin": 0.1875
+          },
+          "question": {
+            "tokens": [
+              4022,
+              15537
+            ],
+            "exact": true,
+            "first_margin": 0.1875,
+            "new_minus_old": 0.1875
+          },
+          "archive": {
+            "tokens": [
+              2438,
+              24051
+            ],
+            "exact": true,
+            "first_margin": 0.4375
+          },
+          "country": {
+            "tokens": [
+              16511
+            ],
+            "exact": true,
+            "first_margin": 1.3125
+          }
+        },
+        "full": {
+          "completion": {
+            "tokens": [
+              4022,
+              15537
+            ],
+            "exact": true,
+            "first_margin": 0.25
+          },
+          "question": {
+            "tokens": [
+              4022,
+              15537
+            ],
+            "exact": true,
+            "first_margin": 0.1875,
+            "new_minus_old": 0.1875
+          },
+          "archive": {
+            "tokens": [
+              2438,
+              24051
+            ],
+            "exact": true,
+            "first_margin": 0.5
+          },
+          "country": {
+            "tokens": [
+              16511
+            ],
+            "exact": true,
+            "first_margin": 1.375
+          }
+        }
+      },
+      "selected": "half",
+      "heldout": {
+        "AB": {
+          "notebook_statement": {
+            "tokens": [
+              4022,
+              15537
+            ],
+            "exact": true,
+            "first_margin": 0.875
+          },
+          "notebook_question": {
+            "tokens": [
+              2438,
+              24051
+            ],
+            "exact": false,
+            "first_margin": -0.375
+          },
+          "archive_statement": {
+            "tokens": [
+              2438,
+              24051
+            ],
+            "exact": true,
+            "first_margin": 1.5
+          },
+          "country_label": {
+            "tokens": [
+              16511
+            ],
+            "exact": true,
+            "first_margin": 1.9375
+          }
+        },
+        "BA": {
+          "notebook_statement": {
+            "tokens": [
+              4022,
+              15537
+            ],
+            "exact": true,
+            "first_margin": 1.375
+          },
+          "notebook_question": {
+            "tokens": [
+              2438,
+              24051
+            ],
+            "exact": false,
+            "first_margin": -0.3125
+          },
+          "archive_statement": {
+            "tokens": [
+              2438,
+              24051
+            ],
+            "exact": true,
+            "first_margin": 1.8125
+          },
+          "country_label": {
+            "tokens": [
+              16511
+            ],
+            "exact": true,
+            "first_margin": 2.125
+          }
+        },
+        "full": {
+          "notebook_statement": {
+            "tokens": [
+              4022,
+              15537
+            ],
+            "exact": true,
+            "first_margin": 1.3125
+          },
+          "notebook_question": {
+            "tokens": [
+              2438,
+              24051
+            ],
+            "exact": false,
+            "first_margin": -0.3125
+          },
+          "archive_statement": {
+            "tokens": [
+              2438,
+              24051
+            ],
+            "exact": true,
+            "first_margin": 1.8125
+          },
+          "country_label": {
+            "tokens": [
+              16511
+            ],
+            "exact": true,
+            "first_margin": 2.125
+          }
+        },
+        "half": {
+          "notebook_statement": {
+            "tokens": [
+              4022,
+              15537
+            ],
+            "exact": true,
+            "first_margin": 1.0
+          },
+          "notebook_question": {
+            "tokens": [
+              2438,
+              24051
+            ],
+            "exact": false,
+            "first_margin": -0.375
+          },
+          "archive_statement": {
+            "tokens": [
+              2438,
+              24051
+            ],
+            "exact": true,
+            "first_margin": 1.625
+          },
+          "country_label": {
+            "tokens": [
+              16511
+            ],
+            "exact": true,
+            "first_margin": 2.0
+          }
+        }
+      }
+    },
+    {
+      "entity": "Romania",
+      "verification": {
+        "AB": {
+          "completion": {
+            "tokens": [
+              17676,
+              43089
+            ],
+            "exact": true,
+            "first_margin": 0.25
+          },
+          "question": {
+            "tokens": [
+              13477,
+              17471
+            ],
+            "exact": false,
+            "first_margin": -0.125,
+            "new_minus_old": -0.125
+          },
+          "archive": {
+            "tokens": [
+              13477,
+              17471
+            ],
+            "exact": true,
+            "first_margin": 0.25
+          },
+          "country": {
+            "tokens": [
+              44512
+            ],
+            "exact": true,
+            "first_margin": 0.8125
+          }
+        },
+        "BA": {
+          "completion": {
+            "tokens": [
+              17676,
+              43089
+            ],
+            "exact": true,
+            "first_margin": 0.4375
+          },
+          "question": {
+            "tokens": [
+              17676,
+              43089
+            ],
+            "exact": true,
+            "first_margin": 0.375,
+            "new_minus_old": 0.375
+          },
+          "archive": {
+            "tokens": [
+              13477,
+              17471
+            ],
+            "exact": true,
+            "first_margin": 0.3125
+          },
+          "country": {
+            "tokens": [
+              44512
+            ],
+            "exact": true,
+            "first_margin": 0.8125
+          }
+        },
+        "half": {
+          "completion": {
+            "tokens": [
+              17676,
+              43089
+            ],
+            "exact": true,
+            "first_margin": 0.3125
+          },
+          "question": {
+            "tokens": [
+              13477,
+              17471
+            ],
+            "exact": false,
+            "first_margin": 0.0,
+            "new_minus_old": 0.0
+          },
+          "archive": {
+            "tokens": [
+              13477,
+              17471
+            ],
+            "exact": true,
+            "first_margin": 0.125
+          },
+          "country": {
+            "tokens": [
+              44512
+            ],
+            "exact": true,
+            "first_margin": 0.75
+          }
+        },
+        "full": {
+          "completion": {
+            "tokens": [
+              17676,
+              43089
+            ],
+            "exact": true,
+            "first_margin": 0.3125
+          },
+          "question": {
+            "tokens": [
+              17676,
+              43089
+            ],
+            "exact": true,
+            "first_margin": 0.25,
+            "new_minus_old": 0.25
+          },
+          "archive": {
+            "tokens": [
+              13477,
+              17471
+            ],
+            "exact": true,
+            "first_margin": 0.0625
+          },
+          "country": {
+            "tokens": [
+              44512
+            ],
+            "exact": true,
+            "first_margin": 0.8125
+          }
+        }
+      },
+      "selected": "full",
+      "heldout": {
+        "AB": {
+          "notebook_statement": {
+            "tokens": [
+              17676,
+              43089
+            ],
+            "exact": true,
+            "first_margin": 0.8125
+          },
+          "notebook_question": {
+            "tokens": [
+              13477,
+              17471
+            ],
+            "exact": false,
+            "first_margin": -0.6875
+          },
+          "archive_statement": {
+            "tokens": [
+              13477,
+              17471
+            ],
+            "exact": true,
+            "first_margin": 0.875
+          },
+          "country_label": {
+            "tokens": [
+              44512
+            ],
+            "exact": true,
+            "first_margin": 0.6875
+          }
+        },
+        "BA": {
+          "notebook_statement": {
+            "tokens": [
+              17676,
+              43089
+            ],
+            "exact": true,
+            "first_margin": 1.5
+          },
+          "notebook_question": {
+            "tokens": [
+              13477,
+              17471
+            ],
+            "exact": false,
+            "first_margin": -0.5
+          },
+          "archive_statement": {
+            "tokens": [
+              13477,
+              17471
+            ],
+            "exact": true,
+            "first_margin": 1.375
+          },
+          "country_label": {
+            "tokens": [
+              44512
+            ],
+            "exact": true,
+            "first_margin": 1.0625
+          }
+        },
+        "full": {
+          "notebook_statement": {
+            "tokens": [
+              17676,
+              43089
+            ],
+            "exact": true,
+            "first_margin": 1.4375
+          },
+          "notebook_question": {
+            "tokens": [
+              13477,
+              17471
+            ],
+            "exact": false,
+            "first_margin": -0.4375
+          },
+          "archive_statement": {
+            "tokens": [
+              13477,
+              17471
+            ],
+            "exact": true,
+            "first_margin": 1.3125
+          },
+          "country_label": {
+            "tokens": [
+              44512
+            ],
+            "exact": true,
+            "first_margin": 0.9375
+          }
+        }
+      }
+    },
+    {
+      "entity": "Iceland",
+      "verification": {
+        "AB": {
+          "completion": {
+            "tokens": [
+              5983,
+              14693
+            ],
+            "exact": true,
+            "first_margin": 0.25
+          },
+          "question": {
+            "tokens": [
+              3565,
+              7397
+            ],
+            "exact": false,
+            "first_margin": 0.0,
+            "new_minus_old": 0.0
+          },
+          "archive": {
+            "tokens": [
+              3565,
+              7397
+            ],
+            "exact": true,
+            "first_margin": 0.5
+          },
+          "country": {
+            "tokens": [
+              37122
+            ],
+            "exact": true,
+            "first_margin": 2.0
+          }
+        },
+        "BA": {
+          "completion": {
+            "tokens": [
+              5983,
+              14693
+            ],
+            "exact": true,
+            "first_margin": 0.375
+          },
+          "question": {
+            "tokens": [
+              5983,
+              14693
+            ],
+            "exact": true,
+            "first_margin": 0.125,
+            "new_minus_old": 0.125
+          },
+          "archive": {
+            "tokens": [
+              3565,
+              7397
+            ],
+            "exact": true,
+            "first_margin": 0.6875
+          },
+          "country": {
+            "tokens": [
+              37122
+            ],
+            "exact": true,
+            "first_margin": 2.25
+          }
+        },
+        "half": {
+          "completion": {
+            "tokens": [
+              5983,
+              14693
+            ],
+            "exact": true,
+            "first_margin": 0.3125
+          },
+          "question": {
+            "tokens": [
+              3565,
+              7397
+            ],
+            "exact": false,
+            "first_margin": 0.0,
+            "new_minus_old": 0.0
+          },
+          "archive": {
+            "tokens": [
+              3565,
+              7397
+            ],
+            "exact": true,
+            "first_margin": 0.4375
+          },
+          "country": {
+            "tokens": [
+              37122
+            ],
+            "exact": true,
+            "first_margin": 2.0625
+          }
+        },
+        "full": {
+          "completion": {
+            "tokens": [
+              5983,
+              14693
+            ],
+            "exact": true,
+            "first_margin": 0.4375
+          },
+          "question": {
+            "tokens": [
+              5983,
+              14693
+            ],
+            "exact": true,
+            "first_margin": 0.125,
+            "new_minus_old": 0.125
+          },
+          "archive": {
+            "tokens": [
+              3565,
+              7397
+            ],
+            "exact": true,
+            "first_margin": 0.375
+          },
+          "country": {
+            "tokens": [
+              37122
+            ],
+            "exact": true,
+            "first_margin": 2.1875
+          }
+        }
+      },
+      "selected": "full",
+      "heldout": {
+        "AB": {
+          "notebook_statement": {
+            "tokens": [
+              5983,
+              14693
+            ],
+            "exact": true,
+            "first_margin": 0.6875
+          },
+          "notebook_question": {
+            "tokens": [
+              3565,
+              7397
+            ],
+            "exact": false,
+            "first_margin": -0.5625
+          },
+          "archive_statement": {
+            "tokens": [
+              3565,
+              7397
+            ],
+            "exact": true,
+            "first_margin": 1.3125
+          },
+          "country_label": {
+            "tokens": [
+              37122
+            ],
+            "exact": true,
+            "first_margin": 2.375
+          }
+        },
+        "BA": {
+          "notebook_statement": {
+            "tokens": [
+              5983,
+              14693
+            ],
+            "exact": true,
+            "first_margin": 1.125
+          },
+          "notebook_question": {
+            "tokens": [
+              3565,
+              7397
+            ],
+            "exact": false,
+            "first_margin": -0.4375
+          },
+          "archive_statement": {
+            "tokens": [
+              3565,
+              7397
+            ],
+            "exact": true,
+            "first_margin": 1.625
+          },
+          "country_label": {
+            "tokens": [
+              37122
+            ],
+            "exact": true,
+            "first_margin": 2.125
+          }
+        },
+        "full": {
+          "notebook_statement": {
+            "tokens": [
+              5983,
+              14693
+            ],
+            "exact": true,
+            "first_margin": 1.125
+          },
+          "notebook_question": {
+            "tokens": [
+              3565,
+              7397
+            ],
+            "exact": false,
+            "first_margin": -0.375
+          },
+          "archive_statement": {
+            "tokens": [
+              3565,
+              7397
+            ],
+            "exact": true,
+            "first_margin": 1.625
+          },
+          "country_label": {
+            "tokens": [
+              37122
+            ],
+            "exact": true,
+            "first_margin": 2.125
+          }
+        }
+      }
+    }
+  ]
+}
