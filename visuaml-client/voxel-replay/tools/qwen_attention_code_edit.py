@@ -44,8 +44,9 @@ class Site:
     fields: tuple = FIELDS
 
 
-def prepare(exp, subject, old, new, distractor):
-    stem = f"Archive code: {old}.\nNotebook code:"
+def prepare(exp, subject, old, new, distractor, *, archive=None):
+    archive = old if archive is None else archive
+    stem = f"Archive code: {archive}.\nNotebook code:"
     suffix = f".\nThe country is {subject}." + distractor
     starts = exp.ids(stem)
     codes = tuple(exp.ids(" " + code) for code in (old, new))
@@ -91,7 +92,10 @@ def edited_cache(exp, base, source, edits, spans):
 
 
 def generate_batch(exp, suffix, cache, expected, size):
-    out = exp.replay(suffix, cache, size)
+    return generate_from_output(exp, exp.replay(suffix, cache, size), expected)
+
+
+def generate_from_output(exp, out, expected):
     logits = out.logits[:, -1, :].float()
     vals, ids = logits.topk(2, dim=-1)
     margin = logits[:, expected[0]] - torch.where(ids[:, 0] == expected[0], vals[:, 1], vals[:, 0])
