@@ -142,6 +142,13 @@ checkpoint, that factorial receipt, and a separate output path. Both
 accept `--device cuda`. The paired summary accepts factorial receipts
 by default and reader receipts with `--reader`.
 
+The factorial runner was frozen at `989eefe` and the reader runner at
+`d6eb537`. The stored input hashes cover the original Windows file
+bytes. Git stores the JSON evidence with LF line endings. To validate a
+Windows receipt input hash from a Git blob, restore CRLF before hashing.
+The experiment outputs and model inputs are identical across these two
+text encodings.
+
 [Factorial runner](../../visuaml-client/voxel-replay/tools/bench_qwen_archive_factorial.py) ·
 [Reader runner](../../visuaml-client/voxel-replay/tools/bench_qwen_archive_reader.py) ·
 [Paired summary](../../visuaml-client/voxel-replay/tools/summarize_qwen_archive_factorial.py) ·
