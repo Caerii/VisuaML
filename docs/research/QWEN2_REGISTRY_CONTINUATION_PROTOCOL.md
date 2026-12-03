@@ -1,0 +1,5 @@
+# Registry answer continuation diagnostic
+
+The initial parser comparison measured only the first generated token, and the original-text arm often emitted whitespace. Before interpreting that as an answer failure, replay all eight recorded prompts in all three arms and greedily generate up to six tokens with a real model cache, stopping on EOS. Require the input token IDs and first generated token to match the prior receipt. Decode the generated span and score its first ASCII letter sequence, ignoring leading whitespace and punctuation, against the fixed one-word expected code. Record raw text, token IDs, first word and any missing word, rather than silently treating the first token as a complete answer.
+
+This is a post-hoc diagnostic on the same eight synthetic records, not a new test set. It scores a short first word, not full explanations or independently verified facts. The record format and authoritative parser remain narrow; costs, retention and dynamic updates are outside this follow-up.
