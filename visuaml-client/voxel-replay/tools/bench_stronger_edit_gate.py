@@ -15,9 +15,9 @@ from train_hybrid_editable_memory import HybridMemory, SEEDS, episode
 
 
 @torch.no_grad()
-def run(checkpoint, seed_offset=388427):
+def run(checkpoint, seed_offset=388427, touched=8):
     torch.set_num_threads(1)
-    stream.WRITES, stream.TOUCHED = 8, 8
+    stream.WRITES, stream.TOUCHED = 8, touched
     weights = torch.load(checkpoint, weights_only=True, map_location="cpu")
     results = {name: Counter() for name in ("one", "two", "late", "state", "rebuild")}
     by_seed = {}
@@ -67,7 +67,7 @@ def run(checkpoint, seed_offset=388427):
             results[name].update(seed_results[name])
     return {"checkpoint_sha256": sha256(checkpoint.read_bytes()).hexdigest(),
             "source_sha256": sha256(Path(__file__).read_bytes()).hexdigest(), "results": results,
-            "by_seed": by_seed, "seed_offset": seed_offset}
+            "by_seed": by_seed, "seed_offset": seed_offset, "touched": touched}
 
 
 if __name__ == "__main__":
@@ -76,5 +76,6 @@ if __name__ == "__main__":
     parser.add_argument("checkpoint", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--seed-offset", type=int, default=388427)
+    parser.add_argument("--touched", type=int, choices=range(1, 9), default=8)
     args = parser.parse_args()
-    args.output.write_text(json.dumps(run(args.checkpoint, args.seed_offset), indent=2) + "\n", encoding="utf8")
+    args.output.write_text(json.dumps(run(args.checkpoint, args.seed_offset, args.touched), indent=2) + "\n", encoding="utf8")
