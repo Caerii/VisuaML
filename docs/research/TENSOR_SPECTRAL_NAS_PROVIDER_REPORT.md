@@ -281,6 +281,11 @@ canonical passes. In one 2B case the late band raised the new token
 against the old token, then the middle band helped it pass the
 competing archive token. Near-additive logit changes can therefore
 produce a discrete change in complete recall at a decision boundary.
+A fresh dose grid showed that adding the late band reduced the
+minimum tested attention write on four of seven fully qualified
+0.8B cases. It did so on three of four canonical 2B cases, including
+the one qualified alternate-wording case. This exchanges six
+recurrent-matrix writes for a weaker attention edit.
 [Recurrent band factorial and identity controls](QWEN_BOUNDARY_BANDS.md)
 
 The hybrid repair supplies both saved states to the stock cue

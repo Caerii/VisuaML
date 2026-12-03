@@ -147,9 +147,35 @@ the smallest successful point observed on this grid. Attention
 norm and recurrent displacement are recorded separately.
 [Dose runner](../../visuaml-client/voxel-replay/tools/bench_qwen35_boundary_dose.py)
 
+Seven fresh 0.8B records passed all clean controls. The late donor
+band lowered the minimum grid dose for four **four-cue** successes
+and left three at their original minimum. At dose 0.625 the fully
+verified count rose from **2/7 to 5/7**. The median minimum fell
+from **0.75 to 0.625**. Neither route lost a pass at a larger grid
+dose in this sample. Both archive cues stayed correct in all 70
+candidate observations. The smaller attention write comes with the
+additional six recurrent-matrix writes.
+
+Three records moved from 0.75 to 0.625. Portugal moved from 0.875
+to 0.75 because the late band rescued the alternate notebook cue.
+In Egypt, the first desired token already won on both prompts at
+0.625 without the recurrent transplant. The band strengthened
+complete recall there, so the effect cannot be counted from the
+first-token gate alone.
+[0.8B fresh dose receipt](../../visuaml-client/voxel-replay/evidence/local-qwen3.5-0.8b-base-boundary-dose-cuda.json)
+
+On 2B, four fresh records passed the canonical controls. The band
+lowered the minimum canonical dose in **3/4**. Sweden was the only
+case to qualify on both alternate wordings. Its four-cue minimum
+fell from **0.625 to 0.50**. The archive passed across both routes
+and all doses on the qualified cues. These data support a small
+cross-width transfer of the intervention; the stricter 2B result
+comes from one case.
+[2B fresh dose receipt](../../visuaml-client/voxel-replay/evidence/local-qwen3.5-2b-base-boundary-dose-cuda.json)
+
 ## Indexed evidence
 
-From the replay directory, compile the two native receipts alongside
+From the replay directory, compile the native factorial and dose receipts alongside
 the original recall studies with the existing motif index.
 
 ```powershell
@@ -159,20 +185,31 @@ uv run --project ../.. --locked --group research python tools/recall_discovery.p
 Boundary observations carry checkpoint, band, attention dose,
 discovery or held-out split, and canonical or audited scope. The
 index requires absolute archive correctness for a joint success
-and measures losses relative to the unedited batched condition.
+and measures losses relative to the unedited batched condition in
+the factorial. Fresh dose observations use attention-only at the
+same dose as their baseline.
 Foil contrasts stay in the linked native receipts so that an
 unrelated notebook answer cannot count as a successful donor edit.
 
-The compiled snapshot contains **842 observations**, including **450**
+The compiled snapshot contains **937 observations**, including **545**
 new boundary records with source pointers verified against the native
 receipts. A late-band, half-attention query over the 0.8B held-out
 cases returns six canonical records with one joint pass and six
-audited records with zero joint passes. On **107,776** replicated
+audited records with zero joint passes. The fresh audited dose query
+at 0.625 returns seven records with five joint passes. On **119,936** replicated
 records the broader held-out exact-guard query returned 23,040
-matches. Median lookup time was **38.57 ms** versus **139.00 ms** for
-an independent full scan. The workload was replicated from the 842
+matches. Median lookup time was **37.68 ms** versus **152.98 ms** for
+an independent full scan. The workload was replicated from the 937
 observed records.
 [Compiled recall snapshot](../../visuaml-client/voxel-replay/evidence/local-recall-boundary-index.json)
+
+Use the CUDA Torch and locked dependencies from the
+[warm-chunk study](QWEN_WARM_CHUNK.md). The factorial runner takes a
+checkpoint and output path. The dose runner takes a checkpoint, the
+0.8B factorial receipt, and an output path. Both accept `--device cuda`.
+The measured factorial runner was frozen at `156a103` and the dose
+runner at `c0a1b97`. The receipts include hashes of the
+executed source and the dose study's discovery receipt.
 
 [Intervention runner](../../visuaml-client/voxel-replay/tools/bench_qwen35_boundary_bands.py) ·
 [Receipt summary](../../visuaml-client/voxel-replay/tools/summarize_qwen35_boundary_bands.py)

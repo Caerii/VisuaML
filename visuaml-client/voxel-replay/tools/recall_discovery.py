@@ -25,6 +25,10 @@ BOUNDARY_SOURCES = {
     "boundary-0.8b": "local-qwen3.5-0.8b-base-boundary-bands-cuda.json",
     "boundary-2b": "local-qwen3.5-2b-base-boundary-bands-cuda.json",
 }
+BOUNDARY_DOSE_SOURCES = {
+    "boundary-dose-0.8b": "local-qwen3.5-0.8b-base-boundary-dose-cuda.json",
+    "boundary-dose-2b": "local-qwen3.5-2b-base-boundary-dose-cuda.json",
+}
 
 
 @dataclass(frozen=True, slots=True)
@@ -68,7 +72,7 @@ def compile_observations(root, *, boundary_bands=False):
         record = MotifRecord(key, FAMILY, SIGNATURE, ("paired-recall",), tags, f"{receipt}#{locator}")
         rows.append(Observation(record, f"{receipt}#{control}", joint, lost, denominator, correct, gain))
 
-    sources = SOURCES | BOUNDARY_SOURCES if boundary_bands else SOURCES
+    sources = SOURCES | BOUNDARY_SOURCES | BOUNDARY_DOSE_SOURCES if boundary_bands else SOURCES
     for group, receipt in sources.items():
         raw = (root / receipt).read_bytes()
         digest = digests[receipt] = sha256(raw).hexdigest()
@@ -123,6 +127,30 @@ def compile_observations(root, *, boundary_bands=False):
                                extra_tags=("boundary:post-distractor", f"attention-dose:{dose}",
                                            f"bands:{policy}", "guard-mode:exact",
                                            f"split:{'discovery' if i < 6 else 'heldout'}"))
+        elif group in BOUNDARY_DOSE_SOURCES:
+            for i, trial in enumerate(data["results"]):
+                if "observations" not in trial:
+                    exclusions.append({"source": f"{receipt}#/results/{i}",
+                                       "reason": trial.get("excluded", "canonical controls failed")})
+                    continue
+                arms = trial["observations"]
+                references = {arm["dose"]: j for j, arm in enumerate(arms) if not arm["restored"]}
+                for j, arm in enumerate(arms):
+                    if not arm["restored"]:
+                        continue
+                    dose = arm["dose"]
+                    baseline = references[dose]
+                    for scope, targets, guards in (
+                        ("canonical", ("target",), ("archive",)),
+                        ("audited", ("target", "audit_target"), ("archive", "audit_archive")),
+                    ):
+                        if scope == "audited" and not trial["audit_qualified"]:
+                            continue
+                        append(receipt, digest, model, group, f"{scope}/{dose}", trial["entity"], data["band"],
+                               arms[baseline]["reads"], arm["reads"], f"/results/{i}/observations/{j}/reads",
+                               targets, guards, control=f"/results/{i}/observations/{baseline}/reads",
+                               require_guards=True, extra_tags=("boundary:post-distractor", f"attention-dose:{dose}",
+                                                               f"bands:{data['band']}", "guard-mode:exact", "split:fresh"))
         else:
             for i, row in enumerate(data["results"]):
                 for scope, targets, guards in (
