@@ -9,8 +9,8 @@ import torch
 import transformers
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
-from bench_qwen_crossed_answer import CASES, condition, paired_alignment, qualify
-from qwen_attention_code_edit import ARCHIVE, NOTEBOOK
+from bench_qwen_crossed_answer import CASES, DISTRACTOR, condition, paired_alignment, qualify
+from qwen_attention_code_edit import ARCHIVE, NOTEBOOK, generate_from_output
 from qualify_qwen_recall_wordings import CANDIDATES
 from trace_qwen_memory_edit import Experiment
 
@@ -51,18 +51,42 @@ def prepend(exp, case, demonstration):
     return dict(case, prefixes=prefixes, window=slice(window.start + offsets[0], window.stop + offsets[0]))
 
 
+def full_prompt_controls(exp, wordings, entity, old, new, archive, demonstration):
+    reads = {}
+    for state, code in (("old", old), ("corrected", new)):
+        prefix = (f"{demonstration}Archive code: {archive}.\nNotebook code: {code}."
+                  f"\nThe country is {entity}." + DISTRACTOR)
+        reads[state] = {}
+        for name, cue in wordings.items():
+            text = prefix + cue
+            prompt = exp.ids(text)
+            answer = code if name.endswith("target") else archive
+            joint = exp.ids(text + " " + answer)
+            if joint[:len(prompt)] != prompt or len(joint) == len(prompt):
+                reads[state][name] = {"exact": False, "excluded": "answer has no stable token boundary"}
+            else:
+                reads[state][name] = generate_from_output(
+                    exp, exp.step([prompt]), joint[len(prompt):]
+                )[0]
+    return dict(reads, mode="full_prompt",
+                eligible=all(read["exact"] for state in reads.values() for read in state.values()))
+
+
 @torch.inference_mode()
-def run(checkpoint, demonstrated=False):
+def run(checkpoint, demonstrated=False, full_fallback=False):
     torch.set_num_threads(2)
     exp = CausalLM(checkpoint)
     target, archive = CANDIDATES["question_and_field"]
     wordings = {"target": NOTEBOOK, "archive": ARCHIVE, "audit_target": target, "audit_archive": archive}
     rows = []
     for entity, old, new, independent in CASES:
-        fixtures = [prepend(exp, condition(exp, wordings, entity, old, new, value),
-                            DEMONSTRATIONS if demonstrated else "")
-                    for value in (old, independent)]
-        controls = [qualify(exp, case) for case in fixtures]
+        demonstration = DEMONSTRATIONS if demonstrated else ""
+        archives = (old, independent)
+        fixtures = [prepend(exp, condition(exp, wordings, entity, old, new, value), demonstration)
+                    for value in archives]
+        controls = [full_prompt_controls(exp, wordings, entity, old, new, archive, demonstration)
+                    if case is None and full_fallback else qualify(exp, case)
+                    for archive, case in zip(archives, fixtures, strict=True)]
         rows.append({"entity": entity, "old": old, "new": new, "distinct_archive": independent,
                      "aligned": paired_alignment(fixtures), "controls": controls})
         print(entity, [item.get("eligible", False) for item in controls], flush=True)
@@ -78,6 +102,8 @@ if __name__ == "__main__":
     parser.add_argument("checkpoint", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--demonstrated", action="store_true")
+    parser.add_argument("--full-fallback", action="store_true")
     args = parser.parse_args()
-    args.output.write_text(json.dumps(run(args.checkpoint, args.demonstrated), indent=2, allow_nan=False) + "\n",
+    receipt = run(args.checkpoint, args.demonstrated, args.full_fallback)
+    args.output.write_text(json.dumps(receipt, indent=2, allow_nan=False) + "\n",
                            encoding="utf8", newline="\n")
