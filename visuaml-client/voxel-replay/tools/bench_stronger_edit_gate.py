@@ -29,6 +29,7 @@ def run(checkpoint, seed_offset=388427, touched=8, holdout_scale=1.0):
     weights = torch.load(checkpoint, weights_only=True, map_location="cpu")
     results = {name: Counter() for name in ("one", "two", "hard", "late", "state", "state_hard", "rebuild")}
     paired = {name: Counter() for name in ("hard_vs_two", "state_hard_vs_state")}
+    stream_differences = {name: [] for name in paired}
     by_seed = {}
     for seed in SEEDS:
         seed_results = {name: Counter() for name in results}
@@ -83,6 +84,7 @@ def run(checkpoint, seed_offset=388427, touched=8, holdout_scale=1.0):
                 counts["seconds"] += perf_counter() - start
             for label, first, second in (("hard_vs_two", "hard", "two"),
                                          ("state_hard_vs_state", "state_hard", "state")):
+                stream_differences[label].append(sum(outcomes[first]) - sum(outcomes[second]))
                 for a, b in zip(outcomes[first], outcomes[second], strict=True):
                     paired[label].update(both=int(a and b), gained=int(a and not b),
                                          lost=int(b and not a), neither=int(not a and not b))
@@ -91,7 +93,8 @@ def run(checkpoint, seed_offset=388427, touched=8, holdout_scale=1.0):
             results[name].update(seed_results[name])
     return {"checkpoint_sha256": sha256(checkpoint.read_bytes()).hexdigest(),
             "source_sha256": sha256(Path(__file__).read_bytes()).hexdigest(), "results": results,
-            "by_seed": by_seed, "paired": paired, "seed_offset": seed_offset, "touched": touched, "holdout_scale": holdout_scale}
+            "by_seed": by_seed, "paired": paired, "stream_differences": stream_differences,
+            "seed_offset": seed_offset, "touched": touched, "holdout_scale": holdout_scale}
 
 
 if __name__ == "__main__":
