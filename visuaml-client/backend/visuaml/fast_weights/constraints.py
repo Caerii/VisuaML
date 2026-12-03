@@ -122,6 +122,42 @@ def _as_vector(values: Any, name: str, size: int | None = None) -> np.ndarray:
     return vector
 
 
+def linear_guard_limit(target, guard, *, radius, guard_tolerance=0.):
+    """Maximize one linear target response under a norm and absolute guard limit.
+
+    Returns the maximum response and a maximizing edit. The tolerance
+    constrains the predicted change of the guard around its current value.
+    """
+    target = _as_vector(target, "target")
+    guard = _as_vector(guard, "guard", len(target))
+    radius, guard_tolerance = map(float, (radius, guard_tolerance))
+    target_norm, guard_norm = np.linalg.norm(target), np.linalg.norm(guard)
+    if not np.isfinite([radius, guard_tolerance, target_norm, guard_norm]).all() or min(radius, guard_tolerance) < 0:
+        raise ValueError("The radius and tolerance must be finite and nonnegative, with finite row norms.")
+    if not radius or not target_norm:
+        return 0., np.zeros_like(target)
+    direction = target / target_norm
+    if not guard_norm or abs(guard @ direction) <= guard_tolerance / radius:
+        return float(radius * target_norm), radius * direction
+
+    # The optimum reaches the guard boundary. Spend the remaining radius
+    # along the projection of the target onto the guard's nullspace.
+    normal = guard / guard_norm
+    parallel = float(target @ normal)
+    axial_fraction = min(1., guard_tolerance / radius / guard_norm)
+    axial = np.copysign(radius * axial_fraction, parallel)
+    tangent = target - parallel * normal
+    # Reproject to remove roundoff along the constrained axis, especially
+    # when the two input rows are almost parallel.
+    tangent -= (tangent @ normal) * normal
+    tangent_norm = np.linalg.norm(tangent)
+    edit = axial * normal
+    if tangent_norm:
+        budget = radius * np.sqrt((1. - axial_fraction) * (1. + axial_fraction))
+        edit += budget * (tangent / tangent_norm)
+    return float(target @ edit), edit
+
+
 def response_weighted_step(target_jacobian, target_change, guard_jacobian, *,
                            radius, guard_weight=1., ridge=1e-6):
     """Fit a response-weighted edit in an orthonormal coordinate space.

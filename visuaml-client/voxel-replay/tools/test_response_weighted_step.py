@@ -3,7 +3,30 @@ import unittest
 import numpy as np
 
 import _visuaml_source  # noqa: F401
-from visuaml.fast_weights import response_weighted_step
+from visuaml.fast_weights import linear_guard_limit, response_weighted_step
+
+
+class LinearGuardLimitTests(unittest.TestCase):
+    def test_witness_matches_boundary_and_independent_angle_search(self):
+        angles = np.linspace(-np.pi, np.pi, 500_001)
+        radius = 2.
+        circle = radius * np.stack((np.cos(angles), np.sin(angles)))
+        target = np.array([3., 4.])
+        guard = np.array([-2., 0.])
+        for tolerance in (.75, 3., 5.):
+            value, edit = linear_guard_limit(target, guard, radius=radius, guard_tolerance=tolerance)
+            sampled = target @ circle[:, np.abs(guard @ circle) <= tolerance]
+            self.assertLessEqual(abs(guard @ edit), tolerance + 1e-14)
+            self.assertLessEqual(np.linalg.norm(edit), radius + 1e-14)
+            self.assertAlmostEqual(value, float(target @ edit))
+            self.assertGreaterEqual(value + 1e-14, float(sampled.max()))
+            self.assertLess(value - sampled.max(), 1e-4)
+
+    def test_free_and_blocked_directions(self):
+        self.assertAlmostEqual(linear_guard_limit([3., 4.], [3., 0.], radius=2.)[0], 8.)
+        self.assertAlmostEqual(linear_guard_limit([3., 4.], [0., 0.], radius=2.)[0], 10.)
+        self.assertAlmostEqual(linear_guard_limit([3., 0.], [3., 0.], radius=2.)[0], 0.)
+        self.assertAlmostEqual(linear_guard_limit([3., 4.], [1., 1.], radius=0.)[0], 0.)
 
 
 class ResponseWeightedStepTests(unittest.TestCase):
