@@ -38,6 +38,9 @@ def run(checkpoint):
             chart = torch.cat((direction, -direction), dim=1)
             noise = F.normalize(torch.randn(1, 2, WIDTH, generator=g), dim=-1)
             extra_noise = F.normalize(torch.randn(2, 2, WIDTH, generator=g), dim=-1)
+            source_noise = F.normalize(torch.randn(1, 2, WIDTH, generator=g), dim=-1)
+            observed_source = chart + .5 * source_noise
+            estimated_direction = F.normalize(observed_source[:, :1] - observed_source[:, 1:], dim=-1)
             for name, model in models.items():
                 source = model.prefill(key, labels, chart)
                 predicted = model.logits(source).argmax(-1)
@@ -83,6 +86,12 @@ def run(checkpoint):
                         shared_read = logits(model, source, shared_queries[0],
                                              torch.zeros_like(source.recurrent[0])).argmax(-1)
                         counts["correlated_observations_both_exact"] += int(shared_read.eq(labels[0]).all())
+                        estimated_projections = ((chart + scale * samples) * estimated_direction).sum(-1)
+                        estimated_chart = estimated_projections.sign().sum(0).sign()[None, :, None] * estimated_direction
+                        estimated_queries = model.encode(key, estimated_chart)
+                        estimated_read = logits(model, source, estimated_queries[0],
+                                               torch.zeros_like(source.recurrent[0])).argmax(-1)
+                        counts["estimated_axis_three_both_exact"] += int(estimated_read.eq(labels[0]).all())
     return {"checkpoint_sha256": sha256(checkpoint.read_bytes()).hexdigest(),
             "source_sha256": sha256(Path(__file__).read_bytes()).hexdigest(), "results": results,
             "scope": "two equal keys, distinct labels, opposing synthetic scope directions"}
