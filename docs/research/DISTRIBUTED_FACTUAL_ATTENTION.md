@@ -29,6 +29,20 @@ All five cases passed clean eligibility. A joint pass means the two-token replac
 
 Both single-layer arms' held-out successes were on Iceland. The one-slot patch passed all four conditions on that case. Every restricted and distributed fit reached zero forecast hinge loss. Native Qwen exposed a large forecast gap even within the fitted contexts. For example, on Switzerland the full distributed surrogate forecast a first target margin of +6.76 on the direct read, while native greedy replay measured -3.0 and lost the archive code. The extra write positions offered more ways to satisfy the approximation, and none of those distributed candidates produced the full replacement. This result concerns optimization against a single clean tape and leaves multi-layer edits guided by serial native checks as a separate method.
 
+## Refining a verified patch
+
+The cold forecasts substantially overestimated what the native model would do. The follow-up starts from the two already verified, versioned notebook edits from the continuation study. It records a new attention tape at each saved state, fits one correction under a radius of 3.5, and tests three fractions on the direct and fitted queries. A candidate must retain exact direct answers and both fitted guards. The fitter can keep the seed if no better candidate passes. Each candidate is scored on these fitting reads by serial native decoding before holdout results are collected.
+
+The same two saved cases face six answer-free held-out continuations apiece. Four were used in earlier continuation studies and two are new. None is used to select the correction.
+
+| Starting state and correction | Switzerland joint | Serbia joint | Total |
+| --- | ---: | ---: | ---: |
+| Unchanged verified seed | 3/6 | 0/6 | 3/12 |
+| Sparse correction with the exact local key/value interaction | 5/6 | 6/6 | 11/12 |
+| Sparse correction with the additive approximation | 6/6 | 6/6 | 12/12 |
+
+Both old answers survived all twelve held-out reads in all three arms. The two corrected states also passed the exact direct and fit reads for both cases. The selected increments ranged from 2.61 to 3.08 in realized norm. A small correction around a working edit improved robustness in these two cases; the additive approximation did as well or better under this local budget. This is a refinement result on saved successes. The cold experiment still shows a gap in finding a verified factual edit from scratch.
+
 ## Local attention cost
 
 The isolated CPU comparison uses four heads of width 128, editing two slots. Both paths start with stored clean logits. The dense path updates the relevant logits but still computes the full softmax and full weighted read. The compressed path pays once to summarize the untouched positions and then reuses that summary. The timed step includes the forward read and two gradients.
@@ -48,9 +62,10 @@ Run from the voxel replay directory with VisuaML's backend on the Python path an
 
 ```powershell
 python tools/bench_distributed_factual_attention.py $qwen evidence/local-s-attention-code-edit.json distributed.json
+python tools/bench_sparse_attention_seed_refinement.py $qwen evidence/local-s-attention-code-edit.json evidence/local-x-portable-cache-address.json $registry refinement.json
 python tools/bench_sparse_attention_cost.py sparse-cost.json
 python -m unittest discover -s tools -p test_sparse_attention.py
 lean proofs/SparseAttentionBucket.lean
 ```
 
-[Cold-fit native receipt and motif index](../../visuaml-client/voxel-replay/evidence/local-distributed-factual-attention.json) · [Sparse cost receipt](../../visuaml-client/voxel-replay/evidence/local-sparse-attention-cost.json)
+[Cold-fit native receipt and motif index](../../visuaml-client/voxel-replay/evidence/local-distributed-factual-attention.json) · [Sparse cost receipt](../../visuaml-client/voxel-replay/evidence/local-sparse-attention-cost.json) · [Verified-seed refinement receipt](../../visuaml-client/voxel-replay/evidence/local-sparse-seed-refinement.json)
