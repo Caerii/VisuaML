@@ -51,18 +51,21 @@ class Memory(nn.Module):
             positions = torch.arange(keys.shape[1], dtype=scores.dtype) - keys.shape[1] + 1
             scores = scores + F.softplus(self.recency) * positions + self.write_logits[permitted]
             return self.output_scale.exp() * torch.einsum("bt,btv->bv", scores.softmax(-1), v)
-        state = addresses.new_zeros((keys.shape[0], WIDTH, VALUES))
+        return self.output_scale.exp() * torch.einsum("bd,bdv->bv", q, self.recurrent_state(addresses, v, permitted))
+
+    def recurrent_state(self, addresses, values, permitted):
+        state = addresses.new_zeros((addresses.shape[0], WIDTH, VALUES))
         write = self.write_logits[permitted].sigmoid()
         decay = self.decay_logits[permitted].sigmoid() if self.kind == "gated_delta" else None
-        for t in range(keys.shape[1]):
+        for t in range(addresses.shape[1]):
             k = addresses[:, t]
             if decay is not None:
                 state = state * decay[:, t, None, None]
-            change = v[:, t]
+            change = values[:, t]
             if self.kind != "additive":
                 change = change - torch.einsum("bd,bdv->bv", k, state)
             state = state + k[:, :, None] * change[:, None, :] * write[:, t, None, None]
-        return self.output_scale.exp() * torch.einsum("bd,bdv->bv", q, state)
+        return state
 
 
 def score(model, data):
