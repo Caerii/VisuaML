@@ -8,6 +8,7 @@ from pathlib import Path
 import torch
 from torch.nn import functional as F
 
+from bench_hybrid_refinement_gate import logits
 from train_hybrid_editable_memory import HybridMemory, SEEDS
 from train_tiny_fast_weights import KEYS, VALUES, WIDTH
 
@@ -35,6 +36,7 @@ def run(checkpoint):
             labels = torch.stack((first, second), dim=1)
             direction = F.normalize(torch.randn(1, 1, WIDTH, generator=g), dim=-1)
             chart = torch.cat((direction, -direction), dim=1)
+            noise = F.normalize(torch.randn(1, 2, WIDTH, generator=g), dim=-1)
             for name, model in models.items():
                 source = model.prefill(key, labels, chart)
                 predicted = model.logits(source).argmax(-1)
@@ -44,6 +46,10 @@ def run(checkpoint):
                 counts["fields_exact"] += int(predicted.eq(labels).sum())
                 counts["same_answer"] += int(predicted[0, 0] == predicted[0, 1])
                 counts["address_distance_sum"] += float((source.address[0, 0] - source.address[0, 1]).norm())
+                for scale in (.25, .5, 1.0):
+                    queries = model.encode(key, chart + scale * noise)
+                    shifted = logits(model, source, queries[0], torch.zeros_like(source.recurrent[0])).argmax(-1)
+                    counts[f"noise_{scale}_both_exact"] += int(shifted.eq(labels[0]).all())
     return {"checkpoint_sha256": sha256(checkpoint.read_bytes()).hexdigest(),
             "source_sha256": sha256(Path(__file__).read_bytes()).hexdigest(), "results": results,
             "scope": "two equal keys, distinct labels, opposing synthetic scope directions"}
