@@ -54,7 +54,7 @@ def apply_plans(exp, base, donor, attention_layers, plans):
     return batch
 
 
-def evaluate(exp, attention_layers, wordings, plans, cases, distractor, prepare_case):
+def evaluate(exp, attention_layers, wordings, plans, cases, distractor, prepare_case, *, prefix_cache=None):
     queries = {name: exp.ids(text) for name, text in wordings.items()}
     rows = []
     for entity, previous, updated in cases:
@@ -72,7 +72,13 @@ def evaluate(exp, attention_layers, wordings, plans, cases, distractor, prepare_
         suffix = prefixes[0][cut:]
         if suffix != prefixes[1][cut:]:
             raise RuntimeError("Post-code tokens differ between donor and old prefixes.")
-        base, donor = (exp.prefill(prefix[:cut]) for prefix in prefixes)
+        key = tuple(tuple(prefix[:cut]) for prefix in prefixes)
+        if prefix_cache is None:
+            base, donor = (exp.prefill(prefix) for prefix in key)
+        else:
+            if key not in prefix_cache:
+                prefix_cache[key] = tuple(exp.prefill(prefix) for prefix in key)
+            base, donor = prefix_cache[key]
         batch = apply_plans(exp, base, donor, attention_layers, plans)
         batch = exp.replay(suffix, batch, len(plans)).past_key_values
         outputs = {name: {} for name in plans}
