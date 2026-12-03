@@ -1,0 +1,1054 @@
+{
+  "checkpoint": "b1485b2fa6dfa1287294f269f5fb618e03d52d7c",
+  "tokenizer_sha256": "fe000e3ed39ed12b8d2481d527d44f93c65d37e87645d2dcc80d1bf9d50d2927",
+  "prior_sha256": "3a82471b9fd78e94a9cd3d343852c64fcf442bb171e4c28b42fb52341b03bc09",
+  "runner_sha256": "e81b3bf6f6c50c18c32daa6d6e2212238d7a986da960113d9d9f2c53c0a6afdd",
+  "device": "cuda",
+  "torch": "2.9.1+cu128",
+  "transformers": "5.5.4",
+  "candidates": [
+    "old",
+    "attention",
+    "all_matrices",
+    "early_late"
+  ],
+  "probes": 4,
+  "results": [
+    {
+      "entity": "Egypt",
+      "context": "AB",
+      "serial_seconds": 5.190715500008082,
+      "grouped_seconds": 3.7999542000179645,
+      "verify_seconds": 6.15724929998396,
+      "verify_probes": 4,
+      "native_accepted": [
+        "all_matrices",
+        "early_late"
+      ],
+      "grouped_accepted": [
+        "all_matrices",
+        "early_late"
+      ],
+      "mismatches": [
+        {
+          "policy": "old",
+          "probe": "question",
+          "serial": {
+            "tokens": [
+              6105,
+              27056
+            ],
+            "exact": false,
+            "first_margin": -7.5625
+          },
+          "grouped": {
+            "tokens": [
+              6105,
+              27056
+            ],
+            "first_margin": -7.6875,
+            "exact": false
+          }
+        }
+      ]
+    },
+    {
+      "entity": "Egypt",
+      "context": "BA",
+      "serial_seconds": 3.8725748999859206,
+      "grouped_seconds": 2.578772899985779,
+      "verify_seconds": 4.420609199994942,
+      "verify_probes": 4,
+      "native_accepted": [
+        "attention",
+        "all_matrices",
+        "early_late"
+      ],
+      "grouped_accepted": [
+        "attention",
+        "all_matrices",
+        "early_late"
+      ],
+      "mismatches": [
+        {
+          "policy": "attention",
+          "probe": "completion",
+          "serial": {
+            "tokens": [
+              6414,
+              15775
+            ],
+            "exact": true,
+            "first_margin": 0.125
+          },
+          "grouped": {
+            "tokens": [
+              6414,
+              15775
+            ],
+            "first_margin": 0.1875,
+            "exact": true
+          }
+        }
+      ]
+    },
+    {
+      "entity": "Kenya",
+      "context": "AB",
+      "serial_seconds": 4.171757300005993,
+      "grouped_seconds": 3.410886700003175,
+      "verify_seconds": 4.76993229999789,
+      "verify_probes": 4,
+      "native_accepted": [
+        "all_matrices"
+      ],
+      "grouped_accepted": [
+        "all_matrices"
+      ],
+      "mismatches": [
+        {
+          "policy": "attention",
+          "probe": "question",
+          "serial": {
+            "tokens": [
+              4022,
+              45646
+            ],
+            "exact": false,
+            "first_margin": -0.3125
+          },
+          "grouped": {
+            "tokens": [
+              4022,
+              45646
+            ],
+            "first_margin": -0.375,
+            "exact": false
+          }
+        },
+        {
+          "policy": "old",
+          "probe": "completion",
+          "serial": {
+            "tokens": [
+              4022,
+              45646
+            ],
+            "exact": false,
+            "first_margin": -4.5625
+          },
+          "grouped": {
+            "tokens": [
+              4022,
+              45646
+            ],
+            "first_margin": -4.5,
+            "exact": false
+          }
+        }
+      ]
+    },
+    {
+      "entity": "Kenya",
+      "context": "BA",
+      "serial_seconds": 4.174238799983868,
+      "grouped_seconds": 3.2362553999992087,
+      "verify_seconds": 4.54120919998968,
+      "verify_probes": 4,
+      "native_accepted": [
+        "all_matrices",
+        "early_late"
+      ],
+      "grouped_accepted": [
+        "all_matrices",
+        "early_late"
+      ],
+      "mismatches": [
+        {
+          "policy": "all_matrices",
+          "probe": "completion",
+          "serial": {
+            "tokens": [
+              2438,
+              22472
+            ],
+            "exact": true,
+            "first_margin": 0.375
+          },
+          "grouped": {
+            "tokens": [
+              2438,
+              22472
+            ],
+            "first_margin": 0.3125,
+            "exact": true
+          }
+        },
+        {
+          "policy": "early_late",
+          "probe": "completion",
+          "serial": {
+            "tokens": [
+              2438,
+              22472
+            ],
+            "exact": true,
+            "first_margin": 0.375
+          },
+          "grouped": {
+            "tokens": [
+              2438,
+              22472
+            ],
+            "first_margin": 0.3125,
+            "exact": true
+          }
+        }
+      ]
+    },
+    {
+      "entity": "India",
+      "context": "AB",
+      "serial_seconds": 5.165383999992628,
+      "grouped_seconds": 3.262626299983822,
+      "verify_seconds": 5.053092200018,
+      "verify_probes": 4,
+      "native_accepted": [
+        "all_matrices",
+        "early_late"
+      ],
+      "grouped_accepted": [
+        "all_matrices",
+        "early_late"
+      ],
+      "mismatches": [
+        {
+          "policy": "attention",
+          "probe": "question",
+          "serial": {
+            "tokens": [
+              5983,
+              15463
+            ],
+            "exact": false,
+            "first_margin": -0.0625
+          },
+          "grouped": {
+            "tokens": [
+              3565,
+              7993
+            ],
+            "first_margin": 0.0,
+            "exact": true
+          }
+        },
+        {
+          "policy": "attention",
+          "probe": "completion",
+          "serial": {
+            "tokens": [
+              3565,
+              7993
+            ],
+            "exact": true,
+            "first_margin": 0.0
+          },
+          "grouped": {
+            "tokens": [
+              5983,
+              15463
+            ],
+            "first_margin": -0.0625,
+            "exact": false
+          }
+        },
+        {
+          "policy": "early_late",
+          "probe": "completion",
+          "serial": {
+            "tokens": [
+              3565,
+              7993
+            ],
+            "exact": true,
+            "first_margin": 0.25
+          },
+          "grouped": {
+            "tokens": [
+              3565,
+              7993
+            ],
+            "first_margin": 0.3125,
+            "exact": true
+          }
+        }
+      ]
+    },
+    {
+      "entity": "India",
+      "context": "BA",
+      "serial_seconds": 5.680255699990084,
+      "grouped_seconds": 2.555761000025086,
+      "verify_seconds": 4.551337799988687,
+      "verify_probes": 4,
+      "native_accepted": [
+        "attention",
+        "all_matrices",
+        "early_late"
+      ],
+      "grouped_accepted": [
+        "attention",
+        "all_matrices",
+        "early_late"
+      ],
+      "mismatches": [
+        {
+          "policy": "attention",
+          "probe": "question",
+          "serial": {
+            "tokens": [
+              3565,
+              7993
+            ],
+            "exact": true,
+            "first_margin": 0.125
+          },
+          "grouped": {
+            "tokens": [
+              3565,
+              7993
+            ],
+            "first_margin": 0.0,
+            "exact": true
+          }
+        },
+        {
+          "policy": "all_matrices",
+          "probe": "completion",
+          "serial": {
+            "tokens": [
+              3565,
+              7993
+            ],
+            "exact": true,
+            "first_margin": 0.4375
+          },
+          "grouped": {
+            "tokens": [
+              3565,
+              7993
+            ],
+            "first_margin": 0.375,
+            "exact": true
+          }
+        }
+      ]
+    },
+    {
+      "entity": "Nepal",
+      "context": "AB",
+      "serial_seconds": 4.249102800007677,
+      "grouped_seconds": 2.597222700016573,
+      "verify_seconds": 4.963460800005123,
+      "verify_probes": 4,
+      "native_accepted": [
+        "all_matrices",
+        "early_late"
+      ],
+      "grouped_accepted": [
+        "all_matrices",
+        "early_late"
+      ],
+      "mismatches": [
+        {
+          "policy": "all_matrices",
+          "probe": "question",
+          "serial": {
+            "tokens": [
+              18016,
+              8628
+            ],
+            "exact": true,
+            "first_margin": 0.3125
+          },
+          "grouped": {
+            "tokens": [
+              18016,
+              8628
+            ],
+            "first_margin": 0.25,
+            "exact": true
+          }
+        },
+        {
+          "policy": "early_late",
+          "probe": "question",
+          "serial": {
+            "tokens": [
+              18016,
+              8628
+            ],
+            "exact": true,
+            "first_margin": 0.1875
+          },
+          "grouped": {
+            "tokens": [
+              18016,
+              8628
+            ],
+            "first_margin": 0.125,
+            "exact": true
+          }
+        },
+        {
+          "policy": "attention",
+          "probe": "completion",
+          "serial": {
+            "tokens": [
+              14527,
+              10212
+            ],
+            "exact": false,
+            "first_margin": -0.0625
+          },
+          "grouped": {
+            "tokens": [
+              14527,
+              10212
+            ],
+            "first_margin": 0.0,
+            "exact": false
+          }
+        }
+      ]
+    },
+    {
+      "entity": "Nepal",
+      "context": "BA",
+      "serial_seconds": 5.121736500004772,
+      "grouped_seconds": 2.944007200014312,
+      "verify_seconds": 4.716454200010048,
+      "verify_probes": 4,
+      "native_accepted": [
+        "attention",
+        "all_matrices",
+        "early_late"
+      ],
+      "grouped_accepted": [
+        "attention",
+        "all_matrices",
+        "early_late"
+      ],
+      "mismatches": [
+        {
+          "policy": "old",
+          "probe": "question",
+          "serial": {
+            "tokens": [
+              14527,
+              10212
+            ],
+            "exact": false,
+            "first_margin": -6.75
+          },
+          "grouped": {
+            "tokens": [
+              14527,
+              10212
+            ],
+            "first_margin": -6.6875,
+            "exact": false
+          }
+        }
+      ]
+    },
+    {
+      "entity": "Morocco",
+      "context": "AB",
+      "serial_seconds": 5.377708299987717,
+      "grouped_seconds": 2.9677686000068206,
+      "verify_seconds": 3.9296194999769796,
+      "verify_probes": 3,
+      "native_accepted": [],
+      "grouped_accepted": [],
+      "mismatches": [
+        {
+          "policy": "old",
+          "probe": "completion",
+          "serial": {
+            "tokens": [
+              17024,
+              9506
+            ],
+            "exact": false,
+            "first_margin": -3.5625
+          },
+          "grouped": {
+            "tokens": [
+              17024,
+              9506
+            ],
+            "first_margin": -3.5,
+            "exact": false
+          }
+        },
+        {
+          "policy": "attention",
+          "probe": "completion",
+          "serial": {
+            "tokens": [
+              6105,
+              8720
+            ],
+            "exact": true,
+            "first_margin": 0.6875
+          },
+          "grouped": {
+            "tokens": [
+              6105,
+              8720
+            ],
+            "first_margin": 0.625,
+            "exact": true
+          }
+        },
+        {
+          "policy": "early_late",
+          "probe": "completion",
+          "serial": {
+            "tokens": [
+              6105,
+              8720
+            ],
+            "exact": true,
+            "first_margin": 1.0
+          },
+          "grouped": {
+            "tokens": [
+              6105,
+              8720
+            ],
+            "first_margin": 0.9375,
+            "exact": true
+          }
+        }
+      ]
+    },
+    {
+      "entity": "Morocco",
+      "context": "BA",
+      "serial_seconds": 4.507184199988842,
+      "grouped_seconds": 3.1454437999927904,
+      "verify_seconds": 3.551340399979381,
+      "verify_probes": 3,
+      "native_accepted": [],
+      "grouped_accepted": [],
+      "mismatches": [
+        {
+          "policy": "old",
+          "probe": "question",
+          "serial": {
+            "tokens": [
+              17024,
+              9506
+            ],
+            "exact": false,
+            "first_margin": -3.5
+          },
+          "grouped": {
+            "tokens": [
+              17024,
+              9506
+            ],
+            "first_margin": -3.5625,
+            "exact": false
+          }
+        },
+        {
+          "policy": "attention",
+          "probe": "question",
+          "serial": {
+            "tokens": [
+              6105,
+              8720
+            ],
+            "exact": true,
+            "first_margin": 0.875
+          },
+          "grouped": {
+            "tokens": [
+              6105,
+              8720
+            ],
+            "first_margin": 0.75,
+            "exact": true
+          }
+        },
+        {
+          "policy": "early_late",
+          "probe": "completion",
+          "serial": {
+            "tokens": [
+              6105,
+              8720
+            ],
+            "exact": true,
+            "first_margin": 1.125
+          },
+          "grouped": {
+            "tokens": [
+              6105,
+              8720
+            ],
+            "first_margin": 1.1875,
+            "exact": true
+          }
+        }
+      ]
+    },
+    {
+      "entity": "Turkey",
+      "context": "AB",
+      "serial_seconds": 4.122769900015555,
+      "grouped_seconds": 2.5332361000182573,
+      "verify_seconds": 4.5008976999961305,
+      "verify_probes": 4,
+      "native_accepted": [
+        "all_matrices",
+        "early_late"
+      ],
+      "grouped_accepted": [
+        "all_matrices",
+        "early_late"
+      ],
+      "mismatches": [
+        {
+          "policy": "old",
+          "probe": "question",
+          "serial": {
+            "tokens": [
+              2438,
+              24051
+            ],
+            "exact": false,
+            "first_margin": -4.9375
+          },
+          "grouped": {
+            "tokens": [
+              2438,
+              24051
+            ],
+            "first_margin": -5.0,
+            "exact": false
+          }
+        },
+        {
+          "policy": "early_late",
+          "probe": "completion",
+          "serial": {
+            "tokens": [
+              4022,
+              15537
+            ],
+            "exact": true,
+            "first_margin": 0.1875
+          },
+          "grouped": {
+            "tokens": [
+              4022,
+              15537
+            ],
+            "first_margin": 0.25,
+            "exact": true
+          }
+        }
+      ]
+    },
+    {
+      "entity": "Turkey",
+      "context": "BA",
+      "serial_seconds": 3.260296799999196,
+      "grouped_seconds": 2.1811922999913804,
+      "verify_seconds": 3.3764927000156604,
+      "verify_probes": 4,
+      "native_accepted": [
+        "all_matrices",
+        "early_late"
+      ],
+      "grouped_accepted": [
+        "all_matrices",
+        "early_late"
+      ],
+      "mismatches": [
+        {
+          "policy": "old",
+          "probe": "question",
+          "serial": {
+            "tokens": [
+              2438,
+              24051
+            ],
+            "exact": false,
+            "first_margin": -5.0625
+          },
+          "grouped": {
+            "tokens": [
+              2438,
+              24051
+            ],
+            "first_margin": -5.0,
+            "exact": false
+          }
+        },
+        {
+          "policy": "all_matrices",
+          "probe": "question",
+          "serial": {
+            "tokens": [
+              4022,
+              15537
+            ],
+            "exact": true,
+            "first_margin": 0.3125
+          },
+          "grouped": {
+            "tokens": [
+              4022,
+              15537
+            ],
+            "first_margin": 0.375,
+            "exact": true
+          }
+        },
+        {
+          "policy": "old",
+          "probe": "completion",
+          "serial": {
+            "tokens": [
+              2438,
+              24051
+            ],
+            "exact": false,
+            "first_margin": -4.1875
+          },
+          "grouped": {
+            "tokens": [
+              2438,
+              24051
+            ],
+            "first_margin": -4.125,
+            "exact": false
+          }
+        },
+        {
+          "policy": "all_matrices",
+          "probe": "completion",
+          "serial": {
+            "tokens": [
+              4022,
+              15537
+            ],
+            "exact": true,
+            "first_margin": 0.1875
+          },
+          "grouped": {
+            "tokens": [
+              4022,
+              15537
+            ],
+            "first_margin": 0.25,
+            "exact": true
+          }
+        }
+      ]
+    },
+    {
+      "entity": "Romania",
+      "context": "AB",
+      "serial_seconds": 4.205079700011993,
+      "grouped_seconds": 2.6042934999859426,
+      "verify_seconds": 4.158866999991005,
+      "verify_probes": 4,
+      "native_accepted": [
+        "all_matrices"
+      ],
+      "grouped_accepted": [
+        "all_matrices"
+      ],
+      "mismatches": [
+        {
+          "policy": "old",
+          "probe": "question",
+          "serial": {
+            "tokens": [
+              13477,
+              17471
+            ],
+            "exact": false,
+            "first_margin": -7.25
+          },
+          "grouped": {
+            "tokens": [
+              13477,
+              17471
+            ],
+            "first_margin": -7.3125,
+            "exact": false
+          }
+        },
+        {
+          "policy": "old",
+          "probe": "completion",
+          "serial": {
+            "tokens": [
+              13477,
+              17471
+            ],
+            "exact": false,
+            "first_margin": -5.5
+          },
+          "grouped": {
+            "tokens": [
+              13477,
+              17471
+            ],
+            "first_margin": -5.5625,
+            "exact": false
+          }
+        },
+        {
+          "policy": "attention",
+          "probe": "completion",
+          "serial": {
+            "tokens": [
+              13477,
+              17471
+            ],
+            "exact": false,
+            "first_margin": -0.25
+          },
+          "grouped": {
+            "tokens": [
+              13477,
+              17471
+            ],
+            "first_margin": -0.1875,
+            "exact": false
+          }
+        }
+      ]
+    },
+    {
+      "entity": "Romania",
+      "context": "BA",
+      "serial_seconds": 3.6949629000155255,
+      "grouped_seconds": 2.161667699983809,
+      "verify_seconds": 3.876077599998098,
+      "verify_probes": 4,
+      "native_accepted": [
+        "all_matrices",
+        "early_late"
+      ],
+      "grouped_accepted": [
+        "all_matrices",
+        "early_late"
+      ],
+      "mismatches": [
+        {
+          "policy": "early_late",
+          "probe": "question",
+          "serial": {
+            "tokens": [
+              17676,
+              43089
+            ],
+            "exact": true,
+            "first_margin": 0.375
+          },
+          "grouped": {
+            "tokens": [
+              17676,
+              43089
+            ],
+            "first_margin": 0.5,
+            "exact": true
+          }
+        },
+        {
+          "policy": "old",
+          "probe": "completion",
+          "serial": {
+            "tokens": [
+              13477,
+              17471
+            ],
+            "exact": false,
+            "first_margin": -5.5
+          },
+          "grouped": {
+            "tokens": [
+              13477,
+              17471
+            ],
+            "first_margin": -5.5625,
+            "exact": false
+          }
+        },
+        {
+          "policy": "all_matrices",
+          "probe": "completion",
+          "serial": {
+            "tokens": [
+              17676,
+              43089
+            ],
+            "exact": true,
+            "first_margin": 0.5
+          },
+          "grouped": {
+            "tokens": [
+              17676,
+              43089
+            ],
+            "first_margin": 0.4375,
+            "exact": true
+          }
+        }
+      ]
+    },
+    {
+      "entity": "Iceland",
+      "context": "AB",
+      "serial_seconds": 3.795610700006364,
+      "grouped_seconds": 2.536459399998421,
+      "verify_seconds": 3.5770363999763504,
+      "verify_probes": 4,
+      "native_accepted": [
+        "all_matrices"
+      ],
+      "grouped_accepted": [
+        "all_matrices"
+      ],
+      "mismatches": [
+        {
+          "policy": "old",
+          "probe": "question",
+          "serial": {
+            "tokens": [
+              3565,
+              7397
+            ],
+            "exact": false,
+            "first_margin": -6.125
+          },
+          "grouped": {
+            "tokens": [
+              3565,
+              7397
+            ],
+            "first_margin": -6.0,
+            "exact": false
+          }
+        },
+        {
+          "policy": "attention",
+          "probe": "completion",
+          "serial": {
+            "tokens": [
+              3565,
+              7397
+            ],
+            "exact": false,
+            "first_margin": -0.25
+          },
+          "grouped": {
+            "tokens": [
+              3565,
+              7397
+            ],
+            "first_margin": -0.1875,
+            "exact": false
+          }
+        },
+        {
+          "policy": "all_matrices",
+          "probe": "completion",
+          "serial": {
+            "tokens": [
+              5983,
+              14693
+            ],
+            "exact": true,
+            "first_margin": 0.25
+          },
+          "grouped": {
+            "tokens": [
+              5983,
+              14693
+            ],
+            "first_margin": 0.3125,
+            "exact": true
+          }
+        }
+      ]
+    },
+    {
+      "entity": "Iceland",
+      "context": "BA",
+      "serial_seconds": 4.380885099992156,
+      "grouped_seconds": 2.3400353000033647,
+      "verify_seconds": 3.868035299994517,
+      "verify_probes": 4,
+      "native_accepted": [
+        "all_matrices",
+        "early_late"
+      ],
+      "grouped_accepted": [
+        "all_matrices",
+        "early_late"
+      ],
+      "mismatches": [
+        {
+          "policy": "all_matrices",
+          "probe": "question",
+          "serial": {
+            "tokens": [
+              5983,
+              14693
+            ],
+            "exact": true,
+            "first_margin": 0.25
+          },
+          "grouped": {
+            "tokens": [
+              5983,
+              14693
+            ],
+            "first_margin": 0.375,
+            "exact": true
+          }
+        },
+        {
+          "policy": "attention",
+          "probe": "completion",
+          "serial": {
+            "tokens": [
+              3565,
+              7397
+            ],
+            "exact": false,
+            "first_margin": -0.125
+          },
+          "grouped": {
+            "tokens": [
+              3565,
+              7397
+            ],
+            "first_margin": -0.0625,
+            "exact": false
+          }
+        }
+      ]
+    }
+  ]
+}

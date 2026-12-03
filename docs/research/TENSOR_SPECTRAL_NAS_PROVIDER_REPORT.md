@@ -207,6 +207,18 @@ research environment:
 uv run --project ../.. --locked --group research python tools/recall_discovery.py evidence <output.json> --benchmark
 ```
 
+On the native evaluation path, grouping equal-length independent probes
+reduced the local CUDA screening total from **70.97 s to 44.86 s**
+on 16 prepared Qwen 2B cases. Two of 256 exact readouts changed around
+a tie, although observed final candidate acceptance agreed. Original-shape
+early-exit verification matched exhaustive acceptance in every case and
+skipped only two of 64 probe calls, so its total was still **70.01 s**.
+The immediate engineering lesson is to keep the fast stage for ranking
+and charge exact verification separately. The most important follow-up
+is reducing the number of candidate groups that reach verification,
+with held-out tests for candidates that the screen might discard.
+[Native evaluation throughput](RECALL_EVALUATION_THROUGHPUT.md)
+
 The desired end state is a library whose entries earn reuse: a mechanism
 measured in one system predicts a useful, verifiable action in another,
 and the full ledger shows whether we saved compute or avoided damage.
