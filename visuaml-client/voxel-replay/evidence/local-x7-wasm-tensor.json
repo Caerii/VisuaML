@@ -1,0 +1,5693 @@
+{
+  "accepted": true,
+  "plan": [
+    "try_predicted",
+    "try_small",
+    "try_medium",
+    "try_large"
+  ],
+  "hybrid_checkpoint_sha256": "4218298f2e6756100a5e46ba593a5fe52517b5d74a9c73e201640040b62485b8",
+  "model": "visuaml-x7",
+  "authoring": {
+    "attempts": [
+      {
+        "raw": "{\n  \"probes\": [\n    \"try_predicted\",\n    \"try_small\",\n    \"try_medium\",\n    \"try_large\"\n  ]\n}",
+        "usage": {
+          "prompt_tokens": 149,
+          "completion_tokens": 31,
+          "total_tokens": 180,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "seconds": 0.6805783000017982,
+        "prompt_sha256": "48426f4faa9ca221d3f84feb3f6dab667c66a413ea99f1817c4edfacceb8dfba"
+      }
+    ],
+    "seconds": 0.6946639999805484,
+    "binary_sha256": "71a855a58aa8a6e92e571e3e9498e245e4c1037aac13e4a6305a4bf5e1ccd002"
+  },
+  "hypernetwork": {
+    "samples": 1280,
+    "class_counts": [
+      8,
+      1080,
+      176,
+      16
+    ],
+    "label_seconds": 0.24013009999180213,
+    "fit_seconds": 0.1641376999905333
+  },
+  "rows": [
+    {
+      "request": 0,
+      "writes": 1,
+      "slots": 10,
+      "arms": {
+        "ladder": {
+          "seconds": 0.0041111999889835715,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 0.65,
+              "verified": false
+            },
+            {
+              "dose": 1.0,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": null
+        },
+        "hand_hypernetwork": {
+          "seconds": 0.003596599999582395,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 1.0,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 2
+        },
+        "wasm_once": {
+          "seconds": 0.005727499985368922,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 1.0,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 2
+        },
+        "repeated_authoring": {
+          "seconds": 0.004566999996313825,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 1.0,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 2,
+          "authoring": {
+            "attempts": [
+              {
+                "raw": "{\n  \"probes\": [\n    \"try_predicted\",\n    \"try_small\",\n    \"try_medium\",\n    \"try_large\"\n  ]\n}",
+                "usage": {
+                  "prompt_tokens": 161,
+                  "completion_tokens": 31,
+                  "total_tokens": 192,
+                  "completion_tokens_details": {
+                    "reasoning_tokens": 0
+                  }
+                },
+                "seconds": 0.30270900001050904,
+                "prompt_sha256": "deed3c7ae58f76c6295169aa1038b863707ebd078beb41d1b0a476ff66eee183"
+              }
+            ],
+            "seconds": 0.30368370001087897,
+            "binary_sha256": "71a855a58aa8a6e92e571e3e9498e245e4c1037aac13e4a6305a4bf5e1ccd002"
+          },
+          "total_seconds": 0.3082507000071928
+        },
+        "dictionary": {
+          "joint": true,
+          "seconds": 8.060000254772604e-05
+        }
+      }
+    },
+    {
+      "request": 1,
+      "writes": 2,
+      "slots": 11,
+      "arms": {
+        "hand_hypernetwork": {
+          "seconds": 0.0063603000016883016,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": false
+            },
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 1.0,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "wasm_once": {
+          "seconds": 0.005357099988032132,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": false
+            },
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 1.0,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "ladder": {
+          "seconds": 0.00404629998956807,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 0.65,
+              "verified": false
+            },
+            {
+              "dose": 1.0,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": null
+        },
+        "repeated_authoring": {
+          "seconds": 0.006771799991838634,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": false
+            },
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 1.0,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1,
+          "authoring": {
+            "attempts": [
+              {
+                "raw": "{\n  \"probes\": [\n    \"try_predicted\",\n    \"try_small\",\n    \"try_medium\",\n    \"try_large\"\n  ]\n}",
+                "usage": {
+                  "prompt_tokens": 161,
+                  "completion_tokens": 31,
+                  "total_tokens": 192,
+                  "completion_tokens_details": {
+                    "reasoning_tokens": 0
+                  }
+                },
+                "seconds": 0.2868414000258781,
+                "prompt_sha256": "2faac0d9245c4e8b9d9e42d7ca2ad433a4d1cdf080d309e3e5f0a6a13f6d6634"
+              }
+            ],
+            "seconds": 0.2876717999752145,
+            "binary_sha256": "71a855a58aa8a6e92e571e3e9498e245e4c1037aac13e4a6305a4bf5e1ccd002"
+          },
+          "total_seconds": 0.29444359996705316
+        },
+        "dictionary": {
+          "joint": true,
+          "seconds": 7.719997665844858e-05
+        }
+      }
+    },
+    {
+      "request": 2,
+      "writes": 3,
+      "slots": 12,
+      "arms": {
+        "wasm_once": {
+          "seconds": 0.00537820000317879,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "ladder": {
+          "seconds": 0.005728099989937618,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": null
+        },
+        "hand_hypernetwork": {
+          "seconds": 0.004159300005994737,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "repeated_authoring": {
+          "seconds": 0.00442710000788793,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1,
+          "authoring": {
+            "attempts": [
+              {
+                "raw": "{\n  \"probes\": [\n    \"try_predicted\",\n    \"try_small\",\n    \"try_medium\",\n    \"try_large\"\n  ]\n}",
+                "usage": {
+                  "prompt_tokens": 161,
+                  "completion_tokens": 31,
+                  "total_tokens": 192,
+                  "completion_tokens_details": {
+                    "reasoning_tokens": 0
+                  }
+                },
+                "seconds": 0.2771736000140663,
+                "prompt_sha256": "857064ef91091c3d45a6717ec994612a3fd9c84ecf8041c05ca8619bc741a162"
+              }
+            ],
+            "seconds": 0.27793740000925027,
+            "binary_sha256": "71a855a58aa8a6e92e571e3e9498e245e4c1037aac13e4a6305a4bf5e1ccd002"
+          },
+          "total_seconds": 0.2823645000171382
+        },
+        "dictionary": {
+          "joint": true,
+          "seconds": 7.6299998909235e-05
+        }
+      }
+    },
+    {
+      "request": 3,
+      "writes": 1,
+      "slots": 13,
+      "arms": {
+        "ladder": {
+          "seconds": 0.003476800018688664,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": null
+        },
+        "hand_hypernetwork": {
+          "seconds": 0.003580299991881475,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "wasm_once": {
+          "seconds": 0.0038386999804060906,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "repeated_authoring": {
+          "seconds": 0.005673900013789535,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1,
+          "authoring": {
+            "attempts": [
+              {
+                "raw": "{\n  \"probes\": [\n    \"try_predicted\",\n    \"try_small\",\n    \"try_medium\",\n    \"try_large\"\n  ]\n}",
+                "usage": {
+                  "prompt_tokens": 161,
+                  "completion_tokens": 31,
+                  "total_tokens": 192,
+                  "completion_tokens_details": {
+                    "reasoning_tokens": 0
+                  }
+                },
+                "seconds": 0.2936293999955524,
+                "prompt_sha256": "07bf5b4f31c34c80618f9f9f48ec1423661a8c38dbeceb963767ab772e1d99d1"
+              }
+            ],
+            "seconds": 0.29467339999973774,
+            "binary_sha256": "71a855a58aa8a6e92e571e3e9498e245e4c1037aac13e4a6305a4bf5e1ccd002"
+          },
+          "total_seconds": 0.3003473000135273
+        },
+        "dictionary": {
+          "joint": true,
+          "seconds": 9.970000246539712e-05
+        }
+      }
+    },
+    {
+      "request": 4,
+      "writes": 2,
+      "slots": 14,
+      "arms": {
+        "hand_hypernetwork": {
+          "seconds": 0.0042594999831635505,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "wasm_once": {
+          "seconds": 0.004161399992881343,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "ladder": {
+          "seconds": 0.003798499994445592,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": null
+        },
+        "repeated_authoring": {
+          "seconds": 0.005909900006372482,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1,
+          "authoring": {
+            "attempts": [
+              {
+                "raw": "{\n  \"probes\": [\n    \"try_predicted\",\n    \"try_small\",\n    \"try_medium\",\n    \"try_large\"\n  ]\n}",
+                "usage": {
+                  "prompt_tokens": 161,
+                  "completion_tokens": 31,
+                  "total_tokens": 192,
+                  "completion_tokens_details": {
+                    "reasoning_tokens": 0
+                  }
+                },
+                "seconds": 0.2987055999983568,
+                "prompt_sha256": "bcdfa2404228d62e0d6146d4e2916dd83ba5064e4e01f19316d7756c65b90d6a"
+              }
+            ],
+            "seconds": 0.2994992000167258,
+            "binary_sha256": "71a855a58aa8a6e92e571e3e9498e245e4c1037aac13e4a6305a4bf5e1ccd002"
+          },
+          "total_seconds": 0.3054091000230983
+        },
+        "dictionary": {
+          "joint": true,
+          "seconds": 0.00010340000153519213
+        }
+      }
+    },
+    {
+      "request": 5,
+      "writes": 3,
+      "slots": 10,
+      "arms": {
+        "wasm_once": {
+          "seconds": 0.004992599977413192,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "ladder": {
+          "seconds": 0.004040900006657466,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": null
+        },
+        "hand_hypernetwork": {
+          "seconds": 0.003488899994408712,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "repeated_authoring": {
+          "seconds": 0.0038255999970715493,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1,
+          "authoring": {
+            "attempts": [
+              {
+                "raw": "{\n  \"probes\": [\n    \"try_predicted\",\n    \"try_small\",\n    \"try_medium\",\n    \"try_large\"\n  ]\n}",
+                "usage": {
+                  "prompt_tokens": 161,
+                  "completion_tokens": 31,
+                  "total_tokens": 192,
+                  "completion_tokens_details": {
+                    "reasoning_tokens": 0
+                  }
+                },
+                "seconds": 0.2898380999977235,
+                "prompt_sha256": "285e0149d7246d26b9e1364cba61b19ee6333ecb48ffea637051444e25ff8303"
+              }
+            ],
+            "seconds": 0.290561500005424,
+            "binary_sha256": "71a855a58aa8a6e92e571e3e9498e245e4c1037aac13e4a6305a4bf5e1ccd002"
+          },
+          "total_seconds": 0.29438710000249557
+        },
+        "dictionary": {
+          "joint": true,
+          "seconds": 7.460001506842673e-05
+        }
+      }
+    },
+    {
+      "request": 6,
+      "writes": 1,
+      "slots": 11,
+      "arms": {
+        "ladder": {
+          "seconds": 0.003200000006472692,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": null
+        },
+        "hand_hypernetwork": {
+          "seconds": 0.0031179000216070563,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "wasm_once": {
+          "seconds": 0.0033672999998088926,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "repeated_authoring": {
+          "seconds": 0.004702699981862679,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1,
+          "authoring": {
+            "attempts": [
+              {
+                "raw": "{\n  \"probes\": [\n    \"try_predicted\",\n    \"try_small\",\n    \"try_medium\",\n    \"try_large\"\n  ]\n}",
+                "usage": {
+                  "prompt_tokens": 161,
+                  "completion_tokens": 31,
+                  "total_tokens": 192,
+                  "completion_tokens_details": {
+                    "reasoning_tokens": 0
+                  }
+                },
+                "seconds": 0.2807643999985885,
+                "prompt_sha256": "af424d3363d3ea2a7b5b941ea3e6a3f7bb936073ceeb35c857c9b84a0e787d0f"
+              }
+            ],
+            "seconds": 0.2815898999979254,
+            "binary_sha256": "71a855a58aa8a6e92e571e3e9498e245e4c1037aac13e4a6305a4bf5e1ccd002"
+          },
+          "total_seconds": 0.28629259997978806
+        },
+        "dictionary": {
+          "joint": true,
+          "seconds": 7.110001752153039e-05
+        }
+      }
+    },
+    {
+      "request": 7,
+      "writes": 2,
+      "slots": 12,
+      "arms": {
+        "hand_hypernetwork": {
+          "seconds": 0.003439300024183467,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "wasm_once": {
+          "seconds": 0.003619399998569861,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "ladder": {
+          "seconds": 0.0034431999956723303,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": null
+        },
+        "repeated_authoring": {
+          "seconds": 0.005429299984825775,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1,
+          "authoring": {
+            "attempts": [
+              {
+                "raw": "{\n  \"probes\": [\n    \"try_predicted\",\n    \"try_small\",\n    \"try_medium\",\n    \"try_large\"\n  ]\n}",
+                "usage": {
+                  "prompt_tokens": 161,
+                  "completion_tokens": 31,
+                  "total_tokens": 192,
+                  "completion_tokens_details": {
+                    "reasoning_tokens": 0
+                  }
+                },
+                "seconds": 0.29391449998365715,
+                "prompt_sha256": "9c3480ad6a29c14d60db387a6dac7525bbff1adbedbe8e8891619b78228a2c4a"
+              }
+            ],
+            "seconds": 0.2947883000015281,
+            "binary_sha256": "71a855a58aa8a6e92e571e3e9498e245e4c1037aac13e4a6305a4bf5e1ccd002"
+          },
+          "total_seconds": 0.3002175999863539
+        },
+        "dictionary": {
+          "joint": true,
+          "seconds": 0.00010149998706765473
+        }
+      }
+    },
+    {
+      "request": 8,
+      "writes": 3,
+      "slots": 13,
+      "arms": {
+        "wasm_once": {
+          "seconds": 0.007083199976477772,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": false
+            },
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 1.0,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "ladder": {
+          "seconds": 0.004554299986921251,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 0.65,
+              "verified": false
+            },
+            {
+              "dose": 1.0,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": null
+        },
+        "hand_hypernetwork": {
+          "seconds": 0.005195700010517612,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": false
+            },
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 1.0,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "repeated_authoring": {
+          "seconds": 0.006353300006594509,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": false
+            },
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 1.0,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1,
+          "authoring": {
+            "attempts": [
+              {
+                "raw": "{\n  \"probes\": [\n    \"try_predicted\",\n    \"try_small\",\n    \"try_medium\",\n    \"try_large\"\n  ]\n}",
+                "usage": {
+                  "prompt_tokens": 161,
+                  "completion_tokens": 31,
+                  "total_tokens": 192,
+                  "completion_tokens_details": {
+                    "reasoning_tokens": 0
+                  }
+                },
+                "seconds": 0.2830015000072308,
+                "prompt_sha256": "3decd8f99006d17f441c5fc4cba157672cbf1fc6f23f46cfbc66041c27dff7f4"
+              }
+            ],
+            "seconds": 0.2840993999852799,
+            "binary_sha256": "71a855a58aa8a6e92e571e3e9498e245e4c1037aac13e4a6305a4bf5e1ccd002"
+          },
+          "total_seconds": 0.2904526999918744
+        },
+        "dictionary": {
+          "joint": true,
+          "seconds": 8.190001244656742e-05
+        }
+      }
+    },
+    {
+      "request": 9,
+      "writes": 1,
+      "slots": 14,
+      "arms": {
+        "ladder": {
+          "seconds": 0.004181900003459305,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": null
+        },
+        "hand_hypernetwork": {
+          "seconds": 0.003930100006982684,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "wasm_once": {
+          "seconds": 0.0040945000073406845,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "repeated_authoring": {
+          "seconds": 0.004145899991272017,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1,
+          "authoring": {
+            "attempts": [
+              {
+                "raw": "{\n  \"probes\": [\n    \"try_predicted\",\n    \"try_small\",\n    \"try_medium\",\n    \"try_large\"\n  ]\n}",
+                "usage": {
+                  "prompt_tokens": 161,
+                  "completion_tokens": 31,
+                  "total_tokens": 192,
+                  "completion_tokens_details": {
+                    "reasoning_tokens": 0
+                  }
+                },
+                "seconds": 0.28695850001531653,
+                "prompt_sha256": "6918efbefa3dc88589dab69900f701a49580316e5eecb20021b60a0f7ee21bcb"
+              }
+            ],
+            "seconds": 0.287680100009311,
+            "binary_sha256": "71a855a58aa8a6e92e571e3e9498e245e4c1037aac13e4a6305a4bf5e1ccd002"
+          },
+          "total_seconds": 0.291826000000583
+        },
+        "dictionary": {
+          "joint": true,
+          "seconds": 7.289997301995754e-05
+        }
+      }
+    },
+    {
+      "request": 10,
+      "writes": 2,
+      "slots": 10,
+      "arms": {
+        "hand_hypernetwork": {
+          "seconds": 0.0047041000216268,
+          "joint": false,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": false
+            },
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 1.0,
+              "verified": false
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "wasm_once": {
+          "seconds": 0.005551200010813773,
+          "joint": false,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": false
+            },
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 1.0,
+              "verified": false
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "ladder": {
+          "seconds": 0.004261499998392537,
+          "joint": false,
+          "attempts": [
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 0.65,
+              "verified": false
+            },
+            {
+              "dose": 1.0,
+              "verified": false
+            }
+          ],
+          "hyper_prediction": null
+        },
+        "repeated_authoring": {
+          "seconds": 0.005589100008364767,
+          "joint": false,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": false
+            },
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 1.0,
+              "verified": false
+            }
+          ],
+          "hyper_prediction": 1,
+          "authoring": {
+            "attempts": [
+              {
+                "raw": "{\n  \"probes\": [\n    \"try_predicted\",\n    \"try_small\",\n    \"try_medium\",\n    \"try_large\"\n  ]\n}",
+                "usage": {
+                  "prompt_tokens": 161,
+                  "completion_tokens": 31,
+                  "total_tokens": 192,
+                  "completion_tokens_details": {
+                    "reasoning_tokens": 0
+                  }
+                },
+                "seconds": 0.27050539999618195,
+                "prompt_sha256": "88505050de4c0cc14baedc6f731ca7dc7ad89394db761aa4bdc824219411d9b5"
+              }
+            ],
+            "seconds": 0.271651799994288,
+            "binary_sha256": "71a855a58aa8a6e92e571e3e9498e245e4c1037aac13e4a6305a4bf5e1ccd002"
+          },
+          "total_seconds": 0.2772409000026528
+        },
+        "dictionary": {
+          "joint": true,
+          "seconds": 8.060000254772604e-05
+        }
+      }
+    },
+    {
+      "request": 11,
+      "writes": 3,
+      "slots": 11,
+      "arms": {
+        "wasm_once": {
+          "seconds": 0.006658800004515797,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": false
+            },
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 1.0,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "ladder": {
+          "seconds": 0.00444039999274537,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 0.65,
+              "verified": false
+            },
+            {
+              "dose": 1.0,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": null
+        },
+        "hand_hypernetwork": {
+          "seconds": 0.004977900010999292,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": false
+            },
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 1.0,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "repeated_authoring": {
+          "seconds": 0.006783399992855266,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": false
+            },
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 1.0,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1,
+          "authoring": {
+            "attempts": [
+              {
+                "raw": "{\n  \"probes\": [\n    \"try_predicted\",\n    \"try_small\",\n    \"try_medium\",\n    \"try_large\"\n  ]\n}",
+                "usage": {
+                  "prompt_tokens": 161,
+                  "completion_tokens": 31,
+                  "total_tokens": 192,
+                  "completion_tokens_details": {
+                    "reasoning_tokens": 0
+                  }
+                },
+                "seconds": 0.289985000010347,
+                "prompt_sha256": "0af81194e058d59c03a4d6bee3178aa69c3e845e4d65d34a4efe78dd979442c1"
+              }
+            ],
+            "seconds": 0.2908727000176441,
+            "binary_sha256": "71a855a58aa8a6e92e571e3e9498e245e4c1037aac13e4a6305a4bf5e1ccd002"
+          },
+          "total_seconds": 0.29765610001049936
+        },
+        "dictionary": {
+          "joint": true,
+          "seconds": 0.00011239998275414109
+        }
+      }
+    },
+    {
+      "request": 12,
+      "writes": 1,
+      "slots": 12,
+      "arms": {
+        "ladder": {
+          "seconds": 0.0035106999857816845,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": null
+        },
+        "hand_hypernetwork": {
+          "seconds": 0.003390800004126504,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "wasm_once": {
+          "seconds": 0.003971099999034777,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "repeated_authoring": {
+          "seconds": 0.00407739999354817,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1,
+          "authoring": {
+            "attempts": [
+              {
+                "raw": "{\n  \"probes\": [\n    \"try_predicted\",\n    \"try_small\",\n    \"try_medium\",\n    \"try_large\"\n  ]\n}",
+                "usage": {
+                  "prompt_tokens": 161,
+                  "completion_tokens": 31,
+                  "total_tokens": 192,
+                  "completion_tokens_details": {
+                    "reasoning_tokens": 0
+                  }
+                },
+                "seconds": 0.27317329999641515,
+                "prompt_sha256": "c83494e9414a4777e203618115df99308985a8d8c2e96eda96d6723fa8676f8b"
+              }
+            ],
+            "seconds": 0.27399449999211356,
+            "binary_sha256": "71a855a58aa8a6e92e571e3e9498e245e4c1037aac13e4a6305a4bf5e1ccd002"
+          },
+          "total_seconds": 0.27807189998566173
+        },
+        "dictionary": {
+          "joint": true,
+          "seconds": 6.990000838413835e-05
+        }
+      }
+    },
+    {
+      "request": 13,
+      "writes": 2,
+      "slots": 13,
+      "arms": {
+        "hand_hypernetwork": {
+          "seconds": 0.00462270001298748,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "wasm_once": {
+          "seconds": 0.005126499978359789,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "ladder": {
+          "seconds": 0.00470109999878332,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": null
+        },
+        "repeated_authoring": {
+          "seconds": 0.005858499993337318,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1,
+          "authoring": {
+            "attempts": [
+              {
+                "raw": "{\n  \"probes\": [\n    \"try_predicted\",\n    \"try_small\",\n    \"try_medium\",\n    \"try_large\"\n  ]\n}",
+                "usage": {
+                  "prompt_tokens": 161,
+                  "completion_tokens": 31,
+                  "total_tokens": 192,
+                  "completion_tokens_details": {
+                    "reasoning_tokens": 0
+                  }
+                },
+                "seconds": 0.28053230000659823,
+                "prompt_sha256": "9259cb0ce66a02d3b4fe82525537bd1648e7af8fcbfeb6e8d995055d4be36f1a"
+              }
+            ],
+            "seconds": 0.28124840001692064,
+            "binary_sha256": "71a855a58aa8a6e92e571e3e9498e245e4c1037aac13e4a6305a4bf5e1ccd002"
+          },
+          "total_seconds": 0.28710690001025796
+        },
+        "dictionary": {
+          "joint": true,
+          "seconds": 7.300000288523734e-05
+        }
+      }
+    },
+    {
+      "request": 14,
+      "writes": 3,
+      "slots": 14,
+      "arms": {
+        "wasm_once": {
+          "seconds": 0.004206399986287579,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "ladder": {
+          "seconds": 0.004058500024257228,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": null
+        },
+        "hand_hypernetwork": {
+          "seconds": 0.004017800005385652,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "repeated_authoring": {
+          "seconds": 0.005690999998478219,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1,
+          "authoring": {
+            "attempts": [
+              {
+                "raw": "{\n  \"probes\": [\n    \"try_predicted\",\n    \"try_small\",\n    \"try_medium\",\n    \"try_large\"\n  ]\n}",
+                "usage": {
+                  "prompt_tokens": 161,
+                  "completion_tokens": 31,
+                  "total_tokens": 192,
+                  "completion_tokens_details": {
+                    "reasoning_tokens": 0
+                  }
+                },
+                "seconds": 0.2752342000021599,
+                "prompt_sha256": "42cc3c0f12cb552b670f6f197a7e3158162c99993675b8d569ed50539a99be17"
+              }
+            ],
+            "seconds": 0.2760511999949813,
+            "binary_sha256": "71a855a58aa8a6e92e571e3e9498e245e4c1037aac13e4a6305a4bf5e1ccd002"
+          },
+          "total_seconds": 0.2817421999934595
+        },
+        "dictionary": {
+          "joint": true,
+          "seconds": 7.760000880807638e-05
+        }
+      }
+    },
+    {
+      "request": 15,
+      "writes": 1,
+      "slots": 10,
+      "arms": {
+        "ladder": {
+          "seconds": 0.0033568000071682036,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": null
+        },
+        "hand_hypernetwork": {
+          "seconds": 0.003062099975068122,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "wasm_once": {
+          "seconds": 0.004322900000261143,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "repeated_authoring": {
+          "seconds": 0.003804099978879094,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1,
+          "authoring": {
+            "attempts": [
+              {
+                "raw": "{\n  \"probes\": [\n    \"try_predicted\",\n    \"try_small\",\n    \"try_medium\",\n    \"try_large\"\n  ]\n}",
+                "usage": {
+                  "prompt_tokens": 161,
+                  "completion_tokens": 31,
+                  "total_tokens": 192,
+                  "completion_tokens_details": {
+                    "reasoning_tokens": 0
+                  }
+                },
+                "seconds": 0.2785691999888513,
+                "prompt_sha256": "deed3c7ae58f76c6295169aa1038b863707ebd078beb41d1b0a476ff66eee183"
+              }
+            ],
+            "seconds": 0.27935019999858923,
+            "binary_sha256": "71a855a58aa8a6e92e571e3e9498e245e4c1037aac13e4a6305a4bf5e1ccd002"
+          },
+          "total_seconds": 0.2831542999774683
+        },
+        "dictionary": {
+          "joint": true,
+          "seconds": 0.00010339997243136168
+        }
+      }
+    },
+    {
+      "request": 16,
+      "writes": 2,
+      "slots": 11,
+      "arms": {
+        "hand_hypernetwork": {
+          "seconds": 0.003865200007567182,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "wasm_once": {
+          "seconds": 0.004766500002006069,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "ladder": {
+          "seconds": 0.003271699999459088,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": null
+        },
+        "dictionary": {
+          "joint": true,
+          "seconds": 8.109997725114226e-05
+        }
+      }
+    },
+    {
+      "request": 17,
+      "writes": 3,
+      "slots": 12,
+      "arms": {
+        "wasm_once": {
+          "seconds": 0.004550899990135804,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "ladder": {
+          "seconds": 0.003884999983711168,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": null
+        },
+        "hand_hypernetwork": {
+          "seconds": 0.004757999995490536,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "dictionary": {
+          "joint": true,
+          "seconds": 9.129999671131372e-05
+        }
+      }
+    },
+    {
+      "request": 18,
+      "writes": 1,
+      "slots": 13,
+      "arms": {
+        "ladder": {
+          "seconds": 0.004540699999779463,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": null
+        },
+        "hand_hypernetwork": {
+          "seconds": 0.0049291999894194305,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "wasm_once": {
+          "seconds": 0.005300399992847815,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "dictionary": {
+          "joint": true,
+          "seconds": 8.489997708238661e-05
+        }
+      }
+    },
+    {
+      "request": 19,
+      "writes": 2,
+      "slots": 14,
+      "arms": {
+        "hand_hypernetwork": {
+          "seconds": 0.005994700011797249,
+          "joint": false,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": false
+            },
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 1.0,
+              "verified": false
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "wasm_once": {
+          "seconds": 0.0065088999981526285,
+          "joint": false,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": false
+            },
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 1.0,
+              "verified": false
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "ladder": {
+          "seconds": 0.00555309999617748,
+          "joint": false,
+          "attempts": [
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 0.65,
+              "verified": false
+            },
+            {
+              "dose": 1.0,
+              "verified": false
+            }
+          ],
+          "hyper_prediction": null
+        },
+        "dictionary": {
+          "joint": true,
+          "seconds": 9.280000813305378e-05
+        }
+      }
+    },
+    {
+      "request": 20,
+      "writes": 3,
+      "slots": 10,
+      "arms": {
+        "wasm_once": {
+          "seconds": 0.005779200000688434,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": false
+            },
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 1.0,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "ladder": {
+          "seconds": 0.004004099988378584,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 0.65,
+              "verified": false
+            },
+            {
+              "dose": 1.0,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": null
+        },
+        "hand_hypernetwork": {
+          "seconds": 0.00456040000426583,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": false
+            },
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 1.0,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "dictionary": {
+          "joint": true,
+          "seconds": 6.840002606622875e-05
+        }
+      }
+    },
+    {
+      "request": 21,
+      "writes": 1,
+      "slots": 11,
+      "arms": {
+        "ladder": {
+          "seconds": 0.003663799987407401,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": null
+        },
+        "hand_hypernetwork": {
+          "seconds": 0.0032553999917581677,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "wasm_once": {
+          "seconds": 0.004496600013226271,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "dictionary": {
+          "joint": true,
+          "seconds": 9.290000889450312e-05
+        }
+      }
+    },
+    {
+      "request": 22,
+      "writes": 2,
+      "slots": 12,
+      "arms": {
+        "hand_hypernetwork": {
+          "seconds": 0.004345900000771508,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "wasm_once": {
+          "seconds": 0.0041053000022657216,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "ladder": {
+          "seconds": 0.0034703999990597367,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": null
+        },
+        "dictionary": {
+          "joint": true,
+          "seconds": 6.839999696239829e-05
+        }
+      }
+    },
+    {
+      "request": 23,
+      "writes": 3,
+      "slots": 13,
+      "arms": {
+        "wasm_once": {
+          "seconds": 0.005739000014727935,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": false
+            },
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 1.0,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "ladder": {
+          "seconds": 0.005432900012237951,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 0.65,
+              "verified": false
+            },
+            {
+              "dose": 1.0,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": null
+        },
+        "hand_hypernetwork": {
+          "seconds": 0.005840900004841387,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": false
+            },
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 1.0,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "dictionary": {
+          "joint": true,
+          "seconds": 7.510001887567341e-05
+        }
+      }
+    },
+    {
+      "request": 24,
+      "writes": 1,
+      "slots": 14,
+      "arms": {
+        "ladder": {
+          "seconds": 0.00336619999143295,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.35,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": null
+        },
+        "hand_hypernetwork": {
+          "seconds": 0.004563499998766929,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "wasm_once": {
+          "seconds": 0.004177700000582263,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "dictionary": {
+          "joint": true,
+          "seconds": 6.990000838413835e-05
+        }
+      }
+    },
+    {
+      "request": 25,
+      "writes": 2,
+      "slots": 10,
+      "arms": {
+        "hand_hypernetwork": {
+          "seconds": 0.004910099989501759,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": false
+            },
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 1.0,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "wasm_once": {
+          "seconds": 0.0055364999861922115,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": false
+            },
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 1.0,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "ladder": {
+          "seconds": 0.0037041999748907983,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 0.65,
+              "verified": false
+            },
+            {
+              "dose": 1.0,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": null
+        },
+        "dictionary": {
+          "joint": true,
+          "seconds": 6.479999865405262e-05
+        }
+      }
+    },
+    {
+      "request": 26,
+      "writes": 3,
+      "slots": 11,
+      "arms": {
+        "wasm_once": {
+          "seconds": 0.005091700004413724,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": false
+            },
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 1.0,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "ladder": {
+          "seconds": 0.004316700011258945,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 0.65,
+              "verified": false
+            },
+            {
+              "dose": 1.0,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": null
+        },
+        "hand_hypernetwork": {
+          "seconds": 0.004811899998458102,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": false
+            },
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 1.0,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "dictionary": {
+          "joint": true,
+          "seconds": 6.609997944906354e-05
+        }
+      }
+    },
+    {
+      "request": 27,
+      "writes": 1,
+      "slots": 12,
+      "arms": {
+        "ladder": {
+          "seconds": 0.00322839998989366,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": null
+        },
+        "hand_hypernetwork": {
+          "seconds": 0.00400769998668693,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "wasm_once": {
+          "seconds": 0.006049900024663657,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "dictionary": {
+          "joint": true,
+          "seconds": 9.970000246539712e-05
+        }
+      }
+    },
+    {
+      "request": 28,
+      "writes": 2,
+      "slots": 13,
+      "arms": {
+        "hand_hypernetwork": {
+          "seconds": 0.006830800004536286,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": false
+            },
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 1.0,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "wasm_once": {
+          "seconds": 0.0054948000179138035,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": false
+            },
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 1.0,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "ladder": {
+          "seconds": 0.005246999993687496,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 0.65,
+              "verified": false
+            },
+            {
+              "dose": 1.0,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": null
+        },
+        "dictionary": {
+          "joint": true,
+          "seconds": 7.750000804662704e-05
+        }
+      }
+    },
+    {
+      "request": 29,
+      "writes": 3,
+      "slots": 14,
+      "arms": {
+        "wasm_once": {
+          "seconds": 0.004427200008649379,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "ladder": {
+          "seconds": 0.004206600016914308,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": null
+        },
+        "hand_hypernetwork": {
+          "seconds": 0.004369999980553985,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "dictionary": {
+          "joint": true,
+          "seconds": 6.999998004175723e-05
+        }
+      }
+    },
+    {
+      "request": 30,
+      "writes": 1,
+      "slots": 10,
+      "arms": {
+        "ladder": {
+          "seconds": 0.0028628000000026077,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": null
+        },
+        "hand_hypernetwork": {
+          "seconds": 0.002885900001274422,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "wasm_once": {
+          "seconds": 0.0035100999812129885,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "dictionary": {
+          "joint": true,
+          "seconds": 7.129998994059861e-05
+        }
+      }
+    },
+    {
+      "request": 31,
+      "writes": 2,
+      "slots": 11,
+      "arms": {
+        "hand_hypernetwork": {
+          "seconds": 0.00374110002303496,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "wasm_once": {
+          "seconds": 0.004359300015494227,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "ladder": {
+          "seconds": 0.004302199988160282,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": null
+        },
+        "dictionary": {
+          "joint": true,
+          "seconds": 6.80000230204314e-05
+        }
+      }
+    },
+    {
+      "request": 32,
+      "writes": 3,
+      "slots": 12,
+      "arms": {
+        "wasm_once": {
+          "seconds": 0.0039926000172272325,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "ladder": {
+          "seconds": 0.003960000001825392,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": null
+        },
+        "hand_hypernetwork": {
+          "seconds": 0.003500599996186793,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "dictionary": {
+          "joint": true,
+          "seconds": 6.570000550709665e-05
+        }
+      }
+    },
+    {
+      "request": 33,
+      "writes": 1,
+      "slots": 13,
+      "arms": {
+        "ladder": {
+          "seconds": 0.0032789999968372285,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": null
+        },
+        "hand_hypernetwork": {
+          "seconds": 0.003280600009020418,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "wasm_once": {
+          "seconds": 0.0037543000071309507,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "dictionary": {
+          "joint": true,
+          "seconds": 7.600002572871745e-05
+        }
+      }
+    },
+    {
+      "request": 34,
+      "writes": 2,
+      "slots": 14,
+      "arms": {
+        "hand_hypernetwork": {
+          "seconds": 0.0035797000164166093,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "wasm_once": {
+          "seconds": 0.003904200013494119,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "ladder": {
+          "seconds": 0.003628800011938438,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": null
+        },
+        "dictionary": {
+          "joint": true,
+          "seconds": 6.670001312159002e-05
+        }
+      }
+    },
+    {
+      "request": 35,
+      "writes": 3,
+      "slots": 10,
+      "arms": {
+        "wasm_once": {
+          "seconds": 0.005246200016699731,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": false
+            },
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 1.0,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "ladder": {
+          "seconds": 0.004036600003018975,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 0.65,
+              "verified": false
+            },
+            {
+              "dose": 1.0,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": null
+        },
+        "hand_hypernetwork": {
+          "seconds": 0.004646699992008507,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": false
+            },
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 1.0,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "dictionary": {
+          "joint": true,
+          "seconds": 7.609999738633633e-05
+        }
+      }
+    },
+    {
+      "request": 36,
+      "writes": 1,
+      "slots": 11,
+      "arms": {
+        "ladder": {
+          "seconds": 0.0030291999864857644,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": null
+        },
+        "hand_hypernetwork": {
+          "seconds": 0.00319429999217391,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "wasm_once": {
+          "seconds": 0.003540000005159527,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "dictionary": {
+          "joint": true,
+          "seconds": 6.51999725960195e-05
+        }
+      }
+    },
+    {
+      "request": 37,
+      "writes": 2,
+      "slots": 12,
+      "arms": {
+        "hand_hypernetwork": {
+          "seconds": 0.0032587999885436147,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "wasm_once": {
+          "seconds": 0.0036013000062666833,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "ladder": {
+          "seconds": 0.003315700014354661,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": null
+        },
+        "dictionary": {
+          "joint": true,
+          "seconds": 6.53000024612993e-05
+        }
+      }
+    },
+    {
+      "request": 38,
+      "writes": 3,
+      "slots": 13,
+      "arms": {
+        "wasm_once": {
+          "seconds": 0.004068199981702492,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "ladder": {
+          "seconds": 0.0037941000191494823,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": null
+        },
+        "hand_hypernetwork": {
+          "seconds": 0.0036191999970469624,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "dictionary": {
+          "joint": true,
+          "seconds": 6.319998647086322e-05
+        }
+      }
+    },
+    {
+      "request": 39,
+      "writes": 1,
+      "slots": 14,
+      "arms": {
+        "ladder": {
+          "seconds": 0.0034268000163137913,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": null
+        },
+        "hand_hypernetwork": {
+          "seconds": 0.0036413999914657325,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "wasm_once": {
+          "seconds": 0.003835099982097745,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "dictionary": {
+          "joint": true,
+          "seconds": 7.43999844416976e-05
+        }
+      }
+    },
+    {
+      "request": 40,
+      "writes": 2,
+      "slots": 10,
+      "arms": {
+        "hand_hypernetwork": {
+          "seconds": 0.002910099981818348,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "wasm_once": {
+          "seconds": 0.0033226000086870044,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "ladder": {
+          "seconds": 0.003354599990416318,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": null
+        },
+        "dictionary": {
+          "joint": true,
+          "seconds": 8.680002065375447e-05
+        }
+      }
+    },
+    {
+      "request": 41,
+      "writes": 3,
+      "slots": 11,
+      "arms": {
+        "wasm_once": {
+          "seconds": 0.005267800006549805,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "ladder": {
+          "seconds": 0.00486420001834631,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": null
+        },
+        "hand_hypernetwork": {
+          "seconds": 0.004383599996799603,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "dictionary": {
+          "joint": true,
+          "seconds": 0.0001568000006955117
+        }
+      }
+    },
+    {
+      "request": 42,
+      "writes": 1,
+      "slots": 12,
+      "arms": {
+        "ladder": {
+          "seconds": 0.0031531999993603677,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": null
+        },
+        "hand_hypernetwork": {
+          "seconds": 0.0031658000079914927,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "wasm_once": {
+          "seconds": 0.003496699995594099,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "dictionary": {
+          "joint": true,
+          "seconds": 6.680001388303936e-05
+        }
+      }
+    },
+    {
+      "request": 43,
+      "writes": 2,
+      "slots": 13,
+      "arms": {
+        "hand_hypernetwork": {
+          "seconds": 0.0034432999964337796,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "wasm_once": {
+          "seconds": 0.003943099989555776,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "ladder": {
+          "seconds": 0.0034783000010065734,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": null
+        },
+        "dictionary": {
+          "joint": true,
+          "seconds": 6.520000169984996e-05
+        }
+      }
+    },
+    {
+      "request": 44,
+      "writes": 3,
+      "slots": 14,
+      "arms": {
+        "wasm_once": {
+          "seconds": 0.004156699986197054,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "ladder": {
+          "seconds": 0.003933800006052479,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": null
+        },
+        "hand_hypernetwork": {
+          "seconds": 0.003843800019240007,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "dictionary": {
+          "joint": true,
+          "seconds": 6.390002090483904e-05
+        }
+      }
+    },
+    {
+      "request": 45,
+      "writes": 1,
+      "slots": 10,
+      "arms": {
+        "ladder": {
+          "seconds": 0.0028363000019453466,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": null
+        },
+        "hand_hypernetwork": {
+          "seconds": 0.002861800021491945,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "wasm_once": {
+          "seconds": 0.003259199991589412,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "dictionary": {
+          "joint": true,
+          "seconds": 6.570000550709665e-05
+        }
+      }
+    },
+    {
+      "request": 46,
+      "writes": 2,
+      "slots": 11,
+      "arms": {
+        "hand_hypernetwork": {
+          "seconds": 0.003121200017631054,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "wasm_once": {
+          "seconds": 0.0057175000256393105,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "ladder": {
+          "seconds": 0.004566699994029477,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": null
+        },
+        "dictionary": {
+          "joint": true,
+          "seconds": 9.650000720284879e-05
+        }
+      }
+    },
+    {
+      "request": 47,
+      "writes": 3,
+      "slots": 12,
+      "arms": {
+        "wasm_once": {
+          "seconds": 0.005601799988653511,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "ladder": {
+          "seconds": 0.004959499987307936,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": null
+        },
+        "hand_hypernetwork": {
+          "seconds": 0.0042317000043112785,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "dictionary": {
+          "joint": true,
+          "seconds": 7.03000114299357e-05
+        }
+      }
+    },
+    {
+      "request": 48,
+      "writes": 1,
+      "slots": 13,
+      "arms": {
+        "ladder": {
+          "seconds": 0.0033255000016652048,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": null
+        },
+        "hand_hypernetwork": {
+          "seconds": 0.004421899997396395,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "wasm_once": {
+          "seconds": 0.0052823000005446374,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "dictionary": {
+          "joint": true,
+          "seconds": 9.100002353079617e-05
+        }
+      }
+    },
+    {
+      "request": 49,
+      "writes": 2,
+      "slots": 14,
+      "arms": {
+        "hand_hypernetwork": {
+          "seconds": 0.005114400002639741,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "wasm_once": {
+          "seconds": 0.005596300004981458,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "ladder": {
+          "seconds": 0.003659799986053258,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": null
+        },
+        "dictionary": {
+          "joint": true,
+          "seconds": 6.309998570941389e-05
+        }
+      }
+    },
+    {
+      "request": 50,
+      "writes": 3,
+      "slots": 10,
+      "arms": {
+        "wasm_once": {
+          "seconds": 0.003411499987123534,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "ladder": {
+          "seconds": 0.0032521999964956194,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": null
+        },
+        "hand_hypernetwork": {
+          "seconds": 0.003244999999878928,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "dictionary": {
+          "joint": true,
+          "seconds": 6.180000491440296e-05
+        }
+      }
+    },
+    {
+      "request": 51,
+      "writes": 1,
+      "slots": 11,
+      "arms": {
+        "ladder": {
+          "seconds": 0.0029193999944254756,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": null
+        },
+        "hand_hypernetwork": {
+          "seconds": 0.002979700017021969,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "wasm_once": {
+          "seconds": 0.003365200012922287,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "dictionary": {
+          "joint": true,
+          "seconds": 6.59999786876142e-05
+        }
+      }
+    },
+    {
+      "request": 52,
+      "writes": 2,
+      "slots": 12,
+      "arms": {
+        "hand_hypernetwork": {
+          "seconds": 0.0032207000185735524,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "wasm_once": {
+          "seconds": 0.003827600012300536,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "ladder": {
+          "seconds": 0.0033970999938901514,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": null
+        },
+        "dictionary": {
+          "joint": true,
+          "seconds": 6.379999103955925e-05
+        }
+      }
+    },
+    {
+      "request": 53,
+      "writes": 3,
+      "slots": 13,
+      "arms": {
+        "wasm_once": {
+          "seconds": 0.005388200021116063,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": false
+            },
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 1.0,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "ladder": {
+          "seconds": 0.004436199989868328,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 0.65,
+              "verified": false
+            },
+            {
+              "dose": 1.0,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": null
+        },
+        "hand_hypernetwork": {
+          "seconds": 0.005069300008472055,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": false
+            },
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 1.0,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "dictionary": {
+          "joint": true,
+          "seconds": 8.289999095723033e-05
+        }
+      }
+    },
+    {
+      "request": 54,
+      "writes": 1,
+      "slots": 14,
+      "arms": {
+        "ladder": {
+          "seconds": 0.0035377999884076416,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": null
+        },
+        "hand_hypernetwork": {
+          "seconds": 0.003498899983242154,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "wasm_once": {
+          "seconds": 0.005721800000173971,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "dictionary": {
+          "joint": true,
+          "seconds": 6.949997623451054e-05
+        }
+      }
+    },
+    {
+      "request": 55,
+      "writes": 2,
+      "slots": 10,
+      "arms": {
+        "hand_hypernetwork": {
+          "seconds": 0.0030630000110249966,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "wasm_once": {
+          "seconds": 0.0032844000088516623,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "ladder": {
+          "seconds": 0.0030023999861441553,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": null
+        },
+        "dictionary": {
+          "joint": true,
+          "seconds": 6.429999484680593e-05
+        }
+      }
+    },
+    {
+      "request": 56,
+      "writes": 3,
+      "slots": 11,
+      "arms": {
+        "wasm_once": {
+          "seconds": 0.0037632999883498996,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "ladder": {
+          "seconds": 0.003479400009382516,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": null
+        },
+        "hand_hypernetwork": {
+          "seconds": 0.0033066000032704324,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "dictionary": {
+          "joint": true,
+          "seconds": 6.310001481324434e-05
+        }
+      }
+    },
+    {
+      "request": 57,
+      "writes": 1,
+      "slots": 12,
+      "arms": {
+        "ladder": {
+          "seconds": 0.00310100000933744,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": null
+        },
+        "hand_hypernetwork": {
+          "seconds": 0.003296900016721338,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "wasm_once": {
+          "seconds": 0.0036118999996688217,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "dictionary": {
+          "joint": true,
+          "seconds": 6.970000686123967e-05
+        }
+      }
+    },
+    {
+      "request": 58,
+      "writes": 2,
+      "slots": 13,
+      "arms": {
+        "hand_hypernetwork": {
+          "seconds": 0.004738499992527068,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": false
+            },
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 1.0,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "wasm_once": {
+          "seconds": 0.005044199991971254,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": false
+            },
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 1.0,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "ladder": {
+          "seconds": 0.004386599990539253,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 0.65,
+              "verified": false
+            },
+            {
+              "dose": 1.0,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": null
+        },
+        "dictionary": {
+          "joint": true,
+          "seconds": 6.510000093840063e-05
+        }
+      }
+    },
+    {
+      "request": 59,
+      "writes": 3,
+      "slots": 14,
+      "arms": {
+        "wasm_once": {
+          "seconds": 0.0649688999983482,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "ladder": {
+          "seconds": 0.003939800022635609,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": null
+        },
+        "hand_hypernetwork": {
+          "seconds": 0.0037728000024799258,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "dictionary": {
+          "joint": true,
+          "seconds": 6.790002225898206e-05
+        }
+      }
+    },
+    {
+      "request": 60,
+      "writes": 1,
+      "slots": 10,
+      "arms": {
+        "ladder": {
+          "seconds": 0.0028928999963682145,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": null
+        },
+        "hand_hypernetwork": {
+          "seconds": 0.00310689999605529,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "wasm_once": {
+          "seconds": 0.0035556999791879207,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "dictionary": {
+          "joint": true,
+          "seconds": 7.690000347793102e-05
+        }
+      }
+    },
+    {
+      "request": 61,
+      "writes": 2,
+      "slots": 11,
+      "arms": {
+        "hand_hypernetwork": {
+          "seconds": 0.003351699997438118,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "wasm_once": {
+          "seconds": 0.0038548999873455614,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "ladder": {
+          "seconds": 0.0032774000137578696,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": null
+        },
+        "dictionary": {
+          "joint": true,
+          "seconds": 6.38000201433897e-05
+        }
+      }
+    },
+    {
+      "request": 62,
+      "writes": 3,
+      "slots": 12,
+      "arms": {
+        "wasm_once": {
+          "seconds": 0.005173500016098842,
+          "joint": false,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": false
+            },
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 1.0,
+              "verified": false
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "ladder": {
+          "seconds": 0.00422699999762699,
+          "joint": false,
+          "attempts": [
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 0.65,
+              "verified": false
+            },
+            {
+              "dose": 1.0,
+              "verified": false
+            }
+          ],
+          "hyper_prediction": null
+        },
+        "hand_hypernetwork": {
+          "seconds": 0.007297499978449196,
+          "joint": false,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": false
+            },
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 1.0,
+              "verified": false
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "dictionary": {
+          "joint": true,
+          "seconds": 0.00010709997150115669
+        }
+      }
+    },
+    {
+      "request": 63,
+      "writes": 1,
+      "slots": 13,
+      "arms": {
+        "ladder": {
+          "seconds": 0.0035533999907784164,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": null
+        },
+        "hand_hypernetwork": {
+          "seconds": 0.0034257000079378486,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "wasm_once": {
+          "seconds": 0.003920899995137006,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "dictionary": {
+          "joint": true,
+          "seconds": 6.710001616738737e-05
+        }
+      }
+    },
+    {
+      "request": 64,
+      "writes": 2,
+      "slots": 14,
+      "arms": {
+        "hand_hypernetwork": {
+          "seconds": 0.003756299993256107,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "wasm_once": {
+          "seconds": 0.003954699990572408,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "ladder": {
+          "seconds": 0.003774000011617318,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": null
+        },
+        "dictionary": {
+          "joint": true,
+          "seconds": 6.33999879937619e-05
+        }
+      }
+    },
+    {
+      "request": 65,
+      "writes": 3,
+      "slots": 10,
+      "arms": {
+        "wasm_once": {
+          "seconds": 0.003622100019128993,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "ladder": {
+          "seconds": 0.0033842000120785087,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": null
+        },
+        "hand_hypernetwork": {
+          "seconds": 0.0031692000047769397,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "dictionary": {
+          "joint": true,
+          "seconds": 6.779999239370227e-05
+        }
+      }
+    },
+    {
+      "request": 66,
+      "writes": 1,
+      "slots": 11,
+      "arms": {
+        "ladder": {
+          "seconds": 0.0030769000004511327,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": null
+        },
+        "hand_hypernetwork": {
+          "seconds": 0.003583499987144023,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "wasm_once": {
+          "seconds": 0.005670900020049885,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "dictionary": {
+          "joint": true,
+          "seconds": 0.00010060000931844115
+        }
+      }
+    },
+    {
+      "request": 67,
+      "writes": 2,
+      "slots": 12,
+      "arms": {
+        "hand_hypernetwork": {
+          "seconds": 0.0046369999763555825,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "wasm_once": {
+          "seconds": 0.003652599989436567,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "ladder": {
+          "seconds": 0.003589500003727153,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": null
+        },
+        "dictionary": {
+          "joint": true,
+          "seconds": 6.470002699643373e-05
+        }
+      }
+    },
+    {
+      "request": 68,
+      "writes": 3,
+      "slots": 13,
+      "arms": {
+        "wasm_once": {
+          "seconds": 0.005472399992868304,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": false
+            },
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 1.0,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "ladder": {
+          "seconds": 0.00441080000018701,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 0.65,
+              "verified": false
+            },
+            {
+              "dose": 1.0,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": null
+        },
+        "hand_hypernetwork": {
+          "seconds": 0.0050398000166751444,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": false
+            },
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 1.0,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "dictionary": {
+          "joint": true,
+          "seconds": 6.580000626854599e-05
+        }
+      }
+    },
+    {
+      "request": 69,
+      "writes": 1,
+      "slots": 14,
+      "arms": {
+        "ladder": {
+          "seconds": 0.0034977000032085925,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": null
+        },
+        "hand_hypernetwork": {
+          "seconds": 0.0035343999916221946,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "wasm_once": {
+          "seconds": 0.0038912000018171966,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "dictionary": {
+          "joint": true,
+          "seconds": 7.110001752153039e-05
+        }
+      }
+    },
+    {
+      "request": 70,
+      "writes": 2,
+      "slots": 10,
+      "arms": {
+        "hand_hypernetwork": {
+          "seconds": 0.004755500005558133,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": false
+            },
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 1.0,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "wasm_once": {
+          "seconds": 0.004777900001499802,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": false
+            },
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 1.0,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "ladder": {
+          "seconds": 0.00371590000577271,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 0.65,
+              "verified": false
+            },
+            {
+              "dose": 1.0,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": null
+        },
+        "dictionary": {
+          "joint": true,
+          "seconds": 6.919997395016253e-05
+        }
+      }
+    },
+    {
+      "request": 71,
+      "writes": 3,
+      "slots": 11,
+      "arms": {
+        "wasm_once": {
+          "seconds": 0.005243199993856251,
+          "joint": false,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": false
+            },
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 1.0,
+              "verified": false
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "ladder": {
+          "seconds": 0.004050899995490909,
+          "joint": false,
+          "attempts": [
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 0.65,
+              "verified": false
+            },
+            {
+              "dose": 1.0,
+              "verified": false
+            }
+          ],
+          "hyper_prediction": null
+        },
+        "hand_hypernetwork": {
+          "seconds": 0.0046172000002115965,
+          "joint": false,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": false
+            },
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 1.0,
+              "verified": false
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "dictionary": {
+          "joint": true,
+          "seconds": 7.03000114299357e-05
+        }
+      }
+    },
+    {
+      "request": 72,
+      "writes": 1,
+      "slots": 12,
+      "arms": {
+        "ladder": {
+          "seconds": 0.0030774000042583793,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": null
+        },
+        "hand_hypernetwork": {
+          "seconds": 0.0033891999919433147,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "wasm_once": {
+          "seconds": 0.003558500000508502,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "dictionary": {
+          "joint": true,
+          "seconds": 6.690001464448869e-05
+        }
+      }
+    },
+    {
+      "request": 73,
+      "writes": 2,
+      "slots": 13,
+      "arms": {
+        "hand_hypernetwork": {
+          "seconds": 0.004634800017811358,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": false
+            },
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 1.0,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "wasm_once": {
+          "seconds": 0.005105200019897893,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": false
+            },
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 1.0,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "ladder": {
+          "seconds": 0.004165799997281283,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 0.65,
+              "verified": false
+            },
+            {
+              "dose": 1.0,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": null
+        },
+        "dictionary": {
+          "joint": true,
+          "seconds": 6.379999103955925e-05
+        }
+      }
+    },
+    {
+      "request": 74,
+      "writes": 3,
+      "slots": 14,
+      "arms": {
+        "wasm_once": {
+          "seconds": 0.004204199998639524,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "ladder": {
+          "seconds": 0.003967299999203533,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": null
+        },
+        "hand_hypernetwork": {
+          "seconds": 0.004006600007414818,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "dictionary": {
+          "joint": true,
+          "seconds": 7.37000082153827e-05
+        }
+      }
+    },
+    {
+      "request": 75,
+      "writes": 1,
+      "slots": 10,
+      "arms": {
+        "ladder": {
+          "seconds": 0.003341800009366125,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 0.65,
+              "verified": false
+            },
+            {
+              "dose": 1.0,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": null
+        },
+        "hand_hypernetwork": {
+          "seconds": 0.003744200017536059,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": false
+            },
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 1.0,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "wasm_once": {
+          "seconds": 0.004153199988650158,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": false
+            },
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 1.0,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "dictionary": {
+          "joint": true,
+          "seconds": 6.450002547353506e-05
+        }
+      }
+    },
+    {
+      "request": 76,
+      "writes": 2,
+      "slots": 11,
+      "arms": {
+        "hand_hypernetwork": {
+          "seconds": 0.0032179999980144203,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "wasm_once": {
+          "seconds": 0.0036702000070363283,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "ladder": {
+          "seconds": 0.0032535999780520797,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": null
+        },
+        "dictionary": {
+          "joint": true,
+          "seconds": 6.520000169984996e-05
+        }
+      }
+    },
+    {
+      "request": 77,
+      "writes": 3,
+      "slots": 12,
+      "arms": {
+        "wasm_once": {
+          "seconds": 0.005317800008924678,
+          "joint": false,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": false
+            },
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 1.0,
+              "verified": false
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "ladder": {
+          "seconds": 0.004656200006138533,
+          "joint": false,
+          "attempts": [
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 0.65,
+              "verified": false
+            },
+            {
+              "dose": 1.0,
+              "verified": false
+            }
+          ],
+          "hyper_prediction": null
+        },
+        "hand_hypernetwork": {
+          "seconds": 0.004691200010711327,
+          "joint": false,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": false
+            },
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 1.0,
+              "verified": false
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "dictionary": {
+          "joint": true,
+          "seconds": 6.930000381544232e-05
+        }
+      }
+    },
+    {
+      "request": 78,
+      "writes": 1,
+      "slots": 13,
+      "arms": {
+        "ladder": {
+          "seconds": 0.003323700017062947,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": null
+        },
+        "hand_hypernetwork": {
+          "seconds": 0.0033171999966725707,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "wasm_once": {
+          "seconds": 0.003733199991984293,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "dictionary": {
+          "joint": true,
+          "seconds": 6.560000474564731e-05
+        }
+      }
+    },
+    {
+      "request": 79,
+      "writes": 2,
+      "slots": 14,
+      "arms": {
+        "hand_hypernetwork": {
+          "seconds": 0.003615399997215718,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "wasm_once": {
+          "seconds": 0.003986700001405552,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "ladder": {
+          "seconds": 0.0036597000143956393,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": null
+        },
+        "dictionary": {
+          "joint": true,
+          "seconds": 6.710001616738737e-05
+        }
+      }
+    },
+    {
+      "request": 80,
+      "writes": 3,
+      "slots": 10,
+      "arms": {
+        "wasm_once": {
+          "seconds": 0.005009599990444258,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": false
+            },
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 1.0,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "ladder": {
+          "seconds": 0.0039234000141732395,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 0.65,
+              "verified": false
+            },
+            {
+              "dose": 1.0,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": null
+        },
+        "hand_hypernetwork": {
+          "seconds": 0.0043858000135514885,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": false
+            },
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 1.0,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "dictionary": {
+          "joint": true,
+          "seconds": 6.849999772384763e-05
+        }
+      }
+    },
+    {
+      "request": 81,
+      "writes": 1,
+      "slots": 11,
+      "arms": {
+        "ladder": {
+          "seconds": 0.003011199994944036,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": null
+        },
+        "hand_hypernetwork": {
+          "seconds": 0.0033937999978661537,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "wasm_once": {
+          "seconds": 0.0033431000192649662,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "dictionary": {
+          "joint": true,
+          "seconds": 6.500000017695129e-05
+        }
+      }
+    },
+    {
+      "request": 82,
+      "writes": 2,
+      "slots": 12,
+      "arms": {
+        "hand_hypernetwork": {
+          "seconds": 0.004345800000010058,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": false
+            },
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 1.0,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "wasm_once": {
+          "seconds": 0.004730099986772984,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": false
+            },
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 1.0,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "ladder": {
+          "seconds": 0.004120700003113598,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 0.65,
+              "verified": false
+            },
+            {
+              "dose": 1.0,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": null
+        },
+        "dictionary": {
+          "joint": true,
+          "seconds": 6.9500005338341e-05
+        }
+      }
+    },
+    {
+      "request": 83,
+      "writes": 3,
+      "slots": 13,
+      "arms": {
+        "wasm_once": {
+          "seconds": 0.005558300006669015,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": false
+            },
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 1.0,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "ladder": {
+          "seconds": 0.004463899997062981,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 0.65,
+              "verified": false
+            },
+            {
+              "dose": 1.0,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": null
+        },
+        "hand_hypernetwork": {
+          "seconds": 0.005128499993588775,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": false
+            },
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 1.0,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "dictionary": {
+          "joint": true,
+          "seconds": 6.559997564181685e-05
+        }
+      }
+    },
+    {
+      "request": 84,
+      "writes": 1,
+      "slots": 14,
+      "arms": {
+        "ladder": {
+          "seconds": 0.0034808999917004257,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": null
+        },
+        "hand_hypernetwork": {
+          "seconds": 0.0036084000021219254,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "wasm_once": {
+          "seconds": 0.0038979999953880906,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "dictionary": {
+          "joint": true,
+          "seconds": 6.710001616738737e-05
+        }
+      }
+    },
+    {
+      "request": 85,
+      "writes": 2,
+      "slots": 10,
+      "arms": {
+        "hand_hypernetwork": {
+          "seconds": 0.003132699988782406,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "wasm_once": {
+          "seconds": 0.0034561999782454222,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "ladder": {
+          "seconds": 0.0030580000020563602,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": null
+        },
+        "dictionary": {
+          "joint": true,
+          "seconds": 6.160000339150429e-05
+        }
+      }
+    },
+    {
+      "request": 86,
+      "writes": 3,
+      "slots": 11,
+      "arms": {
+        "wasm_once": {
+          "seconds": 0.0051592999952845275,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": false
+            },
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 1.0,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "ladder": {
+          "seconds": 0.0043197000049985945,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 0.65,
+              "verified": false
+            },
+            {
+              "dose": 1.0,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": null
+        },
+        "hand_hypernetwork": {
+          "seconds": 0.004577399988193065,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": false
+            },
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 1.0,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "dictionary": {
+          "joint": true,
+          "seconds": 6.419999408535659e-05
+        }
+      }
+    },
+    {
+      "request": 87,
+      "writes": 1,
+      "slots": 12,
+      "arms": {
+        "ladder": {
+          "seconds": 0.0031795999966561794,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": null
+        },
+        "hand_hypernetwork": {
+          "seconds": 0.0031795999966561794,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "wasm_once": {
+          "seconds": 0.0037669999874196947,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "dictionary": {
+          "joint": true,
+          "seconds": 6.900000153109431e-05
+        }
+      }
+    },
+    {
+      "request": 88,
+      "writes": 2,
+      "slots": 13,
+      "arms": {
+        "hand_hypernetwork": {
+          "seconds": 0.003562400001101196,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "wasm_once": {
+          "seconds": 0.003946800017729402,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "ladder": {
+          "seconds": 0.0035186000168323517,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": null
+        },
+        "dictionary": {
+          "joint": true,
+          "seconds": 6.580000626854599e-05
+        }
+      }
+    },
+    {
+      "request": 89,
+      "writes": 3,
+      "slots": 14,
+      "arms": {
+        "wasm_once": {
+          "seconds": 0.0041600000113248825,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "ladder": {
+          "seconds": 0.0038684000028297305,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": null
+        },
+        "hand_hypernetwork": {
+          "seconds": 0.0037583000084850937,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "dictionary": {
+          "joint": true,
+          "seconds": 6.509997183457017e-05
+        }
+      }
+    },
+    {
+      "request": 90,
+      "writes": 1,
+      "slots": 10,
+      "arms": {
+        "ladder": {
+          "seconds": 0.0028099999763071537,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": null
+        },
+        "hand_hypernetwork": {
+          "seconds": 0.002827499993145466,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "wasm_once": {
+          "seconds": 0.003383100003702566,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "dictionary": {
+          "joint": true,
+          "seconds": 6.809999467805028e-05
+        }
+      }
+    },
+    {
+      "request": 91,
+      "writes": 2,
+      "slots": 11,
+      "arms": {
+        "hand_hypernetwork": {
+          "seconds": 0.0033420000108890235,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "wasm_once": {
+          "seconds": 0.003464999987045303,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "ladder": {
+          "seconds": 0.003160500025842339,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": null
+        },
+        "dictionary": {
+          "joint": true,
+          "seconds": 6.86999992467463e-05
+        }
+      }
+    },
+    {
+      "request": 92,
+      "writes": 3,
+      "slots": 12,
+      "arms": {
+        "wasm_once": {
+          "seconds": 0.003892599983373657,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "ladder": {
+          "seconds": 0.0036419000243768096,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": null
+        },
+        "hand_hypernetwork": {
+          "seconds": 0.003439099993556738,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "dictionary": {
+          "joint": true,
+          "seconds": 6.489999941550195e-05
+        }
+      }
+    },
+    {
+      "request": 93,
+      "writes": 1,
+      "slots": 13,
+      "arms": {
+        "ladder": {
+          "seconds": 0.0032389000116381794,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": null
+        },
+        "hand_hypernetwork": {
+          "seconds": 0.003880399977788329,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "wasm_once": {
+          "seconds": 0.003925700002582744,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "dictionary": {
+          "joint": true,
+          "seconds": 6.570000550709665e-05
+        }
+      }
+    },
+    {
+      "request": 94,
+      "writes": 2,
+      "slots": 14,
+      "arms": {
+        "hand_hypernetwork": {
+          "seconds": 0.0037341999995987862,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "wasm_once": {
+          "seconds": 0.003929100028472021,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "ladder": {
+          "seconds": 0.003821499994955957,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 0.65,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": null
+        },
+        "dictionary": {
+          "joint": true,
+          "seconds": 6.459999713115394e-05
+        }
+      }
+    },
+    {
+      "request": 95,
+      "writes": 3,
+      "slots": 10,
+      "arms": {
+        "wasm_once": {
+          "seconds": 0.004845200019190088,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": false
+            },
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 1.0,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "ladder": {
+          "seconds": 0.0038998000090941787,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 0.65,
+              "verified": false
+            },
+            {
+              "dose": 1.0,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": null
+        },
+        "hand_hypernetwork": {
+          "seconds": 0.0045797999773640186,
+          "joint": true,
+          "attempts": [
+            {
+              "dose": 0.65,
+              "verified": false
+            },
+            {
+              "dose": 0.35,
+              "verified": false
+            },
+            {
+              "dose": 1.0,
+              "verified": true
+            }
+          ],
+          "hyper_prediction": 1
+        },
+        "dictionary": {
+          "joint": true,
+          "seconds": 0.00011180000728927553
+        }
+      }
+    }
+  ],
+  "median_online_seconds": {
+    "ladder": 0.0036597500002244487,
+    "hand_hypernetwork": 0.0037426500202855095,
+    "wasm_once": 0.004160700002103113,
+    "dictionary": 6.909998774062842e-05
+  },
+  "paired": {
+    "queries": 16,
+    "first_break_even": 3,
+    "once_seconds": 1.1763885998516344,
+    "repeated_seconds": 5.06323129995144,
+    "once_joint": 15,
+    "repeated_joint": 15
+  }
+}
