@@ -308,6 +308,18 @@ second distractor took 0.89 s versus 7.70 s across the qualifying 0.8B
 cases and 0.41 s versus 2.83 s on the 2B case, with identical checked
 readout tokens. [Sequential edits and matched endpoint controls](QWEN_SEQUENTIAL_BOUNDARY.md)
 
+The four-request local throughput trial separates input reuse from
+parallel answer generation. At the same prepared state, width-four
+decode raised aggregate throughput from 6.7 to 28.8 tokens/s on 0.8B
+and from 5.6 to 24.7 tokens/s on 2B with complete output agreement.
+Combining prompt reuse and batching improved full workload time by
+3.77× and 4.07×, respectively. The 2B complete path changed one of four
+serial answers. The output check matters when choosing a runtime route,
+as do queue latency and comparison to an optimized serving baseline.
+A paired 2B follow-up kept prompt preparation cold and batched only
+generation. It ran 3.13× faster with all 96 output tokens matching.
+[Local prompt reuse and decode throughput](QWEN_LOCAL_THROUGHPUT.md)
+
 [Scientist-guided protocol](FUNCTIONAL_DISCOVERY_NEXT_PHASE.md)
 
 The desired end state is a library whose entries earn reuse: a mechanism

@@ -106,6 +106,16 @@ The state-drop ablation distinguishes the two boundary inputs.
 Numerical margins still govern whether a warm read can replace a
 serial read on a particular task.
 
+The [sequential edit trial](QWEN_SEQUENTIAL_BOUNDARY.md) adds a second
+operation and compares histories with exactly the same final values at
+the write locations. Log both behavioral rollback and restoration of
+the unaddressed cache. For faster evaluation, compare chunked distractor
+replay with serial replay at the same batch geometry and check the
+downstream readouts. The [local throughput benchmark](QWEN_LOCAL_THROUGHPUT.md)
+separately charges input processing, decoding, and the complete queued
+workload. When screening execution routes, measure verified answers per
+charged second alongside the latency for a single request.
+
 A confirmatory native trial should separate these five probe sets in its
 manifest. Only the first two may enter the editor or acceptance decision.
 
