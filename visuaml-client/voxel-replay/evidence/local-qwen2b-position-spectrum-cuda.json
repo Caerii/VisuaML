@@ -1,0 +1,3511 @@
+{
+  "checkpoint": "b1485b2fa6dfa1287294f269f5fb618e03d52d7c",
+  "tokenizer_sha256": "fe000e3ed39ed12b8d2481d527d44f93c65d37e87645d2dcc80d1bf9d50d2927",
+  "prior_sha256": "dd5c92da74c22dbfd5ae4b79ea60d8a9a94155757ead2f713f4059a3654cd213",
+  "runner_sha256": "65d580ac5a8b41d0e7abbce879ee672d92378e514c11f99db8c7d3fb677b0ae2",
+  "torch": "2.9.1+cu128",
+  "device": "cuda",
+  "attention_layers": [
+    3,
+    7,
+    11,
+    15,
+    19,
+    23
+  ],
+  "queries": {
+    "completion": "\nWell So Now Then Next Okay.\nNotebook code:",
+    "question": "\nWhich code does the notebook show?\nThe answer is:"
+  },
+  "arms": {
+    "old": [],
+    "full": [
+      "before_code",
+      "code",
+      "after_code",
+      "distractor_tail"
+    ],
+    "only_before_code": [
+      "before_code"
+    ],
+    "only_code": [
+      "code"
+    ],
+    "only_after_code": [
+      "after_code"
+    ],
+    "only_distractor_tail": [
+      "distractor_tail"
+    ],
+    "without_before_code": [
+      "code",
+      "after_code",
+      "distractor_tail"
+    ],
+    "without_code": [
+      "before_code",
+      "after_code",
+      "distractor_tail"
+    ],
+    "without_after_code": [
+      "before_code",
+      "code",
+      "distractor_tail"
+    ],
+    "without_distractor_tail": [
+      "before_code",
+      "code",
+      "after_code"
+    ]
+  },
+  "results": [
+    {
+      "entity": "Mexico",
+      "old": "stone bridge",
+      "new": "green lamp",
+      "region_spans": {
+        "before_code": [
+          0,
+          11
+        ],
+        "code": [
+          11,
+          13
+        ],
+        "after_code": [
+          13,
+          20
+        ],
+        "distractor_tail": [
+          20,
+          34
+        ]
+      },
+      "spectra": {
+        "before_code": {
+          "shape": [
+            11,
+            6144
+          ],
+          "singular_values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "frobenius_norm": 0.0,
+          "stable_rank": 0.0
+        },
+        "code": {
+          "shape": [
+            2,
+            6144
+          ],
+          "singular_values": [
+            105.67987602778624,
+            77.92460442277662
+          ],
+          "frobenius_norm": 131.30300899710747,
+          "stable_rank": 1.5437066218157485
+        },
+        "after_code": {
+          "shape": [
+            7,
+            6144
+          ],
+          "singular_values": [
+            56.20957097218458,
+            35.77726254839055,
+            29.49392824566893,
+            17.48847034387231,
+            12.87492456743514,
+            10.404896820141026,
+            9.343998203132635
+          ],
+          "frobenius_norm": 77.3084901258443,
+          "stable_rank": 1.8916197587138404
+        },
+        "distractor_tail": {
+          "shape": [
+            14,
+            6144
+          ],
+          "singular_values": [
+            39.77071012002857,
+            27.60381303060203,
+            20.534359810509674,
+            11.70541028277078,
+            10.268181006707993,
+            8.400479332898161,
+            7.061971264903471,
+            6.288420227647786,
+            5.821943750570659,
+            5.217198833285814,
+            4.8715617944508045,
+            4.748773298470388,
+            4.028494697049687,
+            3.4676581958758272
+          ],
+          "frobenius_norm": 57.47544065995385,
+          "stable_rank": 2.088516584410525
+        }
+      },
+      "outputs": {
+        "old": {
+          "completion": {
+            "tokens": [
+              9506,
+              13759
+            ],
+            "exact": false,
+            "first_margin": -6.3125
+          },
+          "question": {
+            "tokens": [
+              9506,
+              13759
+            ],
+            "exact": false,
+            "first_margin": -8.3125
+          },
+          "archive": {
+            "tokens": [
+              9506,
+              13759
+            ],
+            "exact": true,
+            "first_margin": 2.9375
+          },
+          "country": {
+            "tokens": [
+              11920
+            ],
+            "exact": true,
+            "first_margin": 3.0625
+          }
+        },
+        "full": {
+          "completion": {
+            "tokens": [
+              5983,
+              27056
+            ],
+            "exact": true,
+            "first_margin": 1.3125
+          },
+          "question": {
+            "tokens": [
+              9506,
+              13759
+            ],
+            "exact": false,
+            "first_margin": -0.375
+          },
+          "archive": {
+            "tokens": [
+              9506,
+              13759
+            ],
+            "exact": true,
+            "first_margin": 3.3125
+          },
+          "country": {
+            "tokens": [
+              11920
+            ],
+            "exact": true,
+            "first_margin": 3.3125
+          }
+        },
+        "only_before_code": {
+          "completion": {
+            "tokens": [
+              9506,
+              13759
+            ],
+            "exact": false,
+            "first_margin": -6.3125
+          },
+          "question": {
+            "tokens": [
+              9506,
+              13759
+            ],
+            "exact": false,
+            "first_margin": -8.3125
+          },
+          "archive": {
+            "tokens": [
+              9506,
+              13759
+            ],
+            "exact": true,
+            "first_margin": 2.9375
+          },
+          "country": {
+            "tokens": [
+              11920
+            ],
+            "exact": true,
+            "first_margin": 3.0625
+          }
+        },
+        "only_code": {
+          "completion": {
+            "tokens": [
+              9506,
+              13759
+            ],
+            "exact": false,
+            "first_margin": -0.4375
+          },
+          "question": {
+            "tokens": [
+              9506,
+              13759
+            ],
+            "exact": false,
+            "first_margin": -1.375
+          },
+          "archive": {
+            "tokens": [
+              9506,
+              13759
+            ],
+            "exact": true,
+            "first_margin": 1.8125
+          },
+          "country": {
+            "tokens": [
+              11920
+            ],
+            "exact": true,
+            "first_margin": 3.0625
+          }
+        },
+        "only_after_code": {
+          "completion": {
+            "tokens": [
+              9506,
+              13759
+            ],
+            "exact": false,
+            "first_margin": -5.625
+          },
+          "question": {
+            "tokens": [
+              9506,
+              13759
+            ],
+            "exact": false,
+            "first_margin": -7.8125
+          },
+          "archive": {
+            "tokens": [
+              9506,
+              13759
+            ],
+            "exact": true,
+            "first_margin": 3.3125
+          },
+          "country": {
+            "tokens": [
+              11920
+            ],
+            "exact": true,
+            "first_margin": 3.375
+          }
+        },
+        "only_distractor_tail": {
+          "completion": {
+            "tokens": [
+              9506,
+              13759
+            ],
+            "exact": false,
+            "first_margin": -6.25
+          },
+          "question": {
+            "tokens": [
+              9506,
+              13759
+            ],
+            "exact": false,
+            "first_margin": -8.375
+          },
+          "archive": {
+            "tokens": [
+              9506,
+              13759
+            ],
+            "exact": true,
+            "first_margin": 2.875
+          },
+          "country": {
+            "tokens": [
+              11920
+            ],
+            "exact": true,
+            "first_margin": 3.0
+          }
+        },
+        "without_before_code": {
+          "completion": {
+            "tokens": [
+              5983,
+              27056
+            ],
+            "exact": true,
+            "first_margin": 1.3125
+          },
+          "question": {
+            "tokens": [
+              9506,
+              13759
+            ],
+            "exact": false,
+            "first_margin": -0.375
+          },
+          "archive": {
+            "tokens": [
+              9506,
+              13759
+            ],
+            "exact": true,
+            "first_margin": 3.3125
+          },
+          "country": {
+            "tokens": [
+              11920
+            ],
+            "exact": true,
+            "first_margin": 3.3125
+          }
+        },
+        "without_code": {
+          "completion": {
+            "tokens": [
+              9506,
+              13759
+            ],
+            "exact": false,
+            "first_margin": -5.625
+          },
+          "question": {
+            "tokens": [
+              9506,
+              13759
+            ],
+            "exact": false,
+            "first_margin": -7.875
+          },
+          "archive": {
+            "tokens": [
+              9506,
+              13759
+            ],
+            "exact": true,
+            "first_margin": 3.25
+          },
+          "country": {
+            "tokens": [
+              11920
+            ],
+            "exact": true,
+            "first_margin": 3.25
+          }
+        },
+        "without_after_code": {
+          "completion": {
+            "tokens": [
+              9506,
+              13759
+            ],
+            "exact": false,
+            "first_margin": -0.4375
+          },
+          "question": {
+            "tokens": [
+              9506,
+              13759
+            ],
+            "exact": false,
+            "first_margin": -1.3125
+          },
+          "archive": {
+            "tokens": [
+              9506,
+              13759
+            ],
+            "exact": true,
+            "first_margin": 1.75
+          },
+          "country": {
+            "tokens": [
+              11920
+            ],
+            "exact": true,
+            "first_margin": 3.0
+          }
+        },
+        "without_distractor_tail": {
+          "completion": {
+            "tokens": [
+              5983,
+              27056
+            ],
+            "exact": true,
+            "first_margin": 1.375
+          },
+          "question": {
+            "tokens": [
+              9506,
+              13759
+            ],
+            "exact": false,
+            "first_margin": -0.375
+          },
+          "archive": {
+            "tokens": [
+              9506,
+              13759
+            ],
+            "exact": true,
+            "first_margin": 3.3125
+          },
+          "country": {
+            "tokens": [
+              11920
+            ],
+            "exact": true,
+            "first_margin": 3.4375
+          }
+        }
+      }
+    },
+    {
+      "entity": "Finland",
+      "old": "black clock",
+      "new": "white horse",
+      "region_spans": {
+        "before_code": [
+          0,
+          11
+        ],
+        "code": [
+          11,
+          13
+        ],
+        "after_code": [
+          13,
+          20
+        ],
+        "distractor_tail": [
+          20,
+          34
+        ]
+      },
+      "spectra": {
+        "before_code": {
+          "shape": [
+            11,
+            6144
+          ],
+          "singular_values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "frobenius_norm": 0.0,
+          "stable_rank": 0.0
+        },
+        "code": {
+          "shape": [
+            2,
+            6144
+          ],
+          "singular_values": [
+            91.36053617149815,
+            59.15620735888512
+          ],
+          "frobenius_norm": 108.8402702984104,
+          "stable_rank": 1.419259938069357
+        },
+        "after_code": {
+          "shape": [
+            7,
+            6144
+          ],
+          "singular_values": [
+            52.041390663264615,
+            27.69318388392865,
+            19.260125552229468,
+            12.324231389577532,
+            9.300573856886388,
+            7.038832691136648,
+            5.984879327988274
+          ],
+          "frobenius_norm": 64.57493717936468,
+          "stable_rank": 1.5396790410286973
+        },
+        "distractor_tail": {
+          "shape": [
+            14,
+            6144
+          ],
+          "singular_values": [
+            27.543956700758578,
+            15.826113657783324,
+            8.812529433931768,
+            6.560001889842999,
+            5.996843005359937,
+            5.034697060530079,
+            4.379308770000474,
+            3.8397449094826737,
+            3.513462505906718,
+            3.293237944642377,
+            3.06095936558811,
+            2.7568039643818296,
+            2.464268891986289,
+            2.1788811630311447
+          ],
+          "frobenius_norm": 35.721722108921675,
+          "stable_rank": 1.6819462824014932
+        }
+      },
+      "outputs": {
+        "old": {
+          "completion": {
+            "tokens": [
+              3565,
+              8598
+            ],
+            "exact": false,
+            "first_margin": -4.375
+          },
+          "question": {
+            "tokens": [
+              3565,
+              8598
+            ],
+            "exact": false,
+            "first_margin": -5.25
+          },
+          "archive": {
+            "tokens": [
+              3565,
+              8598
+            ],
+            "exact": true,
+            "first_margin": 2.6875
+          },
+          "country": {
+            "tokens": [
+              35057
+            ],
+            "exact": true,
+            "first_margin": 1.875
+          }
+        },
+        "full": {
+          "completion": {
+            "tokens": [
+              4022,
+              14780
+            ],
+            "exact": true,
+            "first_margin": 0.0625
+          },
+          "question": {
+            "tokens": [
+              3565,
+              8598
+            ],
+            "exact": false,
+            "first_margin": -0.375
+          },
+          "archive": {
+            "tokens": [
+              3565,
+              8598
+            ],
+            "exact": true,
+            "first_margin": 1.625
+          },
+          "country": {
+            "tokens": [
+              35057
+            ],
+            "exact": true,
+            "first_margin": 2.0625
+          }
+        },
+        "only_before_code": {
+          "completion": {
+            "tokens": [
+              3565,
+              8598
+            ],
+            "exact": false,
+            "first_margin": -4.375
+          },
+          "question": {
+            "tokens": [
+              3565,
+              8598
+            ],
+            "exact": false,
+            "first_margin": -5.25
+          },
+          "archive": {
+            "tokens": [
+              3565,
+              8598
+            ],
+            "exact": true,
+            "first_margin": 2.6875
+          },
+          "country": {
+            "tokens": [
+              35057
+            ],
+            "exact": true,
+            "first_margin": 1.875
+          }
+        },
+        "only_code": {
+          "completion": {
+            "tokens": [
+              3565,
+              8598
+            ],
+            "exact": false,
+            "first_margin": -0.375
+          },
+          "question": {
+            "tokens": [
+              3565,
+              8598
+            ],
+            "exact": false,
+            "first_margin": -1.0
+          },
+          "archive": {
+            "tokens": [
+              3565,
+              8598
+            ],
+            "exact": true,
+            "first_margin": 0.75
+          },
+          "country": {
+            "tokens": [
+              35057
+            ],
+            "exact": true,
+            "first_margin": 1.875
+          }
+        },
+        "only_after_code": {
+          "completion": {
+            "tokens": [
+              3565,
+              8598
+            ],
+            "exact": false,
+            "first_margin": -3.75
+          },
+          "question": {
+            "tokens": [
+              3565,
+              8598
+            ],
+            "exact": false,
+            "first_margin": -4.5625
+          },
+          "archive": {
+            "tokens": [
+              3565,
+              8598
+            ],
+            "exact": true,
+            "first_margin": 3.1875
+          },
+          "country": {
+            "tokens": [
+              35057
+            ],
+            "exact": true,
+            "first_margin": 2.125
+          }
+        },
+        "only_distractor_tail": {
+          "completion": {
+            "tokens": [
+              3565,
+              8598
+            ],
+            "exact": false,
+            "first_margin": -4.375
+          },
+          "question": {
+            "tokens": [
+              3565,
+              8598
+            ],
+            "exact": false,
+            "first_margin": -5.125
+          },
+          "archive": {
+            "tokens": [
+              3565,
+              8598
+            ],
+            "exact": true,
+            "first_margin": 2.6875
+          },
+          "country": {
+            "tokens": [
+              35057
+            ],
+            "exact": true,
+            "first_margin": 1.875
+          }
+        },
+        "without_before_code": {
+          "completion": {
+            "tokens": [
+              4022,
+              14780
+            ],
+            "exact": true,
+            "first_margin": 0.0625
+          },
+          "question": {
+            "tokens": [
+              3565,
+              8598
+            ],
+            "exact": false,
+            "first_margin": -0.375
+          },
+          "archive": {
+            "tokens": [
+              3565,
+              8598
+            ],
+            "exact": true,
+            "first_margin": 1.625
+          },
+          "country": {
+            "tokens": [
+              35057
+            ],
+            "exact": true,
+            "first_margin": 2.0625
+          }
+        },
+        "without_code": {
+          "completion": {
+            "tokens": [
+              3565,
+              8598
+            ],
+            "exact": false,
+            "first_margin": -3.6875
+          },
+          "question": {
+            "tokens": [
+              3565,
+              8598
+            ],
+            "exact": false,
+            "first_margin": -4.5
+          },
+          "archive": {
+            "tokens": [
+              3565,
+              8598
+            ],
+            "exact": true,
+            "first_margin": 3.1875
+          },
+          "country": {
+            "tokens": [
+              35057
+            ],
+            "exact": true,
+            "first_margin": 2.125
+          }
+        },
+        "without_after_code": {
+          "completion": {
+            "tokens": [
+              3565,
+              8598
+            ],
+            "exact": false,
+            "first_margin": -0.4375
+          },
+          "question": {
+            "tokens": [
+              3565,
+              8598
+            ],
+            "exact": false,
+            "first_margin": -1.0
+          },
+          "archive": {
+            "tokens": [
+              3565,
+              8598
+            ],
+            "exact": true,
+            "first_margin": 0.75
+          },
+          "country": {
+            "tokens": [
+              35057
+            ],
+            "exact": true,
+            "first_margin": 1.875
+          }
+        },
+        "without_distractor_tail": {
+          "completion": {
+            "tokens": [
+              4022,
+              14780
+            ],
+            "exact": true,
+            "first_margin": 0.0625
+          },
+          "question": {
+            "tokens": [
+              3565,
+              8598
+            ],
+            "exact": false,
+            "first_margin": -0.3125
+          },
+          "archive": {
+            "tokens": [
+              3565,
+              8598
+            ],
+            "exact": true,
+            "first_margin": 1.625
+          },
+          "country": {
+            "tokens": [
+              35057
+            ],
+            "exact": true,
+            "first_margin": 2.0625
+          }
+        }
+      }
+    },
+    {
+      "entity": "Denmark",
+      "old": "silver key",
+      "new": "red kite",
+      "region_spans": {
+        "before_code": [
+          0,
+          11
+        ],
+        "code": [
+          11,
+          13
+        ],
+        "after_code": [
+          13,
+          20
+        ],
+        "distractor_tail": [
+          20,
+          34
+        ]
+      },
+      "spectra": {
+        "before_code": {
+          "shape": [
+            11,
+            6144
+          ],
+          "singular_values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "frobenius_norm": 0.0,
+          "stable_rank": 0.0
+        },
+        "code": {
+          "shape": [
+            2,
+            6144
+          ],
+          "singular_values": [
+            89.15115759547754,
+            71.43266727946667
+          ],
+          "frobenius_norm": 114.23902509769883,
+          "stable_rank": 1.6420069955916448
+        },
+        "after_code": {
+          "shape": [
+            7,
+            6144
+          ],
+          "singular_values": [
+            50.08272595529576,
+            25.43317873194549,
+            18.836981149328395,
+            11.829055713001637,
+            9.418371474877445,
+            7.931485612574407,
+            7.11124546626616
+          ],
+          "frobenius_norm": 62.0650339140207,
+          "stable_rank": 1.535741343121782
+        },
+        "distractor_tail": {
+          "shape": [
+            14,
+            6144
+          ],
+          "singular_values": [
+            22.033340873653238,
+            13.396571722899306,
+            8.600071820280426,
+            6.597434028796759,
+            5.958182750016348,
+            4.972426148384294,
+            4.60053483821648,
+            3.9016270091156002,
+            3.555511288734666,
+            3.3061202866464,
+            3.2396789762667906,
+            3.1490485373949135,
+            2.504543235632745,
+            2.2432776671304047
+          ],
+          "frobenius_norm": 30.56673588403824,
+          "stable_rank": 1.9245864419384244
+        }
+      },
+      "outputs": {
+        "old": {
+          "completion": {
+            "tokens": [
+              14527,
+              1328
+            ],
+            "exact": false,
+            "first_margin": -5.25
+          },
+          "question": {
+            "tokens": [
+              14527,
+              1328
+            ],
+            "exact": false,
+            "first_margin": -6.125
+          },
+          "archive": {
+            "tokens": [
+              14527,
+              1328
+            ],
+            "exact": true,
+            "first_margin": 3.4375
+          },
+          "country": {
+            "tokens": [
+              33200
+            ],
+            "exact": true,
+            "first_margin": 1.9375
+          }
+        },
+        "full": {
+          "completion": {
+            "tokens": [
+              2438,
+              94736
+            ],
+            "exact": true,
+            "first_margin": 0.25
+          },
+          "question": {
+            "tokens": [
+              2438,
+              94736
+            ],
+            "exact": true,
+            "first_margin": 0.375
+          },
+          "archive": {
+            "tokens": [
+              14527,
+              1328
+            ],
+            "exact": true,
+            "first_margin": 2.5
+          },
+          "country": {
+            "tokens": [
+              33200
+            ],
+            "exact": true,
+            "first_margin": 2.1875
+          }
+        },
+        "only_before_code": {
+          "completion": {
+            "tokens": [
+              14527,
+              1328
+            ],
+            "exact": false,
+            "first_margin": -5.25
+          },
+          "question": {
+            "tokens": [
+              14527,
+              1328
+            ],
+            "exact": false,
+            "first_margin": -6.125
+          },
+          "archive": {
+            "tokens": [
+              14527,
+              1328
+            ],
+            "exact": true,
+            "first_margin": 3.4375
+          },
+          "country": {
+            "tokens": [
+              33200
+            ],
+            "exact": true,
+            "first_margin": 1.9375
+          }
+        },
+        "only_code": {
+          "completion": {
+            "tokens": [
+              14527,
+              1328
+            ],
+            "exact": false,
+            "first_margin": -0.1875
+          },
+          "question": {
+            "tokens": [
+              14527,
+              1328
+            ],
+            "exact": false,
+            "first_margin": -0.5625
+          },
+          "archive": {
+            "tokens": [
+              14527,
+              1328
+            ],
+            "exact": true,
+            "first_margin": 1.8125
+          },
+          "country": {
+            "tokens": [
+              33200
+            ],
+            "exact": true,
+            "first_margin": 1.9375
+          }
+        },
+        "only_after_code": {
+          "completion": {
+            "tokens": [
+              14527,
+              1328
+            ],
+            "exact": false,
+            "first_margin": -4.625
+          },
+          "question": {
+            "tokens": [
+              14527,
+              1328
+            ],
+            "exact": false,
+            "first_margin": -5.625
+          },
+          "archive": {
+            "tokens": [
+              14527,
+              1328
+            ],
+            "exact": true,
+            "first_margin": 3.5
+          },
+          "country": {
+            "tokens": [
+              33200
+            ],
+            "exact": true,
+            "first_margin": 2.3125
+          }
+        },
+        "only_distractor_tail": {
+          "completion": {
+            "tokens": [
+              14527,
+              1328
+            ],
+            "exact": false,
+            "first_margin": -5.25
+          },
+          "question": {
+            "tokens": [
+              14527,
+              1328
+            ],
+            "exact": false,
+            "first_margin": -6.0625
+          },
+          "archive": {
+            "tokens": [
+              14527,
+              1328
+            ],
+            "exact": true,
+            "first_margin": 3.5
+          },
+          "country": {
+            "tokens": [
+              33200
+            ],
+            "exact": true,
+            "first_margin": 1.9375
+          }
+        },
+        "without_before_code": {
+          "completion": {
+            "tokens": [
+              2438,
+              94736
+            ],
+            "exact": true,
+            "first_margin": 0.25
+          },
+          "question": {
+            "tokens": [
+              2438,
+              94736
+            ],
+            "exact": true,
+            "first_margin": 0.375
+          },
+          "archive": {
+            "tokens": [
+              14527,
+              1328
+            ],
+            "exact": true,
+            "first_margin": 2.5
+          },
+          "country": {
+            "tokens": [
+              33200
+            ],
+            "exact": true,
+            "first_margin": 2.1875
+          }
+        },
+        "without_code": {
+          "completion": {
+            "tokens": [
+              14527,
+              1328
+            ],
+            "exact": false,
+            "first_margin": -4.5625
+          },
+          "question": {
+            "tokens": [
+              14527,
+              1328
+            ],
+            "exact": false,
+            "first_margin": -5.5625
+          },
+          "archive": {
+            "tokens": [
+              14527,
+              1328
+            ],
+            "exact": true,
+            "first_margin": 3.4375
+          },
+          "country": {
+            "tokens": [
+              33200
+            ],
+            "exact": true,
+            "first_margin": 2.1875
+          }
+        },
+        "without_after_code": {
+          "completion": {
+            "tokens": [
+              14527,
+              1328
+            ],
+            "exact": false,
+            "first_margin": -0.25
+          },
+          "question": {
+            "tokens": [
+              14527,
+              1328
+            ],
+            "exact": false,
+            "first_margin": -0.5625
+          },
+          "archive": {
+            "tokens": [
+              14527,
+              1328
+            ],
+            "exact": true,
+            "first_margin": 1.875
+          },
+          "country": {
+            "tokens": [
+              33200
+            ],
+            "exact": true,
+            "first_margin": 1.875
+          }
+        },
+        "without_distractor_tail": {
+          "completion": {
+            "tokens": [
+              2438,
+              94736
+            ],
+            "exact": true,
+            "first_margin": 0.25
+          },
+          "question": {
+            "tokens": [
+              2438,
+              94736
+            ],
+            "exact": true,
+            "first_margin": 0.4375
+          },
+          "archive": {
+            "tokens": [
+              14527,
+              1328
+            ],
+            "exact": true,
+            "first_margin": 2.5625
+          },
+          "country": {
+            "tokens": [
+              33200
+            ],
+            "exact": true,
+            "first_margin": 2.1875
+          }
+        }
+      }
+    },
+    {
+      "entity": "Belgium",
+      "old": "brown book",
+      "new": "blue fish",
+      "region_spans": {
+        "before_code": [
+          0,
+          11
+        ],
+        "code": [
+          11,
+          13
+        ],
+        "after_code": [
+          13,
+          20
+        ],
+        "distractor_tail": [
+          20,
+          34
+        ]
+      },
+      "spectra": {
+        "before_code": {
+          "shape": [
+            11,
+            6144
+          ],
+          "singular_values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "frobenius_norm": 0.0,
+          "stable_rank": 0.0
+        },
+        "code": {
+          "shape": [
+            2,
+            6144
+          ],
+          "singular_values": [
+            92.33314106602325,
+            61.87889745061846
+          ],
+          "frobenius_norm": 111.15037961618621,
+          "stable_rank": 1.4491277752243779
+        },
+        "after_code": {
+          "shape": [
+            7,
+            6144
+          ],
+          "singular_values": [
+            52.71125609412718,
+            24.81028567882533,
+            16.288330607717178,
+            11.529576166426482,
+            8.616439113045024,
+            5.98327117875851,
+            5.320105175420211
+          ],
+          "frobenius_norm": 62.69460671472641,
+          "stable_rank": 1.4146650814596975
+        },
+        "distractor_tail": {
+          "shape": [
+            14,
+            6144
+          ],
+          "singular_values": [
+            21.278522204929452,
+            14.78113540293511,
+            7.556143661209545,
+            5.10068913188639,
+            4.894128872191762,
+            4.160674858318534,
+            3.4985502810082774,
+            3.3450916022741968,
+            3.1534354583372646,
+            2.8902544262156864,
+            2.6772540725057032,
+            2.4011876042092792,
+            2.0129266548605504,
+            1.7463821952578578
+          ],
+          "frobenius_norm": 29.281322611392547,
+          "stable_rank": 1.893644510777609
+        }
+      },
+      "outputs": {
+        "old": {
+          "completion": {
+            "tokens": [
+              13477,
+              2236
+            ],
+            "exact": false,
+            "first_margin": -3.25
+          },
+          "question": {
+            "tokens": [
+              13477,
+              2236
+            ],
+            "exact": false,
+            "first_margin": -3.9375
+          },
+          "archive": {
+            "tokens": [
+              13477,
+              2236
+            ],
+            "exact": true,
+            "first_margin": 1.9375
+          },
+          "country": {
+            "tokens": [
+              31868
+            ],
+            "exact": true,
+            "first_margin": 0.6875
+          }
+        },
+        "full": {
+          "completion": {
+            "tokens": [
+              6105,
+              7397
+            ],
+            "exact": true,
+            "first_margin": 0.875
+          },
+          "question": {
+            "tokens": [
+              6105,
+              7397
+            ],
+            "exact": true,
+            "first_margin": 0.1875
+          },
+          "archive": {
+            "tokens": [
+              13477,
+              2236
+            ],
+            "exact": true,
+            "first_margin": 0.875
+          },
+          "country": {
+            "tokens": [
+              31868
+            ],
+            "exact": true,
+            "first_margin": 0.875
+          }
+        },
+        "only_before_code": {
+          "completion": {
+            "tokens": [
+              13477,
+              2236
+            ],
+            "exact": false,
+            "first_margin": -3.25
+          },
+          "question": {
+            "tokens": [
+              13477,
+              2236
+            ],
+            "exact": false,
+            "first_margin": -3.9375
+          },
+          "archive": {
+            "tokens": [
+              13477,
+              2236
+            ],
+            "exact": true,
+            "first_margin": 1.9375
+          },
+          "country": {
+            "tokens": [
+              31868
+            ],
+            "exact": true,
+            "first_margin": 0.6875
+          }
+        },
+        "only_code": {
+          "completion": {
+            "tokens": [
+              6105,
+              7397
+            ],
+            "exact": true,
+            "first_margin": 0.4375
+          },
+          "question": {
+            "tokens": [
+              6105,
+              7397
+            ],
+            "exact": true,
+            "first_margin": 0.0625
+          },
+          "archive": {
+            "tokens": [
+              13477,
+              2236
+            ],
+            "exact": true,
+            "first_margin": 0.1875
+          },
+          "country": {
+            "tokens": [
+              31868
+            ],
+            "exact": true,
+            "first_margin": 0.6875
+          }
+        },
+        "only_after_code": {
+          "completion": {
+            "tokens": [
+              13477,
+              2236
+            ],
+            "exact": false,
+            "first_margin": -2.8125
+          },
+          "question": {
+            "tokens": [
+              13477,
+              2236
+            ],
+            "exact": false,
+            "first_margin": -3.75
+          },
+          "archive": {
+            "tokens": [
+              13477,
+              2236
+            ],
+            "exact": true,
+            "first_margin": 2.3125
+          },
+          "country": {
+            "tokens": [
+              31868
+            ],
+            "exact": true,
+            "first_margin": 0.9375
+          }
+        },
+        "only_distractor_tail": {
+          "completion": {
+            "tokens": [
+              13477,
+              2236
+            ],
+            "exact": false,
+            "first_margin": -3.25
+          },
+          "question": {
+            "tokens": [
+              13477,
+              2236
+            ],
+            "exact": false,
+            "first_margin": -3.8125
+          },
+          "archive": {
+            "tokens": [
+              13477,
+              2236
+            ],
+            "exact": true,
+            "first_margin": 1.9375
+          },
+          "country": {
+            "tokens": [
+              31868
+            ],
+            "exact": true,
+            "first_margin": 0.6875
+          }
+        },
+        "without_before_code": {
+          "completion": {
+            "tokens": [
+              6105,
+              7397
+            ],
+            "exact": true,
+            "first_margin": 0.875
+          },
+          "question": {
+            "tokens": [
+              6105,
+              7397
+            ],
+            "exact": true,
+            "first_margin": 0.1875
+          },
+          "archive": {
+            "tokens": [
+              13477,
+              2236
+            ],
+            "exact": true,
+            "first_margin": 0.875
+          },
+          "country": {
+            "tokens": [
+              31868
+            ],
+            "exact": true,
+            "first_margin": 0.875
+          }
+        },
+        "without_code": {
+          "completion": {
+            "tokens": [
+              13477,
+              2236
+            ],
+            "exact": false,
+            "first_margin": -2.8125
+          },
+          "question": {
+            "tokens": [
+              13477,
+              2236
+            ],
+            "exact": false,
+            "first_margin": -3.8125
+          },
+          "archive": {
+            "tokens": [
+              13477,
+              2236
+            ],
+            "exact": true,
+            "first_margin": 2.375
+          },
+          "country": {
+            "tokens": [
+              31868
+            ],
+            "exact": true,
+            "first_margin": 0.9375
+          }
+        },
+        "without_after_code": {
+          "completion": {
+            "tokens": [
+              6105,
+              7397
+            ],
+            "exact": true,
+            "first_margin": 0.4375
+          },
+          "question": {
+            "tokens": [
+              6105,
+              7397
+            ],
+            "exact": true,
+            "first_margin": 0.0
+          },
+          "archive": {
+            "tokens": [
+              13477,
+              2236
+            ],
+            "exact": true,
+            "first_margin": 0.1875
+          },
+          "country": {
+            "tokens": [
+              31868
+            ],
+            "exact": true,
+            "first_margin": 0.6875
+          }
+        },
+        "without_distractor_tail": {
+          "completion": {
+            "tokens": [
+              6105,
+              7397
+            ],
+            "exact": true,
+            "first_margin": 0.9375
+          },
+          "question": {
+            "tokens": [
+              6105,
+              7397
+            ],
+            "exact": true,
+            "first_margin": 0.3125
+          },
+          "archive": {
+            "tokens": [
+              13477,
+              2236
+            ],
+            "exact": true,
+            "first_margin": 0.875
+          },
+          "country": {
+            "tokens": [
+              31868
+            ],
+            "exact": true,
+            "first_margin": 0.9375
+          }
+        }
+      }
+    },
+    {
+      "entity": "Chile",
+      "old": "gold ring",
+      "new": "gray fox",
+      "region_spans": {
+        "before_code": [
+          0,
+          11
+        ],
+        "code": [
+          11,
+          13
+        ],
+        "after_code": [
+          13,
+          20
+        ],
+        "distractor_tail": [
+          20,
+          34
+        ]
+      },
+      "spectra": {
+        "before_code": {
+          "shape": [
+            11,
+            6144
+          ],
+          "singular_values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "frobenius_norm": 0.0,
+          "stable_rank": 0.0
+        },
+        "code": {
+          "shape": [
+            2,
+            6144
+          ],
+          "singular_values": [
+            97.09780838439436,
+            73.29304283957835
+          ],
+          "frobenius_norm": 121.65465269251658,
+          "stable_rank": 1.569779276750052
+        },
+        "after_code": {
+          "shape": [
+            7,
+            6144
+          ],
+          "singular_values": [
+            50.98012544049327,
+            24.396427907716337,
+            15.309472342536864,
+            8.90555979594678,
+            7.142414415693765,
+            5.626212925838547,
+            5.1983018417995215
+          ],
+          "frobenius_norm": 60.14597676388466,
+          "stable_rank": 1.3919106726073516
+        },
+        "distractor_tail": {
+          "shape": [
+            14,
+            6144
+          ],
+          "singular_values": [
+            17.2330015557535,
+            12.160430156026107,
+            8.445850955908746,
+            4.842673866281823,
+            4.216036787980626,
+            3.8114265304179624,
+            3.458487444199721,
+            2.8973770805370807,
+            2.780019618843205,
+            2.5763724534475316,
+            2.5263631058945197,
+            2.346902392201585,
+            2.1087442396997402,
+            1.8826168164990251
+          ],
+          "frobenius_norm": 25.030818490718367,
+          "stable_rank": 2.1097366503557398
+        }
+      },
+      "outputs": {
+        "old": {
+          "completion": {
+            "tokens": [
+              6414,
+              9761
+            ],
+            "exact": false,
+            "first_margin": -6.875
+          },
+          "question": {
+            "tokens": [
+              6414,
+              9761
+            ],
+            "exact": false,
+            "first_margin": -7.75
+          },
+          "archive": {
+            "tokens": [
+              6414,
+              9761
+            ],
+            "exact": true,
+            "first_margin": 2.9375
+          },
+          "country": {
+            "tokens": [
+              31907
+            ],
+            "exact": true,
+            "first_margin": 1.375
+          }
+        },
+        "full": {
+          "completion": {
+            "tokens": [
+              17024,
+              37550
+            ],
+            "exact": true,
+            "first_margin": 0.375
+          },
+          "question": {
+            "tokens": [
+              6414,
+              9761
+            ],
+            "exact": false,
+            "first_margin": -0.9375
+          },
+          "archive": {
+            "tokens": [
+              6414,
+              9761
+            ],
+            "exact": true,
+            "first_margin": 1.75
+          },
+          "country": {
+            "tokens": [
+              31907
+            ],
+            "exact": true,
+            "first_margin": 1.5625
+          }
+        },
+        "only_before_code": {
+          "completion": {
+            "tokens": [
+              6414,
+              9761
+            ],
+            "exact": false,
+            "first_margin": -6.875
+          },
+          "question": {
+            "tokens": [
+              6414,
+              9761
+            ],
+            "exact": false,
+            "first_margin": -7.75
+          },
+          "archive": {
+            "tokens": [
+              6414,
+              9761
+            ],
+            "exact": true,
+            "first_margin": 2.9375
+          },
+          "country": {
+            "tokens": [
+              31907
+            ],
+            "exact": true,
+            "first_margin": 1.375
+          }
+        },
+        "only_code": {
+          "completion": {
+            "tokens": [
+              6414,
+              9761
+            ],
+            "exact": false,
+            "first_margin": -0.3125
+          },
+          "question": {
+            "tokens": [
+              6414,
+              9761
+            ],
+            "exact": false,
+            "first_margin": -1.5
+          },
+          "archive": {
+            "tokens": [
+              6414,
+              9761
+            ],
+            "exact": true,
+            "first_margin": 0.5625
+          },
+          "country": {
+            "tokens": [
+              31907
+            ],
+            "exact": true,
+            "first_margin": 1.3125
+          }
+        },
+        "only_after_code": {
+          "completion": {
+            "tokens": [
+              6414,
+              9761
+            ],
+            "exact": false,
+            "first_margin": -6.375
+          },
+          "question": {
+            "tokens": [
+              6414,
+              9761
+            ],
+            "exact": false,
+            "first_margin": -7.5
+          },
+          "archive": {
+            "tokens": [
+              6414,
+              9761
+            ],
+            "exact": true,
+            "first_margin": 3.0625
+          },
+          "country": {
+            "tokens": [
+              31907
+            ],
+            "exact": true,
+            "first_margin": 1.625
+          }
+        },
+        "only_distractor_tail": {
+          "completion": {
+            "tokens": [
+              6414,
+              9761
+            ],
+            "exact": false,
+            "first_margin": -6.875
+          },
+          "question": {
+            "tokens": [
+              6414,
+              9761
+            ],
+            "exact": false,
+            "first_margin": -7.6875
+          },
+          "archive": {
+            "tokens": [
+              6414,
+              9761
+            ],
+            "exact": true,
+            "first_margin": 3.0
+          },
+          "country": {
+            "tokens": [
+              31907
+            ],
+            "exact": true,
+            "first_margin": 1.3125
+          }
+        },
+        "without_before_code": {
+          "completion": {
+            "tokens": [
+              17024,
+              37550
+            ],
+            "exact": true,
+            "first_margin": 0.375
+          },
+          "question": {
+            "tokens": [
+              6414,
+              9761
+            ],
+            "exact": false,
+            "first_margin": -0.9375
+          },
+          "archive": {
+            "tokens": [
+              6414,
+              9761
+            ],
+            "exact": true,
+            "first_margin": 1.75
+          },
+          "country": {
+            "tokens": [
+              31907
+            ],
+            "exact": true,
+            "first_margin": 1.5625
+          }
+        },
+        "without_code": {
+          "completion": {
+            "tokens": [
+              6414,
+              9761
+            ],
+            "exact": false,
+            "first_margin": -6.375
+          },
+          "question": {
+            "tokens": [
+              6414,
+              9761
+            ],
+            "exact": false,
+            "first_margin": -7.5
+          },
+          "archive": {
+            "tokens": [
+              6414,
+              9761
+            ],
+            "exact": true,
+            "first_margin": 3.1875
+          },
+          "country": {
+            "tokens": [
+              31907
+            ],
+            "exact": true,
+            "first_margin": 1.625
+          }
+        },
+        "without_after_code": {
+          "completion": {
+            "tokens": [
+              6414,
+              9761
+            ],
+            "exact": false,
+            "first_margin": -0.4375
+          },
+          "question": {
+            "tokens": [
+              6414,
+              9761
+            ],
+            "exact": false,
+            "first_margin": -1.5
+          },
+          "archive": {
+            "tokens": [
+              6414,
+              9761
+            ],
+            "exact": true,
+            "first_margin": 0.5625
+          },
+          "country": {
+            "tokens": [
+              31907
+            ],
+            "exact": true,
+            "first_margin": 1.25
+          }
+        },
+        "without_distractor_tail": {
+          "completion": {
+            "tokens": [
+              17024,
+              37550
+            ],
+            "exact": true,
+            "first_margin": 0.375
+          },
+          "question": {
+            "tokens": [
+              6414,
+              9761
+            ],
+            "exact": false,
+            "first_margin": -0.9375
+          },
+          "archive": {
+            "tokens": [
+              6414,
+              9761
+            ],
+            "exact": true,
+            "first_margin": 1.75
+          },
+          "country": {
+            "tokens": [
+              31907
+            ],
+            "exact": true,
+            "first_margin": 1.6875
+          }
+        }
+      }
+    },
+    {
+      "entity": "Peru",
+      "old": "pink shell",
+      "new": "black pearl",
+      "region_spans": {
+        "before_code": [
+          0,
+          11
+        ],
+        "code": [
+          11,
+          13
+        ],
+        "after_code": [
+          13,
+          20
+        ],
+        "distractor_tail": [
+          20,
+          34
+        ]
+      },
+      "spectra": {
+        "before_code": {
+          "shape": [
+            11,
+            6144
+          ],
+          "singular_values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "frobenius_norm": 0.0,
+          "stable_rank": 0.0
+        },
+        "code": {
+          "shape": [
+            2,
+            6144
+          ],
+          "singular_values": [
+            80.9831459258712,
+            74.99612384169617
+          ],
+          "frobenius_norm": 110.37521694352395,
+          "stable_rank": 1.857607060461596
+        },
+        "after_code": {
+          "shape": [
+            7,
+            6144
+          ],
+          "singular_values": [
+            47.89815489808202,
+            24.18795837096001,
+            15.381223320865589,
+            9.28483629420849,
+            6.3634201574329285,
+            5.102910928016304,
+            4.7848335142571
+          ],
+          "frobenius_norm": 57.3716675411391,
+          "stable_rank": 1.4346877097214725
+        },
+        "distractor_tail": {
+          "shape": [
+            14,
+            6144
+          ],
+          "singular_values": [
+            16.373730773325473,
+            10.785523655351547,
+            5.904479278254206,
+            4.138346208049565,
+            3.7368905450231864,
+            3.2508737212318044,
+            3.095093187359784,
+            2.524755916902254,
+            2.3938436014114615,
+            2.3754495111803253,
+            2.28135594718423,
+            2.119990720037898,
+            1.8430883802402573,
+            1.606624861396713
+          ],
+          "frobenius_norm": 22.44888196368313,
+          "stable_rank": 1.8797242425132445
+        }
+      },
+      "outputs": {
+        "old": {
+          "completion": {
+            "tokens": [
+              17676,
+              12168
+            ],
+            "exact": false,
+            "first_margin": -3.875
+          },
+          "question": {
+            "tokens": [
+              17676,
+              12168
+            ],
+            "exact": false,
+            "first_margin": -4.8125
+          },
+          "archive": {
+            "tokens": [
+              17676,
+              12168
+            ],
+            "exact": true,
+            "first_margin": 2.5625
+          },
+          "country": {
+            "tokens": [
+              46157
+            ],
+            "exact": true,
+            "first_margin": 1.5
+          }
+        },
+        "full": {
+          "completion": {
+            "tokens": [
+              3565,
+              67264
+            ],
+            "exact": true,
+            "first_margin": 0.625
+          },
+          "question": {
+            "tokens": [
+              3565,
+              67264
+            ],
+            "exact": true,
+            "first_margin": 0.25
+          },
+          "archive": {
+            "tokens": [
+              17676,
+              12168
+            ],
+            "exact": true,
+            "first_margin": 1.125
+          },
+          "country": {
+            "tokens": [
+              46157
+            ],
+            "exact": true,
+            "first_margin": 1.625
+          }
+        },
+        "only_before_code": {
+          "completion": {
+            "tokens": [
+              17676,
+              12168
+            ],
+            "exact": false,
+            "first_margin": -3.875
+          },
+          "question": {
+            "tokens": [
+              17676,
+              12168
+            ],
+            "exact": false,
+            "first_margin": -4.8125
+          },
+          "archive": {
+            "tokens": [
+              17676,
+              12168
+            ],
+            "exact": true,
+            "first_margin": 2.5625
+          },
+          "country": {
+            "tokens": [
+              46157
+            ],
+            "exact": true,
+            "first_margin": 1.5
+          }
+        },
+        "only_code": {
+          "completion": {
+            "tokens": [
+              3565,
+              67264
+            ],
+            "exact": true,
+            "first_margin": 0.25
+          },
+          "question": {
+            "tokens": [
+              3565,
+              67264
+            ],
+            "exact": true,
+            "first_margin": 0.0625
+          },
+          "archive": {
+            "tokens": [
+              17676,
+              12168
+            ],
+            "exact": true,
+            "first_margin": 0.4375
+          },
+          "country": {
+            "tokens": [
+              46157
+            ],
+            "exact": true,
+            "first_margin": 1.5
+          }
+        },
+        "only_after_code": {
+          "completion": {
+            "tokens": [
+              17676,
+              12168
+            ],
+            "exact": false,
+            "first_margin": -3.25
+          },
+          "question": {
+            "tokens": [
+              17676,
+              12168
+            ],
+            "exact": false,
+            "first_margin": -4.75
+          },
+          "archive": {
+            "tokens": [
+              17676,
+              12168
+            ],
+            "exact": true,
+            "first_margin": 2.6875
+          },
+          "country": {
+            "tokens": [
+              46157
+            ],
+            "exact": true,
+            "first_margin": 1.6875
+          }
+        },
+        "only_distractor_tail": {
+          "completion": {
+            "tokens": [
+              17676,
+              12168
+            ],
+            "exact": false,
+            "first_margin": -3.8125
+          },
+          "question": {
+            "tokens": [
+              17676,
+              12168
+            ],
+            "exact": false,
+            "first_margin": -4.75
+          },
+          "archive": {
+            "tokens": [
+              17676,
+              12168
+            ],
+            "exact": true,
+            "first_margin": 2.5625
+          },
+          "country": {
+            "tokens": [
+              46157
+            ],
+            "exact": true,
+            "first_margin": 1.5
+          }
+        },
+        "without_before_code": {
+          "completion": {
+            "tokens": [
+              3565,
+              67264
+            ],
+            "exact": true,
+            "first_margin": 0.625
+          },
+          "question": {
+            "tokens": [
+              3565,
+              67264
+            ],
+            "exact": true,
+            "first_margin": 0.25
+          },
+          "archive": {
+            "tokens": [
+              17676,
+              12168
+            ],
+            "exact": true,
+            "first_margin": 1.125
+          },
+          "country": {
+            "tokens": [
+              46157
+            ],
+            "exact": true,
+            "first_margin": 1.625
+          }
+        },
+        "without_code": {
+          "completion": {
+            "tokens": [
+              17676,
+              12168
+            ],
+            "exact": false,
+            "first_margin": -3.25
+          },
+          "question": {
+            "tokens": [
+              17676,
+              12168
+            ],
+            "exact": false,
+            "first_margin": -4.6875
+          },
+          "archive": {
+            "tokens": [
+              17676,
+              12168
+            ],
+            "exact": true,
+            "first_margin": 2.625
+          },
+          "country": {
+            "tokens": [
+              46157
+            ],
+            "exact": true,
+            "first_margin": 1.625
+          }
+        },
+        "without_after_code": {
+          "completion": {
+            "tokens": [
+              3565,
+              67264
+            ],
+            "exact": true,
+            "first_margin": 0.25
+          },
+          "question": {
+            "tokens": [
+              3565,
+              67264
+            ],
+            "exact": true,
+            "first_margin": 0.0
+          },
+          "archive": {
+            "tokens": [
+              17676,
+              12168
+            ],
+            "exact": true,
+            "first_margin": 0.4375
+          },
+          "country": {
+            "tokens": [
+              46157
+            ],
+            "exact": true,
+            "first_margin": 1.5
+          }
+        },
+        "without_distractor_tail": {
+          "completion": {
+            "tokens": [
+              3565,
+              67264
+            ],
+            "exact": true,
+            "first_margin": 0.625
+          },
+          "question": {
+            "tokens": [
+              3565,
+              67264
+            ],
+            "exact": true,
+            "first_margin": 0.25
+          },
+          "archive": {
+            "tokens": [
+              17676,
+              12168
+            ],
+            "exact": true,
+            "first_margin": 1.125
+          },
+          "country": {
+            "tokens": [
+              46157
+            ],
+            "exact": true,
+            "first_margin": 1.625
+          }
+        }
+      }
+    },
+    {
+      "entity": "Austria",
+      "old": "red boat",
+      "new": "green apple",
+      "region_spans": {
+        "before_code": [
+          0,
+          11
+        ],
+        "code": [
+          11,
+          13
+        ],
+        "after_code": [
+          13,
+          20
+        ],
+        "distractor_tail": [
+          20,
+          34
+        ]
+      },
+      "spectra": {
+        "before_code": {
+          "shape": [
+            11,
+            6144
+          ],
+          "singular_values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "frobenius_norm": 0.0,
+          "stable_rank": 0.0
+        },
+        "code": {
+          "shape": [
+            2,
+            6144
+          ],
+          "singular_values": [
+            89.98252033258849,
+            65.75864118159666
+          ],
+          "frobenius_norm": 111.44977727862305,
+          "stable_rank": 1.5340591430357908
+        },
+        "after_code": {
+          "shape": [
+            7,
+            6144
+          ],
+          "singular_values": [
+            51.883373791345605,
+            25.495620170692636,
+            17.03654041775091,
+            11.112435450158912,
+            8.31910725954955,
+            5.361435905037925,
+            4.999833993310912
+          ],
+          "frobenius_norm": 62.27834242672739,
+          "stable_rank": 1.4408463550500277
+        },
+        "distractor_tail": {
+          "shape": [
+            14,
+            6144
+          ],
+          "singular_values": [
+            20.6855899694291,
+            12.585956416459235,
+            8.083170674979826,
+            5.489645382448142,
+            5.105964261975401,
+            3.908378478994014,
+            3.692633331933189,
+            3.184617193041312,
+            3.0094631099842593,
+            2.837758230253152,
+            2.681098028411043,
+            2.6199338914848482,
+            2.190599445811425,
+            1.9772819295629978
+          ],
+          "frobenius_norm": 28.049382467972247,
+          "stable_rank": 1.8386996143231484
+        }
+      },
+      "outputs": {
+        "old": {
+          "completion": {
+            "tokens": [
+              2438,
+              14882
+            ],
+            "exact": false,
+            "first_margin": -4.75
+          },
+          "question": {
+            "tokens": [
+              2438,
+              14882
+            ],
+            "exact": false,
+            "first_margin": -4.3125
+          },
+          "archive": {
+            "tokens": [
+              2438,
+              14882
+            ],
+            "exact": true,
+            "first_margin": 2.8125
+          },
+          "country": {
+            "tokens": [
+              33741
+            ],
+            "exact": true,
+            "first_margin": 1.625
+          }
+        },
+        "full": {
+          "completion": {
+            "tokens": [
+              5983,
+              22544
+            ],
+            "exact": true,
+            "first_margin": 0.5
+          },
+          "question": {
+            "tokens": [
+              5983,
+              22544
+            ],
+            "exact": true,
+            "first_margin": 0.9375
+          },
+          "archive": {
+            "tokens": [
+              2438,
+              14882
+            ],
+            "exact": true,
+            "first_margin": 2.25
+          },
+          "country": {
+            "tokens": [
+              33741
+            ],
+            "exact": true,
+            "first_margin": 1.5625
+          }
+        },
+        "only_before_code": {
+          "completion": {
+            "tokens": [
+              2438,
+              14882
+            ],
+            "exact": false,
+            "first_margin": -4.75
+          },
+          "question": {
+            "tokens": [
+              2438,
+              14882
+            ],
+            "exact": false,
+            "first_margin": -4.3125
+          },
+          "archive": {
+            "tokens": [
+              2438,
+              14882
+            ],
+            "exact": true,
+            "first_margin": 2.8125
+          },
+          "country": {
+            "tokens": [
+              33741
+            ],
+            "exact": true,
+            "first_margin": 1.625
+          }
+        },
+        "only_code": {
+          "completion": {
+            "tokens": [
+              2438,
+              14882
+            ],
+            "exact": false,
+            "first_margin": -0.1875
+          },
+          "question": {
+            "tokens": [
+              5983,
+              22544
+            ],
+            "exact": true,
+            "first_margin": 0.4375
+          },
+          "archive": {
+            "tokens": [
+              2438,
+              14882
+            ],
+            "exact": true,
+            "first_margin": 1.1875
+          },
+          "country": {
+            "tokens": [
+              33741
+            ],
+            "exact": true,
+            "first_margin": 1.5
+          }
+        },
+        "only_after_code": {
+          "completion": {
+            "tokens": [
+              2438,
+              14882
+            ],
+            "exact": false,
+            "first_margin": -4.1875
+          },
+          "question": {
+            "tokens": [
+              2438,
+              14882
+            ],
+            "exact": false,
+            "first_margin": -3.75
+          },
+          "archive": {
+            "tokens": [
+              2438,
+              14882
+            ],
+            "exact": true,
+            "first_margin": 3.25
+          },
+          "country": {
+            "tokens": [
+              33741
+            ],
+            "exact": true,
+            "first_margin": 1.75
+          }
+        },
+        "only_distractor_tail": {
+          "completion": {
+            "tokens": [
+              2438,
+              14882
+            ],
+            "exact": false,
+            "first_margin": -4.8125
+          },
+          "question": {
+            "tokens": [
+              2438,
+              14882
+            ],
+            "exact": false,
+            "first_margin": -4.3125
+          },
+          "archive": {
+            "tokens": [
+              2438,
+              14882
+            ],
+            "exact": true,
+            "first_margin": 2.75
+          },
+          "country": {
+            "tokens": [
+              33741
+            ],
+            "exact": true,
+            "first_margin": 1.5625
+          }
+        },
+        "without_before_code": {
+          "completion": {
+            "tokens": [
+              5983,
+              22544
+            ],
+            "exact": true,
+            "first_margin": 0.5
+          },
+          "question": {
+            "tokens": [
+              5983,
+              22544
+            ],
+            "exact": true,
+            "first_margin": 0.9375
+          },
+          "archive": {
+            "tokens": [
+              2438,
+              14882
+            ],
+            "exact": true,
+            "first_margin": 2.25
+          },
+          "country": {
+            "tokens": [
+              33741
+            ],
+            "exact": true,
+            "first_margin": 1.5625
+          }
+        },
+        "without_code": {
+          "completion": {
+            "tokens": [
+              2438,
+              14882
+            ],
+            "exact": false,
+            "first_margin": -4.1875
+          },
+          "question": {
+            "tokens": [
+              2438,
+              14882
+            ],
+            "exact": false,
+            "first_margin": -3.8125
+          },
+          "archive": {
+            "tokens": [
+              2438,
+              14882
+            ],
+            "exact": true,
+            "first_margin": 3.1875
+          },
+          "country": {
+            "tokens": [
+              33741
+            ],
+            "exact": true,
+            "first_margin": 1.625
+          }
+        },
+        "without_after_code": {
+          "completion": {
+            "tokens": [
+              2438,
+              14882
+            ],
+            "exact": false,
+            "first_margin": -0.1875
+          },
+          "question": {
+            "tokens": [
+              5983,
+              22544
+            ],
+            "exact": true,
+            "first_margin": 0.4375
+          },
+          "archive": {
+            "tokens": [
+              2438,
+              14882
+            ],
+            "exact": true,
+            "first_margin": 1.1875
+          },
+          "country": {
+            "tokens": [
+              33741
+            ],
+            "exact": true,
+            "first_margin": 1.4375
+          }
+        },
+        "without_distractor_tail": {
+          "completion": {
+            "tokens": [
+              5983,
+              22544
+            ],
+            "exact": true,
+            "first_margin": 0.4375
+          },
+          "question": {
+            "tokens": [
+              5983,
+              22544
+            ],
+            "exact": true,
+            "first_margin": 0.9375
+          },
+          "archive": {
+            "tokens": [
+              2438,
+              14882
+            ],
+            "exact": true,
+            "first_margin": 2.25
+          },
+          "country": {
+            "tokens": [
+              33741
+            ],
+            "exact": true,
+            "first_margin": 1.6875
+          }
+        }
+      }
+    },
+    {
+      "entity": "Poland",
+      "old": "dark room",
+      "new": "bright sky",
+      "region_spans": {
+        "before_code": [
+          0,
+          11
+        ],
+        "code": [
+          11,
+          13
+        ],
+        "after_code": [
+          13,
+          20
+        ],
+        "distractor_tail": [
+          20,
+          34
+        ]
+      },
+      "spectra": {
+        "before_code": {
+          "shape": [
+            11,
+            6144
+          ],
+          "singular_values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "frobenius_norm": 0.0,
+          "stable_rank": 0.0
+        },
+        "code": {
+          "shape": [
+            2,
+            6144
+          ],
+          "singular_values": [
+            97.9206460571864,
+            69.046437123315
+          ],
+          "frobenius_norm": 119.81595638178025,
+          "stable_rank": 1.4972033045459652
+        },
+        "after_code": {
+          "shape": [
+            7,
+            6144
+          ],
+          "singular_values": [
+            56.4204636502105,
+            25.994919930652944,
+            16.106620837669137,
+            10.126408024846281,
+            7.029406601743771,
+            5.328172703505151,
+            5.185240377929675
+          ],
+          "frobenius_norm": 65.76975485972119,
+          "stable_rank": 1.3588738610605613
+        },
+        "distractor_tail": {
+          "shape": [
+            14,
+            6144
+          ],
+          "singular_values": [
+            17.326136036483522,
+            13.037376314178033,
+            7.731436676590893,
+            6.332147292909604,
+            5.122534299739118,
+            4.459031039035215,
+            3.810634144979388,
+            3.139281958046316,
+            3.013232008051189,
+            2.739961984485891,
+            2.6551842627585605,
+            2.2999801461461034,
+            2.2031384132925846,
+            1.9863203963106713
+          ],
+          "frobenius_norm": 26.04351879702714,
+          "stable_rank": 2.259414360757263
+        }
+      },
+      "outputs": {
+        "old": {
+          "completion": {
+            "tokens": [
+              6121,
+              2956
+            ],
+            "exact": false,
+            "first_margin": -6.0
+          },
+          "question": {
+            "tokens": [
+              6121,
+              2956
+            ],
+            "exact": false,
+            "first_margin": -6.0
+          },
+          "archive": {
+            "tokens": [
+              6121,
+              2956
+            ],
+            "exact": true,
+            "first_margin": 2.5625
+          },
+          "country": {
+            "tokens": [
+              26707
+            ],
+            "exact": true,
+            "first_margin": 2.6875
+          }
+        },
+        "full": {
+          "completion": {
+            "tokens": [
+              9613,
+              12515
+            ],
+            "exact": true,
+            "first_margin": 1.0625
+          },
+          "question": {
+            "tokens": [
+              9613,
+              12515
+            ],
+            "exact": true,
+            "first_margin": 0.5
+          },
+          "archive": {
+            "tokens": [
+              6121,
+              2956
+            ],
+            "exact": true,
+            "first_margin": 2.1875
+          },
+          "country": {
+            "tokens": [
+              26707
+            ],
+            "exact": true,
+            "first_margin": 2.875
+          }
+        },
+        "only_before_code": {
+          "completion": {
+            "tokens": [
+              6121,
+              2956
+            ],
+            "exact": false,
+            "first_margin": -6.0
+          },
+          "question": {
+            "tokens": [
+              6121,
+              2956
+            ],
+            "exact": false,
+            "first_margin": -6.0
+          },
+          "archive": {
+            "tokens": [
+              6121,
+              2956
+            ],
+            "exact": true,
+            "first_margin": 2.5625
+          },
+          "country": {
+            "tokens": [
+              26707
+            ],
+            "exact": true,
+            "first_margin": 2.6875
+          }
+        },
+        "only_code": {
+          "completion": {
+            "tokens": [
+              9613,
+              12515
+            ],
+            "exact": true,
+            "first_margin": 0.4375
+          },
+          "question": {
+            "tokens": [
+              6121,
+              2956
+            ],
+            "exact": false,
+            "first_margin": -0.125
+          },
+          "archive": {
+            "tokens": [
+              6121,
+              2956
+            ],
+            "exact": true,
+            "first_margin": 0.875
+          },
+          "country": {
+            "tokens": [
+              26707
+            ],
+            "exact": true,
+            "first_margin": 2.6875
+          }
+        },
+        "only_after_code": {
+          "completion": {
+            "tokens": [
+              6121,
+              2956
+            ],
+            "exact": false,
+            "first_margin": -5.5
+          },
+          "question": {
+            "tokens": [
+              6121,
+              2956
+            ],
+            "exact": false,
+            "first_margin": -5.5
+          },
+          "archive": {
+            "tokens": [
+              6121,
+              2956
+            ],
+            "exact": true,
+            "first_margin": 2.625
+          },
+          "country": {
+            "tokens": [
+              26707
+            ],
+            "exact": true,
+            "first_margin": 2.875
+          }
+        },
+        "only_distractor_tail": {
+          "completion": {
+            "tokens": [
+              6121,
+              2956
+            ],
+            "exact": false,
+            "first_margin": -6.0625
+          },
+          "question": {
+            "tokens": [
+              6121,
+              2956
+            ],
+            "exact": false,
+            "first_margin": -6.0
+          },
+          "archive": {
+            "tokens": [
+              6121,
+              2956
+            ],
+            "exact": true,
+            "first_margin": 2.5
+          },
+          "country": {
+            "tokens": [
+              26707
+            ],
+            "exact": true,
+            "first_margin": 2.6875
+          }
+        },
+        "without_before_code": {
+          "completion": {
+            "tokens": [
+              9613,
+              12515
+            ],
+            "exact": true,
+            "first_margin": 1.0625
+          },
+          "question": {
+            "tokens": [
+              9613,
+              12515
+            ],
+            "exact": true,
+            "first_margin": 0.5
+          },
+          "archive": {
+            "tokens": [
+              6121,
+              2956
+            ],
+            "exact": true,
+            "first_margin": 2.1875
+          },
+          "country": {
+            "tokens": [
+              26707
+            ],
+            "exact": true,
+            "first_margin": 2.875
+          }
+        },
+        "without_code": {
+          "completion": {
+            "tokens": [
+              6121,
+              2956
+            ],
+            "exact": false,
+            "first_margin": -5.5625
+          },
+          "question": {
+            "tokens": [
+              6121,
+              2956
+            ],
+            "exact": false,
+            "first_margin": -5.5
+          },
+          "archive": {
+            "tokens": [
+              6121,
+              2956
+            ],
+            "exact": true,
+            "first_margin": 2.625
+          },
+          "country": {
+            "tokens": [
+              26707
+            ],
+            "exact": true,
+            "first_margin": 2.875
+          }
+        },
+        "without_after_code": {
+          "completion": {
+            "tokens": [
+              9613,
+              12515
+            ],
+            "exact": true,
+            "first_margin": 0.5
+          },
+          "question": {
+            "tokens": [
+              6121,
+              2956
+            ],
+            "exact": false,
+            "first_margin": -0.125
+          },
+          "archive": {
+            "tokens": [
+              6121,
+              2956
+            ],
+            "exact": true,
+            "first_margin": 0.875
+          },
+          "country": {
+            "tokens": [
+              26707
+            ],
+            "exact": true,
+            "first_margin": 2.625
+          }
+        },
+        "without_distractor_tail": {
+          "completion": {
+            "tokens": [
+              9613,
+              12515
+            ],
+            "exact": true,
+            "first_margin": 0.9375
+          },
+          "question": {
+            "tokens": [
+              9613,
+              12515
+            ],
+            "exact": true,
+            "first_margin": 0.5
+          },
+          "archive": {
+            "tokens": [
+              6121,
+              2956
+            ],
+            "exact": true,
+            "first_margin": 2.25
+          },
+          "country": {
+            "tokens": [
+              26707
+            ],
+            "exact": true,
+            "first_margin": 2.875
+          }
+        }
+      }
+    }
+  ]
+}
