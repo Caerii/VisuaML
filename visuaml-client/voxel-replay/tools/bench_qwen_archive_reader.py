@@ -80,11 +80,13 @@ def measure(exp, layers, distractor, wordings, entity, old, new, condition):
     for arm in ("baseline", *CLAMPS):
         tm, target = responses["target"][arm]
         gm, guard = responses["archive"][arm]
+        shift = [tm - responses["target"]["baseline"][0], gm - responses["archive"]["baseline"][0]]
+        if max(map(abs, shift)) > 1e-8:
+            raise RuntimeError(f"Clamp changed a zero-edit margin for {entity}/{arm}.")
         gain, _ = linear_guard_limit(target, guard, radius=1.)
         tn, gn = np.linalg.norm(target), np.linalg.norm(guard)
         result[arm] = {"target": target.tolist(), "archive": guard.tolist(),
-                       "baseline_margin_shift": [tm - responses["target"]["baseline"][0],
-                                                 gm - responses["archive"]["baseline"][0]],
+                       "baseline_margin_shift": shift,
                        "target_norm": float(tn), "archive_norm": float(gn),
                        "cosine": float(target @ guard / (tn * gn)) if tn and gn else None,
                        "null_gain_fraction": float(gain / tn) if tn else None,

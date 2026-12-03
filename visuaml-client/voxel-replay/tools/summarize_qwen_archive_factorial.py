@@ -38,6 +38,17 @@ def summarize(receipt):
                                       for reads in eligible_reads),
                 "eligible_archive_losses": sum(not exact(reads, "archive", "audit_archive") for reads in eligible_reads),
             }
+            if arm in geometries:
+                predicted = [case for case in good if case["geometry"][arm]["predicted_target_pair"] > 0.]
+                scores[arm]["eligible_predicted_pair_flip"] = len(predicted)
+                scores[arm]["predicted_pair_flip_and_native_first"] = sum(
+                    case["outcomes"][arm]["target"]["tokens"][0] == case["answers"]["target"][0]
+                    for case in predicted
+                )
+                scores[arm]["predicted_pair_flip_and_joint"] = sum(
+                    exact(case["outcomes"][arm], "target", "archive", "audit_target", "audit_archive")
+                    for case in predicted
+                )
         conditions[identity] = {"attempted": len(attempts), "included": len(included), "eligible": len(good),
                                 "scores": scores}
 
