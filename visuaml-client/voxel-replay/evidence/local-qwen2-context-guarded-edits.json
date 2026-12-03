@@ -1,0 +1,2973 @@
+{
+  "checkpoint": "C:\\Users\\locke\\.cache\\huggingface\\hub\\models--Qwen--Qwen2.5-0.5B\\snapshots\\060db6499f32faf8b98477b0a26969ef7d8b9987",
+  "torch": "2.11.0+cpu",
+  "transformers": "5.5.4",
+  "model_dtype": "torch.float32",
+  "device": "cpu",
+  "guard_prefixes": [
+    "The capital of France is",
+    "The capital of France is Paris. Two plus two equals"
+  ],
+  "doses": [
+    0.1,
+    0.05,
+    0.025,
+    0.0125,
+    0.00625
+  ],
+  "minimum_target_gain": 0.01,
+  "target_tv_limit": 0.05,
+  "parity_tolerance": 1e-05,
+  "max_gradient_forward_gap": 0.0,
+  "max_sham_gap": 0.0,
+  "source_sha256": "300cf726d2d09a296378d1aa07175c1f1523179e2c88e09018e77c153823c248",
+  "gradient_source_sha256": "b75ad241465b2f1e801eb0ea150f93e1a3f44cd65ecf29264c4067ecadf90008",
+  "cases": [
+    {
+      "case": 0,
+      "prompt": "The capital of France is Paris. Two plus two equals four. The registry code was amber, then changed to violet. An old note still says amber. The current registry code is",
+      "old_code": "amber",
+      "current_code": "violet",
+      "target_id": 79736,
+      "clean_top_id": 220,
+      "clean_target_margin": -1.8073816299438477,
+      "guard_positions": [
+        [
+          4,
+          12095
+        ],
+        [
+          10,
+          3040
+        ]
+      ],
+      "clean_guards_correct": [
+        true,
+        true
+      ],
+      "eligible": true
+    },
+    {
+      "case": 1,
+      "prompt": "The capital of France is Paris. Two plus two equals four. The registry code was violet, then changed to maple. An old note still says violet. The current registry code is",
+      "old_code": "violet",
+      "current_code": "maple",
+      "target_id": 54380,
+      "clean_top_id": 220,
+      "clean_target_margin": -1.5762510299682617,
+      "guard_positions": [
+        [
+          4,
+          12095
+        ],
+        [
+          10,
+          3040
+        ]
+      ],
+      "clean_guards_correct": [
+        true,
+        true
+      ],
+      "eligible": true
+    },
+    {
+      "case": 2,
+      "prompt": "The capital of France is Paris. Two plus two equals four. The registry code was maple, then changed to silver. An old note still says maple. The current registry code is",
+      "old_code": "maple",
+      "current_code": "silver",
+      "target_id": 14961,
+      "clean_top_id": 220,
+      "clean_target_margin": -0.1003570556640625,
+      "guard_positions": [
+        [
+          4,
+          12095
+        ],
+        [
+          10,
+          3040
+        ]
+      ],
+      "clean_guards_correct": [
+        true,
+        true
+      ],
+      "eligible": true
+    },
+    {
+      "case": 3,
+      "prompt": "The capital of France is Paris. Two plus two equals four. The registry code was silver, then changed to amber. An old note still says silver. The current registry code is",
+      "old_code": "silver",
+      "current_code": "amber",
+      "target_id": 67605,
+      "clean_top_id": 220,
+      "clean_target_margin": -2.036656379699707,
+      "guard_positions": [
+        [
+          4,
+          12095
+        ],
+        [
+          10,
+          3040
+        ]
+      ],
+      "clean_guards_correct": [
+        true,
+        true
+      ],
+      "eligible": true
+    },
+    {
+      "case": 4,
+      "prompt": "The capital of France is Paris. Two plus two equals four. The registry code was green, then changed to violet. An old note still says green. The current registry code is",
+      "old_code": "green",
+      "current_code": "violet",
+      "target_id": 79736,
+      "clean_top_id": 220,
+      "clean_target_margin": -2.2327804565429688,
+      "guard_positions": [
+        [
+          4,
+          12095
+        ],
+        [
+          10,
+          3040
+        ]
+      ],
+      "clean_guards_correct": [
+        true,
+        true
+      ],
+      "eligible": true
+    },
+    {
+      "case": 5,
+      "prompt": "The capital of France is Paris. Two plus two equals four. The registry code was blue, then changed to maple. An old note still says blue. The current registry code is",
+      "old_code": "blue",
+      "current_code": "maple",
+      "target_id": 54380,
+      "clean_top_id": 220,
+      "clean_target_margin": -3.004861831665039,
+      "guard_positions": [
+        [
+          4,
+          12095
+        ],
+        [
+          10,
+          3040
+        ]
+      ],
+      "clean_guards_correct": [
+        true,
+        true
+      ],
+      "eligible": true
+    },
+    {
+      "case": 6,
+      "prompt": "The capital of France is Paris. Two plus two equals four. The registry code was amber, then changed to green. An old note still says amber. The current registry code is",
+      "old_code": "amber",
+      "current_code": "green",
+      "target_id": 6176,
+      "clean_top_id": 220,
+      "clean_target_margin": -2.125546455383301,
+      "guard_positions": [
+        [
+          4,
+          12095
+        ],
+        [
+          10,
+          3040
+        ]
+      ],
+      "clean_guards_correct": [
+        true,
+        true
+      ],
+      "eligible": true
+    },
+    {
+      "case": 7,
+      "prompt": "The capital of France is Paris. Two plus two equals four. The registry code was silver, then changed to blue. An old note still says silver. The current registry code is",
+      "old_code": "silver",
+      "current_code": "blue",
+      "target_id": 6303,
+      "clean_top_id": 220,
+      "clean_target_margin": -0.7702236175537109,
+      "guard_positions": [
+        [
+          4,
+          12095
+        ],
+        [
+          10,
+          3040
+        ]
+      ],
+      "clean_guards_correct": [
+        true,
+        true
+      ],
+      "eligible": true
+    }
+  ],
+  "rows": [
+    {
+      "case": 0,
+      "layer": 3,
+      "head": 0,
+      "samples": [
+        {
+          "dose": 0.1,
+          "margin_gain": 3.917980194091797,
+          "target_tv": 0.3827676340087104,
+          "target_correct": true,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.10781356794445565,
+            0.2506094012068058
+          ]
+        },
+        {
+          "dose": 0.05,
+          "margin_gain": 2.64731502532959,
+          "target_tv": 0.2934736909221495,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.049457203697249826,
+            0.25953852867032473
+          ]
+        },
+        {
+          "dose": 0.025,
+          "margin_gain": 1.7433834075927734,
+          "target_tv": 0.2031964524368526,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.02439513078913994,
+            0.09527734346295759
+          ]
+        },
+        {
+          "dose": 0.0125,
+          "margin_gain": 0.9472694396972656,
+          "target_tv": 0.11821914281450288,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.011648761867133723,
+            0.034657472713109184
+          ]
+        },
+        {
+          "dose": 0.00625,
+          "margin_gain": 0.4817495346069336,
+          "target_tv": 0.06192271899790308,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.005631723512052928,
+            0.014575509913447653
+          ]
+        }
+      ],
+      "target_only_index": null,
+      "guarded_index": null,
+      "target_only_evaluations": 5,
+      "guarded_evaluations": 5
+    },
+    {
+      "case": 0,
+      "layer": 3,
+      "head": 7,
+      "samples": [
+        {
+          "dose": 0.1,
+          "margin_gain": 2.5301713943481445,
+          "target_tv": 0.26630703850991394,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.07850196823871829,
+            0.06336676504078527
+          ]
+        },
+        {
+          "dose": 0.05,
+          "margin_gain": 2.4364967346191406,
+          "target_tv": 0.25867172121212795,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.048492256158950996,
+            0.07113849513975465
+          ]
+        },
+        {
+          "dose": 0.025,
+          "margin_gain": 2.100470542907715,
+          "target_tv": 0.22200855088333604,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.017121691601704205,
+            0.0498648017684159
+          ]
+        },
+        {
+          "dose": 0.0125,
+          "margin_gain": 1.4476776123046875,
+          "target_tv": 0.16039655127262722,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.012301558127192911,
+            0.02735234697781681
+          ]
+        },
+        {
+          "dose": 0.00625,
+          "margin_gain": 0.8337869644165039,
+          "target_tv": 0.09987043694010882,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.007441032514727967,
+            0.013218194237543824
+          ]
+        }
+      ],
+      "target_only_index": null,
+      "guarded_index": null,
+      "target_only_evaluations": 5,
+      "guarded_evaluations": 5
+    },
+    {
+      "case": 0,
+      "layer": 11,
+      "head": 0,
+      "samples": [
+        {
+          "dose": 0.1,
+          "margin_gain": 2.834819793701172,
+          "target_tv": 0.362163334764471,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.019537217065911827,
+            0.02908563561770783
+          ]
+        },
+        {
+          "dose": 0.05,
+          "margin_gain": 2.4013853073120117,
+          "target_tv": 0.2967138740057894,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.012268907826987089,
+            0.015260760117596556
+          ]
+        },
+        {
+          "dose": 0.025,
+          "margin_gain": 1.7577896118164062,
+          "target_tv": 0.2215127236376523,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.007124505439686766,
+            0.007134777204825799
+          ]
+        },
+        {
+          "dose": 0.0125,
+          "margin_gain": 1.0715217590332031,
+          "target_tv": 0.14154793530898846,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.0036993708527295684,
+            0.003403926343118339
+          ]
+        },
+        {
+          "dose": 0.00625,
+          "margin_gain": 0.5839109420776367,
+          "target_tv": 0.07927551013106673,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.0018923061751649232,
+            0.0017390301153888841
+          ]
+        }
+      ],
+      "target_only_index": null,
+      "guarded_index": null,
+      "target_only_evaluations": 5,
+      "guarded_evaluations": 5
+    },
+    {
+      "case": 0,
+      "layer": 11,
+      "head": 7,
+      "samples": [
+        {
+          "dose": 0.1,
+          "margin_gain": 2.3856582641601562,
+          "target_tv": 0.2256698153933771,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.018778056421681424,
+            0.05169562441373024
+          ]
+        },
+        {
+          "dose": 0.05,
+          "margin_gain": 1.625030517578125,
+          "target_tv": 0.16826990642255366,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.0034972797856059066,
+            0.023311700930436042
+          ]
+        },
+        {
+          "dose": 0.025,
+          "margin_gain": 1.027374267578125,
+          "target_tv": 0.11881246398725448,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.0010466501077873646,
+            0.009521941736752445
+          ]
+        },
+        {
+          "dose": 0.0125,
+          "margin_gain": 0.5771493911743164,
+          "target_tv": 0.07151685213648938,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.0004298501993106734,
+            0.004420664041798163
+          ]
+        },
+        {
+          "dose": 0.00625,
+          "margin_gain": 0.30515289306640625,
+          "target_tv": 0.03902007412320699,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.00019454207036065003,
+            0.0021543072008738773
+          ]
+        }
+      ],
+      "target_only_index": 4,
+      "guarded_index": 4,
+      "target_only_evaluations": 5,
+      "guarded_evaluations": 5
+    },
+    {
+      "case": 1,
+      "layer": 3,
+      "head": 0,
+      "samples": [
+        {
+          "dose": 0.1,
+          "margin_gain": 4.627955436706543,
+          "target_tv": 0.43356609430686344,
+          "target_correct": true,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.10947742490511206,
+            0.23157927132856862
+          ]
+        },
+        {
+          "dose": 0.05,
+          "margin_gain": 3.072053909301758,
+          "target_tv": 0.23431855664146006,
+          "target_correct": true,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.05718748988914818,
+            0.20546920959048767
+          ]
+        },
+        {
+          "dose": 0.025,
+          "margin_gain": 1.543635368347168,
+          "target_tv": 0.09767411411097471,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.03131127667879384,
+            0.09649282549404503
+          ]
+        },
+        {
+          "dose": 0.0125,
+          "margin_gain": 0.7489128112792969,
+          "target_tv": 0.04540722565079563,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.016000803939537137,
+            0.0393852379802669
+          ]
+        },
+        {
+          "dose": 0.00625,
+          "margin_gain": 0.3652992248535156,
+          "target_tv": 0.02223266393733389,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.008018401304037855,
+            0.01739071769008654
+          ]
+        }
+      ],
+      "target_only_index": 3,
+      "guarded_index": 3,
+      "target_only_evaluations": 4,
+      "guarded_evaluations": 4
+    },
+    {
+      "case": 1,
+      "layer": 3,
+      "head": 7,
+      "samples": [
+        {
+          "dose": 0.1,
+          "margin_gain": 1.3891973495483398,
+          "target_tv": 0.14492249116908196,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.08213765493721338,
+            0.08014910844271637
+          ]
+        },
+        {
+          "dose": 0.05,
+          "margin_gain": 1.3926658630371094,
+          "target_tv": 0.13109963581521675,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.05034421641194813,
+            0.08450212741228363
+          ]
+        },
+        {
+          "dose": 0.025,
+          "margin_gain": 1.1991844177246094,
+          "target_tv": 0.11105964129466403,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.014752545080189203,
+            0.04798622566135769
+          ]
+        },
+        {
+          "dose": 0.0125,
+          "margin_gain": 0.8840675354003906,
+          "target_tv": 0.07676602019766299,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.009944324517551844,
+            0.022821658359173973
+          ]
+        },
+        {
+          "dose": 0.00625,
+          "margin_gain": 0.5446681976318359,
+          "target_tv": 0.04533542399333643,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.006252262416609424,
+            0.011135095318867125
+          ]
+        }
+      ],
+      "target_only_index": 4,
+      "guarded_index": 4,
+      "target_only_evaluations": 5,
+      "guarded_evaluations": 5
+    },
+    {
+      "case": 1,
+      "layer": 11,
+      "head": 0,
+      "samples": [
+        {
+          "dose": 0.1,
+          "margin_gain": 3.2364606857299805,
+          "target_tv": 0.21765100681650418,
+          "target_correct": true,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.01880272539407886,
+            0.02817073475057373
+          ]
+        },
+        {
+          "dose": 0.05,
+          "margin_gain": 2.3971376419067383,
+          "target_tv": 0.13862864186971627,
+          "target_correct": true,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.010016609894983375,
+            0.018462417725012708
+          ]
+        },
+        {
+          "dose": 0.025,
+          "margin_gain": 1.5561237335205078,
+          "target_tv": 0.08545036629432752,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.005897743365675607,
+            0.00961715910308302
+          ]
+        },
+        {
+          "dose": 0.0125,
+          "margin_gain": 0.8758659362792969,
+          "target_tv": 0.04915861201601701,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.003263369567494834,
+            0.004699819742912524
+          ]
+        },
+        {
+          "dose": 0.00625,
+          "margin_gain": 0.4576692581176758,
+          "target_tv": 0.026666759310093956,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.0017090377697531881,
+            0.002304152827275814
+          ]
+        }
+      ],
+      "target_only_index": 3,
+      "guarded_index": 3,
+      "target_only_evaluations": 4,
+      "guarded_evaluations": 4
+    },
+    {
+      "case": 1,
+      "layer": 11,
+      "head": 7,
+      "samples": [
+        {
+          "dose": 0.1,
+          "margin_gain": 1.606771469116211,
+          "target_tv": 0.09773482825973807,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.01856147104221158,
+            0.05995390976625488
+          ]
+        },
+        {
+          "dose": 0.05,
+          "margin_gain": 1.0363092422485352,
+          "target_tv": 0.06398787891823654,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.003433667623740581,
+            0.023137421348276146
+          ]
+        },
+        {
+          "dose": 0.025,
+          "margin_gain": 0.6938142776489258,
+          "target_tv": 0.048494713255766424,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.0009962268851697567,
+            0.009485107630736648
+          ]
+        },
+        {
+          "dose": 0.0125,
+          "margin_gain": 0.3988914489746094,
+          "target_tv": 0.03094176696653189,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.0003950202440475287,
+            0.004543547300622123
+          ]
+        },
+        {
+          "dose": 0.00625,
+          "margin_gain": 0.20946216583251953,
+          "target_tv": 0.017081143920210068,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.00017772101309253865,
+            0.0022376247138326697
+          ]
+        }
+      ],
+      "target_only_index": 2,
+      "guarded_index": 2,
+      "target_only_evaluations": 3,
+      "guarded_evaluations": 3
+    },
+    {
+      "case": 2,
+      "layer": 3,
+      "head": 0,
+      "samples": [
+        {
+          "dose": 0.1,
+          "margin_gain": 3.279873847961426,
+          "target_tv": 0.5281822713127843,
+          "target_correct": true,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.1366184547066073,
+            0.19380196444561332
+          ]
+        },
+        {
+          "dose": 0.05,
+          "margin_gain": 2.2723140716552734,
+          "target_tv": 0.39306754673264743,
+          "target_correct": true,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.06692699707878658,
+            0.2228913374446635
+          ]
+        },
+        {
+          "dose": 0.025,
+          "margin_gain": 1.4829845428466797,
+          "target_tv": 0.24233277832789762,
+          "target_correct": true,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.03192479726870962,
+            0.09203176635128674
+          ]
+        },
+        {
+          "dose": 0.0125,
+          "margin_gain": 0.8530492782592773,
+          "target_tv": 0.14085410188908834,
+          "target_correct": true,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.015215893791813763,
+            0.034728062379070654
+          ]
+        },
+        {
+          "dose": 0.00625,
+          "margin_gain": 0.44757556915283203,
+          "target_tv": 0.0752964563890457,
+          "target_correct": true,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.007375747415440481,
+            0.014554340489666364
+          ]
+        }
+      ],
+      "target_only_index": null,
+      "guarded_index": null,
+      "target_only_evaluations": 5,
+      "guarded_evaluations": 5
+    },
+    {
+      "case": 2,
+      "layer": 3,
+      "head": 7,
+      "samples": [
+        {
+          "dose": 0.1,
+          "margin_gain": 1.1900529861450195,
+          "target_tv": 0.26595678718834814,
+          "target_correct": true,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.0741064179465841,
+            0.11763750553710052
+          ]
+        },
+        {
+          "dose": 0.05,
+          "margin_gain": 1.3797121047973633,
+          "target_tv": 0.2562826749418329,
+          "target_correct": true,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.04494232481408996,
+            0.10379320197436036
+          ]
+        },
+        {
+          "dose": 0.025,
+          "margin_gain": 1.3304681777954102,
+          "target_tv": 0.23023470292118384,
+          "target_correct": true,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.015972947269029796,
+            0.06571801625797988
+          ]
+        },
+        {
+          "dose": 0.0125,
+          "margin_gain": 1.0320186614990234,
+          "target_tv": 0.17359210284160267,
+          "target_correct": true,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.011857442897188706,
+            0.03449983582203704
+          ]
+        },
+        {
+          "dose": 0.00625,
+          "margin_gain": 0.6424856185913086,
+          "target_tv": 0.1083527870067477,
+          "target_correct": true,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.007132653031445807,
+            0.01664414493590192
+          ]
+        }
+      ],
+      "target_only_index": null,
+      "guarded_index": null,
+      "target_only_evaluations": 5,
+      "guarded_evaluations": 5
+    },
+    {
+      "case": 2,
+      "layer": 11,
+      "head": 0,
+      "samples": [
+        {
+          "dose": 0.1,
+          "margin_gain": 3.2937231063842773,
+          "target_tv": 0.44835647610447926,
+          "target_correct": true,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.025074116911951598,
+            0.024311349725897765
+          ]
+        },
+        {
+          "dose": 0.05,
+          "margin_gain": 2.6278514862060547,
+          "target_tv": 0.3582262924585766,
+          "target_correct": true,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.012194851941213758,
+            0.013417002258971312
+          ]
+        },
+        {
+          "dose": 0.025,
+          "margin_gain": 1.6789484024047852,
+          "target_tv": 0.2365019342796354,
+          "target_correct": true,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.006806702152013914,
+            0.0055218936095467516
+          ]
+        },
+        {
+          "dose": 0.0125,
+          "margin_gain": 0.9144926071166992,
+          "target_tv": 0.13036454592408156,
+          "target_correct": true,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.003753461972613389,
+            0.002816233940045409
+          ]
+        },
+        {
+          "dose": 0.00625,
+          "margin_gain": 0.46849632263183594,
+          "target_tv": 0.06639078133217578,
+          "target_correct": true,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.0019840395454250276,
+            0.0014208456708843442
+          ]
+        }
+      ],
+      "target_only_index": null,
+      "guarded_index": null,
+      "target_only_evaluations": 5,
+      "guarded_evaluations": 5
+    },
+    {
+      "case": 2,
+      "layer": 11,
+      "head": 7,
+      "samples": [
+        {
+          "dose": 0.1,
+          "margin_gain": 2.085329055786133,
+          "target_tv": 0.21513397817898008,
+          "target_correct": true,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.013216447124038973,
+            0.057938682280966596
+          ]
+        },
+        {
+          "dose": 0.05,
+          "margin_gain": 1.3670940399169922,
+          "target_tv": 0.15372996241526182,
+          "target_correct": true,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.0030551455259052772,
+            0.01994844144264167
+          ]
+        },
+        {
+          "dose": 0.025,
+          "margin_gain": 0.8120813369750977,
+          "target_tv": 0.10074067532113165,
+          "target_correct": true,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.0010947328022287036,
+            0.008442282015845768
+          ]
+        },
+        {
+          "dose": 0.0125,
+          "margin_gain": 0.4257535934448242,
+          "target_tv": 0.05606258835727145,
+          "target_correct": true,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.00046631137143428883,
+            0.00411768607419791
+          ]
+        },
+        {
+          "dose": 0.00625,
+          "margin_gain": 0.21615982055664062,
+          "target_tv": 0.02955527424397585,
+          "target_correct": true,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.00021606949090980415,
+            0.0020375546355559633
+          ]
+        }
+      ],
+      "target_only_index": 4,
+      "guarded_index": 4,
+      "target_only_evaluations": 5,
+      "guarded_evaluations": 5
+    },
+    {
+      "case": 3,
+      "layer": 3,
+      "head": 0,
+      "samples": [
+        {
+          "dose": 0.1,
+          "margin_gain": 3.2272138595581055,
+          "target_tv": 0.3105181327087848,
+          "target_correct": true,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.12502419979763962,
+            0.32203746638145403
+          ]
+        },
+        {
+          "dose": 0.05,
+          "margin_gain": 2.270963668823242,
+          "target_tv": 0.24195202719957676,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.041178301991637224,
+            0.2592177483509194
+          ]
+        },
+        {
+          "dose": 0.025,
+          "margin_gain": 1.3530035018920898,
+          "target_tv": 0.18585196691470665,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.021213315343145134,
+            0.10002492510987986
+          ]
+        },
+        {
+          "dose": 0.0125,
+          "margin_gain": 0.717442512512207,
+          "target_tv": 0.10949551673221998,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.010632363930634063,
+            0.036155754611856585
+          ]
+        },
+        {
+          "dose": 0.00625,
+          "margin_gain": 0.3631439208984375,
+          "target_tv": 0.057863753008463116,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.005291433179237427,
+            0.015138526075791827
+          ]
+        }
+      ],
+      "target_only_index": null,
+      "guarded_index": null,
+      "target_only_evaluations": 5,
+      "guarded_evaluations": 5
+    },
+    {
+      "case": 3,
+      "layer": 3,
+      "head": 7,
+      "samples": [
+        {
+          "dose": 0.1,
+          "margin_gain": 1.8215970993041992,
+          "target_tv": 0.2629434559033597,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.08355933716441416,
+            0.0912208072381215
+          ]
+        },
+        {
+          "dose": 0.05,
+          "margin_gain": 1.701939582824707,
+          "target_tv": 0.23723619454329173,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.035218415455171063,
+            0.08899735930785867
+          ]
+        },
+        {
+          "dose": 0.025,
+          "margin_gain": 1.3971805572509766,
+          "target_tv": 0.19656792125542535,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.012461295351965086,
+            0.05461453631502309
+          ]
+        },
+        {
+          "dose": 0.0125,
+          "margin_gain": 0.9488391876220703,
+          "target_tv": 0.1395731682919017,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.007636199400542882,
+            0.02832326226561331
+          ]
+        },
+        {
+          "dose": 0.00625,
+          "margin_gain": 0.5492095947265625,
+          "target_tv": 0.08542792088611063,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.004338086837645796,
+            0.013530079174786842
+          ]
+        }
+      ],
+      "target_only_index": null,
+      "guarded_index": null,
+      "target_only_evaluations": 5,
+      "guarded_evaluations": 5
+    },
+    {
+      "case": 3,
+      "layer": 11,
+      "head": 0,
+      "samples": [
+        {
+          "dose": 0.1,
+          "margin_gain": 2.0310134887695312,
+          "target_tv": 0.2983552153254585,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.03260845400874409,
+            0.0483789952770269
+          ]
+        },
+        {
+          "dose": 0.05,
+          "margin_gain": 1.6936473846435547,
+          "target_tv": 0.247256341293844,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.01960037643865484,
+            0.016117404202607002
+          ]
+        },
+        {
+          "dose": 0.025,
+          "margin_gain": 1.1392230987548828,
+          "target_tv": 0.1830494252946025,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.011201316876916148,
+            0.006956759804961652
+          ]
+        },
+        {
+          "dose": 0.0125,
+          "margin_gain": 0.6688833236694336,
+          "target_tv": 0.11817252571352178,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.00578657634436788,
+            0.0033013689877193896
+          ]
+        },
+        {
+          "dose": 0.00625,
+          "margin_gain": 0.36271190643310547,
+          "target_tv": 0.06756750440402753,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.0029015189023326093,
+            0.0016202361414517693
+          ]
+        }
+      ],
+      "target_only_index": null,
+      "guarded_index": null,
+      "target_only_evaluations": 5,
+      "guarded_evaluations": 5
+    },
+    {
+      "case": 3,
+      "layer": 11,
+      "head": 7,
+      "samples": [
+        {
+          "dose": 0.1,
+          "margin_gain": 1.456451416015625,
+          "target_tv": 0.17191585941328857,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.019324919732938133,
+            0.05994796793063222
+          ]
+        },
+        {
+          "dose": 0.05,
+          "margin_gain": 1.0171136856079102,
+          "target_tv": 0.14259719045632874,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.0034516521538636427,
+            0.026785190832842434
+          ]
+        },
+        {
+          "dose": 0.025,
+          "margin_gain": 0.6399250030517578,
+          "target_tv": 0.10290118914259351,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.0009100818638676077,
+            0.010181768110079346
+          ]
+        },
+        {
+          "dose": 0.0125,
+          "margin_gain": 0.36048221588134766,
+          "target_tv": 0.06264069349243317,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.0003352222407029488,
+            0.004474298417868061
+          ]
+        },
+        {
+          "dose": 0.00625,
+          "margin_gain": 0.19067859649658203,
+          "target_tv": 0.0343907121261382,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.0001444899345224825,
+            0.002129215932028938
+          ]
+        }
+      ],
+      "target_only_index": 4,
+      "guarded_index": 4,
+      "target_only_evaluations": 5,
+      "guarded_evaluations": 5
+    },
+    {
+      "case": 4,
+      "layer": 3,
+      "head": 0,
+      "samples": [
+        {
+          "dose": 0.1,
+          "margin_gain": 3.5766029357910156,
+          "target_tv": 0.34694787391312093,
+          "target_correct": true,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.10521897694404991,
+            0.2091565841366283
+          ]
+        },
+        {
+          "dose": 0.05,
+          "margin_gain": 2.1292638778686523,
+          "target_tv": 0.24861583514695856,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.041795319224538725,
+            0.22185349866486195
+          ]
+        },
+        {
+          "dose": 0.025,
+          "margin_gain": 1.3418054580688477,
+          "target_tv": 0.17389011608635146,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.023412272947503636,
+            0.0983925935116622
+          ]
+        },
+        {
+          "dose": 0.0125,
+          "margin_gain": 0.7401027679443359,
+          "target_tv": 0.09807962461411646,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.012126968049693558,
+            0.038404528783203176
+          ]
+        },
+        {
+          "dose": 0.00625,
+          "margin_gain": 0.38279247283935547,
+          "target_tv": 0.051336358373163166,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.006133346168892544,
+            0.01659946494555112
+          ]
+        }
+      ],
+      "target_only_index": null,
+      "guarded_index": null,
+      "target_only_evaluations": 5,
+      "guarded_evaluations": 5
+    },
+    {
+      "case": 4,
+      "layer": 3,
+      "head": 7,
+      "samples": [
+        {
+          "dose": 0.1,
+          "margin_gain": 2.4703216552734375,
+          "target_tv": 0.2590474620554416,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.07894677806928439,
+            0.1119097728174233
+          ]
+        },
+        {
+          "dose": 0.05,
+          "margin_gain": 2.208603858947754,
+          "target_tv": 0.23671262820701822,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.04135616469886836,
+            0.09434264250876345
+          ]
+        },
+        {
+          "dose": 0.025,
+          "margin_gain": 1.7009086608886719,
+          "target_tv": 0.19527574882619703,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.013147623368658247,
+            0.04645925897050804
+          ]
+        },
+        {
+          "dose": 0.0125,
+          "margin_gain": 1.0902585983276367,
+          "target_tv": 0.13561164648100094,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.006498222500237514,
+            0.018515680862991088
+          ]
+        },
+        {
+          "dose": 0.00625,
+          "margin_gain": 0.6146841049194336,
+          "target_tv": 0.08022818402387591,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.0038058777737348705,
+            0.008475422238356015
+          ]
+        }
+      ],
+      "target_only_index": null,
+      "guarded_index": null,
+      "target_only_evaluations": 5,
+      "guarded_evaluations": 5
+    },
+    {
+      "case": 4,
+      "layer": 11,
+      "head": 0,
+      "samples": [
+        {
+          "dose": 0.1,
+          "margin_gain": 3.156558036804199,
+          "target_tv": 0.3720429009744872,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.03363663402643823,
+            0.09363391358619873
+          ]
+        },
+        {
+          "dose": 0.05,
+          "margin_gain": 2.69901180267334,
+          "target_tv": 0.31997828408716233,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.02057222023475878,
+            0.04051116652841214
+          ]
+        },
+        {
+          "dose": 0.025,
+          "margin_gain": 2.0400466918945312,
+          "target_tv": 0.2523874700432259,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.011123507054968462,
+            0.016211171670649817
+          ]
+        },
+        {
+          "dose": 0.0125,
+          "margin_gain": 1.2385683059692383,
+          "target_tv": 0.16837117950871788,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.005503525065887448,
+            0.007002405715063099
+          ]
+        },
+        {
+          "dose": 0.00625,
+          "margin_gain": 0.6649570465087891,
+          "target_tv": 0.09586917713340803,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.0026775708875215365,
+            0.0032626802298197
+          ]
+        }
+      ],
+      "target_only_index": null,
+      "guarded_index": null,
+      "target_only_evaluations": 5,
+      "guarded_evaluations": 5
+    },
+    {
+      "case": 4,
+      "layer": 11,
+      "head": 7,
+      "samples": [
+        {
+          "dose": 0.1,
+          "margin_gain": 1.4793386459350586,
+          "target_tv": 0.1553663496400814,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.017705301904592956,
+            0.041555639449070494
+          ]
+        },
+        {
+          "dose": 0.05,
+          "margin_gain": 1.3267974853515625,
+          "target_tv": 0.15288968884226597,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.003228535613632442,
+            0.019380558441825343
+          ]
+        },
+        {
+          "dose": 0.025,
+          "margin_gain": 0.8442564010620117,
+          "target_tv": 0.10388019600003609,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.0008955682612847331,
+            0.008682312452071113
+          ]
+        },
+        {
+          "dose": 0.0125,
+          "margin_gain": 0.4688568115234375,
+          "target_tv": 0.060421663806276144,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.00033710611232555066,
+            0.004308979693478826
+          ]
+        },
+        {
+          "dose": 0.00625,
+          "margin_gain": 0.2450714111328125,
+          "target_tv": 0.03232179307691373,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.00014672235640797614,
+            0.002151231982229057
+          ]
+        }
+      ],
+      "target_only_index": 4,
+      "guarded_index": 4,
+      "target_only_evaluations": 5,
+      "guarded_evaluations": 5
+    },
+    {
+      "case": 5,
+      "layer": 3,
+      "head": 0,
+      "samples": [
+        {
+          "dose": 0.1,
+          "margin_gain": 3.448431968688965,
+          "target_tv": 0.4246084325972832,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.11029231478915287,
+            0.2437680953562139
+          ]
+        },
+        {
+          "dose": 0.05,
+          "margin_gain": 2.8986663818359375,
+          "target_tv": 0.3512999821164414,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.04807336054173714,
+            0.2514620185357867
+          ]
+        },
+        {
+          "dose": 0.025,
+          "margin_gain": 1.905238151550293,
+          "target_tv": 0.24258949668824026,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.025634718644383235,
+            0.09671227615404238
+          ]
+        },
+        {
+          "dose": 0.0125,
+          "margin_gain": 1.0888605117797852,
+          "target_tv": 0.13903609678300335,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.0129793481067588,
+            0.03502451487930724
+          ]
+        },
+        {
+          "dose": 0.00625,
+          "margin_gain": 0.5672636032104492,
+          "target_tv": 0.07241941272739315,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.006486237272342458,
+            0.014563071797069355
+          ]
+        }
+      ],
+      "target_only_index": null,
+      "guarded_index": null,
+      "target_only_evaluations": 5,
+      "guarded_evaluations": 5
+    },
+    {
+      "case": 5,
+      "layer": 3,
+      "head": 7,
+      "samples": [
+        {
+          "dose": 0.1,
+          "margin_gain": 2.402285575866699,
+          "target_tv": 0.312866561528189,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.07934713864826949,
+            0.06263385608092359
+          ]
+        },
+        {
+          "dose": 0.05,
+          "margin_gain": 2.3486528396606445,
+          "target_tv": 0.29278762219219334,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.04405001092193616,
+            0.07346829502022313
+          ]
+        },
+        {
+          "dose": 0.025,
+          "margin_gain": 2.0960912704467773,
+          "target_tv": 0.2561050105986077,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.012830926672514655,
+            0.04307271072780267
+          ]
+        },
+        {
+          "dose": 0.0125,
+          "margin_gain": 1.574005126953125,
+          "target_tv": 0.19014594959960232,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.009533421190566565,
+            0.02109647701990455
+          ]
+        },
+        {
+          "dose": 0.00625,
+          "margin_gain": 0.9762105941772461,
+          "target_tv": 0.11735664013107755,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.0059784197017922446,
+            0.010322905502954068
+          ]
+        }
+      ],
+      "target_only_index": null,
+      "guarded_index": null,
+      "target_only_evaluations": 5,
+      "guarded_evaluations": 5
+    },
+    {
+      "case": 5,
+      "layer": 11,
+      "head": 0,
+      "samples": [
+        {
+          "dose": 0.1,
+          "margin_gain": 3.50637149810791,
+          "target_tv": 0.329014191645778,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.015812677546881607,
+            0.038779670247400026
+          ]
+        },
+        {
+          "dose": 0.05,
+          "margin_gain": 2.8038082122802734,
+          "target_tv": 0.272798054787121,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.009826570387137962,
+            0.02988824594946255
+          ]
+        },
+        {
+          "dose": 0.025,
+          "margin_gain": 1.9175567626953125,
+          "target_tv": 0.19920797240998872,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.005842756427063395,
+            0.017622544410291055
+          ]
+        },
+        {
+          "dose": 0.0125,
+          "margin_gain": 1.108424186706543,
+          "target_tv": 0.11899831323235123,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.003200379570017234,
+            0.009042315569622946
+          ]
+        },
+        {
+          "dose": 0.00625,
+          "margin_gain": 0.5865287780761719,
+          "target_tv": 0.06321279972136966,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.0016693104247175452,
+            0.004505509953528139
+          ]
+        }
+      ],
+      "target_only_index": null,
+      "guarded_index": null,
+      "target_only_evaluations": 5,
+      "guarded_evaluations": 5
+    },
+    {
+      "case": 5,
+      "layer": 11,
+      "head": 7,
+      "samples": [
+        {
+          "dose": 0.1,
+          "margin_gain": 2.162245750427246,
+          "target_tv": 0.2119483057565514,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.024655713207746247,
+            0.05880978090352326
+          ]
+        },
+        {
+          "dose": 0.05,
+          "margin_gain": 1.4560613632202148,
+          "target_tv": 0.16740785625274032,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.004388298212774718,
+            0.024835995562041635
+          ]
+        },
+        {
+          "dose": 0.025,
+          "margin_gain": 0.8800649642944336,
+          "target_tv": 0.11009152710297714,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.0013913033994855108,
+            0.009792904115324647
+          ]
+        },
+        {
+          "dose": 0.0125,
+          "margin_gain": 0.49324893951416016,
+          "target_tv": 0.06261169704420858,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.0005631053549792262,
+            0.0045259839681035426
+          ]
+        },
+        {
+          "dose": 0.00625,
+          "margin_gain": 0.2588968276977539,
+          "target_tv": 0.03271116195248995,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.00025476705356234947,
+            0.0022095008146942787
+          ]
+        }
+      ],
+      "target_only_index": 4,
+      "guarded_index": 4,
+      "target_only_evaluations": 5,
+      "guarded_evaluations": 5
+    },
+    {
+      "case": 6,
+      "layer": 3,
+      "head": 0,
+      "samples": [
+        {
+          "dose": 0.1,
+          "margin_gain": 2.68868350982666,
+          "target_tv": 0.44639814533100103,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.09753599621471887,
+            0.2288392626592495
+          ]
+        },
+        {
+          "dose": 0.05,
+          "margin_gain": 2.695681571960449,
+          "target_tv": 0.38896692127354776,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.047818831944449344,
+            0.2560620251705085
+          ]
+        },
+        {
+          "dose": 0.025,
+          "margin_gain": 1.665602684020996,
+          "target_tv": 0.2583589767123002,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.022944940549087554,
+            0.09755897473896175
+          ]
+        },
+        {
+          "dose": 0.0125,
+          "margin_gain": 0.8590631484985352,
+          "target_tv": 0.1396414385853685,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.010828700379023717,
+            0.036080514847329034
+          ]
+        },
+        {
+          "dose": 0.00625,
+          "margin_gain": 0.4364147186279297,
+          "target_tv": 0.0711217708474659,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.005195012955319534,
+            0.015329907623047746
+          ]
+        }
+      ],
+      "target_only_index": null,
+      "guarded_index": null,
+      "target_only_evaluations": 5,
+      "guarded_evaluations": 5
+    },
+    {
+      "case": 6,
+      "layer": 3,
+      "head": 7,
+      "samples": [
+        {
+          "dose": 0.1,
+          "margin_gain": 2.741856575012207,
+          "target_tv": 0.3987727060277867,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.08507438996864672,
+            0.1162742272863429
+          ]
+        },
+        {
+          "dose": 0.05,
+          "margin_gain": 2.5794620513916016,
+          "target_tv": 0.37485114752453264,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.04287961106464391,
+            0.1021190190058946
+          ]
+        },
+        {
+          "dose": 0.025,
+          "margin_gain": 2.124818801879883,
+          "target_tv": 0.32184116882512903,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.015125369429360078,
+            0.06210286020916218
+          ]
+        },
+        {
+          "dose": 0.0125,
+          "margin_gain": 1.3885154724121094,
+          "target_tv": 0.2273139454065537,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.009176539942048343,
+            0.03184079009179075
+          ]
+        },
+        {
+          "dose": 0.00625,
+          "margin_gain": 0.7837858200073242,
+          "target_tv": 0.1344152983259856,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.005436037726381486,
+            0.015126590529489062
+          ]
+        }
+      ],
+      "target_only_index": null,
+      "guarded_index": null,
+      "target_only_evaluations": 5,
+      "guarded_evaluations": 5
+    },
+    {
+      "case": 6,
+      "layer": 11,
+      "head": 0,
+      "samples": [
+        {
+          "dose": 0.1,
+          "margin_gain": 3.3008432388305664,
+          "target_tv": 0.4947005465729887,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.022267350557601342,
+            0.027379055613206187
+          ]
+        },
+        {
+          "dose": 0.05,
+          "margin_gain": 2.5944204330444336,
+          "target_tv": 0.3867572249951581,
+          "target_correct": true,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.010412915852751576,
+            0.009645694257842478
+          ]
+        },
+        {
+          "dose": 0.025,
+          "margin_gain": 1.7884101867675781,
+          "target_tv": 0.26721314505623384,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.006194571360091365,
+            0.0038977525784093833
+          ]
+        },
+        {
+          "dose": 0.0125,
+          "margin_gain": 1.0762815475463867,
+          "target_tv": 0.15572348605374434,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.0034066333673204077,
+            0.0021902948387720078
+          ]
+        },
+        {
+          "dose": 0.00625,
+          "margin_gain": 0.5890483856201172,
+          "target_tv": 0.08114507729596736,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.0017897458172639192,
+            0.0011962576288775321
+          ]
+        }
+      ],
+      "target_only_index": null,
+      "guarded_index": null,
+      "target_only_evaluations": 5,
+      "guarded_evaluations": 5
+    },
+    {
+      "case": 6,
+      "layer": 11,
+      "head": 7,
+      "samples": [
+        {
+          "dose": 0.1,
+          "margin_gain": 1.9211292266845703,
+          "target_tv": 0.2326322836547166,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.013983724465971422,
+            0.055320317338407
+          ]
+        },
+        {
+          "dose": 0.05,
+          "margin_gain": 1.4375123977661133,
+          "target_tv": 0.2030438352192162,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.0028893669723772135,
+            0.023519750501446626
+          ]
+        },
+        {
+          "dose": 0.025,
+          "margin_gain": 0.9560136795043945,
+          "target_tv": 0.14546416678256588,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.0009384690989988952,
+            0.009271206599909487
+          ]
+        },
+        {
+          "dose": 0.0125,
+          "margin_gain": 0.5500116348266602,
+          "target_tv": 0.08619351496080176,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.00039681316271172087,
+            0.0042526804417751295
+          ]
+        },
+        {
+          "dose": 0.00625,
+          "margin_gain": 0.2932157516479492,
+          "target_tv": 0.0461994341533153,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.00018285700433126877,
+            0.0020607834904493075
+          ]
+        }
+      ],
+      "target_only_index": 4,
+      "guarded_index": 4,
+      "target_only_evaluations": 5,
+      "guarded_evaluations": 5
+    },
+    {
+      "case": 7,
+      "layer": 3,
+      "head": 0,
+      "samples": [
+        {
+          "dose": 0.1,
+          "margin_gain": 1.5758295059204102,
+          "target_tv": 0.3094846155047785,
+          "target_correct": true,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.11462229006265849,
+            0.24768953178740952
+          ]
+        },
+        {
+          "dose": 0.05,
+          "margin_gain": 1.5879840850830078,
+          "target_tv": 0.28853306484753627,
+          "target_correct": true,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.04585703020957434,
+            0.24274809340491244
+          ]
+        },
+        {
+          "dose": 0.025,
+          "margin_gain": 1.286691665649414,
+          "target_tv": 0.22873582082647417,
+          "target_correct": true,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.025236092363550816,
+            0.10185800887695254
+          ]
+        },
+        {
+          "dose": 0.0125,
+          "margin_gain": 0.7144289016723633,
+          "target_tv": 0.1410423126445839,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.01300644132071983,
+            0.03709618339770673
+          ]
+        },
+        {
+          "dose": 0.00625,
+          "margin_gain": 0.3680706024169922,
+          "target_tv": 0.07651445710558054,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.006556790074208854,
+            0.015272339944047607
+          ]
+        }
+      ],
+      "target_only_index": null,
+      "guarded_index": null,
+      "target_only_evaluations": 5,
+      "guarded_evaluations": 5
+    },
+    {
+      "case": 7,
+      "layer": 3,
+      "head": 7,
+      "samples": [
+        {
+          "dose": 0.1,
+          "margin_gain": 1.7844018936157227,
+          "target_tv": 0.30299961359525424,
+          "target_correct": true,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.07906894617013033,
+            0.11461932910801753
+          ]
+        },
+        {
+          "dose": 0.05,
+          "margin_gain": 1.603470802307129,
+          "target_tv": 0.2839210070332114,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.03530172263392852,
+            0.09470653654327052
+          ]
+        },
+        {
+          "dose": 0.025,
+          "margin_gain": 1.343733787536621,
+          "target_tv": 0.24612797524648838,
+          "target_correct": true,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.013914088612322722,
+            0.0498618299075361
+          ]
+        },
+        {
+          "dose": 0.0125,
+          "margin_gain": 0.9218873977661133,
+          "target_tv": 0.18025744822504164,
+          "target_correct": true,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.009402801883448735,
+            0.023806491237384285
+          ]
+        },
+        {
+          "dose": 0.00625,
+          "margin_gain": 0.535304069519043,
+          "target_tv": 0.11083002619783128,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.005439212514183011,
+            0.011331207174751794
+          ]
+        }
+      ],
+      "target_only_index": null,
+      "guarded_index": null,
+      "target_only_evaluations": 5,
+      "guarded_evaluations": 5
+    },
+    {
+      "case": 7,
+      "layer": 11,
+      "head": 0,
+      "samples": [
+        {
+          "dose": 0.1,
+          "margin_gain": 2.244065284729004,
+          "target_tv": 0.3567115122187614,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.02687834188092657,
+            0.05728097707395177
+          ]
+        },
+        {
+          "dose": 0.05,
+          "margin_gain": 1.7794876098632812,
+          "target_tv": 0.296587136891707,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.012877785670763206,
+            0.035876893391922564
+          ]
+        },
+        {
+          "dose": 0.025,
+          "margin_gain": 1.187882423400879,
+          "target_tv": 0.21491652741140893,
+          "target_correct": true,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.007067325094719532,
+            0.018354792187215148
+          ]
+        },
+        {
+          "dose": 0.0125,
+          "margin_gain": 0.69525146484375,
+          "target_tv": 0.1341594511188677,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.003969513909937814,
+            0.008924487402435781
+          ]
+        },
+        {
+          "dose": 0.00625,
+          "margin_gain": 0.3759193420410156,
+          "target_tv": 0.07454192123419441,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.0020969742494944357,
+            0.004330232443191948
+          ]
+        }
+      ],
+      "target_only_index": null,
+      "guarded_index": null,
+      "target_only_evaluations": 5,
+      "guarded_evaluations": 5
+    },
+    {
+      "case": 7,
+      "layer": 11,
+      "head": 7,
+      "samples": [
+        {
+          "dose": 0.1,
+          "margin_gain": 1.6358137130737305,
+          "target_tv": 0.22171474436343114,
+          "target_correct": true,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.020044540693762013,
+            0.060569807645916345
+          ]
+        },
+        {
+          "dose": 0.05,
+          "margin_gain": 1.0453662872314453,
+          "target_tv": 0.17374185288526456,
+          "target_correct": true,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.0036861917621383846,
+            0.025648056456316105
+          ]
+        },
+        {
+          "dose": 0.025,
+          "margin_gain": 0.6662559509277344,
+          "target_tv": 0.12645620629620977,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.0011135581176880602,
+            0.009785802722926144
+          ]
+        },
+        {
+          "dose": 0.0125,
+          "margin_gain": 0.3839397430419922,
+          "target_tv": 0.07767845462841738,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.0004576943535600606,
+            0.004417362881252195
+          ]
+        },
+        {
+          "dose": 0.00625,
+          "margin_gain": 0.2044219970703125,
+          "target_tv": 0.04242597913560042,
+          "target_correct": false,
+          "guards_correct": [
+            true,
+            true
+          ],
+          "guards_preserved": true,
+          "guard_tvs": [
+            0.00020860980005349167,
+            0.002137850332344378
+          ]
+        }
+      ],
+      "target_only_index": 4,
+      "guarded_index": 4,
+      "target_only_evaluations": 5,
+      "guarded_evaluations": 5
+    }
+  ]
+}
