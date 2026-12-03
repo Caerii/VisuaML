@@ -1,0 +1,43 @@
+"""Measure a fixed cosine detector across independently sampled scope axes."""
+
+from hashlib import sha256
+import json
+from math import cos, radians, sin
+from pathlib import Path
+
+import torch
+from torch.nn import functional as F
+
+
+@torch.no_grad()
+def run():
+    torch.set_num_threads(1)
+    g = torch.Generator().manual_seed(7397201)
+    trials, width = 2048, 16
+    axis = F.normalize(torch.randn(trials, width, generator=g), dim=-1)
+    other = torch.randn(trials, width, generator=g)
+    other = F.normalize(other - (other * axis).sum(-1, keepdim=True) * axis, dim=-1)
+    baseline_noise = F.normalize(torch.randn(trials, 16, 2, width, generator=g), dim=-1)
+    update_noise = F.normalize(torch.randn(trials, 16, 2, width, generator=g), dim=-1)
+    signs = torch.tensor([1., -1.])[None, None, :, None]
+    outcomes = {}
+    for pairs in (2, 4, 8, 16):
+        old = F.normalize(((axis[:, None, None, :] * signs + .5 * baseline_noise) * signs)
+                          [:, :pairs].mean((1, 2)), dim=-1)
+        for angle in (0, 10, 20, 30, 45):
+            changed = cos(radians(angle)) * axis + sin(radians(angle)) * other
+            new = F.normalize(((changed[:, None, None, :] * signs + .5 * update_noise) * signs)
+                              [:, :pairs].mean((1, 2)), dim=-1)
+            detected = (old * new).sum(-1) < .95
+            outcomes[f"{pairs}:{angle}"] = int(detected.sum())
+    return {"seed": 7397201, "trials": trials, "dimension": width, "noise": .5,
+            "cosine_threshold": .95, "detected": outcomes,
+            "source_sha256": sha256(Path(__file__).read_bytes()).hexdigest()}
+
+
+if __name__ == "__main__":
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("output", type=Path)
+    args = parser.parse_args()
+    args.output.write_text(json.dumps(run(), indent=2) + "\n", encoding="utf8")
