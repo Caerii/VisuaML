@@ -71,6 +71,8 @@ def run(checkpoint, seed_offset=388427, touched=8, holdout_scale=1.0):
                     correct = logits(model, anchor, readers[1:], offset[0]).argmax(-1).eq(wanted)
                     counts["reads"] += len(correct)
                     counts["joint"] += int(correct.all(-1).sum())
+                    for chart, ok in enumerate(correct.all(-1)):
+                        counts[f"chart_{chart + 1}_joint"] += int(ok)
                     counts[f"step_{index + 1}_joint"] += int(correct.all(-1).sum())
                     counts["older_fail"] += older_failures(correct, previously_written, slot)
                     previously_written.add(slot)
