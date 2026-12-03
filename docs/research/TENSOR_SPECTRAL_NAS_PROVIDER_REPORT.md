@@ -320,6 +320,18 @@ A paired 2B follow-up kept prompt preparation cold and batched only
 generation. It ran 3.13× faster with all 96 output tokens matching.
 [Local prompt reuse and decode throughput](QWEN_LOCAL_THROUGHPUT.md)
 
+The rollback experiment has a formal counterpart and a controlled
+cross-architecture test. Lean establishes the state dependency needed
+for exact partial reset. In nine fitted RNN, GRU, and LSTM checkpoints,
+the derivative from the write port to future readouts informs how to
+reduce observed residue at matched immediate gain.
+The one-path result weakens with a new interlude. A hard immediate
+guard preserves one output, and a four-path fit reduces median unseen
+residue to 0.748 of the guarded minimum-norm edit, versus 0.816 from
+one planned path. The additional probes raise proposal time from
+9.09 to 37.02 ms on this host. Six indexed records retain the tested
+architectures and conditions. [Recurrent rollback and guarded follow-up](RECURRENT_ROLLBACK_MOTIFS.md)
+
 [Scientist-guided protocol](FUNCTIONAL_DISCOVERY_NEXT_PHASE.md)
 
 The desired end state is a library whose entries earn reuse: a mechanism

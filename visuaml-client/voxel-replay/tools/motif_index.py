@@ -36,6 +36,10 @@ FACTOR_LEARNING_SIGNATURE = ("f64[point,coordinate:2]", "probe:anchored-response
                              "->", "evidence:coordinate-sensitive-learning")
 RECURRENT_POLAR_RECEIPT = "recurrent-polar-motifs.json"
 RECURRENT_POLAR_SIGNATURE = ("f64[state:plane]", "f64:control", "->", "evidence:radius-and-phase")
+RECURRENT_ROLLBACK_RECEIPT = "recurrent-rollback-motifs.json"
+GUARDED_ROLLBACK_RECEIPT = "guarded-recurrent-rollback.json"
+RECURRENT_ROLLBACK_SIGNATURE = ("f64[recurrent-state]", "edit:writable-port", "future:fixed-inputs",
+                                "->", "evidence:partial-reset-output-residue")
 LATENT_GEOMETRY_RECEIPT = "latent-polar-geometry.json"
 LATENT_GEOMETRY_SIGNATURE = ("f64[latent:plane]", "probe:origin-jacobian",
                              "->", "evidence:validated-polar-chart")
@@ -752,6 +756,32 @@ def _recurrent_polar_records(root):
                           ("rotation-probe", "recurrent-rollout"),
                           ("finite-replay", f"refuted:{str(refuted).lower()}", f"seeds:{len(seeds)}"),
                           f"{path}#summary:{family}")
+
+
+def _recurrent_rollback_records(root, *, guarded):
+    path = GUARDED_ROLLBACK_RECEIPT if guarded else RECURRENT_ROLLBACK_RECEIPT
+    receipt = _read(root, path)
+    groups = defaultdict(list)
+    for model in receipt["models"]:
+        groups[model["architecture"]].extend(model["trials"])
+    for architecture, trials in sorted(groups.items()):
+        if guarded:
+            operations = ("target-and-guard-constrained-write", "multiple-interludes", "partial-reset")
+            for trial in trials:
+                arms = trial["arms"]
+                target = arms["aligned"]["gain"]
+                if not all(abs(row["gain"]-target) <= 1e-11 and abs(row["guard"]) <= 1e-11
+                           for row in arms.values()):
+                    raise ValueError(f"{path}: inconsistent target or guard")
+            conditions = ("unseen-interlude", "checked-immediate-guard")
+        else:
+            operations = ("jacobian-probe", "matched-target-write", "partial-reset")
+            conditions = ("planned-interlude", "unseen-interlude", "observed-immediate-guard")
+        mode = "guarded" if guarded else "matched-target"
+        yield MotifRecord(f"recurrent-rollback:{architecture}:{mode}", "recurrent-partial-reset",
+                          RECURRENT_ROLLBACK_SIGNATURE, operations,
+                          ("synthetic-trained-model", "finite-replay", *conditions, f"trials:{len(trials)}"),
+                          f"{path}#models:{architecture}")
 
 
 def _latent_geometry_records(root):
@@ -2044,6 +2074,12 @@ def load_catalog(evidence_root=None):
 
     if (root / RECURRENT_POLAR_RECEIPT).is_file():
         found.extend(_recurrent_polar_records(root))
+
+    if (root / RECURRENT_ROLLBACK_RECEIPT).is_file():
+        found.extend(_recurrent_rollback_records(root, guarded=False))
+
+    if (root / GUARDED_ROLLBACK_RECEIPT).is_file():
+        found.extend(_recurrent_rollback_records(root, guarded=True))
 
     if (root / LATENT_GEOMETRY_RECEIPT).is_file():
         found.extend(_latent_geometry_records(root))

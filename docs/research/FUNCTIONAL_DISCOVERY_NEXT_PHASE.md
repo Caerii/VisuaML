@@ -116,6 +116,16 @@ separately charges input processing, decoding, and the complete queued
 workload. When screening execution routes, measure verified answers per
 charged second alongside the latency for a single request.
 
+The [recurrent rollback study](RECURRENT_ROLLBACK_MOTIFS.md) formalizes
+whole-state reset and probes a weaker observable criterion on trained
+tanh RNNs, GRUs, and LSTMs. Hold immediate gain fixed and measure hidden
+residue, future output residue, and guard disturbance independently.
+An unseen interlude weakens the single-path result. Protecting an
+immediate guard leaves less edit freedom, and planning over more futures
+improves held-out residue modestly at measurable proposal cost. For a
+learned mechanism, test whether it improves the target's access to the
+low-leakage subspace on fresh models before measuring search savings.
+
 A confirmatory native trial should separate these five probe sets in its
 manifest. Only the first two may enter the editor or acceptance decision.
 
