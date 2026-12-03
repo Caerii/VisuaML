@@ -26,12 +26,23 @@ def run(width=20):
         matched = sum(old_labels[row] == new_labels[row] for row in shared)
         # These are the exact candidate outputs. Reuse of external labels also
         # requires an independently established invariant across the update.
+        masked = []
+        for row in shared:
+            stable = row & first == first
+            if (operation == "and" and not stable) or (operation == "or" and stable):
+                masked.append(row)
+                old_authority = (stable and row & second == second) if operation == "and" else (stable or row & second == second)
+                new_authority = (stable and row & updated == updated) if operation == "and" else (stable or row & updated == updated)
+                assert old_authority == new_authority == old_labels[row] == new_labels[row]
         result[operation] = {"old_boundary": len(old.rows), "new_boundary": len(new.rows),
                              "shared_rows": len(shared), "shared_same_candidate_label": matched,
                              "shared_changed_candidate_label": len(shared) - matched,
-                             "new_rows": len(new_labels) - len(shared)}
+                             "new_rows": len(new_labels) - len(shared),
+                             "masked_shared_rows": len(masked),
+                             "masked_rows": sorted(masked),
+                             "remaining_authority_checks": len(new.rows) - len(masked)}
     return {"width": width, "old_components": [first, second], "updated_component": updated,
-            "results": result, "scope": "candidate boundary overlap, not verified authority reuse"}
+            "results": result, "scope": "reuse conditional on verified stable component and unchanged composition"}
 
 
 if __name__ == "__main__":

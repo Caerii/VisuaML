@@ -43,6 +43,8 @@ Complete boundaries can also be composed for AND and OR when both operands use t
 
 For a 20-input example, adding one prerequisite to one of two overlapping conjunctions left 15 of 17 AND-boundary rows and 31 of 37 OR-boundary rows with the same candidate answer as before. This is potential reuse, not a reduction in authoritative checks. The old external answer can be reused only if an independent account of the update establishes that it remains valid at that row. Candidate agreement alone does not establish that condition. [Local overlap receipt](../../visuaml-client/voxel-replay/evidence/local-boundary-update-overlap.json)
 
+One such account is available when the unchanged authoritative component masks the updated component. In an AND, a verified false unchanged component fixes the whole result to false. In an OR, a verified true unchanged component fixes it to true. Lean checks both identities. Assuming the component's authoritative value and the composition remain valid across the revision, this witness covers 10 of the 17 new AND-boundary checks and one of the 37 OR-boundary checks in the same example. Seven and 36 checks remain respectively. The calculation does not charge for establishing or maintaining the component-level witness, and it cannot justify reuse on other rows. [Masking receipt](../../visuaml-client/voxel-replay/evidence/local-boundary-update-masking.json)
+
 ## Reproduce
 
 From `visuaml-client/voxel-replay`, load the required local model into LM Studio and put the backend on the Python path.
