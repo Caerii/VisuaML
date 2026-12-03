@@ -14,6 +14,12 @@ from bench_hybrid_refinement_gate import logits
 from train_hybrid_editable_memory import HybridMemory, SEEDS, episode
 
 
+def older_failures(correct, previously_written, current_slot):
+    """Count queries with a failed previously written, different record."""
+    prior = sorted(previously_written - {current_slot})
+    return int((~correct[:, prior].all(-1)).sum())
+
+
 @torch.no_grad()
 def run(checkpoint, seed_offset=388427, touched=8):
     torch.set_num_threads(1)
@@ -61,8 +67,7 @@ def run(checkpoint, seed_offset=388427, touched=8):
                     counts["reads"] += len(correct)
                     counts["joint"] += int(correct.all(-1).sum())
                     counts[f"step_{index + 1}_joint"] += int(correct.all(-1).sum())
-                    prior_other_records = sorted(previously_written - {slot})
-                    counts["older_fail"] += int((~correct[:, prior_other_records].all(-1)).sum())
+                    counts["older_fail"] += older_failures(correct, previously_written, slot)
                     previously_written.add(slot)
                 counts["seconds"] += perf_counter() - start
         by_seed[str(seed)] = seed_results
