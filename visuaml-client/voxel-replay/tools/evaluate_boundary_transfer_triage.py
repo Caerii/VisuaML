@@ -3,6 +3,7 @@
 from argparse import ArgumentParser
 from hashlib import sha256
 import json
+from math import isfinite
 from pathlib import Path
 
 import numpy as np
@@ -33,7 +34,12 @@ def run(prior):
             for order in (1, 2):
                 for seed in SEEDS:
                     for budget in fixed.BUDGETS:
-                        row = adaptive.trial(family, order, seed, budget, source, distribution)
+                        with np.errstate(over="ignore", invalid="ignore"):
+                            row = adaptive.trial(family, order, seed, budget, source, distribution)
+                        for result in row["arms"].values():
+                            errors = result["rollout_rmse"]
+                            result["diverged_schedules"] = sum(not isfinite(error) for error in errors)
+                            result["rollout_rmse"] = [error if isfinite(error) else None for error in errors]
                         arm = choose(row["router"])
                         measured = row["arms"][arm]
                         # Spectral search already includes the moment's cost.
