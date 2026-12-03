@@ -30,6 +30,13 @@ def run(checkpoint):
         alternate = torch.randn(WIDTH, generator=g)
         alternate = F.normalize(alternate - (alternate @ axis.reshape(-1)) * axis.reshape(-1), dim=-1)
         shifted_axis = (axis.reshape(-1) + alternate) / (2 ** .5)
+        fresh_examples = F.normalize(torch.randn(16, 2, WIDTH, generator=g), dim=-1)
+        refreshed = {}
+        for name, true_axis in (("stable", axis.reshape(-1)), ("shifted", shifted_axis)):
+            direction = F.normalize((true_axis * signs + .5 * fresh_examples).mul(signs).mean((0, 1)), dim=-1)
+            detected = bool(estimated @ direction < .95)
+            counts[f"{name}_detected"] += int(detected)
+            refreshed[name] = direction if detected else estimated
         for _ in range(256):
             key = torch.randint(KEYS, (1, 1), generator=g).expand(1, 2)
             first = torch.randint(VALUES, (1,), generator=g)
@@ -38,7 +45,8 @@ def run(checkpoint):
             chart = axis * signs
             source = model.prefill(key, labels, chart)
             noise = F.normalize(torch.randn(3, 2, WIDTH, generator=g), dim=-1)
-            for name, direction in (("true", axis.reshape(-1)), ("estimated", estimated)):
+            for name, direction in (("true", axis.reshape(-1)), ("estimated", estimated),
+                                    ("stable_adaptive", refreshed["stable"])):
                 projections = ((chart + 4 * noise) * direction).sum(-1)
                 canonical = projections.sign().sum(0).sign()[None, :, None] * direction
                 queries = model.encode(key, canonical)
@@ -46,7 +54,8 @@ def run(checkpoint):
                 counts[f"{name}_both_exact"] += int(output.eq(labels[0]).all())
             shifted_chart = shifted_axis[None, None, :] * signs
             shifted_source = model.prefill(key, labels, shifted_chart)
-            for name, direction in (("shifted_true", shifted_axis), ("shifted_old_estimate", estimated)):
+            for name, direction in (("shifted_true", shifted_axis), ("shifted_old_estimate", estimated),
+                                    ("shifted_adaptive", refreshed["shifted"])):
                 projections = ((shifted_chart + 4 * noise) * direction).sum(-1)
                 canonical = projections.sign().sum(0).sign()[None, :, None] * direction
                 queries = model.encode(key, canonical)
