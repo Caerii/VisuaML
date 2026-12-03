@@ -1,0 +1,3968 @@
+{
+  "format": "visuaml-attractor-dispatch-v1",
+  "archive_sha256": "f737971f10e123a558ef6b62b4a24613f1763ef2bada1ecc8442f0e14f1d7ba1",
+  "prior_sha256": "df242d8cad2674cc90609424ca0fad22b0bfd86087acd4092001301347d20a9e",
+  "hashes": {
+    "bench_attractor_dispatch.py": "69ee4ecda300297d3607391d463163826db6349c7c3b1607e25fa9e9459823db",
+    "recurrent_attractor_numpy.py": "a955cbc72f3cde44122749c1ffcc508f2a4b60c32a6981a7f8b50de69d2056e7",
+    "bench_recurrent_attractors.py": "a0f9edbe9905a190ce49fafbc48c42ab39c26a54864e663350d6d6fdd92744e1",
+    "evaluate_recurrent_gate_learning.py": "1e9d5b0cf1baab7025a29ba9ee64249aed30197dabd803b92824810151172729"
+  },
+  "openblas_threads": "1",
+  "reuse_horizon": 20,
+  "blocks": 64,
+  "batch_size": 4096,
+  "checkpoints": {
+    "entry_only": [
+      0
+    ],
+    "one_late": [
+      8
+    ],
+    "halfway": [
+      32
+    ],
+    "progressive": [
+      0,
+      1,
+      2,
+      4,
+      8,
+      16,
+      32
+    ]
+  },
+  "numerical_tolerance": 1e-09,
+  "rows": [
+    {
+      "training": "archived-default",
+      "family": "folding",
+      "width": 2,
+      "seed": 17,
+      "schedule": "steady",
+      "status": "certified",
+      "certificate_seconds": 0.0029457000200636685,
+      "selection_seconds": 0.18274980003479868,
+      "selected_plan": "progressive",
+      "validation_seconds": {
+        "direct": 0.01622519997181371,
+        "entry_only": 0.003970199963077903,
+        "one_late": 0.0015943999751470983,
+        "halfway": 0.005795200006105006,
+        "progressive": 0.0006819999543949962
+      },
+      "validation_errors": {
+        "entry_only": 5.551115123125783e-17,
+        "one_late": 5.551115123125783e-17,
+        "halfway": 5.551115123125783e-17,
+        "progressive": 5.551115123125783e-17
+      },
+      "results": [
+        {
+          "distribution": "unit_square",
+          "plans": {
+            "direct": {
+              "seconds": 0.007028299965895712,
+              "speedup": 1.0,
+              "native_row_blocks": 262144,
+              "break_even_batches": null
+            },
+            "entry_only": {
+              "seconds": 0.002279799955431372,
+              "speedup": 3.082858190759923,
+              "native_row_blocks": 43072,
+              "break_even_batches": 1
+            },
+            "one_late": {
+              "seconds": 0.0011521000415086746,
+              "speedup": 6.100425060910644,
+              "native_row_blocks": 32768,
+              "break_even_batches": 1
+            },
+            "halfway": {
+              "seconds": 0.004337800026405603,
+              "speedup": 1.6202452679035824,
+              "native_row_blocks": 131072,
+              "break_even_batches": 2
+            },
+            "progressive": {
+              "seconds": 0.0005520000122487545,
+              "speedup": 12.73242719191909,
+              "native_row_blocks": 673,
+              "break_even_batches": 1
+            }
+          },
+          "numerical_gaps": {
+            "entry_only": 5.551115123125783e-17,
+            "one_late": 5.551115123125783e-17,
+            "halfway": 5.551115123125783e-17,
+            "progressive": 5.551115123125783e-17
+          },
+          "selected_numerical_pass": true,
+          "selected_break_even_batches": 29,
+          "selected_total_speedup_at_horizon": 0.7144922960202033
+        },
+        {
+          "distribution": "wide_square",
+          "plans": {
+            "direct": {
+              "seconds": 0.006437300005927682,
+              "speedup": 1.0,
+              "native_row_blocks": 262144,
+              "break_even_batches": null
+            },
+            "entry_only": {
+              "seconds": 0.006411599984858185,
+              "speedup": 1.004008363143395,
+              "native_row_blocks": 243200,
+              "break_even_batches": 115
+            },
+            "one_late": {
+              "seconds": 0.0008721000049263239,
+              "speedup": 7.38137824740812,
+              "native_row_blocks": 32768,
+              "break_even_batches": 1
+            },
+            "halfway": {
+              "seconds": 0.0033032000064849854,
+              "speedup": 1.9488072152124292,
+              "native_row_blocks": 131072,
+              "break_even_batches": 1
+            },
+            "progressive": {
+              "seconds": 0.0007220999686978757,
+              "speedup": 8.914693650431422,
+              "native_row_blocks": 5340,
+              "break_even_batches": 1
+            }
+          },
+          "numerical_gaps": {
+            "entry_only": 5.551115123125783e-17,
+            "one_late": 5.551115123125783e-17,
+            "halfway": 5.551115123125783e-17,
+            "progressive": 5.551115123125783e-17
+          },
+          "selected_numerical_pass": true,
+          "selected_break_even_batches": 33,
+          "selected_total_speedup_at_horizon": 0.6432877421072354
+        }
+      ]
+    },
+    {
+      "training": "archived-default",
+      "family": "folding",
+      "width": 2,
+      "seed": 17,
+      "schedule": "alternating",
+      "status": "certified",
+      "certificate_seconds": 0.0029106000438332558,
+      "selection_seconds": 0.16363169997930527,
+      "selected_plan": "progressive",
+      "validation_seconds": {
+        "direct": 0.01800310000544414,
+        "entry_only": 0.0002584999892860651,
+        "one_late": 0.0019047000096179545,
+        "halfway": 0.007669699960388243,
+        "progressive": 0.00015879998682066798
+      },
+      "validation_errors": {
+        "entry_only": 5.551115123125783e-17,
+        "one_late": 5.551115123125783e-17,
+        "halfway": 5.551115123125783e-17,
+        "progressive": 5.551115123125783e-17
+      },
+      "results": [
+        {
+          "distribution": "unit_square",
+          "plans": {
+            "direct": {
+              "seconds": 0.014617000008001924,
+              "speedup": 1.0,
+              "native_row_blocks": 262144,
+              "break_even_batches": null
+            },
+            "entry_only": {
+              "seconds": 0.00015199999324977398,
+              "speedup": 96.16447800745978,
+              "native_row_blocks": 0,
+              "break_even_batches": 1
+            },
+            "one_late": {
+              "seconds": 0.0015844000154174864,
+              "speedup": 9.225574265189824,
+              "native_row_blocks": 32768,
+              "break_even_batches": 1
+            },
+            "halfway": {
+              "seconds": 0.0065818000002764165,
+              "speedup": 2.2208210531143533,
+              "native_row_blocks": 131072,
+              "break_even_batches": 1
+            },
+            "progressive": {
+              "seconds": 0.00023639999562874436,
+              "speedup": 61.831642463129604,
+              "native_row_blocks": 0,
+              "break_even_batches": 1
+            }
+          },
+          "numerical_gaps": {
+            "entry_only": 5.551115123125783e-17,
+            "one_late": 5.551115123125783e-17,
+            "halfway": 5.551115123125783e-17,
+            "progressive": 5.551115123125783e-17
+          },
+          "selected_numerical_pass": true,
+          "selected_break_even_batches": 12,
+          "selected_total_speedup_at_horizon": 1.7068925567933773
+        },
+        {
+          "distribution": "wide_square",
+          "plans": {
+            "direct": {
+              "seconds": 0.0124855000176467,
+              "speedup": 1.0,
+              "native_row_blocks": 262144,
+              "break_even_batches": null
+            },
+            "entry_only": {
+              "seconds": 0.012293400010094047,
+              "speedup": 1.015626271608743,
+              "native_row_blocks": 229248,
+              "break_even_batches": 16
+            },
+            "one_late": {
+              "seconds": 0.0021292000310495496,
+              "speedup": 5.8639394305720565,
+              "native_row_blocks": 32768,
+              "break_even_batches": 1
+            },
+            "halfway": {
+              "seconds": 0.007572900038212538,
+              "speedup": 1.6487078866280274,
+              "native_row_blocks": 131072,
+              "break_even_batches": 1
+            },
+            "progressive": {
+              "seconds": 0.000881900021340698,
+              "speedup": 14.15750052785549,
+              "native_row_blocks": 3582,
+              "break_even_batches": 1
+            }
+          },
+          "numerical_gaps": {
+            "entry_only": 5.551115123125783e-17,
+            "one_late": 5.551115123125783e-17,
+            "halfway": 5.551115123125783e-17,
+            "progressive": 5.551115123125783e-17
+          },
+          "selected_numerical_pass": true,
+          "selected_break_even_batches": 15,
+          "selected_total_speedup_at_horizon": 1.3557910359734047
+        }
+      ]
+    },
+    {
+      "training": "archived-default",
+      "family": "folding",
+      "width": 2,
+      "seed": 89,
+      "schedule": "steady",
+      "status": "certified",
+      "certificate_seconds": 0.004352500021923333,
+      "selection_seconds": 0.08387520001269877,
+      "selected_plan": "progressive",
+      "validation_seconds": {
+        "direct": 0.006270500016398728,
+        "entry_only": 0.0018750999588519335,
+        "one_late": 0.0008947000023908913,
+        "halfway": 0.00338410004042089,
+        "progressive": 0.0005466999718919396
+      },
+      "validation_errors": {
+        "entry_only": 5.551115123125783e-17,
+        "one_late": 5.551115123125783e-17,
+        "halfway": 5.551115123125783e-17,
+        "progressive": 5.551115123125783e-17
+      },
+      "results": [
+        {
+          "distribution": "unit_square",
+          "plans": {
+            "direct": {
+              "seconds": 0.006534199987072498,
+              "speedup": 1.0,
+              "native_row_blocks": 262144,
+              "break_even_batches": null
+            },
+            "entry_only": {
+              "seconds": 0.0016500999918207526,
+              "speedup": 3.9598812311140814,
+              "native_row_blocks": 32128,
+              "break_even_batches": 1
+            },
+            "one_late": {
+              "seconds": 0.0008707999950274825,
+              "speedup": 7.503674809812416,
+              "native_row_blocks": 32768,
+              "break_even_batches": 1
+            },
+            "halfway": {
+              "seconds": 0.0030593000119552016,
+              "speedup": 2.1358480572477374,
+              "native_row_blocks": 131072,
+              "break_even_batches": 2
+            },
+            "progressive": {
+              "seconds": 0.0003512999974191189,
+              "speedup": 18.600057031246894,
+              "native_row_blocks": 502,
+              "break_even_batches": 1
+            }
+          },
+          "numerical_gaps": {
+            "entry_only": 5.551115123125783e-17,
+            "one_late": 5.551115123125783e-17,
+            "halfway": 5.551115123125783e-17,
+            "progressive": 5.551115123125783e-17
+          },
+          "selected_numerical_pass": true,
+          "selected_break_even_batches": 15,
+          "selected_total_speedup_at_horizon": 1.3719572023424504
+        },
+        {
+          "distribution": "wide_square",
+          "plans": {
+            "direct": {
+              "seconds": 0.008922800014261156,
+              "speedup": 1.0,
+              "native_row_blocks": 262144,
+              "break_even_batches": null
+            },
+            "entry_only": {
+              "seconds": 0.0077324999729171395,
+              "speedup": 1.153934697124217,
+              "native_row_blocks": 242240,
+              "break_even_batches": 4
+            },
+            "one_late": {
+              "seconds": 0.001130299991928041,
+              "speedup": 7.894187452873321,
+              "native_row_blocks": 32768,
+              "break_even_batches": 1
+            },
+            "halfway": {
+              "seconds": 0.003273200010880828,
+              "speedup": 2.7260173483440764,
+              "native_row_blocks": 131072,
+              "break_even_batches": 1
+            },
+            "progressive": {
+              "seconds": 0.0007909000269137323,
+              "speedup": 11.281830459761022,
+              "native_row_blocks": 5152,
+              "break_even_batches": 1
+            }
+          },
+          "numerical_gaps": {
+            "entry_only": 5.551115123125783e-17,
+            "one_late": 5.551115123125783e-17,
+            "halfway": 5.551115123125783e-17,
+            "progressive": 5.551115123125783e-17
+          },
+          "selected_numerical_pass": true,
+          "selected_break_even_batches": 11,
+          "selected_total_speedup_at_horizon": 1.7151693852086936
+        }
+      ]
+    },
+    {
+      "training": "archived-default",
+      "family": "folding",
+      "width": 2,
+      "seed": 89,
+      "schedule": "alternating",
+      "status": "certified",
+      "certificate_seconds": 0.004044300003442913,
+      "selection_seconds": 0.18055140000069514,
+      "selected_plan": "progressive",
+      "validation_seconds": {
+        "direct": 0.01551669999025762,
+        "entry_only": 0.004086899978574365,
+        "one_late": 0.0019008999806828797,
+        "halfway": 0.007925899990368634,
+        "progressive": 0.00037869997322559357
+      },
+      "validation_errors": {
+        "entry_only": 5.551115123125783e-17,
+        "one_late": 5.551115123125783e-17,
+        "halfway": 5.551115123125783e-17,
+        "progressive": 5.551115123125783e-17
+      },
+      "results": [
+        {
+          "distribution": "unit_square",
+          "plans": {
+            "direct": {
+              "seconds": 0.015364999999292195,
+              "speedup": 1.0,
+              "native_row_blocks": 262144,
+              "break_even_batches": null
+            },
+            "entry_only": {
+              "seconds": 0.0037042000330984592,
+              "speedup": 4.14799413152637,
+              "native_row_blocks": 21312,
+              "break_even_batches": 1
+            },
+            "one_late": {
+              "seconds": 0.0016618000227026641,
+              "speedup": 9.245998188339994,
+              "native_row_blocks": 32768,
+              "break_even_batches": 1
+            },
+            "halfway": {
+              "seconds": 0.007808200025465339,
+              "speedup": 1.9678030723062194,
+              "native_row_blocks": 131072,
+              "break_even_batches": 1
+            },
+            "progressive": {
+              "seconds": 0.0004425999941304326,
+              "speedup": 34.71531903085427,
+              "native_row_blocks": 333,
+              "break_even_batches": 1
+            }
+          },
+          "numerical_gaps": {
+            "entry_only": 5.551115123125783e-17,
+            "one_late": 5.551115123125783e-17,
+            "halfway": 5.551115123125783e-17,
+            "progressive": 5.551115123125783e-17
+          },
+          "selected_numerical_pass": true,
+          "selected_break_even_batches": 13,
+          "selected_total_speedup_at_horizon": 1.5885430540955081
+        },
+        {
+          "distribution": "wide_square",
+          "plans": {
+            "direct": {
+              "seconds": 0.016229900007601827,
+              "speedup": 1.0,
+              "native_row_blocks": 262144,
+              "break_even_batches": null
+            },
+            "entry_only": {
+              "seconds": 0.016720600018743426,
+              "speedup": 0.9706529663653497,
+              "native_row_blocks": 237376,
+              "break_even_batches": null
+            },
+            "one_late": {
+              "seconds": 0.0024087000056169927,
+              "speedup": 6.738032951282578,
+              "native_row_blocks": 32768,
+              "break_even_batches": 1
+            },
+            "halfway": {
+              "seconds": 0.007681999995838851,
+              "speedup": 2.1127180443104874,
+              "native_row_blocks": 131072,
+              "break_even_batches": 1
+            },
+            "progressive": {
+              "seconds": 0.0009311999892815948,
+              "speedup": 17.429016531800997,
+              "native_row_blocks": 3709,
+              "break_even_batches": 1
+            }
+          },
+          "numerical_gaps": {
+            "entry_only": 5.551115123125783e-17,
+            "one_late": 5.551115123125783e-17,
+            "halfway": 5.551115123125783e-17,
+            "progressive": 5.551115123125783e-17
+          },
+          "selected_numerical_pass": true,
+          "selected_break_even_batches": 13,
+          "selected_total_speedup_at_horizon": 1.5972762507169926
+        }
+      ]
+    },
+    {
+      "training": "archived-default",
+      "family": "folding",
+      "width": 4,
+      "seed": 17,
+      "schedule": "steady",
+      "status": "certified",
+      "certificate_seconds": 0.002362700004596263,
+      "selection_seconds": 0.09653370000887662,
+      "selected_plan": "progressive",
+      "validation_seconds": {
+        "direct": 0.00844220002181828,
+        "entry_only": 0.0012718999641947448,
+        "one_late": 0.0011404999531805515,
+        "halfway": 0.004131200024858117,
+        "progressive": 0.0003312000189907849
+      },
+      "validation_errors": {
+        "entry_only": 5.551115123125783e-17,
+        "one_late": 5.551115123125783e-17,
+        "halfway": 5.551115123125783e-17,
+        "progressive": 5.551115123125783e-17
+      },
+      "results": [
+        {
+          "distribution": "unit_square",
+          "plans": {
+            "direct": {
+              "seconds": 0.008438399992883205,
+              "speedup": 1.0,
+              "native_row_blocks": 262144,
+              "break_even_batches": null
+            },
+            "entry_only": {
+              "seconds": 0.0011235999991185963,
+              "speedup": 7.5101459589735455,
+              "native_row_blocks": 7296,
+              "break_even_batches": 1
+            },
+            "one_late": {
+              "seconds": 0.0012931000092066824,
+              "speedup": 6.525713349936614,
+              "native_row_blocks": 32768,
+              "break_even_batches": 1
+            },
+            "halfway": {
+              "seconds": 0.003895500034559518,
+              "speedup": 2.166191738678132,
+              "native_row_blocks": 131072,
+              "break_even_batches": 1
+            },
+            "progressive": {
+              "seconds": 0.0004103000392206013,
+              "speedup": 20.566412835135576,
+              "native_row_blocks": 114,
+              "break_even_batches": 1
+            }
+          },
+          "numerical_gaps": {
+            "entry_only": 5.551115123125783e-17,
+            "one_late": 5.551115123125783e-17,
+            "halfway": 5.551115123125783e-17,
+            "progressive": 5.551115123125783e-17
+          },
+          "selected_numerical_pass": true,
+          "selected_break_even_batches": 13,
+          "selected_total_speedup_at_horizon": 1.57576299504387
+        },
+        {
+          "distribution": "wide_square",
+          "plans": {
+            "direct": {
+              "seconds": 0.010219499992672354,
+              "speedup": 1.0,
+              "native_row_blocks": 262144,
+              "break_even_batches": null
+            },
+            "entry_only": {
+              "seconds": 0.00828080001519993,
+              "speedup": 1.2341198886476934,
+              "native_row_blocks": 237248,
+              "break_even_batches": 2
+            },
+            "one_late": {
+              "seconds": 0.0011066999868489802,
+              "speedup": 9.234209916067256,
+              "native_row_blocks": 32768,
+              "break_even_batches": 1
+            },
+            "halfway": {
+              "seconds": 0.0044513000175356865,
+              "speedup": 2.2958461466118023,
+              "native_row_blocks": 131072,
+              "break_even_batches": 1
+            },
+            "progressive": {
+              "seconds": 0.0007592999609187245,
+              "speedup": 13.459107755395037,
+              "native_row_blocks": 5135,
+              "break_even_batches": 1
+            }
+          },
+          "numerical_gaps": {
+            "entry_only": 5.551115123125783e-17,
+            "one_late": 5.551115123125783e-17,
+            "halfway": 5.551115123125783e-17,
+            "progressive": 5.551115123125783e-17
+          },
+          "selected_numerical_pass": true,
+          "selected_break_even_batches": 11,
+          "selected_total_speedup_at_horizon": 1.7915997667446437
+        }
+      ]
+    },
+    {
+      "training": "archived-default",
+      "family": "folding",
+      "width": 4,
+      "seed": 17,
+      "schedule": "alternating",
+      "status": "certified",
+      "certificate_seconds": 0.005402399983722717,
+      "selection_seconds": 0.1575705999857746,
+      "selected_plan": "progressive",
+      "validation_seconds": {
+        "direct": 0.015378199983388186,
+        "entry_only": 0.00016039999900385737,
+        "one_late": 0.0019673999631777406,
+        "halfway": 0.007420599984470755,
+        "progressive": 0.00015310000162571669
+      },
+      "validation_errors": {
+        "entry_only": 5.551115123125783e-17,
+        "one_late": 5.551115123125783e-17,
+        "halfway": 5.551115123125783e-17,
+        "progressive": 5.551115123125783e-17
+      },
+      "results": [
+        {
+          "distribution": "unit_square",
+          "plans": {
+            "direct": {
+              "seconds": 0.018113800033461303,
+              "speedup": 1.0,
+              "native_row_blocks": 262144,
+              "break_even_batches": null
+            },
+            "entry_only": {
+              "seconds": 0.00015079998411238194,
+              "speedup": 120.11805001227457,
+              "native_row_blocks": 0,
+              "break_even_batches": 1
+            },
+            "one_late": {
+              "seconds": 0.0019895000150427222,
+              "speedup": 9.104699621262546,
+              "native_row_blocks": 32768,
+              "break_even_batches": 1
+            },
+            "halfway": {
+              "seconds": 0.00848670001141727,
+              "speedup": 2.1343749642490684,
+              "native_row_blocks": 131072,
+              "break_even_batches": 1
+            },
+            "progressive": {
+              "seconds": 0.00016880000475794077,
+              "speedup": 107.30923887968187,
+              "native_row_blocks": 0,
+              "break_even_batches": 1
+            }
+          },
+          "numerical_gaps": {
+            "entry_only": 5.551115123125783e-17,
+            "one_late": 5.551115123125783e-17,
+            "halfway": 5.551115123125783e-17,
+            "progressive": 5.551115123125783e-17
+          },
+          "selected_numerical_pass": true,
+          "selected_break_even_batches": 10,
+          "selected_total_speedup_at_horizon": 2.1778069031278666
+        },
+        {
+          "distribution": "wide_square",
+          "plans": {
+            "direct": {
+              "seconds": 0.016176599950995296,
+              "speedup": 1.0,
+              "native_row_blocks": 262144,
+              "break_even_batches": null
+            },
+            "entry_only": {
+              "seconds": 0.015493600047193468,
+              "speedup": 1.0440827116823341,
+              "native_row_blocks": 224704,
+              "break_even_batches": 8
+            },
+            "one_late": {
+              "seconds": 0.002681099984329194,
+              "speedup": 6.0335683285018,
+              "native_row_blocks": 32768,
+              "break_even_batches": 1
+            },
+            "halfway": {
+              "seconds": 0.008362299995496869,
+              "speedup": 1.9344677851436158,
+              "native_row_blocks": 131072,
+              "break_even_batches": 1
+            },
+            "progressive": {
+              "seconds": 0.0007106999983079731,
+              "speedup": 22.761502729011355,
+              "native_row_blocks": 3511,
+              "break_even_batches": 1
+            }
+          },
+          "numerical_gaps": {
+            "entry_only": 5.551115123125783e-17,
+            "one_late": 5.551115123125783e-17,
+            "halfway": 5.551115123125783e-17,
+            "progressive": 5.551115123125783e-17
+          },
+          "selected_numerical_pass": true,
+          "selected_break_even_batches": 11,
+          "selected_total_speedup_at_horizon": 1.8259353064129562
+        }
+      ]
+    },
+    {
+      "training": "archived-default",
+      "family": "folding",
+      "width": 4,
+      "seed": 89,
+      "schedule": "steady",
+      "status": "certified",
+      "certificate_seconds": 0.003922000003512949,
+      "selection_seconds": 0.1109466000343673,
+      "selected_plan": "progressive",
+      "validation_seconds": {
+        "direct": 0.008085999987088144,
+        "entry_only": 0.0037427000352181494,
+        "one_late": 0.0011851000017486513,
+        "halfway": 0.003713599988259375,
+        "progressive": 0.0004618999664671719
+      },
+      "validation_errors": {
+        "entry_only": 5.551115123125783e-17,
+        "one_late": 5.551115123125783e-17,
+        "halfway": 5.551115123125783e-17,
+        "progressive": 5.551115123125783e-17
+      },
+      "results": [
+        {
+          "distribution": "unit_square",
+          "plans": {
+            "direct": {
+              "seconds": 0.007223299995530397,
+              "speedup": 1.0,
+              "native_row_blocks": 262144,
+              "break_even_batches": null
+            },
+            "entry_only": {
+              "seconds": 0.0033429000177420676,
+              "speedup": 2.160788524093913,
+              "native_row_blocks": 94784,
+              "break_even_batches": 2
+            },
+            "one_late": {
+              "seconds": 0.0010902999783866107,
+              "speedup": 6.625057450903735,
+              "native_row_blocks": 32768,
+              "break_even_batches": 1
+            },
+            "halfway": {
+              "seconds": 0.004175600013695657,
+              "speedup": 1.7298831238237644,
+              "native_row_blocks": 131072,
+              "break_even_batches": 2
+            },
+            "progressive": {
+              "seconds": 0.00044169998727738857,
+              "speedup": 16.35340775093604,
+              "native_row_blocks": 1481,
+              "break_even_batches": 1
+            }
+          },
+          "numerical_gaps": {
+            "entry_only": 5.551115123125783e-17,
+            "one_late": 5.551115123125783e-17,
+            "halfway": 5.551115123125783e-17,
+            "progressive": 5.551115123125783e-17
+          },
+          "selected_numerical_pass": true,
+          "selected_break_even_batches": 17,
+          "selected_total_speedup_at_horizon": 1.16784934321131
+        },
+        {
+          "distribution": "wide_square",
+          "plans": {
+            "direct": {
+              "seconds": 0.007115999993402511,
+              "speedup": 1.0,
+              "native_row_blocks": 262144,
+              "break_even_batches": null
+            },
+            "entry_only": {
+              "seconds": 0.007896299997810274,
+              "speedup": 0.9011815654643126,
+              "native_row_blocks": 250112,
+              "break_even_batches": null
+            },
+            "one_late": {
+              "seconds": 0.0010559000074863434,
+              "speedup": 6.7392744984846935,
+              "native_row_blocks": 32768,
+              "break_even_batches": 1
+            },
+            "halfway": {
+              "seconds": 0.0038082999526523054,
+              "speedup": 1.8685502932736548,
+              "native_row_blocks": 131072,
+              "break_even_batches": 2
+            },
+            "progressive": {
+              "seconds": 0.0008405999979004264,
+              "speedup": 8.465381883388298,
+              "native_row_blocks": 6105,
+              "break_even_batches": 1
+            }
+          },
+          "numerical_gaps": {
+            "entry_only": 5.551115123125783e-17,
+            "one_late": 5.551115123125783e-17,
+            "halfway": 5.551115123125783e-17,
+            "progressive": 5.551115123125783e-17
+          },
+          "selected_numerical_pass": true,
+          "selected_break_even_batches": 19,
+          "selected_total_speedup_at_horizon": 1.0807970184863498
+        }
+      ]
+    },
+    {
+      "training": "archived-default",
+      "family": "folding",
+      "width": 4,
+      "seed": 89,
+      "schedule": "alternating",
+      "status": "certified",
+      "certificate_seconds": 0.004033700039144605,
+      "selection_seconds": 0.22646090004127473,
+      "selected_plan": "progressive",
+      "validation_seconds": {
+        "direct": 0.0144960000179708,
+        "entry_only": 0.008194599999114871,
+        "one_late": 0.0020256999996490777,
+        "halfway": 0.008341800014022738,
+        "progressive": 0.0005514000076800585
+      },
+      "validation_errors": {
+        "entry_only": 5.551115123125783e-17,
+        "one_late": 5.551115123125783e-17,
+        "halfway": 5.551115123125783e-17,
+        "progressive": 5.551115123125783e-17
+      },
+      "results": [
+        {
+          "distribution": "unit_square",
+          "plans": {
+            "direct": {
+              "seconds": 0.021069400012493134,
+              "speedup": 1.0,
+              "native_row_blocks": 262144,
+              "break_even_batches": null
+            },
+            "entry_only": {
+              "seconds": 0.010674000019207597,
+              "speedup": 1.9738991919223603,
+              "native_row_blocks": 121536,
+              "break_even_batches": 1
+            },
+            "one_late": {
+              "seconds": 0.003256700001657009,
+              "speedup": 6.469555071628649,
+              "native_row_blocks": 32768,
+              "break_even_batches": 1
+            },
+            "halfway": {
+              "seconds": 0.009998399997130036,
+              "speedup": 2.1072771662006864,
+              "native_row_blocks": 131072,
+              "break_even_batches": 1
+            },
+            "progressive": {
+              "seconds": 0.000700599979609251,
+              "speedup": 30.07336657966258,
+              "native_row_blocks": 1899,
+              "break_even_batches": 1
+            }
+          },
+          "numerical_gaps": {
+            "entry_only": 5.551115123125783e-17,
+            "one_late": 5.551115123125783e-17,
+            "halfway": 5.551115123125783e-17,
+            "progressive": 5.551115123125783e-17
+          },
+          "selected_numerical_pass": true,
+          "selected_break_even_batches": 12,
+          "selected_total_speedup_at_horizon": 1.7234217841731203
+        },
+        {
+          "distribution": "wide_square",
+          "plans": {
+            "direct": {
+              "seconds": 0.01995430001989007,
+              "speedup": 1.0,
+              "native_row_blocks": 262144,
+              "break_even_batches": null
+            },
+            "entry_only": {
+              "seconds": 0.017460400005802512,
+              "speedup": 1.142831780100042,
+              "native_row_blocks": 251072,
+              "break_even_batches": 2
+            },
+            "one_late": {
+              "seconds": 0.0029709000373259187,
+              "speedup": 6.716584122382914,
+              "native_row_blocks": 32768,
+              "break_even_batches": 1
+            },
+            "halfway": {
+              "seconds": 0.010912699974142015,
+              "speedup": 1.8285392310951836,
+              "native_row_blocks": 131072,
+              "break_even_batches": 1
+            },
+            "progressive": {
+              "seconds": 0.0010091000003740191,
+              "speedup": 19.77435339658516,
+              "native_row_blocks": 3929,
+              "break_even_batches": 1
+            }
+          },
+          "numerical_gaps": {
+            "entry_only": 5.551115123125783e-17,
+            "one_late": 5.551115123125783e-17,
+            "halfway": 5.551115123125783e-17,
+            "progressive": 5.551115123125783e-17
+          },
+          "selected_numerical_pass": true,
+          "selected_break_even_batches": 13,
+          "selected_total_speedup_at_horizon": 1.592035316650465
+        }
+      ]
+    },
+    {
+      "training": "archived-default",
+      "family": "contracting",
+      "width": 2,
+      "seed": 17,
+      "schedule": "steady",
+      "status": "certified",
+      "certificate_seconds": 0.0034548999974504113,
+      "selection_seconds": 0.14356080000288785,
+      "selected_plan": "progressive",
+      "validation_seconds": {
+        "direct": 0.00939189997734502,
+        "entry_only": 0.005411199992522597,
+        "one_late": 0.0015369000029750168,
+        "halfway": 0.004666399967391044,
+        "progressive": 0.0007727000047452748
+      },
+      "validation_errors": {
+        "entry_only": 5.551115123125783e-17,
+        "one_late": 5.551115123125783e-17,
+        "halfway": 5.551115123125783e-17,
+        "progressive": 5.551115123125783e-17
+      },
+      "results": [
+        {
+          "distribution": "unit_square",
+          "plans": {
+            "direct": {
+              "seconds": 0.0076342999818734825,
+              "speedup": 1.0,
+              "native_row_blocks": 262144,
+              "break_even_batches": null
+            },
+            "entry_only": {
+              "seconds": 0.004702000005636364,
+              "speedup": 1.623628237499388,
+              "native_row_blocks": 109120,
+              "break_even_batches": 2
+            },
+            "one_late": {
+              "seconds": 0.0008966000168584287,
+              "speedup": 8.514722103868667,
+              "native_row_blocks": 32768,
+              "break_even_batches": 1
+            },
+            "halfway": {
+              "seconds": 0.00330400001257658,
+              "speedup": 2.3106234724012533,
+              "native_row_blocks": 131072,
+              "break_even_batches": 1
+            },
+            "progressive": {
+              "seconds": 0.0005206000059843063,
+              "speedup": 14.664425459310543,
+              "native_row_blocks": 1705,
+              "break_even_batches": 1
+            }
+          },
+          "numerical_gaps": {
+            "entry_only": 5.551115123125783e-17,
+            "one_late": 5.551115123125783e-17,
+            "halfway": 5.551115123125783e-17,
+            "progressive": 5.551115123125783e-17
+          },
+          "selected_numerical_pass": true,
+          "selected_break_even_batches": 21,
+          "selected_total_speedup_at_horizon": 0.9698801387624947
+        },
+        {
+          "distribution": "wide_square",
+          "plans": {
+            "direct": {
+              "seconds": 0.008601800014730543,
+              "speedup": 1.0,
+              "native_row_blocks": 262144,
+              "break_even_batches": null
+            },
+            "entry_only": {
+              "seconds": 0.008498199982568622,
+              "speedup": 1.012190820688431,
+              "native_row_blocks": 248704,
+              "break_even_batches": 34
+            },
+            "one_late": {
+              "seconds": 0.0011477999505586922,
+              "speedup": 7.494163081766655,
+              "native_row_blocks": 32768,
+              "break_even_batches": 1
+            },
+            "halfway": {
+              "seconds": 0.004759099974762648,
+              "speedup": 1.8074425963618346,
+              "native_row_blocks": 131072,
+              "break_even_batches": 1
+            },
+            "progressive": {
+              "seconds": 0.0014384000096470118,
+              "speedup": 5.98011676657417,
+              "native_row_blocks": 6672,
+              "break_even_batches": 1
+            }
+          },
+          "numerical_gaps": {
+            "entry_only": 5.551115123125783e-17,
+            "one_late": 5.551115123125783e-17,
+            "halfway": 5.551115123125783e-17,
+            "progressive": 5.551115123125783e-17
+          },
+          "selected_numerical_pass": true,
+          "selected_break_even_batches": 21,
+          "selected_total_speedup_at_horizon": 0.978680048863763
+        }
+      ]
+    },
+    {
+      "training": "archived-default",
+      "family": "contracting",
+      "width": 2,
+      "seed": 17,
+      "schedule": "alternating",
+      "status": "certified",
+      "certificate_seconds": 0.00586859998293221,
+      "selection_seconds": 0.3031318000284955,
+      "selected_plan": "progressive",
+      "validation_seconds": {
+        "direct": 0.02405540004838258,
+        "entry_only": 0.006741399993188679,
+        "one_late": 0.0028572999872267246,
+        "halfway": 0.012696899997536093,
+        "progressive": 0.0009457999840378761
+      },
+      "validation_errors": {
+        "entry_only": 0.0,
+        "one_late": 0.0,
+        "halfway": 0.0,
+        "progressive": 0.0
+      },
+      "results": [
+        {
+          "distribution": "unit_square",
+          "plans": {
+            "direct": {
+              "seconds": 0.022697700012940913,
+              "speedup": 1.0,
+              "native_row_blocks": 262144,
+              "break_even_batches": null
+            },
+            "entry_only": {
+              "seconds": 0.006901699991431087,
+              "speedup": 3.2887114828406907,
+              "native_row_blocks": 53120,
+              "break_even_batches": 1
+            },
+            "one_late": {
+              "seconds": 0.003021900018211454,
+              "speedup": 7.511069153894378,
+              "native_row_blocks": 32768,
+              "break_even_batches": 1
+            },
+            "halfway": {
+              "seconds": 0.011679000046569854,
+              "speedup": 1.9434626185832813,
+              "native_row_blocks": 131072,
+              "break_even_batches": 1
+            },
+            "progressive": {
+              "seconds": 0.0007486999966204166,
+              "speedup": 30.316148143978715,
+              "native_row_blocks": 830,
+              "break_even_batches": 1
+            }
+          },
+          "numerical_gaps": {
+            "entry_only": 0.0,
+            "one_late": 0.0,
+            "halfway": 0.0,
+            "progressive": 0.0
+          },
+          "selected_numerical_pass": true,
+          "selected_break_even_batches": 15,
+          "selected_total_speedup_at_horizon": 1.4012033059942866
+        },
+        {
+          "distribution": "wide_square",
+          "plans": {
+            "direct": {
+              "seconds": 0.022254800016526133,
+              "speedup": 1.0,
+              "native_row_blocks": 262144,
+              "break_even_batches": null
+            },
+            "entry_only": {
+              "seconds": 0.018599300005007535,
+              "speedup": 1.1965396552845762,
+              "native_row_blocks": 236992,
+              "break_even_batches": 2
+            },
+            "one_late": {
+              "seconds": 0.0031660000095143914,
+              "speedup": 7.029311418081653,
+              "native_row_blocks": 32768,
+              "break_even_batches": 1
+            },
+            "halfway": {
+              "seconds": 0.010385200032033026,
+              "speedup": 2.142934170538985,
+              "native_row_blocks": 131072,
+              "break_even_batches": 1
+            },
+            "progressive": {
+              "seconds": 0.0013466000091284513,
+              "speedup": 16.52665963587058,
+              "native_row_blocks": 3728,
+              "break_even_batches": 1
+            }
+          },
+          "numerical_gaps": {
+            "entry_only": 0.0,
+            "one_late": 0.0,
+            "halfway": 0.0,
+            "progressive": 0.0
+          },
+          "selected_numerical_pass": true,
+          "selected_break_even_batches": 15,
+          "selected_total_speedup_at_horizon": 1.3249570451480277
+        }
+      ]
+    },
+    {
+      "training": "archived-default",
+      "family": "contracting",
+      "width": 2,
+      "seed": 89,
+      "schedule": "steady",
+      "status": "certified",
+      "certificate_seconds": 0.008429899986367673,
+      "selection_seconds": 0.21453329996438697,
+      "selected_plan": "progressive",
+      "validation_seconds": {
+        "direct": 0.01742369995918125,
+        "entry_only": 0.00523900002008304,
+        "one_late": 0.0020401999936439097,
+        "halfway": 0.007476600003428757,
+        "progressive": 0.0011957999668084085
+      },
+      "validation_errors": {
+        "entry_only": 5.551115123125783e-17,
+        "one_late": 5.551115123125783e-17,
+        "halfway": 5.551115123125783e-17,
+        "progressive": 5.551115123125783e-17
+      },
+      "results": [
+        {
+          "distribution": "unit_square",
+          "plans": {
+            "direct": {
+              "seconds": 0.012563499971292913,
+              "speedup": 1.0,
+              "native_row_blocks": 262144,
+              "break_even_batches": null
+            },
+            "entry_only": {
+              "seconds": 0.00490559998434037,
+              "speedup": 2.561052676817933,
+              "native_row_blocks": 71872,
+              "break_even_batches": 2
+            },
+            "one_late": {
+              "seconds": 0.0016259999829344451,
+              "speedup": 7.726629829736862,
+              "native_row_blocks": 32768,
+              "break_even_batches": 1
+            },
+            "halfway": {
+              "seconds": 0.005540100042708218,
+              "speedup": 2.2677388268157306,
+              "native_row_blocks": 131072,
+              "break_even_batches": 2
+            },
+            "progressive": {
+              "seconds": 0.0007094999891705811,
+              "speedup": 17.70754075131119,
+              "native_row_blocks": 1123,
+              "break_even_batches": 1
+            }
+          },
+          "numerical_gaps": {
+            "entry_only": 5.551115123125783e-17,
+            "one_late": 5.551115123125783e-17,
+            "halfway": 5.551115123125783e-17,
+            "progressive": 5.551115123125783e-17
+          },
+          "selected_numerical_pass": true,
+          "selected_break_even_batches": 19,
+          "selected_total_speedup_at_horizon": 1.059526077267842
+        },
+        {
+          "distribution": "wide_square",
+          "plans": {
+            "direct": {
+              "seconds": 0.008008599979802966,
+              "speedup": 1.0,
+              "native_row_blocks": 262144,
+              "break_even_batches": null
+            },
+            "entry_only": {
+              "seconds": 0.0071149999857880175,
+              "speedup": 1.1255938152916214,
+              "native_row_blocks": 241728,
+              "break_even_batches": 10
+            },
+            "one_late": {
+              "seconds": 0.0013208999880589545,
+              "speedup": 6.062987396624555,
+              "native_row_blocks": 32768,
+              "break_even_batches": 2
+            },
+            "halfway": {
+              "seconds": 0.00487460003932938,
+              "speedup": 1.6429245302563826,
+              "native_row_blocks": 131072,
+              "break_even_batches": 3
+            },
+            "progressive": {
+              "seconds": 0.001124400005210191,
+              "speedup": 7.122554200189522,
+              "native_row_blocks": 5438,
+              "break_even_batches": 2
+            }
+          },
+          "numerical_gaps": {
+            "entry_only": 5.551115123125783e-17,
+            "one_late": 5.551115123125783e-17,
+            "halfway": 5.551115123125783e-17,
+            "progressive": 5.551115123125783e-17
+          },
+          "selected_numerical_pass": true,
+          "selected_break_even_batches": 33,
+          "selected_total_speedup_at_horizon": 0.6525614849721474
+        }
+      ]
+    },
+    {
+      "training": "archived-default",
+      "family": "contracting",
+      "width": 2,
+      "seed": 89,
+      "schedule": "alternating",
+      "status": "certified",
+      "certificate_seconds": 0.0033455999800935388,
+      "selection_seconds": 0.1997111000237055,
+      "selected_plan": "progressive",
+      "validation_seconds": {
+        "direct": 0.013705199991818517,
+        "entry_only": 0.004065599991008639,
+        "one_late": 0.001571000029798597,
+        "halfway": 0.007467899995390326,
+        "progressive": 0.0004542000242508948
+      },
+      "validation_errors": {
+        "entry_only": 0.0,
+        "one_late": 0.0,
+        "halfway": 0.0,
+        "progressive": 0.0
+      },
+      "results": [
+        {
+          "distribution": "unit_square",
+          "plans": {
+            "direct": {
+              "seconds": 0.017040099948644638,
+              "speedup": 1.0,
+              "native_row_blocks": 262144,
+              "break_even_batches": null
+            },
+            "entry_only": {
+              "seconds": 0.0043744000140577555,
+              "speedup": 3.89541420397857,
+              "native_row_blocks": 56128,
+              "break_even_batches": 1
+            },
+            "one_late": {
+              "seconds": 0.001895399997010827,
+              "speedup": 8.99023951436004,
+              "native_row_blocks": 32768,
+              "break_even_batches": 1
+            },
+            "halfway": {
+              "seconds": 0.007583200000226498,
+              "speedup": 2.2470856562052535,
+              "native_row_blocks": 131072,
+              "break_even_batches": 1
+            },
+            "progressive": {
+              "seconds": 0.0007518000202253461,
+              "speedup": 22.665734889893994,
+              "native_row_blocks": 877,
+              "break_even_batches": 1
+            }
+          },
+          "numerical_gaps": {
+            "entry_only": 0.0,
+            "one_late": 0.0,
+            "halfway": 0.0,
+            "progressive": 0.0
+          },
+          "selected_numerical_pass": true,
+          "selected_break_even_batches": 13,
+          "selected_total_speedup_at_horizon": 1.5626474354018016
+        },
+        {
+          "distribution": "wide_square",
+          "plans": {
+            "direct": {
+              "seconds": 0.018308500002603978,
+              "speedup": 1.0,
+              "native_row_blocks": 262144,
+              "break_even_batches": null
+            },
+            "entry_only": {
+              "seconds": 0.01564439997309819,
+              "speedup": 1.1702909689145589,
+              "native_row_blocks": 240000,
+              "break_even_batches": 2
+            },
+            "one_late": {
+              "seconds": 0.0027836000081151724,
+              "speedup": 6.577274015385926,
+              "native_row_blocks": 32768,
+              "break_even_batches": 1
+            },
+            "halfway": {
+              "seconds": 0.008879600034561008,
+              "speedup": 2.061860886903012,
+              "native_row_blocks": 131072,
+              "break_even_batches": 1
+            },
+            "progressive": {
+              "seconds": 0.0006386999739333987,
+              "speedup": 28.66525872836989,
+              "native_row_blocks": 3750,
+              "break_even_batches": 1
+            }
+          },
+          "numerical_gaps": {
+            "entry_only": 0.0,
+            "one_late": 0.0,
+            "halfway": 0.0,
+            "progressive": 0.0
+          },
+          "selected_numerical_pass": true,
+          "selected_break_even_batches": 12,
+          "selected_total_speedup_at_horizon": 1.696561244207177
+        }
+      ]
+    },
+    {
+      "training": "archived-default",
+      "family": "contracting",
+      "width": 4,
+      "seed": 17,
+      "schedule": "steady",
+      "status": "certified",
+      "certificate_seconds": 0.0059158000512979925,
+      "selection_seconds": 0.16318380000302568,
+      "selected_plan": "progressive",
+      "validation_seconds": {
+        "direct": 0.012918599997647107,
+        "entry_only": 0.00464629998896271,
+        "one_late": 0.002134600013960153,
+        "halfway": 0.007681199989747256,
+        "progressive": 0.0007264000014401972
+      },
+      "validation_errors": {
+        "entry_only": 5.551115123125783e-17,
+        "one_late": 5.551115123125783e-17,
+        "halfway": 5.551115123125783e-17,
+        "progressive": 5.551115123125783e-17
+      },
+      "results": [
+        {
+          "distribution": "unit_square",
+          "plans": {
+            "direct": {
+              "seconds": 0.008786300022620708,
+              "speedup": 1.0,
+              "native_row_blocks": 262144,
+              "break_even_batches": null
+            },
+            "entry_only": {
+              "seconds": 0.005230000009760261,
+              "speedup": 1.6799808807311007,
+              "native_row_blocks": 77696,
+              "break_even_batches": 2
+            },
+            "one_late": {
+              "seconds": 0.0016059000045061111,
+              "speedup": 5.471262219295468,
+              "native_row_blocks": 32768,
+              "break_even_batches": 1
+            },
+            "halfway": {
+              "seconds": 0.004601699998602271,
+              "speedup": 1.9093595899970608,
+              "native_row_blocks": 131072,
+              "break_even_batches": 2
+            },
+            "progressive": {
+              "seconds": 0.0006478000432252884,
+              "speedup": 13.563290269131791,
+              "native_row_blocks": 1214,
+              "break_even_batches": 1
+            }
+          },
+          "numerical_gaps": {
+            "entry_only": 5.551115123125783e-17,
+            "one_late": 5.551115123125783e-17,
+            "halfway": 5.551115123125783e-17,
+            "progressive": 5.551115123125783e-17
+          },
+          "selected_numerical_pass": true,
+          "selected_break_even_batches": 21,
+          "selected_total_speedup_at_horizon": 0.9652325968854022
+        },
+        {
+          "distribution": "wide_square",
+          "plans": {
+            "direct": {
+              "seconds": 0.011330400011502206,
+              "speedup": 1.0,
+              "native_row_blocks": 262144,
+              "break_even_batches": null
+            },
+            "entry_only": {
+              "seconds": 0.009346299979370087,
+              "speedup": 1.2122872191681826,
+              "native_row_blocks": 242496,
+              "break_even_batches": 3
+            },
+            "one_late": {
+              "seconds": 0.0010700999991968274,
+              "speedup": 10.588169348664923,
+              "native_row_blocks": 32768,
+              "break_even_batches": 1
+            },
+            "halfway": {
+              "seconds": 0.004822899994906038,
+              "speedup": 2.3492919246655353,
+              "native_row_blocks": 131072,
+              "break_even_batches": 1
+            },
+            "progressive": {
+              "seconds": 0.0014055999927222729,
+              "speedup": 8.06089931002222,
+              "native_row_blocks": 6309,
+              "break_even_batches": 1
+            }
+          },
+          "numerical_gaps": {
+            "entry_only": 5.551115123125783e-17,
+            "one_late": 5.551115123125783e-17,
+            "halfway": 5.551115123125783e-17,
+            "progressive": 5.551115123125783e-17
+          },
+          "selected_numerical_pass": true,
+          "selected_break_even_batches": 18,
+          "selected_total_speedup_at_horizon": 1.1490601989683866
+        }
+      ]
+    },
+    {
+      "training": "archived-default",
+      "family": "contracting",
+      "width": 4,
+      "seed": 17,
+      "schedule": "alternating",
+      "status": "certified",
+      "certificate_seconds": 0.0035445999819785357,
+      "selection_seconds": 0.21583290002308786,
+      "selected_plan": "progressive",
+      "validation_seconds": {
+        "direct": 0.021147800027392805,
+        "entry_only": 0.0035331000108271837,
+        "one_late": 0.003236600023228675,
+        "halfway": 0.007961600029375404,
+        "progressive": 0.0006637999904341996
+      },
+      "validation_errors": {
+        "entry_only": 0.0,
+        "one_late": 0.0,
+        "halfway": 0.0,
+        "progressive": 0.0
+      },
+      "results": [
+        {
+          "distribution": "unit_square",
+          "plans": {
+            "direct": {
+              "seconds": 0.024138899985700846,
+              "speedup": 1.0,
+              "native_row_blocks": 262144,
+              "break_even_batches": null
+            },
+            "entry_only": {
+              "seconds": 0.004867900046519935,
+              "speedup": 4.958791214901333,
+              "native_row_blocks": 18752,
+              "break_even_batches": 1
+            },
+            "one_late": {
+              "seconds": 0.0029645999893546104,
+              "speedup": 8.14238010941768,
+              "native_row_blocks": 32768,
+              "break_even_batches": 1
+            },
+            "halfway": {
+              "seconds": 0.012128200032748282,
+              "speedup": 1.9903118286737977,
+              "native_row_blocks": 131072,
+              "break_even_batches": 1
+            },
+            "progressive": {
+              "seconds": 0.0006847000331617892,
+              "speedup": 35.25470836365071,
+              "native_row_blocks": 293,
+              "break_even_batches": 1
+            }
+          },
+          "numerical_gaps": {
+            "entry_only": 0.0,
+            "one_late": 0.0,
+            "halfway": 0.0,
+            "progressive": 0.0
+          },
+          "selected_numerical_pass": true,
+          "selected_break_even_batches": 10,
+          "selected_total_speedup_at_horizon": 2.071372940619998
+        },
+        {
+          "distribution": "wide_square",
+          "plans": {
+            "direct": {
+              "seconds": 0.025458800024352968,
+              "speedup": 1.0,
+              "native_row_blocks": 262144,
+              "break_even_batches": null
+            },
+            "entry_only": {
+              "seconds": 0.020927100034896284,
+              "speedup": 1.2165469645531393,
+              "native_row_blocks": 230528,
+              "break_even_batches": 1
+            },
+            "one_late": {
+              "seconds": 0.0030836000223644078,
+              "speedup": 8.25619400691013,
+              "native_row_blocks": 32768,
+              "break_even_batches": 1
+            },
+            "halfway": {
+              "seconds": 0.01083939999807626,
+              "speedup": 2.348727792024587,
+              "native_row_blocks": 131072,
+              "break_even_batches": 1
+            },
+            "progressive": {
+              "seconds": 0.0014323000214062631,
+              "speedup": 17.77476760724821,
+              "native_row_blocks": 3656,
+              "break_even_batches": 1
+            }
+          },
+          "numerical_gaps": {
+            "entry_only": 0.0,
+            "one_late": 0.0,
+            "halfway": 0.0,
+            "progressive": 0.0
+          },
+          "selected_numerical_pass": true,
+          "selected_break_even_batches": 10,
+          "selected_total_speedup_at_horizon": 2.05293449853641
+        }
+      ]
+    },
+    {
+      "training": "archived-default",
+      "family": "contracting",
+      "width": 4,
+      "seed": 89,
+      "schedule": "steady",
+      "status": "certified",
+      "certificate_seconds": 0.004343400010839105,
+      "selection_seconds": 0.13010329997632653,
+      "selected_plan": "progressive",
+      "validation_seconds": {
+        "direct": 0.008007599972188473,
+        "entry_only": 0.0045065999729558825,
+        "one_late": 0.0010528999846428633,
+        "halfway": 0.004008200019598007,
+        "progressive": 0.000512500002514571
+      },
+      "validation_errors": {
+        "entry_only": 1.1102230246251565e-16,
+        "one_late": 1.1102230246251565e-16,
+        "halfway": 1.1102230246251565e-16,
+        "progressive": 1.1102230246251565e-16
+      },
+      "results": [
+        {
+          "distribution": "unit_square",
+          "plans": {
+            "direct": {
+              "seconds": 0.010407500027213246,
+              "speedup": 1.0,
+              "native_row_blocks": 262144,
+              "break_even_batches": null
+            },
+            "entry_only": {
+              "seconds": 0.004990900051780045,
+              "speedup": 2.0852952211498055,
+              "native_row_blocks": 126208,
+              "break_even_batches": 1
+            },
+            "one_late": {
+              "seconds": 0.0013835999998264015,
+              "speedup": 7.52204396394844,
+              "native_row_blocks": 32768,
+              "break_even_batches": 1
+            },
+            "halfway": {
+              "seconds": 0.003911899984814227,
+              "speedup": 2.660471910737639,
+              "native_row_blocks": 131072,
+              "break_even_batches": 1
+            },
+            "progressive": {
+              "seconds": 0.0006465999758802354,
+              "speedup": 16.0957321612102,
+              "native_row_blocks": 1972,
+              "break_even_batches": 1
+            }
+          },
+          "numerical_gaps": {
+            "entry_only": 1.1102230246251565e-16,
+            "one_late": 1.1102230246251565e-16,
+            "halfway": 1.1102230246251565e-16,
+            "progressive": 1.1102230246251565e-16
+          },
+          "selected_numerical_pass": true,
+          "selected_break_even_batches": 14,
+          "selected_total_speedup_at_horizon": 1.412347925743011
+        },
+        {
+          "distribution": "wide_square",
+          "plans": {
+            "direct": {
+              "seconds": 0.008085499983280897,
+              "speedup": 1.0,
+              "native_row_blocks": 262144,
+              "break_even_batches": null
+            },
+            "entry_only": {
+              "seconds": 0.01163359999191016,
+              "speedup": 0.6950127208175835,
+              "native_row_blocks": 249792,
+              "break_even_batches": null
+            },
+            "one_late": {
+              "seconds": 0.0010895999730564654,
+              "speedup": 7.420613237168178,
+              "native_row_blocks": 32768,
+              "break_even_batches": 1
+            },
+            "halfway": {
+              "seconds": 0.004309799987822771,
+              "speedup": 1.8760731370658197,
+              "native_row_blocks": 131072,
+              "break_even_batches": 2
+            },
+            "progressive": {
+              "seconds": 0.0008988999761641026,
+              "speedup": 8.994882854246304,
+              "native_row_blocks": 6869,
+              "break_even_batches": 1
+            }
+          },
+          "numerical_gaps": {
+            "entry_only": 1.1102230246251565e-16,
+            "one_late": 1.1102230246251565e-16,
+            "halfway": 1.1102230246251565e-16,
+            "progressive": 1.1102230246251565e-16
+          },
+          "selected_numerical_pass": true,
+          "selected_break_even_batches": 19,
+          "selected_total_speedup_at_horizon": 1.0609172934897853
+        }
+      ]
+    },
+    {
+      "training": "archived-default",
+      "family": "contracting",
+      "width": 4,
+      "seed": 89,
+      "schedule": "alternating",
+      "status": "certified",
+      "certificate_seconds": 0.0046440999722108245,
+      "selection_seconds": 0.24760240002069622,
+      "selected_plan": "progressive",
+      "validation_seconds": {
+        "direct": 0.017322600004263222,
+        "entry_only": 0.012841199990361929,
+        "one_late": 0.0020832999725826085,
+        "halfway": 0.008021599962376058,
+        "progressive": 0.0006016999832354486
+      },
+      "validation_errors": {
+        "entry_only": 1.1102230246251565e-16,
+        "one_late": 1.1102230246251565e-16,
+        "halfway": 1.1102230246251565e-16,
+        "progressive": 1.1102230246251565e-16
+      },
+      "results": [
+        {
+          "distribution": "unit_square",
+          "plans": {
+            "direct": {
+              "seconds": 0.01919289998477325,
+              "speedup": 1.0,
+              "native_row_blocks": 262144,
+              "break_even_batches": null
+            },
+            "entry_only": {
+              "seconds": 0.010120699997060001,
+              "speedup": 1.8964004456558008,
+              "native_row_blocks": 141248,
+              "break_even_batches": 1
+            },
+            "one_late": {
+              "seconds": 0.0021097999997437,
+              "speedup": 9.09702340842962,
+              "native_row_blocks": 32768,
+              "break_even_batches": 1
+            },
+            "halfway": {
+              "seconds": 0.009378799994010478,
+              "speedup": 2.046413186871485,
+              "native_row_blocks": 131072,
+              "break_even_batches": 1
+            },
+            "progressive": {
+              "seconds": 0.0005830000154674053,
+              "speedup": 32.920925344034224,
+              "native_row_blocks": 2207,
+              "break_even_batches": 1
+            }
+          },
+          "numerical_gaps": {
+            "entry_only": 1.1102230246251565e-16,
+            "one_late": 1.1102230246251565e-16,
+            "halfway": 1.1102230246251565e-16,
+            "progressive": 1.1102230246251565e-16
+          },
+          "selected_numerical_pass": true,
+          "selected_break_even_batches": 14,
+          "selected_total_speedup_at_horizon": 1.454522716400801
+        },
+        {
+          "distribution": "wide_square",
+          "plans": {
+            "direct": {
+              "seconds": 0.018955299980007112,
+              "speedup": 1.0,
+              "native_row_blocks": 262144,
+              "break_even_batches": null
+            },
+            "entry_only": {
+              "seconds": 0.016292299958877265,
+              "speedup": 1.1634514480982683,
+              "native_row_blocks": 251328,
+              "break_even_batches": 2
+            },
+            "one_late": {
+              "seconds": 0.0027279999922029674,
+              "speedup": 6.948423766196553,
+              "native_row_blocks": 32768,
+              "break_even_batches": 1
+            },
+            "halfway": {
+              "seconds": 0.009240299987141043,
+              "speedup": 2.0513727916177644,
+              "native_row_blocks": 131072,
+              "break_even_batches": 1
+            },
+            "progressive": {
+              "seconds": 0.0010081999935209751,
+              "speedup": 18.801130829022124,
+              "native_row_blocks": 4353,
+              "break_even_batches": 1
+            }
+          },
+          "numerical_gaps": {
+            "entry_only": 1.1102230246251565e-16,
+            "one_late": 1.1102230246251565e-16,
+            "halfway": 1.1102230246251565e-16,
+            "progressive": 1.1102230246251565e-16
+          },
+          "selected_numerical_pass": true,
+          "selected_break_even_batches": 15,
+          "selected_total_speedup_at_horizon": 1.3916717593130472
+        }
+      ]
+    },
+    {
+      "training": "centered",
+      "family": "contracting",
+      "width": 2,
+      "seed": 17,
+      "schedule": "steady",
+      "status": "certified",
+      "certificate_seconds": 0.002214199979789555,
+      "selection_seconds": 0.11200429999735206,
+      "selected_plan": "direct",
+      "validation_seconds": {
+        "direct": 0.0062541000079363585,
+        "entry_only": 0.006819100002758205,
+        "one_late": 0.0011190000222995877,
+        "halfway": 0.003808200010098517,
+        "progressive": 0.0009700999944470823
+      },
+      "validation_errors": {
+        "entry_only": 5.551115123125783e-17,
+        "one_late": 5.551115123125783e-17,
+        "halfway": 5.551115123125783e-17,
+        "progressive": 5.551115123125783e-17
+      },
+      "results": [
+        {
+          "distribution": "unit_square",
+          "plans": {
+            "direct": {
+              "seconds": 0.006526900047902018,
+              "speedup": 1.0,
+              "native_row_blocks": 262144,
+              "break_even_batches": null
+            },
+            "entry_only": {
+              "seconds": 0.006162799953017384,
+              "speedup": 1.0590803040274521,
+              "native_row_blocks": 199104,
+              "break_even_batches": 7
+            },
+            "one_late": {
+              "seconds": 0.0010318999993614852,
+              "speedup": 6.325128454250127,
+              "native_row_blocks": 32768,
+              "break_even_batches": 1
+            },
+            "halfway": {
+              "seconds": 0.003343600023072213,
+              "speedup": 1.952057663256289,
+              "native_row_blocks": 131072,
+              "break_even_batches": 1
+            },
+            "progressive": {
+              "seconds": 0.0008345000096596777,
+              "speedup": 7.821330104674043,
+              "native_row_blocks": 3768,
+              "break_even_batches": 1
+            }
+          },
+          "numerical_gaps": {
+            "entry_only": 5.551115123125783e-17,
+            "one_late": 5.551115123125783e-17,
+            "halfway": 5.551115123125783e-17,
+            "progressive": 5.551115123125783e-17
+          },
+          "selected_numerical_pass": true,
+          "selected_break_even_batches": null,
+          "selected_total_speedup_at_horizon": 0.5333382380417764
+        },
+        {
+          "distribution": "wide_square",
+          "plans": {
+            "direct": {
+              "seconds": 0.0063722999766469,
+              "speedup": 1.0,
+              "native_row_blocks": 262144,
+              "break_even_batches": null
+            },
+            "entry_only": {
+              "seconds": 0.0066621999721974134,
+              "speedup": 0.956485846002774,
+              "native_row_blocks": 258112,
+              "break_even_batches": null
+            },
+            "one_late": {
+              "seconds": 0.0008824999677017331,
+              "speedup": 7.2207367817157895,
+              "native_row_blocks": 32768,
+              "break_even_batches": 1
+            },
+            "halfway": {
+              "seconds": 0.0032865999964997172,
+              "speedup": 1.9388729944117034,
+              "native_row_blocks": 131072,
+              "break_even_batches": 1
+            },
+            "progressive": {
+              "seconds": 0.0010163999977521598,
+              "speedup": 6.269480510369628,
+              "native_row_blocks": 10459,
+              "break_even_batches": 1
+            }
+          },
+          "numerical_gaps": {
+            "entry_only": 5.551115123125783e-17,
+            "one_late": 5.551115123125783e-17,
+            "halfway": 5.551115123125783e-17,
+            "progressive": 5.551115123125783e-17
+          },
+          "selected_numerical_pass": true,
+          "selected_break_even_batches": null,
+          "selected_total_speedup_at_horizon": 0.5273674858794158
+        }
+      ]
+    },
+    {
+      "training": "centered",
+      "family": "contracting",
+      "width": 2,
+      "seed": 17,
+      "schedule": "alternating",
+      "status": "certified",
+      "certificate_seconds": 0.003272300004027784,
+      "selection_seconds": 0.1968520000227727,
+      "selected_plan": "progressive",
+      "validation_seconds": {
+        "direct": 0.012101200001779944,
+        "entry_only": 0.009112900006584823,
+        "one_late": 0.0016901000053621829,
+        "halfway": 0.0060048000304959714,
+        "progressive": 0.0005727999960072339
+      },
+      "validation_errors": {
+        "entry_only": 0.0,
+        "one_late": 0.0,
+        "halfway": 0.0,
+        "progressive": 0.0
+      },
+      "results": [
+        {
+          "distribution": "unit_square",
+          "plans": {
+            "direct": {
+              "seconds": 0.011457499989774078,
+              "speedup": 1.0,
+              "native_row_blocks": 262144,
+              "break_even_batches": null
+            },
+            "entry_only": {
+              "seconds": 0.008921000000555068,
+              "speedup": 1.2843291098600143,
+              "native_row_blocks": 186944,
+              "break_even_batches": 2
+            },
+            "one_late": {
+              "seconds": 0.0015938000287860632,
+              "speedup": 7.188793940793701,
+              "native_row_blocks": 32768,
+              "break_even_batches": 1
+            },
+            "halfway": {
+              "seconds": 0.005980900023132563,
+              "speedup": 1.9156815772642,
+              "native_row_blocks": 131072,
+              "break_even_batches": 1
+            },
+            "progressive": {
+              "seconds": 0.0005988999619148672,
+              "speedup": 19.13090786170854,
+              "native_row_blocks": 2921,
+              "break_even_batches": 1
+            }
+          },
+          "numerical_gaps": {
+            "entry_only": 0.0,
+            "one_late": 0.0,
+            "halfway": 0.0,
+            "progressive": 0.0
+          },
+          "selected_numerical_pass": true,
+          "selected_break_even_batches": 19,
+          "selected_total_speedup_at_horizon": 1.0803748973464757
+        },
+        {
+          "distribution": "wide_square",
+          "plans": {
+            "direct": {
+              "seconds": 0.011673400003928691,
+              "speedup": 1.0,
+              "native_row_blocks": 262144,
+              "break_even_batches": null
+            },
+            "entry_only": {
+              "seconds": 0.011273500043898821,
+              "speedup": 1.0354725647290253,
+              "native_row_blocks": 256384,
+              "break_even_batches": 9
+            },
+            "one_late": {
+              "seconds": 0.0015817999956198037,
+              "speedup": 7.379820480625714,
+              "native_row_blocks": 32768,
+              "break_even_batches": 1
+            },
+            "halfway": {
+              "seconds": 0.005800200044177473,
+              "speedup": 2.012585758252774,
+              "native_row_blocks": 131072,
+              "break_even_batches": 1
+            },
+            "progressive": {
+              "seconds": 0.0008004999835975468,
+              "speedup": 14.582636156301934,
+              "native_row_blocks": 5227,
+              "break_even_batches": 1
+            }
+          },
+          "numerical_gaps": {
+            "entry_only": 0.0,
+            "one_late": 0.0,
+            "halfway": 0.0,
+            "progressive": 0.0
+          },
+          "selected_numerical_pass": true,
+          "selected_break_even_batches": 19,
+          "selected_total_speedup_at_horizon": 1.0801987486668343
+        }
+      ]
+    },
+    {
+      "training": "centered",
+      "family": "contracting",
+      "width": 2,
+      "seed": 89,
+      "schedule": "steady",
+      "status": "certified",
+      "certificate_seconds": 0.001971400051843375,
+      "selection_seconds": 0.10340880003059283,
+      "selected_plan": "direct",
+      "validation_seconds": {
+        "direct": 0.005805700027849525,
+        "entry_only": 0.005085200013127178,
+        "one_late": 0.0008918999810703099,
+        "halfway": 0.002978999982587993,
+        "progressive": 0.000832199992146343
+      },
+      "validation_errors": {
+        "entry_only": 5.551115123125783e-17,
+        "one_late": 5.551115123125783e-17,
+        "halfway": 5.551115123125783e-17,
+        "progressive": 5.551115123125783e-17
+      },
+      "results": [
+        {
+          "distribution": "unit_square",
+          "plans": {
+            "direct": {
+              "seconds": 0.006063800014089793,
+              "speedup": 1.0,
+              "native_row_blocks": 262144,
+              "break_even_batches": null
+            },
+            "entry_only": {
+              "seconds": 0.008026299998164177,
+              "speedup": 0.7554913242062645,
+              "native_row_blocks": 212032,
+              "break_even_batches": null
+            },
+            "one_late": {
+              "seconds": 0.0008895000210031867,
+              "speedup": 6.817088106699515,
+              "native_row_blocks": 32768,
+              "break_even_batches": 1
+            },
+            "halfway": {
+              "seconds": 0.00301210000179708,
+              "speedup": 2.0131469773486956,
+              "native_row_blocks": 131072,
+              "break_even_batches": 1
+            },
+            "progressive": {
+              "seconds": 0.0006867999909445643,
+              "speedup": 8.82906245492254,
+              "native_row_blocks": 4469,
+              "break_even_batches": 1
+            }
+          },
+          "numerical_gaps": {
+            "entry_only": 5.551115123125783e-17,
+            "one_late": 5.551115123125783e-17,
+            "halfway": 5.551115123125783e-17,
+            "progressive": 5.551115123125783e-17
+          },
+          "selected_numerical_pass": true,
+          "selected_break_even_batches": null,
+          "selected_total_speedup_at_horizon": 0.5350658843080741
+        },
+        {
+          "distribution": "wide_square",
+          "plans": {
+            "direct": {
+              "seconds": 0.005842200014740229,
+              "speedup": 1.0,
+              "native_row_blocks": 262144,
+              "break_even_batches": null
+            },
+            "entry_only": {
+              "seconds": 0.005883699981495738,
+              "speedup": 0.9929466208532001,
+              "native_row_blocks": 259200,
+              "break_even_batches": null
+            },
+            "one_late": {
+              "seconds": 0.0008757000323385,
+              "speedup": 6.671462600199995,
+              "native_row_blocks": 32768,
+              "break_even_batches": 1
+            },
+            "halfway": {
+              "seconds": 0.0029776000301353633,
+              "speedup": 1.9620499582257993,
+              "native_row_blocks": 131072,
+              "break_even_batches": 1
+            },
+            "progressive": {
+              "seconds": 0.00102090003201738,
+              "speedup": 5.722597542871632,
+              "native_row_blocks": 11667,
+              "break_even_batches": 1
+            }
+          },
+          "numerical_gaps": {
+            "entry_only": 5.551115123125783e-17,
+            "one_late": 5.551115123125783e-17,
+            "halfway": 5.551115123125783e-17,
+            "progressive": 5.551115123125783e-17
+          },
+          "selected_numerical_pass": true,
+          "selected_break_even_batches": null,
+          "selected_total_speedup_at_horizon": 0.5257933208734867
+        }
+      ]
+    },
+    {
+      "training": "centered",
+      "family": "contracting",
+      "width": 2,
+      "seed": 89,
+      "schedule": "alternating",
+      "status": "certified",
+      "certificate_seconds": 0.003623099997639656,
+      "selection_seconds": 0.2040567999938503,
+      "selected_plan": "progressive",
+      "validation_seconds": {
+        "direct": 0.012726400047540665,
+        "entry_only": 0.010953999997582287,
+        "one_late": 0.001589299994520843,
+        "halfway": 0.005958399968221784,
+        "progressive": 0.0006631000433117151
+      },
+      "validation_errors": {
+        "entry_only": 5.551115123125783e-17,
+        "one_late": 5.551115123125783e-17,
+        "halfway": 5.551115123125783e-17,
+        "progressive": 5.551115123125783e-17
+      },
+      "results": [
+        {
+          "distribution": "unit_square",
+          "plans": {
+            "direct": {
+              "seconds": 0.012070099997799844,
+              "speedup": 1.0,
+              "native_row_blocks": 262144,
+              "break_even_batches": null
+            },
+            "entry_only": {
+              "seconds": 0.01064229995245114,
+              "speedup": 1.1341627328423356,
+              "native_row_blocks": 218048,
+              "break_even_batches": 3
+            },
+            "one_late": {
+              "seconds": 0.0016151999589055777,
+              "speedup": 7.472820892082158,
+              "native_row_blocks": 32768,
+              "break_even_batches": 1
+            },
+            "halfway": {
+              "seconds": 0.006010400014929473,
+              "speedup": 2.0082024437339343,
+              "native_row_blocks": 131072,
+              "break_even_batches": 1
+            },
+            "progressive": {
+              "seconds": 0.0007495000027120113,
+              "speedup": 16.104202740660526,
+              "native_row_blocks": 3435,
+              "break_even_batches": 1
+            }
+          },
+          "numerical_gaps": {
+            "entry_only": 5.551115123125783e-17,
+            "one_late": 5.551115123125783e-17,
+            "halfway": 5.551115123125783e-17,
+            "progressive": 5.551115123125783e-17
+          },
+          "selected_numerical_pass": true,
+          "selected_break_even_batches": 19,
+          "selected_total_speedup_at_horizon": 1.0841249756092748
+        },
+        {
+          "distribution": "wide_square",
+          "plans": {
+            "direct": {
+              "seconds": 0.011637100018560886,
+              "speedup": 1.0,
+              "native_row_blocks": 262144,
+              "break_even_batches": null
+            },
+            "entry_only": {
+              "seconds": 0.011357699986547232,
+              "speedup": 1.024600053914489,
+              "native_row_blocks": 258816,
+              "break_even_batches": 13
+            },
+            "one_late": {
+              "seconds": 0.001583100005518645,
+              "speedup": 7.350830634826771,
+              "native_row_blocks": 32768,
+              "break_even_batches": 1
+            },
+            "halfway": {
+              "seconds": 0.006451799999922514,
+              "speedup": 1.8036981956509266,
+              "native_row_blocks": 131072,
+              "break_even_batches": 1
+            },
+            "progressive": {
+              "seconds": 0.0008924000430852175,
+              "speedup": 13.040227988256195,
+              "native_row_blocks": 6214,
+              "break_even_batches": 1
+            }
+          },
+          "numerical_gaps": {
+            "entry_only": 5.551115123125783e-17,
+            "one_late": 5.551115123125783e-17,
+            "halfway": 5.551115123125783e-17,
+            "progressive": 5.551115123125783e-17
+          },
+          "selected_numerical_pass": true,
+          "selected_break_even_batches": 20,
+          "selected_total_speedup_at_horizon": 1.0319876143516247
+        }
+      ]
+    },
+    {
+      "training": "centered",
+      "family": "contracting",
+      "width": 2,
+      "seed": 131,
+      "schedule": "steady",
+      "status": "certified",
+      "certificate_seconds": 0.0028182999812997878,
+      "selection_seconds": 0.13222820003284141,
+      "selected_plan": "progressive",
+      "validation_seconds": {
+        "direct": 0.00873250002041459,
+        "entry_only": 0.007854200026486069,
+        "one_late": 0.001535199990030378,
+        "halfway": 0.004273900005500764,
+        "progressive": 0.0010341000161133707
+      },
+      "validation_errors": {
+        "entry_only": 1.1102230246251565e-16,
+        "one_late": 1.1102230246251565e-16,
+        "halfway": 1.1102230246251565e-16,
+        "progressive": 1.1102230246251565e-16
+      },
+      "results": [
+        {
+          "distribution": "unit_square",
+          "plans": {
+            "direct": {
+              "seconds": 0.005705899966415018,
+              "speedup": 1.0,
+              "native_row_blocks": 262144,
+              "break_even_batches": null
+            },
+            "entry_only": {
+              "seconds": 0.0058382999850437045,
+              "speedup": 0.9773221624500517,
+              "native_row_blocks": 204224,
+              "break_even_batches": null
+            },
+            "one_late": {
+              "seconds": 0.0008720000041648746,
+              "speedup": 6.543463232984306,
+              "native_row_blocks": 32768,
+              "break_even_batches": 1
+            },
+            "halfway": {
+              "seconds": 0.003146699978969991,
+              "speedup": 1.8132964707625954,
+              "native_row_blocks": 131072,
+              "break_even_batches": 2
+            },
+            "progressive": {
+              "seconds": 0.0006898999563418329,
+              "speedup": 8.270619404979131,
+              "native_row_blocks": 4128,
+              "break_even_batches": 1
+            }
+          },
+          "numerical_gaps": {
+            "entry_only": 1.1102230246251565e-16,
+            "one_late": 1.1102230246251565e-16,
+            "halfway": 1.1102230246251565e-16,
+            "progressive": 1.1102230246251565e-16
+          },
+          "selected_numerical_pass": true,
+          "selected_break_even_batches": 27,
+          "selected_total_speedup_at_horizon": 0.7666927564465359
+        },
+        {
+          "distribution": "wide_square",
+          "plans": {
+            "direct": {
+              "seconds": 0.005849300010595471,
+              "speedup": 1.0,
+              "native_row_blocks": 262144,
+              "break_even_batches": null
+            },
+            "entry_only": {
+              "seconds": 0.006057299964595586,
+              "speedup": 0.9656612756152315,
+              "native_row_blocks": 258816,
+              "break_even_batches": null
+            },
+            "one_late": {
+              "seconds": 0.0008937999955378473,
+              "speedup": 6.544305258220139,
+              "native_row_blocks": 32768,
+              "break_even_batches": 1
+            },
+            "halfway": {
+              "seconds": 0.0030122000025585294,
+              "speedup": 1.941869731633736,
+              "native_row_blocks": 131072,
+              "break_even_batches": 1
+            },
+            "progressive": {
+              "seconds": 0.0011169000063091516,
+              "speedup": 5.237084768156423,
+              "native_row_blocks": 10622,
+              "break_even_batches": 1
+            }
+          },
+          "numerical_gaps": {
+            "entry_only": 1.1102230246251565e-16,
+            "one_late": 1.1102230246251565e-16,
+            "halfway": 1.1102230246251565e-16,
+            "progressive": 1.1102230246251565e-16
+          },
+          "selected_numerical_pass": true,
+          "selected_break_even_batches": 29,
+          "selected_total_speedup_at_horizon": 0.7433133511089373
+        }
+      ]
+    },
+    {
+      "training": "centered",
+      "family": "contracting",
+      "width": 2,
+      "seed": 131,
+      "schedule": "alternating",
+      "status": "certified",
+      "certificate_seconds": 0.0050060999928973615,
+      "selection_seconds": 0.18941749999066815,
+      "selected_plan": "progressive",
+      "validation_seconds": {
+        "direct": 0.011799400032032281,
+        "entry_only": 0.009774799982551485,
+        "one_late": 0.0016482000355608761,
+        "halfway": 0.006069199997000396,
+        "progressive": 0.0006947999936528504
+      },
+      "validation_errors": {
+        "entry_only": 5.551115123125783e-17,
+        "one_late": 5.551115123125783e-17,
+        "halfway": 5.551115123125783e-17,
+        "progressive": 5.551115123125783e-17
+      },
+      "results": [
+        {
+          "distribution": "unit_square",
+          "plans": {
+            "direct": {
+              "seconds": 0.01163049996830523,
+              "speedup": 1.0,
+              "native_row_blocks": 262144,
+              "break_even_batches": null
+            },
+            "entry_only": {
+              "seconds": 0.009966399986296892,
+              "speedup": 1.166971021060399,
+              "native_row_blocks": 210560,
+              "break_even_batches": 4
+            },
+            "one_late": {
+              "seconds": 0.0016729000490158796,
+              "speedup": 6.95229818132119,
+              "native_row_blocks": 32768,
+              "break_even_batches": 1
+            },
+            "halfway": {
+              "seconds": 0.006108099943958223,
+              "speedup": 1.9041109469417645,
+              "native_row_blocks": 131072,
+              "break_even_batches": 1
+            },
+            "progressive": {
+              "seconds": 0.0005865000421181321,
+              "speedup": 19.830348053005988,
+              "native_row_blocks": 3290,
+              "break_even_batches": 1
+            }
+          },
+          "numerical_gaps": {
+            "entry_only": 5.551115123125783e-17,
+            "one_late": 5.551115123125783e-17,
+            "halfway": 5.551115123125783e-17,
+            "progressive": 5.551115123125783e-17
+          },
+          "selected_numerical_pass": true,
+          "selected_break_even_batches": 18,
+          "selected_total_speedup_at_horizon": 1.1283334292206504
+        },
+        {
+          "distribution": "wide_square",
+          "plans": {
+            "direct": {
+              "seconds": 0.012585599964950234,
+              "speedup": 1.0,
+              "native_row_blocks": 262144,
+              "break_even_batches": null
+            },
+            "entry_only": {
+              "seconds": 0.012487800035160035,
+              "speedup": 1.007831638039914,
+              "native_row_blocks": 259648,
+              "break_even_batches": 52
+            },
+            "one_late": {
+              "seconds": 0.0025817000423558056,
+              "speedup": 4.8749272798809935,
+              "native_row_blocks": 32768,
+              "break_even_batches": 1
+            },
+            "halfway": {
+              "seconds": 0.00739620003150776,
+              "speedup": 1.701630555060121,
+              "native_row_blocks": 131072,
+              "break_even_batches": 1
+            },
+            "progressive": {
+              "seconds": 0.0008435000199824572,
+              "speedup": 14.92068721612121,
+              "native_row_blocks": 5693,
+              "break_even_batches": 1
+            }
+          },
+          "numerical_gaps": {
+            "entry_only": 5.551115123125783e-17,
+            "one_late": 5.551115123125783e-17,
+            "halfway": 5.551115123125783e-17,
+            "progressive": 5.551115123125783e-17
+          },
+          "selected_numerical_pass": true,
+          "selected_break_even_batches": 17,
+          "selected_total_speedup_at_horizon": 1.1912902181726508
+        }
+      ]
+    },
+    {
+      "training": "centered",
+      "family": "contracting",
+      "width": 4,
+      "seed": 17,
+      "schedule": "steady",
+      "status": "certified",
+      "certificate_seconds": 0.0023686999920755625,
+      "selection_seconds": 0.16795219999039546,
+      "selected_plan": "progressive",
+      "validation_seconds": {
+        "direct": 0.011499200016260147,
+        "entry_only": 0.008243200019933283,
+        "one_late": 0.0017324999789707363,
+        "halfway": 0.00624650000827387,
+        "progressive": 0.001574499998241663
+      },
+      "validation_errors": {
+        "entry_only": 1.1102230246251565e-16,
+        "one_late": 1.1102230246251565e-16,
+        "halfway": 1.1102230246251565e-16,
+        "progressive": 1.1102230246251565e-16
+      },
+      "results": [
+        {
+          "distribution": "unit_square",
+          "plans": {
+            "direct": {
+              "seconds": 0.007143299968447536,
+              "speedup": 1.0,
+              "native_row_blocks": 262144,
+              "break_even_batches": null
+            },
+            "entry_only": {
+              "seconds": 0.007093499996699393,
+              "speedup": 1.0070205077565821,
+              "native_row_blocks": 249920,
+              "break_even_batches": 48
+            },
+            "one_late": {
+              "seconds": 0.0010568000143393874,
+              "speedup": 6.7593677815313615,
+              "native_row_blocks": 32768,
+              "break_even_batches": 1
+            },
+            "halfway": {
+              "seconds": 0.003844299993943423,
+              "speedup": 1.8581536247695514,
+              "native_row_blocks": 131072,
+              "break_even_batches": 1
+            },
+            "progressive": {
+              "seconds": 0.001045099983457476,
+              "speedup": 6.835039787117354,
+              "native_row_blocks": 8735,
+              "break_even_batches": 1
+            }
+          },
+          "numerical_gaps": {
+            "entry_only": 1.1102230246251565e-16,
+            "one_late": 1.1102230246251565e-16,
+            "halfway": 1.1102230246251565e-16,
+            "progressive": 1.1102230246251565e-16
+          },
+          "selected_numerical_pass": true,
+          "selected_break_even_batches": 28,
+          "selected_total_speedup_at_horizon": 0.7471176288469172
+        },
+        {
+          "distribution": "wide_square",
+          "plans": {
+            "direct": {
+              "seconds": 0.008837500005029142,
+              "speedup": 1.0,
+              "native_row_blocks": 262144,
+              "break_even_batches": null
+            },
+            "entry_only": {
+              "seconds": 0.008740600023884326,
+              "speedup": 1.0110861932682,
+              "native_row_blocks": 261504,
+              "break_even_batches": 25
+            },
+            "one_late": {
+              "seconds": 0.0011082999990321696,
+              "speedup": 7.9739240392913,
+              "native_row_blocks": 32768,
+              "break_even_batches": 1
+            },
+            "halfway": {
+              "seconds": 0.004340799991041422,
+              "speedup": 2.035915044062856,
+              "native_row_blocks": 131072,
+              "break_even_batches": 1
+            },
+            "progressive": {
+              "seconds": 0.001679499982856214,
+              "speedup": 5.261982789663262,
+              "native_row_blocks": 16258,
+              "break_even_batches": 1
+            }
+          },
+          "numerical_gaps": {
+            "entry_only": 1.1102230246251565e-16,
+            "one_late": 1.1102230246251565e-16,
+            "halfway": 1.1102230246251565e-16,
+            "progressive": 1.1102230246251565e-16
+          },
+          "selected_numerical_pass": true,
+          "selected_break_even_batches": 24,
+          "selected_total_speedup_at_horizon": 0.8668001583680994
+        }
+      ]
+    },
+    {
+      "training": "centered",
+      "family": "contracting",
+      "width": 4,
+      "seed": 17,
+      "schedule": "alternating",
+      "status": "certified",
+      "certificate_seconds": 0.006216499954462051,
+      "selection_seconds": 0.2646625000052154,
+      "selected_plan": "progressive",
+      "validation_seconds": {
+        "direct": 0.01490329997614026,
+        "entry_only": 0.01509910001186654,
+        "one_late": 0.002487699966877699,
+        "halfway": 0.007930100022349507,
+        "progressive": 0.0012387000024318695
+      },
+      "validation_errors": {
+        "entry_only": 5.551115123125783e-17,
+        "one_late": 5.551115123125783e-17,
+        "halfway": 5.551115123125783e-17,
+        "progressive": 5.551115123125783e-17
+      },
+      "results": [
+        {
+          "distribution": "unit_square",
+          "plans": {
+            "direct": {
+              "seconds": 0.014259799965657294,
+              "speedup": 1.0,
+              "native_row_blocks": 262144,
+              "break_even_batches": null
+            },
+            "entry_only": {
+              "seconds": 0.014089200005400926,
+              "speedup": 1.0121085626005004,
+              "native_row_blocks": 238272,
+              "break_even_batches": 37
+            },
+            "one_late": {
+              "seconds": 0.001963999995496124,
+              "speedup": 7.260590630528561,
+              "native_row_blocks": 32768,
+              "break_even_batches": 1
+            },
+            "halfway": {
+              "seconds": 0.00727030000416562,
+              "speedup": 1.9613771037628356,
+              "native_row_blocks": 131072,
+              "break_even_batches": 1
+            },
+            "progressive": {
+              "seconds": 0.000818000000435859,
+              "speedup": 17.43251828613591,
+              "native_row_blocks": 4248,
+              "break_even_batches": 1
+            }
+          },
+          "numerical_gaps": {
+            "entry_only": 5.551115123125783e-17,
+            "one_late": 5.551115123125783e-17,
+            "halfway": 5.551115123125783e-17,
+            "progressive": 5.551115123125783e-17
+          },
+          "selected_numerical_pass": true,
+          "selected_break_even_batches": 21,
+          "selected_total_speedup_at_horizon": 0.992887453808593
+        },
+        {
+          "distribution": "wide_square",
+          "plans": {
+            "direct": {
+              "seconds": 0.014693600009195507,
+              "speedup": 1.0,
+              "native_row_blocks": 262144,
+              "break_even_batches": null
+            },
+            "entry_only": {
+              "seconds": 0.015543800021987408,
+              "speedup": 0.9453029496269088,
+              "native_row_blocks": 260992,
+              "break_even_batches": null
+            },
+            "one_late": {
+              "seconds": 0.00193349999608472,
+              "speedup": 7.5994828233512335,
+              "native_row_blocks": 32768,
+              "break_even_batches": 1
+            },
+            "halfway": {
+              "seconds": 0.0073856000090017915,
+              "speedup": 1.9894930664111927,
+              "native_row_blocks": 131072,
+              "break_even_batches": 1
+            },
+            "progressive": {
+              "seconds": 0.001146299997344613,
+              "speedup": 12.818284954403746,
+              "native_row_blocks": 7362,
+              "break_even_batches": 1
+            }
+          },
+          "numerical_gaps": {
+            "entry_only": 5.551115123125783e-17,
+            "one_late": 5.551115123125783e-17,
+            "halfway": 5.551115123125783e-17,
+            "progressive": 5.551115123125783e-17
+          },
+          "selected_numerical_pass": true,
+          "selected_break_even_batches": 20,
+          "selected_total_speedup_at_horizon": 1.000228043353114
+        }
+      ]
+    },
+    {
+      "training": "centered",
+      "family": "contracting",
+      "width": 4,
+      "seed": 89,
+      "schedule": "steady",
+      "status": "certified",
+      "certificate_seconds": 0.003268199972808361,
+      "selection_seconds": 0.1360608000541106,
+      "selected_plan": "direct",
+      "validation_seconds": {
+        "direct": 0.007192699995357543,
+        "entry_only": 0.0074207999859936535,
+        "one_late": 0.0011035000206902623,
+        "halfway": 0.003718600026331842,
+        "progressive": 0.0011763999937102199
+      },
+      "validation_errors": {
+        "entry_only": 5.551115123125783e-17,
+        "one_late": 5.551115123125783e-17,
+        "halfway": 5.551115123125783e-17,
+        "progressive": 5.551115123125783e-17
+      },
+      "results": [
+        {
+          "distribution": "unit_square",
+          "plans": {
+            "direct": {
+              "seconds": 0.007516300014685839,
+              "speedup": 1.0,
+              "native_row_blocks": 262144,
+              "break_even_batches": null
+            },
+            "entry_only": {
+              "seconds": 0.0075867000268772244,
+              "speedup": 0.9907206015867267,
+              "native_row_blocks": 259456,
+              "break_even_batches": null
+            },
+            "one_late": {
+              "seconds": 0.001068500045221299,
+              "speedup": 7.034440520897802,
+              "native_row_blocks": 32768,
+              "break_even_batches": 1
+            },
+            "halfway": {
+              "seconds": 0.004753800050821155,
+              "speedup": 1.5811140423096885,
+              "native_row_blocks": 131072,
+              "break_even_batches": 2
+            },
+            "progressive": {
+              "seconds": 0.0011358000338077545,
+              "speedup": 6.617626158618382,
+              "native_row_blocks": 13719,
+              "break_even_batches": 1
+            }
+          },
+          "numerical_gaps": {
+            "entry_only": 5.551115123125783e-17,
+            "one_late": 5.551115123125783e-17,
+            "halfway": 5.551115123125783e-17,
+            "progressive": 5.551115123125783e-17
+          },
+          "selected_numerical_pass": true,
+          "selected_break_even_batches": null,
+          "selected_total_speedup_at_horizon": 0.5189829284055594
+        },
+        {
+          "distribution": "wide_square",
+          "plans": {
+            "direct": {
+              "seconds": 0.007095100008882582,
+              "speedup": 1.0,
+              "native_row_blocks": 262144,
+              "break_even_batches": null
+            },
+            "entry_only": {
+              "seconds": 0.007344399986322969,
+              "speedup": 0.9660557733913399,
+              "native_row_blocks": 262080,
+              "break_even_batches": null
+            },
+            "one_late": {
+              "seconds": 0.0010466999956406653,
+              "speedup": 6.778542121364781,
+              "native_row_blocks": 32768,
+              "break_even_batches": 1
+            },
+            "halfway": {
+              "seconds": 0.0036942000151611865,
+              "speedup": 1.9206052676530583,
+              "native_row_blocks": 131072,
+              "break_even_batches": 1
+            },
+            "progressive": {
+              "seconds": 0.0016009000246413052,
+              "speedup": 4.431944468532504,
+              "native_row_blocks": 24305,
+              "break_even_batches": 1
+            }
+          },
+          "numerical_gaps": {
+            "entry_only": 5.551115123125783e-17,
+            "one_late": 5.551115123125783e-17,
+            "halfway": 5.551115123125783e-17,
+            "progressive": 5.551115123125783e-17
+          },
+          "selected_numerical_pass": true,
+          "selected_break_even_batches": null,
+          "selected_total_speedup_at_horizon": 0.5045745315218825
+        }
+      ]
+    },
+    {
+      "training": "centered",
+      "family": "contracting",
+      "width": 4,
+      "seed": 89,
+      "schedule": "alternating",
+      "status": "certified",
+      "certificate_seconds": 0.003989299992099404,
+      "selection_seconds": 0.25907890003873035,
+      "selected_plan": "progressive",
+      "validation_seconds": {
+        "direct": 0.015315999975427985,
+        "entry_only": 0.016179499973077327,
+        "one_late": 0.001944800023920834,
+        "halfway": 0.007451699988450855,
+        "progressive": 0.0010038999607786536
+      },
+      "validation_errors": {
+        "entry_only": 5.551115123125783e-17,
+        "one_late": 5.551115123125783e-17,
+        "halfway": 5.551115123125783e-17,
+        "progressive": 5.551115123125783e-17
+      },
+      "results": [
+        {
+          "distribution": "unit_square",
+          "plans": {
+            "direct": {
+              "seconds": 0.01443219999782741,
+              "speedup": 1.0,
+              "native_row_blocks": 262144,
+              "break_even_batches": null
+            },
+            "entry_only": {
+              "seconds": 0.014526899962220341,
+              "speedup": 0.9934810617103984,
+              "native_row_blocks": 259776,
+              "break_even_batches": null
+            },
+            "one_late": {
+              "seconds": 0.0019281000131741166,
+              "speedup": 7.485192624457554,
+              "native_row_blocks": 32768,
+              "break_even_batches": 1
+            },
+            "halfway": {
+              "seconds": 0.008640299958642572,
+              "speedup": 1.6703355285011159,
+              "native_row_blocks": 131072,
+              "break_even_batches": 1
+            },
+            "progressive": {
+              "seconds": 0.001006699982099235,
+              "speedup": 14.336148062437099,
+              "native_row_blocks": 7101,
+              "break_even_batches": 1
+            }
+          },
+          "numerical_gaps": {
+            "entry_only": 5.551115123125783e-17,
+            "one_late": 5.551115123125783e-17,
+            "halfway": 5.551115123125783e-17,
+            "progressive": 5.551115123125783e-17
+          },
+          "selected_numerical_pass": true,
+          "selected_break_even_batches": 20,
+          "selected_total_speedup_at_horizon": 1.019215247233322
+        },
+        {
+          "distribution": "wide_square",
+          "plans": {
+            "direct": {
+              "seconds": 0.014338699984364212,
+              "speedup": 1.0,
+              "native_row_blocks": 262144,
+              "break_even_batches": null
+            },
+            "entry_only": {
+              "seconds": 0.014999300008639693,
+              "speedup": 0.9559579431110137,
+              "native_row_blocks": 262016,
+              "break_even_batches": null
+            },
+            "one_late": {
+              "seconds": 0.0019257999956607819,
+              "speedup": 7.445581065880264,
+              "native_row_blocks": 32768,
+              "break_even_batches": 1
+            },
+            "halfway": {
+              "seconds": 0.007207799993921071,
+              "speedup": 1.989331002033521,
+              "native_row_blocks": 131072,
+              "break_even_batches": 1
+            },
+            "progressive": {
+              "seconds": 0.0014629000215791166,
+              "speedup": 9.801558392819222,
+              "native_row_blocks": 12271,
+              "break_even_batches": 1
+            }
+          },
+          "numerical_gaps": {
+            "entry_only": 5.551115123125783e-17,
+            "one_late": 5.551115123125783e-17,
+            "halfway": 5.551115123125783e-17,
+            "progressive": 5.551115123125783e-17
+          },
+          "selected_numerical_pass": true,
+          "selected_break_even_batches": 21,
+          "selected_total_speedup_at_horizon": 0.9810068315246968
+        }
+      ]
+    },
+    {
+      "training": "centered",
+      "family": "contracting",
+      "width": 4,
+      "seed": 131,
+      "schedule": "steady",
+      "status": "certified",
+      "certificate_seconds": 0.004047799971885979,
+      "selection_seconds": 0.14402850001351908,
+      "selected_plan": "direct",
+      "validation_seconds": {
+        "direct": 0.007235900033265352,
+        "entry_only": 0.007121200032997876,
+        "one_late": 0.0010744999744929373,
+        "halfway": 0.004231300030369312,
+        "progressive": 0.0010387999936938286
+      },
+      "validation_errors": {
+        "entry_only": 1.1102230246251565e-16,
+        "one_late": 1.1102230246251565e-16,
+        "halfway": 1.1102230246251565e-16,
+        "progressive": 1.1102230246251565e-16
+      },
+      "results": [
+        {
+          "distribution": "unit_square",
+          "plans": {
+            "direct": {
+              "seconds": 0.007511999981943518,
+              "speedup": 1.0,
+              "native_row_blocks": 262144,
+              "break_even_batches": null
+            },
+            "entry_only": {
+              "seconds": 0.007334200025070459,
+              "speedup": 1.0242425835490288,
+              "native_row_blocks": 249408,
+              "break_even_batches": 23
+            },
+            "one_late": {
+              "seconds": 0.0010568000143393874,
+              "speedup": 7.108251211218348,
+              "native_row_blocks": 32768,
+              "break_even_batches": 1
+            },
+            "halfway": {
+              "seconds": 0.0038524999981746078,
+              "speedup": 1.9499026568469449,
+              "native_row_blocks": 131072,
+              "break_even_batches": 2
+            },
+            "progressive": {
+              "seconds": 0.001005800033453852,
+              "speedup": 7.468681380082876,
+              "native_row_blocks": 8604,
+              "break_even_batches": 1
+            }
+          },
+          "numerical_gaps": {
+            "entry_only": 1.1102230246251565e-16,
+            "one_late": 1.1102230246251565e-16,
+            "halfway": 1.1102230246251565e-16,
+            "progressive": 1.1102230246251565e-16
+          },
+          "selected_numerical_pass": true,
+          "selected_break_even_batches": null,
+          "selected_total_speedup_at_horizon": 0.5036265193289646
+        },
+        {
+          "distribution": "wide_square",
+          "plans": {
+            "direct": {
+              "seconds": 0.007110299949999899,
+              "speedup": 1.0,
+              "native_row_blocks": 262144,
+              "break_even_batches": null
+            },
+            "entry_only": {
+              "seconds": 0.007420399982947856,
+              "speedup": 0.9582097954745606,
+              "native_row_blocks": 261696,
+              "break_even_batches": null
+            },
+            "one_late": {
+              "seconds": 0.0010608999873511493,
+              "speedup": 6.702139725491812,
+              "native_row_blocks": 32768,
+              "break_even_batches": 1
+            },
+            "halfway": {
+              "seconds": 0.00381649995688349,
+              "speedup": 1.863042062184664,
+              "native_row_blocks": 131072,
+              "break_even_batches": 2
+            },
+            "progressive": {
+              "seconds": 0.0013022000202909112,
+              "speedup": 5.4602210407057585,
+              "native_row_blocks": 15203,
+              "break_even_batches": 1
+            }
+          },
+          "numerical_gaps": {
+            "entry_only": 5.551115123125783e-17,
+            "one_late": 1.1102230246251565e-16,
+            "halfway": 1.1102230246251565e-16,
+            "progressive": 1.1102230246251565e-16
+          },
+          "selected_numerical_pass": true,
+          "selected_break_even_batches": null,
+          "selected_total_speedup_at_horizon": 0.4898886342606404
+        }
+      ]
+    },
+    {
+      "training": "centered",
+      "family": "contracting",
+      "width": 4,
+      "seed": 131,
+      "schedule": "alternating",
+      "status": "certified",
+      "certificate_seconds": 0.005922499985899776,
+      "selection_seconds": 0.2583500000182539,
+      "selected_plan": "progressive",
+      "validation_seconds": {
+        "direct": 0.016109800024423748,
+        "entry_only": 0.014554600056726485,
+        "one_late": 0.001966400013770908,
+        "halfway": 0.008068199967965484,
+        "progressive": 0.0011897000367753208
+      },
+      "validation_errors": {
+        "entry_only": 0.0,
+        "one_late": 0.0,
+        "halfway": 0.0,
+        "progressive": 0.0
+      },
+      "results": [
+        {
+          "distribution": "unit_square",
+          "plans": {
+            "direct": {
+              "seconds": 0.014544199977535754,
+              "speedup": 1.0,
+              "native_row_blocks": 262144,
+              "break_even_batches": null
+            },
+            "entry_only": {
+              "seconds": 0.016550300002563745,
+              "speedup": 0.8787876941978554,
+              "native_row_blocks": 261696,
+              "break_even_batches": null
+            },
+            "one_late": {
+              "seconds": 0.001953599974513054,
+              "speedup": 7.444819905447112,
+              "native_row_blocks": 32768,
+              "break_even_batches": 1
+            },
+            "halfway": {
+              "seconds": 0.007785000023432076,
+              "speedup": 1.8682337744070852,
+              "native_row_blocks": 131072,
+              "break_even_batches": 1
+            },
+            "progressive": {
+              "seconds": 0.0012163000064902008,
+              "speedup": 11.95774060669869,
+              "native_row_blocks": 8142,
+              "break_even_batches": 1
+            }
+          },
+          "numerical_gaps": {
+            "entry_only": 0.0,
+            "one_late": 0.0,
+            "halfway": 0.0,
+            "progressive": 0.0
+          },
+          "selected_numerical_pass": true,
+          "selected_break_even_batches": 20,
+          "selected_total_speedup_at_horizon": 1.0079193045552783
+        },
+        {
+          "distribution": "wide_square",
+          "plans": {
+            "direct": {
+              "seconds": 0.01462189998710528,
+              "speedup": 1.0,
+              "native_row_blocks": 262144,
+              "break_even_batches": null
+            },
+            "entry_only": {
+              "seconds": 0.015572900010738522,
+              "speedup": 0.9389323746394399,
+              "native_row_blocks": 262080,
+              "break_even_batches": null
+            },
+            "one_late": {
+              "seconds": 0.0019272000063210726,
+              "speedup": 7.58712118054511,
+              "native_row_blocks": 32768,
+              "break_even_batches": 1
+            },
+            "halfway": {
+              "seconds": 0.007297900039702654,
+              "speedup": 2.003576358617956,
+              "native_row_blocks": 131072,
+              "break_even_batches": 1
+            },
+            "progressive": {
+              "seconds": 0.001605799945537001,
+              "speedup": 9.105679712933059,
+              "native_row_blocks": 14348,
+              "break_even_batches": 1
+            }
+          },
+          "numerical_gaps": {
+            "entry_only": 0.0,
+            "one_late": 0.0,
+            "halfway": 0.0,
+            "progressive": 0.0
+          },
+          "selected_numerical_pass": true,
+          "selected_break_even_batches": 21,
+          "selected_total_speedup_at_horizon": 0.9866712129949331
+        }
+      ]
+    },
+    {
+      "training": "centered",
+      "family": "folding",
+      "width": 2,
+      "seed": 17,
+      "schedule": "steady",
+      "status": "certified",
+      "certificate_seconds": 0.005363400036003441,
+      "selection_seconds": 0.21301230002427474,
+      "selected_plan": "direct",
+      "validation_seconds": {
+        "direct": 0.011034399969503284,
+        "entry_only": 0.009924300014972687,
+        "one_late": 0.00329660001443699,
+        "halfway": 0.0059223000425845385,
+        "progressive": 0.003061999974306673
+      },
+      "validation_errors": {
+        "entry_only": 5.551115123125783e-17,
+        "one_late": 5.551115123125783e-17,
+        "halfway": 5.551115123125783e-17,
+        "progressive": 5.551115123125783e-17
+      },
+      "results": [
+        {
+          "distribution": "unit_square",
+          "plans": {
+            "direct": {
+              "seconds": 0.005764600005932152,
+              "speedup": 1.0,
+              "native_row_blocks": 262144,
+              "break_even_batches": null
+            },
+            "entry_only": {
+              "seconds": 0.005779900006018579,
+              "speedup": 0.9973528953666162,
+              "native_row_blocks": 249792,
+              "break_even_batches": null
+            },
+            "one_late": {
+              "seconds": 0.0017040999955497682,
+              "speedup": 3.382782712860935,
+              "native_row_blocks": 38592,
+              "break_even_batches": 2
+            },
+            "halfway": {
+              "seconds": 0.0034183000097982585,
+              "speedup": 1.6863938183917238,
+              "native_row_blocks": 132800,
+              "break_even_batches": 3
+            },
+            "progressive": {
+              "seconds": 0.001851000008173287,
+              "speedup": 3.1143165750826305,
+              "native_row_blocks": 14851,
+              "break_even_batches": 2
+            }
+          },
+          "numerical_gaps": {
+            "entry_only": 5.551115123125783e-17,
+            "one_late": 5.551115123125783e-17,
+            "halfway": 5.551115123125783e-17,
+            "progressive": 5.551115123125783e-17
+          },
+          "selected_numerical_pass": true,
+          "selected_break_even_batches": null,
+          "selected_total_speedup_at_horizon": 0.345529399629693
+        },
+        {
+          "distribution": "wide_square",
+          "plans": {
+            "direct": {
+              "seconds": 0.005838099983520806,
+              "speedup": 1.0,
+              "native_row_blocks": 262144,
+              "break_even_batches": null
+            },
+            "entry_only": {
+              "seconds": 0.005830600042827427,
+              "speedup": 1.0012863068360527,
+              "native_row_blocks": 261632,
+              "break_even_batches": 716
+            },
+            "one_late": {
+              "seconds": 0.004728899977635592,
+              "speedup": 1.234557721908046,
+              "native_row_blocks": 183912,
+              "break_even_batches": 5
+            },
+            "halfway": {
+              "seconds": 0.0051645999774336815,
+              "speedup": 1.1304070032587092,
+              "native_row_blocks": 215808,
+              "break_even_batches": 8
+            },
+            "progressive": {
+              "seconds": 0.00545980001334101,
+              "speedup": 1.069288246685853,
+              "native_row_blocks": 175779,
+              "break_even_batches": 15
+            }
+          },
+          "numerical_gaps": {
+            "entry_only": 5.551115123125783e-17,
+            "one_late": 5.551115123125783e-17,
+            "halfway": 5.551115123125783e-17,
+            "progressive": 5.551115123125783e-17
+          },
+          "selected_numerical_pass": true,
+          "selected_break_even_batches": null,
+          "selected_total_speedup_at_horizon": 0.34840007484756935
+        }
+      ]
+    },
+    {
+      "training": "centered",
+      "family": "folding",
+      "width": 2,
+      "seed": 17,
+      "schedule": "alternating",
+      "status": "certified",
+      "certificate_seconds": 0.003392399987205863,
+      "selection_seconds": 0.22394799999892712,
+      "selected_plan": "direct",
+      "validation_seconds": {
+        "direct": 0.011527199996635318,
+        "entry_only": 0.011539000028278679,
+        "one_late": 0.0026552999624982476,
+        "halfway": 0.006559400004334748,
+        "progressive": 0.0026188999763689935
+      },
+      "validation_errors": {
+        "entry_only": 0.0,
+        "one_late": 2.220446049250313e-16,
+        "halfway": 2.220446049250313e-16,
+        "progressive": 2.220446049250313e-16
+      },
+      "results": [
+        {
+          "distribution": "unit_square",
+          "plans": {
+            "direct": {
+              "seconds": 0.0113314000191167,
+              "speedup": 1.0,
+              "native_row_blocks": 262144,
+              "break_even_batches": null
+            },
+            "entry_only": {
+              "seconds": 0.011385900026652962,
+              "speedup": 0.9952133772992311,
+              "native_row_blocks": 261888,
+              "break_even_batches": null
+            },
+            "one_late": {
+              "seconds": 0.002681099984329194,
+              "speedup": 4.226399643932636,
+              "native_row_blocks": 34336,
+              "break_even_batches": 1
+            },
+            "halfway": {
+              "seconds": 0.006574300001375377,
+              "speedup": 1.723590346766365,
+              "native_row_blocks": 131872,
+              "break_even_batches": 1
+            },
+            "progressive": {
+              "seconds": 0.0024891000357456505,
+              "speedup": 4.552408443368245,
+              "native_row_blocks": 14806,
+              "break_even_batches": 1
+            }
+          },
+          "numerical_gaps": {
+            "entry_only": 1.1102230246251565e-16,
+            "one_late": 2.220446049250313e-16,
+            "halfway": 2.220446049250313e-16,
+            "progressive": 2.220446049250313e-16
+          },
+          "selected_numerical_pass": true,
+          "selected_break_even_batches": null,
+          "selected_total_speedup_at_horizon": 0.499215364325776
+        },
+        {
+          "distribution": "wide_square",
+          "plans": {
+            "direct": {
+              "seconds": 0.011576200020499527,
+              "speedup": 1.0,
+              "native_row_blocks": 262144,
+              "break_even_batches": null
+            },
+            "entry_only": {
+              "seconds": 0.012274400040041655,
+              "speedup": 0.9431173811131742,
+              "native_row_blocks": 262144,
+              "break_even_batches": null
+            },
+            "one_late": {
+              "seconds": 0.008432399947196245,
+              "speedup": 1.3728238808630737,
+              "native_row_blocks": 176912,
+              "break_even_batches": 2
+            },
+            "halfway": {
+              "seconds": 0.0105978999636136,
+              "speedup": 1.0923107464917374,
+              "native_row_blocks": 213184,
+              "break_even_batches": 4
+            },
+            "progressive": {
+              "seconds": 0.00929099996574223,
+              "speedup": 1.2459584612187369,
+              "native_row_blocks": 170405,
+              "break_even_batches": 2
+            }
+          },
+          "numerical_gaps": {
+            "entry_only": 0.0,
+            "one_late": 1.6653345369377348e-16,
+            "halfway": 1.6653345369377348e-16,
+            "progressive": 1.6653345369377348e-16
+          },
+          "selected_numerical_pass": true,
+          "selected_break_even_batches": null,
+          "selected_total_speedup_at_horizon": 0.504558645669882
+        }
+      ]
+    },
+    {
+      "training": "centered",
+      "family": "folding",
+      "width": 2,
+      "seed": 89,
+      "schedule": "steady",
+      "status": "certified",
+      "certificate_seconds": 0.00195870001334697,
+      "selection_seconds": 0.08330949995433912,
+      "selected_plan": "progressive",
+      "validation_seconds": {
+        "direct": 0.005720400018617511,
+        "entry_only": 0.003241899947170168,
+        "one_late": 0.0008725000079721212,
+        "halfway": 0.0031008999794721603,
+        "progressive": 0.000532599980942905
+      },
+      "validation_errors": {
+        "entry_only": 5.551115123125783e-17,
+        "one_late": 5.551115123125783e-17,
+        "halfway": 5.551115123125783e-17,
+        "progressive": 5.551115123125783e-17
+      },
+      "results": [
+        {
+          "distribution": "unit_square",
+          "plans": {
+            "direct": {
+              "seconds": 0.0072061000391840935,
+              "speedup": 1.0,
+              "native_row_blocks": 262144,
+              "break_even_batches": null
+            },
+            "entry_only": {
+              "seconds": 0.004535899963229895,
+              "speedup": 1.5886814298375354,
+              "native_row_blocks": 115904,
+              "break_even_batches": 1
+            },
+            "one_late": {
+              "seconds": 0.0011433999752625823,
+              "speedup": 6.302344057274629,
+              "native_row_blocks": 32768,
+              "break_even_batches": 1
+            },
+            "halfway": {
+              "seconds": 0.0046793000074103475,
+              "speedup": 1.5399953043771917,
+              "native_row_blocks": 131072,
+              "break_even_batches": 1
+            },
+            "progressive": {
+              "seconds": 0.0008231000392697752,
+              "speedup": 8.75482893376738,
+              "native_row_blocks": 1820,
+              "break_even_batches": 1
+            }
+          },
+          "numerical_gaps": {
+            "entry_only": 5.551115123125783e-17,
+            "one_late": 5.551115123125783e-17,
+            "halfway": 5.551115123125783e-17,
+            "progressive": 5.551115123125783e-17
+          },
+          "selected_numerical_pass": true,
+          "selected_break_even_batches": 14,
+          "selected_total_speedup_at_horizon": 1.4167081133899773
+        },
+        {
+          "distribution": "wide_square",
+          "plans": {
+            "direct": {
+              "seconds": 0.00674580002669245,
+              "speedup": 1.0,
+              "native_row_blocks": 262144,
+              "break_even_batches": null
+            },
+            "entry_only": {
+              "seconds": 0.008040199987590313,
+              "speedup": 0.8390089844909691,
+              "native_row_blocks": 252480,
+              "break_even_batches": null
+            },
+            "one_late": {
+              "seconds": 0.0013675999944098294,
+              "speedup": 4.93258266617902,
+              "native_row_blocks": 32768,
+              "break_even_batches": 1
+            },
+            "halfway": {
+              "seconds": 0.0035786000080406666,
+              "speedup": 1.8850388452287155,
+              "native_row_blocks": 131072,
+              "break_even_batches": 1
+            },
+            "progressive": {
+              "seconds": 0.0007596000214107335,
+              "speedup": 8.880726483082652,
+              "native_row_blocks": 6338,
+              "break_even_batches": 1
+            }
+          },
+          "numerical_gaps": {
+            "entry_only": 5.551115123125783e-17,
+            "one_late": 5.551115123125783e-17,
+            "halfway": 5.551115123125783e-17,
+            "progressive": 5.551115123125783e-17
+          },
+          "selected_numerical_pass": true,
+          "selected_break_even_batches": 15,
+          "selected_total_speedup_at_horizon": 1.3429796078662233
+        }
+      ]
+    },
+    {
+      "training": "centered",
+      "family": "folding",
+      "width": 2,
+      "seed": 89,
+      "schedule": "alternating",
+      "status": "certified",
+      "certificate_seconds": 0.0033679999760352075,
+      "selection_seconds": 0.17294509999919683,
+      "selected_plan": "progressive",
+      "validation_seconds": {
+        "direct": 0.01233890000730753,
+        "entry_only": 0.00581519998377189,
+        "one_late": 0.002375599986407906,
+        "halfway": 0.00592800002777949,
+        "progressive": 0.0005222000181674957
+      },
+      "validation_errors": {
+        "entry_only": 5.551115123125783e-17,
+        "one_late": 5.551115123125783e-17,
+        "halfway": 5.551115123125783e-17,
+        "progressive": 5.551115123125783e-17
+      },
+      "results": [
+        {
+          "distribution": "unit_square",
+          "plans": {
+            "direct": {
+              "seconds": 0.011861999984830618,
+              "speedup": 1.0,
+              "native_row_blocks": 262144,
+              "break_even_batches": null
+            },
+            "entry_only": {
+              "seconds": 0.006332499964628369,
+              "speedup": 1.8731938493625804,
+              "native_row_blocks": 107968,
+              "break_even_batches": 1
+            },
+            "one_late": {
+              "seconds": 0.0015853000222705305,
+              "speedup": 7.482495312049125,
+              "native_row_blocks": 32768,
+              "break_even_batches": 1
+            },
+            "halfway": {
+              "seconds": 0.006455599970649928,
+              "speedup": 1.8374744467997748,
+              "native_row_blocks": 131072,
+              "break_even_batches": 1
+            },
+            "progressive": {
+              "seconds": 0.000506000011228025,
+              "speedup": 23.442687196868658,
+              "native_row_blocks": 1687,
+              "break_even_batches": 1
+            }
+          },
+          "numerical_gaps": {
+            "entry_only": 5.551115123125783e-17,
+            "one_late": 5.551115123125783e-17,
+            "halfway": 5.551115123125783e-17,
+            "progressive": 5.551115123125783e-17
+          },
+          "selected_numerical_pass": true,
+          "selected_break_even_batches": 16,
+          "selected_total_speedup_at_horizon": 1.2725208101049235
+        },
+        {
+          "distribution": "wide_square",
+          "plans": {
+            "direct": {
+              "seconds": 0.013314599986188114,
+              "speedup": 1.0,
+              "native_row_blocks": 262144,
+              "break_even_batches": null
+            },
+            "entry_only": {
+              "seconds": 0.01301760005299002,
+              "speedup": 1.0228152602621923,
+              "native_row_blocks": 250112,
+              "break_even_batches": 12
+            },
+            "one_late": {
+              "seconds": 0.0016180999809876084,
+              "speedup": 8.228539733410996,
+              "native_row_blocks": 32768,
+              "break_even_batches": 1
+            },
+            "halfway": {
+              "seconds": 0.007138199987821281,
+              "speedup": 1.865260150865007,
+              "native_row_blocks": 131072,
+              "break_even_batches": 1
+            },
+            "progressive": {
+              "seconds": 0.0009377000387758017,
+              "speedup": 14.199210233126111,
+              "native_row_blocks": 3908,
+              "break_even_batches": 1
+            }
+          },
+          "numerical_gaps": {
+            "entry_only": 5.551115123125783e-17,
+            "one_late": 5.551115123125783e-17,
+            "halfway": 5.551115123125783e-17,
+            "progressive": 5.551115123125783e-17
+          },
+          "selected_numerical_pass": true,
+          "selected_break_even_batches": 15,
+          "selected_total_speedup_at_horizon": 1.3651302485088126
+        }
+      ]
+    },
+    {
+      "training": "centered",
+      "family": "folding",
+      "width": 2,
+      "seed": 131,
+      "schedule": "steady",
+      "status": "certified",
+      "certificate_seconds": 0.002971599984448403,
+      "selection_seconds": 0.1226176000200212,
+      "selected_plan": "direct",
+      "validation_seconds": {
+        "direct": 0.006018299958668649,
+        "entry_only": 0.005598600022494793,
+        "one_late": 0.0015516999992541969,
+        "halfway": 0.0035255999537184834,
+        "progressive": 0.001711699995212257
+      },
+      "validation_errors": {
+        "entry_only": 5.551115123125783e-17,
+        "one_late": 5.551115123125783e-17,
+        "halfway": 5.551115123125783e-17,
+        "progressive": 5.551115123125783e-17
+      },
+      "results": [
+        {
+          "distribution": "unit_square",
+          "plans": {
+            "direct": {
+              "seconds": 0.006432699970901012,
+              "speedup": 1.0,
+              "native_row_blocks": 262144,
+              "break_even_batches": null
+            },
+            "entry_only": {
+              "seconds": 0.006264599971473217,
+              "speedup": 1.0268333174014723,
+              "native_row_blocks": 245440,
+              "break_even_batches": 18
+            },
+            "one_late": {
+              "seconds": 0.0016033999854698777,
+              "speedup": 4.011912204811392,
+              "native_row_blocks": 38088,
+              "break_even_batches": 1
+            },
+            "halfway": {
+              "seconds": 0.0034424999612383544,
+              "speedup": 1.8686129392393682,
+              "native_row_blocks": 133216,
+              "break_even_batches": 1
+            },
+            "progressive": {
+              "seconds": 0.0020050000166520476,
+              "speedup": 3.2083291358981363,
+              "native_row_blocks": 14758,
+              "break_even_batches": 1
+            }
+          },
+          "numerical_gaps": {
+            "entry_only": 5.551115123125783e-17,
+            "one_late": 5.551115123125783e-17,
+            "halfway": 5.551115123125783e-17,
+            "progressive": 5.551115123125783e-17
+          },
+          "selected_numerical_pass": true,
+          "selected_break_even_batches": null,
+          "selected_total_speedup_at_horizon": 0.506027298705555
+        },
+        {
+          "distribution": "wide_square",
+          "plans": {
+            "direct": {
+              "seconds": 0.007903799996711314,
+              "speedup": 1.0,
+              "native_row_blocks": 262144,
+              "break_even_batches": null
+            },
+            "entry_only": {
+              "seconds": 0.00621680001495406,
+              "speedup": 1.2713614685528403,
+              "native_row_blocks": 260672,
+              "break_even_batches": 2
+            },
+            "one_late": {
+              "seconds": 0.005238500016275793,
+              "speedup": 1.5087906790406698,
+              "native_row_blocks": 186432,
+              "break_even_batches": 2
+            },
+            "halfway": {
+              "seconds": 0.006020499975420535,
+              "speedup": 1.3128145551000072,
+              "native_row_blocks": 217184,
+              "break_even_batches": 2
+            },
+            "progressive": {
+              "seconds": 0.006270700017921627,
+              "speedup": 1.2604334403052764,
+              "native_row_blocks": 177893,
+              "break_even_batches": 2
+            }
+          },
+          "numerical_gaps": {
+            "entry_only": 5.551115123125783e-17,
+            "one_late": 5.551115123125783e-17,
+            "halfway": 5.551115123125783e-17,
+            "progressive": 5.551115123125783e-17
+          },
+          "selected_numerical_pass": true,
+          "selected_break_even_batches": null,
+          "selected_total_speedup_at_horizon": 0.5572625756292586
+        }
+      ]
+    },
+    {
+      "training": "centered",
+      "family": "folding",
+      "width": 2,
+      "seed": 131,
+      "schedule": "alternating",
+      "status": "certified",
+      "certificate_seconds": 0.003076300024986267,
+      "selection_seconds": 0.23580179997952655,
+      "selected_plan": "direct",
+      "validation_seconds": {
+        "direct": 0.012727299996186048,
+        "entry_only": 0.013096100010443479,
+        "one_late": 0.0027704000240191817,
+        "halfway": 0.007694500032812357,
+        "progressive": 0.00307569996220991
+      },
+      "validation_errors": {
+        "entry_only": 5.551115123125783e-17,
+        "one_late": 2.220446049250313e-16,
+        "halfway": 2.220446049250313e-16,
+        "progressive": 2.220446049250313e-16
+      },
+      "results": [
+        {
+          "distribution": "unit_square",
+          "plans": {
+            "direct": {
+              "seconds": 0.011489500000607222,
+              "speedup": 1.0,
+              "native_row_blocks": 262144,
+              "break_even_batches": null
+            },
+            "entry_only": {
+              "seconds": 0.0125790000311099,
+              "speedup": 0.9133873894738718,
+              "native_row_blocks": 262016,
+              "break_even_batches": null
+            },
+            "one_late": {
+              "seconds": 0.002705999999307096,
+              "speedup": 4.245934960661215,
+              "native_row_blocks": 35176,
+              "break_even_batches": 1
+            },
+            "halfway": {
+              "seconds": 0.0070581999607384205,
+              "speedup": 1.6278229668354713,
+              "native_row_blocks": 132416,
+              "break_even_batches": 1
+            },
+            "progressive": {
+              "seconds": 0.002456100017298013,
+              "speedup": 4.677944676392685,
+              "native_row_blocks": 13953,
+              "break_even_batches": 1
+            }
+          },
+          "numerical_gaps": {
+            "entry_only": 5.551115123125783e-17,
+            "one_late": 2.220446049250313e-16,
+            "halfway": 2.220446049250313e-16,
+            "progressive": 2.220446049250313e-16
+          },
+          "selected_numerical_pass": true,
+          "selected_break_even_batches": null,
+          "selected_total_speedup_at_horizon": 0.4903043326481519
+        },
+        {
+          "distribution": "wide_square",
+          "plans": {
+            "direct": {
+              "seconds": 0.011772400001063943,
+              "speedup": 1.0,
+              "native_row_blocks": 262144,
+              "break_even_batches": null
+            },
+            "entry_only": {
+              "seconds": 0.012082799978088588,
+              "speedup": 0.9743105921154421,
+              "native_row_blocks": 262144,
+              "break_even_batches": null
+            },
+            "one_late": {
+              "seconds": 0.008601000008638948,
+              "speedup": 1.3687245656597609,
+              "native_row_blocks": 177080,
+              "break_even_batches": 1
+            },
+            "halfway": {
+              "seconds": 0.009967399993911386,
+              "speedup": 1.1810903553840668,
+              "native_row_blocks": 213440,
+              "break_even_batches": 2
+            },
+            "progressive": {
+              "seconds": 0.009342600009404123,
+              "speedup": 1.2600774933331214,
+              "native_row_blocks": 169769,
+              "break_even_batches": 2
+            }
+          },
+          "numerical_gaps": {
+            "entry_only": 0.0,
+            "one_late": 2.220446049250313e-16,
+            "halfway": 2.220446049250313e-16,
+            "progressive": 2.220446049250313e-16
+          },
+          "selected_numerical_pass": true,
+          "selected_break_even_batches": null,
+          "selected_total_speedup_at_horizon": 0.4963842386250225
+        }
+      ]
+    },
+    {
+      "training": "centered",
+      "family": "folding",
+      "width": 4,
+      "seed": 17,
+      "schedule": "steady",
+      "status": "no_certificate",
+      "certificate_seconds": 0.001535800052806735
+    },
+    {
+      "training": "centered",
+      "family": "folding",
+      "width": 4,
+      "seed": 17,
+      "schedule": "alternating",
+      "status": "no_certificate",
+      "certificate_seconds": 0.0026961000403389335
+    },
+    {
+      "training": "centered",
+      "family": "folding",
+      "width": 4,
+      "seed": 89,
+      "schedule": "steady",
+      "status": "no_certificate",
+      "certificate_seconds": 0.0028288000030443072
+    },
+    {
+      "training": "centered",
+      "family": "folding",
+      "width": 4,
+      "seed": 89,
+      "schedule": "alternating",
+      "status": "no_certificate",
+      "certificate_seconds": 0.003576399991288781
+    },
+    {
+      "training": "centered",
+      "family": "folding",
+      "width": 4,
+      "seed": 131,
+      "schedule": "steady",
+      "status": "no_certificate",
+      "certificate_seconds": 0.0015018999692983925
+    },
+    {
+      "training": "centered",
+      "family": "folding",
+      "width": 4,
+      "seed": 131,
+      "schedule": "alternating",
+      "status": "no_certificate",
+      "certificate_seconds": 0.002885199966840446
+    }
+  ]
+}

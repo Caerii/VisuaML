@@ -53,6 +53,7 @@ CLOSED_RECURRENT_BLOCK_RECEIPT = "closed-recurrent-blocks.json"
 CLOSED_RECURRENT_BASELINE_RECEIPT = "closed-recurrent-baselines.json"
 RECURRENT_ATTRACTOR_RECEIPT = "recurrent-attractors.json"
 RECURRENT_ATTRACTOR_SENSITIVITY_RECEIPT = "recurrent-attractor-sensitivity.json"
+ATTRACTOR_DISPATCH_RECEIPT = "attractor-dispatch.json"
 RECURRENT_ATTRACTOR_SIGNATURE = ("state:full-dimensional-box", "control:periodic",
                                  "->", "evidence:affine-return-map")
 RECURRENT_GATE_LEARNING_RECEIPT = "recurrent-gate-learning.json"
@@ -1019,6 +1020,41 @@ def _recurrent_attractor_sensitivity_records(root):
                           RECURRENT_ATTRACTOR_SIGNATURE, ("gate-switch-trace", "finite-time-jacobian-product"),
                           (f"family:{family}", f"certificate:{outcome}", f"cases:{count}", f"steps:{receipt['steps']}"),
                           f"{path}#rows")
+
+
+def _attractor_dispatch_records(root):
+    path = ATTRACTOR_DISPATCH_RECEIPT
+    receipt = _read(root, path)
+    if receipt.get("format") != "visuaml-attractor-dispatch-v1":
+        raise ValueError(f"{path}: unsupported receipt format")
+    full_work = receipt["blocks"] * receipt["batch_size"]
+    counts = defaultdict(int)
+    misses = 0
+    for row in receipt["rows"]:
+        if row["status"] == "no_certificate":
+            misses += 1
+            continue
+        if row["status"] != "certified":
+            raise ValueError(f"{path}: unsupported dispatch certificate state")
+        for test in row["results"]:
+            plans = test["plans"]
+            if (plans["direct"]["native_row_blocks"] != full_work
+                    or test["selected_numerical_pass"] != (row["selected_plan"] in plans)):
+                raise ValueError(f"{path}: inconsistent dispatch accounting")
+            for plan, metrics in plans.items():
+                if not 0 <= metrics["native_row_blocks"] <= full_work or metrics["seconds"] <= 0:
+                    raise ValueError(f"{path}: invalid recurrent work ledger")
+                if plan != "direct" and not 0 <= test["numerical_gaps"][plan] <= receipt["numerical_tolerance"]:
+                    raise ValueError(f"{path}: timed plan exceeds the numerical tolerance")
+                counts[test["distribution"], plan] += 1
+    for (distribution, plan), count in sorted(counts.items()):
+        yield MotifRecord(f"attractor-dispatch:{distribution}:{plan}", "attractor-dispatch",
+                          RECURRENT_ATTRACTOR_SIGNATURE, ("native-prefix", "certified-suffix", "full-cost-measurement"),
+                          (f"distribution:{distribution}", f"plan:{plan}", f"cases:{count}"), f"{path}#rows")
+    if misses:
+        yield MotifRecord("attractor-dispatch:no-certificate", "attractor-dispatch",
+                          RECURRENT_ATTRACTOR_SIGNATURE, ("native-replay",),
+                          (f"cases:{misses}", "certificate-unavailable"), f"{path}#rows")
 
 
 def _recurrent_gate_learning_records(root):
@@ -2492,6 +2528,9 @@ def load_catalog(evidence_root=None):
 
     if (root / RECURRENT_ATTRACTOR_SENSITIVITY_RECEIPT).is_file():
         found.extend(_recurrent_attractor_sensitivity_records(root))
+
+    if (root / ATTRACTOR_DISPATCH_RECEIPT).is_file():
+        found.extend(_attractor_dispatch_records(root))
 
     if (root / RECURRENT_GATE_LEARNING_RECEIPT).is_file():
         found.extend(_recurrent_gate_learning_records(root))

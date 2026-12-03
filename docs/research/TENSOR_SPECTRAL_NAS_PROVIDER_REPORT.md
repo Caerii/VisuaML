@@ -423,6 +423,16 @@ changes even on their bounded trajectories. This connects the runtime
 admission boundary to an observed difference in learned dynamics.
 [Affine attractor certificates and sensitivity audit](RECURRENT_ATTRACTOR_BOXES.md)
 
+Progressive checkpoints convert those certificates into a cold-start
+runtime. They retained just 0.80% of native row-period work on median for
+fresh unit-square inputs and 2.39% under a wider input distribution.
+Including construction, median speedups across 20 batches were 11.41×
+and 7.78× in the 34 certified cases. A prospective selector that timed
+every candidate incurred enough profiling cost to reduce its speedups to
+1.07× and 1.05×. The fixed schedule therefore offers the stronger tested
+short-workload default in this cohort.
+[Cold attractor dispatch and full cost ledger](ATTRACTOR_DISPATCH.md)
+
 [Scientist-guided protocol](FUNCTIONAL_DISCOVERY_NEXT_PHASE.md)
 
 The desired end state is a library whose entries earn reuse: a mechanism
