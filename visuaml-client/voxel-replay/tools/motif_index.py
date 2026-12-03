@@ -53,6 +53,10 @@ RECURRENT_FEATURE_SOLVE_RECEIPT = "recurrent-feature-solve.json"
 RECURRENT_BOUNDARY_TRANSFER_RECEIPT = "recurrent-boundary-transfer.json"
 ADAPTIVE_BOUNDARY_TRANSFER_RECEIPT = "adaptive-boundary-transfer.json"
 BOUNDARY_TRANSFER_TRIAGE_RECEIPT = "boundary-transfer-triage.json"
+BOUNDARY_ANCHOR_RECEIPT = "boundary-anchor-alignment.json"
+ACTIVE_BOUNDARY_ANCHOR_RECEIPT = "active-boundary-anchors.json"
+BOUNDARY_ANCHOR_SIGNATURE = ("paired:receiver-state-and-source-score", "feature:learned-boundary-direction",
+                             "->", "evidence:audited-direction-pullback")
 BOUNDARY_TRANSFER_SIGNATURE = ("feature:learned-boundary-direction", "chart:source-from-receiver",
                                "observations:receiver-transitions", "->", "evidence:held-out-rollout-transfer")
 RECURRENT_LINE_SIGNATURE = ("rational:initial-state-line", "rational:fixed-control-schedule",
@@ -947,6 +951,25 @@ def _boundary_transfer_records(root, path, method):
                           BOUNDARY_TRANSFER_SIGNATURE, operations,
                           ("synthetic-controlled", "known-coordinate-map", f"distribution:{distribution}",
                            f"regime:{regime}", f"fits:{len(rows)}"), f"{path}#rows")
+
+
+def _boundary_anchor_records(root, path, *, active):
+    receipt = _read(root, path)
+    expected = "visuaml-active-boundary-anchors-v1" if active else "visuaml-boundary-anchor-alignment-v1"
+    if receipt.get("format") != expected:
+        raise ValueError(f"{path}: unsupported receipt format")
+    groups = defaultdict(list)
+    for row in receipt["rows"]:
+        groups[row["pool" if active else "condition"]].append(row)
+    for condition, rows in sorted(groups.items()):
+        method = "active" if active else "paired"
+        operations = ("scalar-score-pullback", "held-out-anchor-coverage", "held-out-rollout")
+        if active:
+            operations += ("smallest-eigenvalue-acquisition",)
+        yield MotifRecord(f"boundary-anchor:{method}:{condition}", "recurrent-boundary-transfer",
+                          BOUNDARY_ANCHOR_SIGNATURE, operations,
+                          ("synthetic-controlled", "paired-stimuli", f"condition:{condition}", f"fits:{len(rows)}"),
+                          f"{path}#rows")
 
 
 def _latent_geometry_records(root):
@@ -2270,6 +2293,12 @@ def load_catalog(evidence_root=None):
 
     if (root / BOUNDARY_TRANSFER_TRIAGE_RECEIPT).is_file():
         found.extend(_boundary_transfer_records(root, BOUNDARY_TRANSFER_TRIAGE_RECEIPT, "triage"))
+
+    if (root / BOUNDARY_ANCHOR_RECEIPT).is_file():
+        found.extend(_boundary_anchor_records(root, BOUNDARY_ANCHOR_RECEIPT, active=False))
+
+    if (root / ACTIVE_BOUNDARY_ANCHOR_RECEIPT).is_file():
+        found.extend(_boundary_anchor_records(root, ACTIVE_BOUNDARY_ANCHOR_RECEIPT, active=True))
 
     if (root / LATENT_GEOMETRY_RECEIPT).is_file():
         found.extend(_latent_geometry_records(root))

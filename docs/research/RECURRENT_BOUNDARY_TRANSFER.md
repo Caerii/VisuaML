@@ -169,6 +169,12 @@ orientation and hinge order. Natural hidden states can involve multiple
 gate directions, unknown coordinates and unavailable whitening maps.
 Transfer under those conditions requires separate tests.
 
+The [paired activation follow-up](BOUNDARY_ANCHOR_ALIGNMENT.md) estimates
+the source score in receiver coordinates without a supplied map. It
+separates broad checks of the inferred direction from compatibility
+with the receiver’s own labels, and tests acquisition when informative
+paired probes are sparse or inaccessible.
+
 ## Reproduction
 
 From `visuaml-client/voxel-replay` in the existing Torch research
