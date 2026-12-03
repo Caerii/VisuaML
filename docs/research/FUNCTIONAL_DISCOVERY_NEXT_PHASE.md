@@ -83,6 +83,22 @@ hybrid recurrent path, so recovering that speed there requires a
 state-preserving chunk implementation and an independent native
 readback comparison.
 
+The [warm hybrid study](QWEN_WARM_CHUNK.md) implemented that replay
+and checked it on recall and fresh text. The recurrent matrix
+accounts for most of the observed recall recovery. Preserving the
+convolution tail improves numerical fidelity, and a small-margin
+serial restart recovered the one direct acceptance that BF16 warm
+replay lost. The next comparison can hold these replay semantics
+fixed while exchanging or selectively restoring boundary memory
+in individual layers and measuring which interactions are portable.
+
+The [warm hybrid experiments](QWEN_WARM_CHUNK.md) carry the convolution
+tail and recurrent matrix through the cached multi-token cue and
+check the result on both existing recall and fresh text partitions.
+The state-drop ablation distinguishes the two boundary inputs.
+Numerical margins still govern whether a warm read can replace a
+serial read on a particular task.
+
 A confirmatory native trial should separate these five probe sets in its
 manifest. Only the first two may enter the editor or acceptance decision.
 

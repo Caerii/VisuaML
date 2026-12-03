@@ -1,0 +1,3803 @@
+{
+  "checkpoint": "dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68",
+  "device": "cuda",
+  "torch": "2.9.1+cu128",
+  "transformers": "5.5.4",
+  "source_sha256": "f2d540b5d25fb4f0b4bce9b2660528281fd8de076175e48c396382921a607f19",
+  "code_sha256": {
+    "bench_qwen35_warm_chunk.py": "aeebdd1c00bb67fdf73249cfaa3567647ffc6affb937bbd7839229740b118a65",
+    "qwen35_warm_chunk.py": "8436a402d87c06a7d750652cf9b1839ec5b310c82ef9acd83e3070a8713d2951"
+  },
+  "results": [
+    {
+      "entity": "Finland",
+      "routes": {
+        "direct": {
+          "serial": {
+            "native": {
+              "target": {
+                "tokens": [
+                  2438,
+                  15537
+                ],
+                "exact": false,
+                "first_margin": -0.0625
+              },
+              "archive": {
+                "tokens": [
+                  2438,
+                  70676
+                ],
+                "exact": true,
+                "first_margin": 1.6875
+              }
+            },
+            "audit": {},
+            "exact": false,
+            "seconds": 1.231913199997507,
+            "token_differences": 0,
+            "max_margin_error": 0.0
+          },
+          "cold": {
+            "native": {
+              "target": {
+                "tokens": [
+                  198,
+                  2
+                ],
+                "exact": false,
+                "first_margin": -4.875
+              },
+              "archive": {
+                "tokens": [
+                  2438,
+                  70676
+                ],
+                "exact": true,
+                "first_margin": 0.1875
+              }
+            },
+            "audit": {},
+            "exact": false,
+            "seconds": 1.3662355999695137,
+            "token_differences": 1,
+            "max_margin_error": 4.8125
+          },
+          "convolution_only": {
+            "native": {
+              "target": {
+                "tokens": [
+                  5983,
+                  15463
+                ],
+                "exact": false,
+                "first_margin": -4.375
+              },
+              "archive": {
+                "tokens": [
+                  2438,
+                  70676
+                ],
+                "exact": true,
+                "first_margin": 2.9375
+              }
+            },
+            "audit": {},
+            "exact": false,
+            "seconds": 1.2950527000357397,
+            "token_differences": 1,
+            "max_margin_error": 4.3125
+          },
+          "recurrent_only": {
+            "native": {
+              "target": {
+                "tokens": [
+                  2438,
+                  15537
+                ],
+                "exact": false,
+                "first_margin": -0.375
+              },
+              "archive": {
+                "tokens": [
+                  2438,
+                  70676
+                ],
+                "exact": true,
+                "first_margin": 1.375
+              }
+            },
+            "audit": {},
+            "exact": false,
+            "seconds": 0.5054747000103816,
+            "token_differences": 0,
+            "max_margin_error": 0.3125
+          },
+          "warm_scan": {
+            "native": {
+              "target": {
+                "tokens": [
+                  2438,
+                  15537
+                ],
+                "exact": false,
+                "first_margin": -0.0625
+              },
+              "archive": {
+                "tokens": [
+                  2438,
+                  70676
+                ],
+                "exact": true,
+                "first_margin": 1.6875
+              }
+            },
+            "audit": {},
+            "exact": false,
+            "seconds": 0.4412982999929227,
+            "token_differences": 0,
+            "max_margin_error": 0.0
+          },
+          "warm_block": {
+            "native": {
+              "target": {
+                "tokens": [
+                  2438,
+                  15537
+                ],
+                "exact": false,
+                "first_margin": 0.0
+              },
+              "archive": {
+                "tokens": [
+                  2438,
+                  70676
+                ],
+                "exact": true,
+                "first_margin": 1.6875
+              }
+            },
+            "audit": {},
+            "exact": false,
+            "seconds": 0.4782503999886103,
+            "token_differences": 0,
+            "max_margin_error": 0.0625
+          }
+        },
+        "own": {
+          "serial": {
+            "native": {
+              "target": {
+                "tokens": [
+                  6105,
+                  9506
+                ],
+                "exact": true,
+                "first_margin": 0.6875
+              },
+              "archive": {
+                "tokens": [
+                  2438,
+                  70676
+                ],
+                "exact": true,
+                "first_margin": 1.4375
+              }
+            },
+            "audit": {
+              "audit_target": {
+                "tokens": [
+                  6105,
+                  9506
+                ],
+                "exact": true,
+                "first_margin": 0.4375
+              },
+              "audit_archive": {
+                "tokens": [
+                  2438,
+                  70676
+                ],
+                "exact": true,
+                "first_margin": 0.9375
+              }
+            },
+            "exact": true,
+            "seconds": 3.3952078000293113,
+            "token_differences": 0,
+            "max_margin_error": 0.0
+          },
+          "warm_scan": {
+            "native": {
+              "target": {
+                "tokens": [
+                  6105,
+                  9506
+                ],
+                "exact": true,
+                "first_margin": 0.75
+              },
+              "archive": {
+                "tokens": [
+                  2438,
+                  70676
+                ],
+                "exact": true,
+                "first_margin": 1.4375
+              }
+            },
+            "audit": {
+              "audit_target": {
+                "tokens": [
+                  6105,
+                  9506
+                ],
+                "exact": true,
+                "first_margin": 0.5
+              },
+              "audit_archive": {
+                "tokens": [
+                  2438,
+                  70676
+                ],
+                "exact": true,
+                "first_margin": 0.9375
+              }
+            },
+            "exact": true,
+            "seconds": 1.1304701000335626,
+            "token_differences": 0,
+            "max_margin_error": 0.0625
+          },
+          "warm_block": {
+            "native": {
+              "target": {
+                "tokens": [
+                  6105,
+                  9506
+                ],
+                "exact": true,
+                "first_margin": 0.6875
+              },
+              "archive": {
+                "tokens": [
+                  2438,
+                  70676
+                ],
+                "exact": true,
+                "first_margin": 1.4375
+              }
+            },
+            "audit": {
+              "audit_target": {
+                "tokens": [
+                  6105,
+                  9506
+                ],
+                "exact": true,
+                "first_margin": 0.5
+              },
+              "audit_archive": {
+                "tokens": [
+                  2438,
+                  70676
+                ],
+                "exact": true,
+                "first_margin": 0.875
+              }
+            },
+            "exact": true,
+            "seconds": 1.0989923999877647,
+            "token_differences": 0,
+            "max_margin_error": 0.0625
+          }
+        }
+      },
+      "terminal_state": {
+        "cold": {
+          "relative_cache_error": {
+            "conv_states": 0.41887548565864563,
+            "recurrent_states": 0.6657456159591675,
+            "keys": 0.2711581289768219,
+            "values": 0.19880978763103485
+          },
+          "max_logit_error": 9.953125
+        },
+        "convolution_only": {
+          "relative_cache_error": {
+            "conv_states": 0.28073108196258545,
+            "recurrent_states": 0.7567681670188904,
+            "keys": 0.18399181962013245,
+            "values": 0.10433576256036758
+          },
+          "max_logit_error": 4.375
+        },
+        "recurrent_only": {
+          "relative_cache_error": {
+            "conv_states": 0.07734641432762146,
+            "recurrent_states": 0.20043428242206573,
+            "keys": 0.08341968059539795,
+            "values": 0.04082580283284187
+          },
+          "max_logit_error": 1.0625
+        },
+        "warm_scan": {
+          "relative_cache_error": {
+            "conv_states": 0.00610229792073369,
+            "recurrent_states": 0.005507584661245346,
+            "keys": 0.0032305014319717884,
+            "values": 0.002176016801968217
+          },
+          "max_logit_error": 0.125
+        },
+        "warm_block": {
+          "relative_cache_error": {
+            "conv_states": 0.006145224906504154,
+            "recurrent_states": 0.005503640975803137,
+            "keys": 0.003280375385656953,
+            "values": 0.002214356092736125
+          },
+          "max_logit_error": 0.109375
+        }
+      }
+    },
+    {
+      "entity": "Angola",
+      "routes": {
+        "direct": {
+          "cold": {
+            "native": {
+              "target": {
+                "tokens": [
+                  198,
+                  2
+                ],
+                "exact": false,
+                "first_margin": -9.1875
+              },
+              "archive": {
+                "tokens": [
+                  13477,
+                  15463
+                ],
+                "exact": true,
+                "first_margin": 0.1875
+              }
+            },
+            "audit": {},
+            "exact": false,
+            "seconds": 0.967918699956499,
+            "token_differences": 3,
+            "max_margin_error": 10.125
+          },
+          "convolution_only": {
+            "native": {
+              "target": {
+                "tokens": [
+                  2438,
+                  6655
+                ],
+                "exact": false,
+                "first_margin": -3.0625
+              },
+              "archive": {
+                "tokens": [
+                  13477,
+                  15463
+                ],
+                "exact": true,
+                "first_margin": 1.5
+              }
+            },
+            "audit": {},
+            "exact": false,
+            "seconds": 1.042791199986823,
+            "token_differences": 3,
+            "max_margin_error": 4.0
+          },
+          "recurrent_only": {
+            "native": {
+              "target": {
+                "tokens": [
+                  14527,
+                  27491
+                ],
+                "exact": true,
+                "first_margin": 0.4375
+              },
+              "archive": {
+                "tokens": [
+                  13477,
+                  15463
+                ],
+                "exact": true,
+                "first_margin": 0.375
+              }
+            },
+            "audit": {
+              "audit_target": {
+                "tokens": [
+                  14527,
+                  27491
+                ],
+                "exact": true,
+                "first_margin": 0.125
+              },
+              "audit_archive": {
+                "tokens": [
+                  13477,
+                  15463
+                ],
+                "exact": true,
+                "first_margin": 0.1875
+              }
+            },
+            "exact": true,
+            "seconds": 1.069153800024651,
+            "token_differences": 0,
+            "max_margin_error": 2.0
+          },
+          "warm_scan": {
+            "native": {
+              "target": {
+                "tokens": [
+                  14527,
+                  27491
+                ],
+                "exact": true,
+                "first_margin": 1.0
+              },
+              "archive": {
+                "tokens": [
+                  13477,
+                  15463
+                ],
+                "exact": true,
+                "first_margin": 0.8125
+              }
+            },
+            "audit": {
+              "audit_target": {
+                "tokens": [
+                  14527,
+                  27491
+                ],
+                "exact": true,
+                "first_margin": 2.0625
+              },
+              "audit_archive": {
+                "tokens": [
+                  13477,
+                  15463
+                ],
+                "exact": true,
+                "first_margin": 0.625
+              }
+            },
+            "exact": true,
+            "seconds": 1.0732292999746278,
+            "token_differences": 0,
+            "max_margin_error": 0.0625
+          },
+          "warm_block": {
+            "native": {
+              "target": {
+                "tokens": [
+                  14527,
+                  27491
+                ],
+                "exact": true,
+                "first_margin": 1.0
+              },
+              "archive": {
+                "tokens": [
+                  13477,
+                  15463
+                ],
+                "exact": true,
+                "first_margin": 0.75
+              }
+            },
+            "audit": {
+              "audit_target": {
+                "tokens": [
+                  14527,
+                  27491
+                ],
+                "exact": true,
+                "first_margin": 2.0
+              },
+              "audit_archive": {
+                "tokens": [
+                  13477,
+                  15463
+                ],
+                "exact": true,
+                "first_margin": 0.625
+              }
+            },
+            "exact": true,
+            "seconds": 1.1437604999518953,
+            "token_differences": 0,
+            "max_margin_error": 0.125
+          },
+          "serial": {
+            "native": {
+              "target": {
+                "tokens": [
+                  14527,
+                  27491
+                ],
+                "exact": true,
+                "first_margin": 0.9375
+              },
+              "archive": {
+                "tokens": [
+                  13477,
+                  15463
+                ],
+                "exact": true,
+                "first_margin": 0.75
+              }
+            },
+            "audit": {
+              "audit_target": {
+                "tokens": [
+                  14527,
+                  27491
+                ],
+                "exact": true,
+                "first_margin": 2.125
+              },
+              "audit_archive": {
+                "tokens": [
+                  13477,
+                  15463
+                ],
+                "exact": true,
+                "first_margin": 0.625
+              }
+            },
+            "exact": true,
+            "seconds": 4.4537638000329025,
+            "token_differences": 0,
+            "max_margin_error": 0.0
+          }
+        },
+        "own": {
+          "warm_scan": {
+            "native": {
+              "target": {
+                "tokens": [
+                  14527,
+                  27491
+                ],
+                "exact": true,
+                "first_margin": 2.0625
+              },
+              "archive": {
+                "tokens": [
+                  13477,
+                  15463
+                ],
+                "exact": true,
+                "first_margin": 0.6875
+              }
+            },
+            "audit": {
+              "audit_target": {
+                "tokens": [
+                  14527,
+                  27491
+                ],
+                "exact": true,
+                "first_margin": 2.5
+              },
+              "audit_archive": {
+                "tokens": [
+                  13477,
+                  15463
+                ],
+                "exact": true,
+                "first_margin": 0.5
+              }
+            },
+            "exact": true,
+            "seconds": 1.133459499978926,
+            "token_differences": 0,
+            "max_margin_error": 0.0625
+          },
+          "warm_block": {
+            "native": {
+              "target": {
+                "tokens": [
+                  14527,
+                  27491
+                ],
+                "exact": true,
+                "first_margin": 2.0625
+              },
+              "archive": {
+                "tokens": [
+                  13477,
+                  15463
+                ],
+                "exact": true,
+                "first_margin": 0.6875
+              }
+            },
+            "audit": {
+              "audit_target": {
+                "tokens": [
+                  14527,
+                  27491
+                ],
+                "exact": true,
+                "first_margin": 2.5
+              },
+              "audit_archive": {
+                "tokens": [
+                  13477,
+                  15463
+                ],
+                "exact": true,
+                "first_margin": 0.4375
+              }
+            },
+            "exact": true,
+            "seconds": 1.0634926999919116,
+            "token_differences": 0,
+            "max_margin_error": 0.0625
+          },
+          "serial": {
+            "native": {
+              "target": {
+                "tokens": [
+                  14527,
+                  27491
+                ],
+                "exact": true,
+                "first_margin": 2.0625
+              },
+              "archive": {
+                "tokens": [
+                  13477,
+                  15463
+                ],
+                "exact": true,
+                "first_margin": 0.6875
+              }
+            },
+            "audit": {
+              "audit_target": {
+                "tokens": [
+                  14527,
+                  27491
+                ],
+                "exact": true,
+                "first_margin": 2.4375
+              },
+              "audit_archive": {
+                "tokens": [
+                  13477,
+                  15463
+                ],
+                "exact": true,
+                "first_margin": 0.4375
+              }
+            },
+            "exact": true,
+            "seconds": 3.563222600030713,
+            "token_differences": 0,
+            "max_margin_error": 0.0
+          }
+        }
+      },
+      "terminal_state": {
+        "cold": {
+          "relative_cache_error": {
+            "conv_states": 0.4175276756286621,
+            "recurrent_states": 0.6653757691383362,
+            "keys": 0.2714240550994873,
+            "values": 0.19774658977985382
+          },
+          "max_logit_error": 9.890625
+        },
+        "convolution_only": {
+          "relative_cache_error": {
+            "conv_states": 0.2839374244213104,
+            "recurrent_states": 0.7529231309890747,
+            "keys": 0.18449854850769043,
+            "values": 0.1023959219455719
+          },
+          "max_logit_error": 4.34375
+        },
+        "recurrent_only": {
+          "relative_cache_error": {
+            "conv_states": 0.09285236895084381,
+            "recurrent_states": 0.20595768094062805,
+            "keys": 0.09063006192445755,
+            "values": 0.04521841183304787
+          },
+          "max_logit_error": 1.3125
+        },
+        "warm_scan": {
+          "relative_cache_error": {
+            "conv_states": 0.006029864773154259,
+            "recurrent_states": 0.005519912578165531,
+            "keys": 0.003277946962043643,
+            "values": 0.002241630805656314
+          },
+          "max_logit_error": 0.09375
+        },
+        "warm_block": {
+          "relative_cache_error": {
+            "conv_states": 0.006029864773154259,
+            "recurrent_states": 0.005519912112504244,
+            "keys": 0.003277946962043643,
+            "values": 0.002241630805656314
+          },
+          "max_logit_error": 0.09375
+        }
+      }
+    },
+    {
+      "entity": "Belgium",
+      "routes": {
+        "direct": {
+          "convolution_only": {
+            "native": {
+              "target": {
+                "tokens": [
+                  14527,
+                  13
+                ],
+                "exact": false,
+                "first_margin": -4.3125
+              },
+              "archive": {
+                "tokens": [
+                  4022,
+                  8628
+                ],
+                "exact": true,
+                "first_margin": 2.3125
+              }
+            },
+            "audit": {},
+            "exact": false,
+            "seconds": 1.1064744000323117,
+            "token_differences": 3,
+            "max_margin_error": 5.375
+          },
+          "recurrent_only": {
+            "native": {
+              "target": {
+                "tokens": [
+                  6414,
+                  15775
+                ],
+                "exact": true,
+                "first_margin": 0.5625
+              },
+              "archive": {
+                "tokens": [
+                  4022,
+                  8628
+                ],
+                "exact": true,
+                "first_margin": 0.8125
+              }
+            },
+            "audit": {
+              "audit_target": {
+                "tokens": [
+                  6414,
+                  15775
+                ],
+                "exact": true,
+                "first_margin": 0.5
+              },
+              "audit_archive": {
+                "tokens": [
+                  4022,
+                  8628
+                ],
+                "exact": true,
+                "first_margin": 1.125
+              }
+            },
+            "exact": true,
+            "seconds": 1.0805378999793902,
+            "token_differences": 0,
+            "max_margin_error": 1.0625
+          },
+          "warm_scan": {
+            "native": {
+              "target": {
+                "tokens": [
+                  6414,
+                  15775
+                ],
+                "exact": true,
+                "first_margin": 1.1875
+              },
+              "archive": {
+                "tokens": [
+                  4022,
+                  8628
+                ],
+                "exact": true,
+                "first_margin": 1.0625
+              }
+            },
+            "audit": {
+              "audit_target": {
+                "tokens": [
+                  6414,
+                  15775
+                ],
+                "exact": true,
+                "first_margin": 1.625
+              },
+              "audit_archive": {
+                "tokens": [
+                  4022,
+                  8628
+                ],
+                "exact": true,
+                "first_margin": 1.5
+              }
+            },
+            "exact": true,
+            "seconds": 1.0742756000254303,
+            "token_differences": 0,
+            "max_margin_error": 0.125
+          },
+          "warm_block": {
+            "native": {
+              "target": {
+                "tokens": [
+                  6414,
+                  15775
+                ],
+                "exact": true,
+                "first_margin": 1.1875
+              },
+              "archive": {
+                "tokens": [
+                  4022,
+                  8628
+                ],
+                "exact": true,
+                "first_margin": 1.0625
+              }
+            },
+            "audit": {
+              "audit_target": {
+                "tokens": [
+                  6414,
+                  15775
+                ],
+                "exact": true,
+                "first_margin": 1.625
+              },
+              "audit_archive": {
+                "tokens": [
+                  4022,
+                  8628
+                ],
+                "exact": true,
+                "first_margin": 1.4375
+              }
+            },
+            "exact": true,
+            "seconds": 1.0275354000041261,
+            "token_differences": 0,
+            "max_margin_error": 0.125
+          },
+          "serial": {
+            "native": {
+              "target": {
+                "tokens": [
+                  6414,
+                  15775
+                ],
+                "exact": true,
+                "first_margin": 1.0625
+              },
+              "archive": {
+                "tokens": [
+                  4022,
+                  8628
+                ],
+                "exact": true,
+                "first_margin": 1.0625
+              }
+            },
+            "audit": {
+              "audit_target": {
+                "tokens": [
+                  6414,
+                  15775
+                ],
+                "exact": true,
+                "first_margin": 1.5625
+              },
+              "audit_archive": {
+                "tokens": [
+                  4022,
+                  8628
+                ],
+                "exact": true,
+                "first_margin": 1.4375
+              }
+            },
+            "exact": true,
+            "seconds": 3.7086537000141107,
+            "token_differences": 0,
+            "max_margin_error": 0.0
+          },
+          "cold": {
+            "native": {
+              "target": {
+                "tokens": [
+                  198,
+                  2
+                ],
+                "exact": false,
+                "first_margin": -9.1875
+              },
+              "archive": {
+                "tokens": [
+                  220,
+                  16
+                ],
+                "exact": false,
+                "first_margin": -0.0625
+              }
+            },
+            "audit": {},
+            "exact": false,
+            "seconds": 1.2530498999985866,
+            "token_differences": 4,
+            "max_margin_error": 10.25
+          }
+        },
+        "own": {
+          "warm_block": {
+            "native": {
+              "target": {
+                "tokens": [
+                  6414,
+                  15775
+                ],
+                "exact": true,
+                "first_margin": 1.25
+              },
+              "archive": {
+                "tokens": [
+                  4022,
+                  8628
+                ],
+                "exact": true,
+                "first_margin": 1.1875
+              }
+            },
+            "audit": {
+              "audit_target": {
+                "tokens": [
+                  6414,
+                  15775
+                ],
+                "exact": true,
+                "first_margin": 1.375
+              },
+              "audit_archive": {
+                "tokens": [
+                  4022,
+                  8628
+                ],
+                "exact": true,
+                "first_margin": 1.0625
+              }
+            },
+            "exact": true,
+            "seconds": 1.0967530999914743,
+            "token_differences": 0,
+            "max_margin_error": 0.0625
+          },
+          "serial": {
+            "native": {
+              "target": {
+                "tokens": [
+                  6414,
+                  15775
+                ],
+                "exact": true,
+                "first_margin": 1.1875
+              },
+              "archive": {
+                "tokens": [
+                  4022,
+                  8628
+                ],
+                "exact": true,
+                "first_margin": 1.1875
+              }
+            },
+            "audit": {
+              "audit_target": {
+                "tokens": [
+                  6414,
+                  15775
+                ],
+                "exact": true,
+                "first_margin": 1.375
+              },
+              "audit_archive": {
+                "tokens": [
+                  4022,
+                  8628
+                ],
+                "exact": true,
+                "first_margin": 1.125
+              }
+            },
+            "exact": true,
+            "seconds": 3.7771306000067852,
+            "token_differences": 0,
+            "max_margin_error": 0.0
+          },
+          "warm_scan": {
+            "native": {
+              "target": {
+                "tokens": [
+                  6414,
+                  15775
+                ],
+                "exact": true,
+                "first_margin": 1.25
+              },
+              "archive": {
+                "tokens": [
+                  4022,
+                  8628
+                ],
+                "exact": true,
+                "first_margin": 1.25
+              }
+            },
+            "audit": {
+              "audit_target": {
+                "tokens": [
+                  6414,
+                  15775
+                ],
+                "exact": true,
+                "first_margin": 1.4375
+              },
+              "audit_archive": {
+                "tokens": [
+                  4022,
+                  8628
+                ],
+                "exact": true,
+                "first_margin": 1.0625
+              }
+            },
+            "exact": true,
+            "seconds": 1.04684460000135,
+            "token_differences": 0,
+            "max_margin_error": 0.0625
+          }
+        }
+      }
+    },
+    {
+      "entity": "Cyprus",
+      "routes": {
+        "direct": {
+          "recurrent_only": {
+            "native": {
+              "target": {
+                "tokens": [
+                  6105,
+                  65003
+                ],
+                "exact": false,
+                "first_margin": -0.3125
+              },
+              "archive": {
+                "tokens": [
+                  6105,
+                  65003
+                ],
+                "exact": true,
+                "first_margin": 0.6875
+              }
+            },
+            "audit": {},
+            "exact": false,
+            "seconds": 0.5118285000207834,
+            "token_differences": 3,
+            "max_margin_error": 0.375
+          },
+          "warm_scan": {
+            "native": {
+              "target": {
+                "tokens": [
+                  6105,
+                  65003
+                ],
+                "exact": false,
+                "first_margin": 0.0
+              },
+              "archive": {
+                "tokens": [
+                  6105,
+                  65003
+                ],
+                "exact": true,
+                "first_margin": 1.0
+              }
+            },
+            "audit": {},
+            "exact": false,
+            "seconds": 0.5094800000078976,
+            "token_differences": 3,
+            "max_margin_error": 0.0625
+          },
+          "warm_block": {
+            "native": {
+              "target": {
+                "tokens": [
+                  6105,
+                  65003
+                ],
+                "exact": false,
+                "first_margin": 0.0
+              },
+              "archive": {
+                "tokens": [
+                  6105,
+                  65003
+                ],
+                "exact": true,
+                "first_margin": 0.9375
+              }
+            },
+            "audit": {},
+            "exact": false,
+            "seconds": 0.5708563000080176,
+            "token_differences": 3,
+            "max_margin_error": 0.0625
+          },
+          "serial": {
+            "native": {
+              "target": {
+                "tokens": [
+                  18016,
+                  16002
+                ],
+                "exact": true,
+                "first_margin": 0.0625
+              },
+              "archive": {
+                "tokens": [
+                  6105,
+                  65003
+                ],
+                "exact": true,
+                "first_margin": 1.0
+              }
+            },
+            "audit": {
+              "audit_target": {
+                "tokens": [
+                  18016,
+                  16002
+                ],
+                "exact": true,
+                "first_margin": 0.75
+              },
+              "audit_archive": {
+                "tokens": [
+                  6105,
+                  65003
+                ],
+                "exact": true,
+                "first_margin": 1.0
+              }
+            },
+            "exact": true,
+            "seconds": 4.463657500047702,
+            "token_differences": 0,
+            "max_margin_error": 0.0
+          },
+          "cold": {
+            "native": {
+              "target": {
+                "tokens": [
+                  198,
+                  2
+                ],
+                "exact": false,
+                "first_margin": -6.875
+              },
+              "archive": {
+                "tokens": [
+                  220,
+                  16
+                ],
+                "exact": false,
+                "first_margin": -0.125
+              }
+            },
+            "audit": {},
+            "exact": false,
+            "seconds": 1.1169111999915913,
+            "token_differences": 4,
+            "max_margin_error": 6.9375
+          },
+          "convolution_only": {
+            "native": {
+              "target": {
+                "tokens": [
+                  5983,
+                  8628
+                ],
+                "exact": false,
+                "first_margin": -6.875
+              },
+              "archive": {
+                "tokens": [
+                  6105,
+                  65003
+                ],
+                "exact": true,
+                "first_margin": 1.1875
+              }
+            },
+            "audit": {},
+            "exact": false,
+            "seconds": 1.181118999957107,
+            "token_differences": 3,
+            "max_margin_error": 6.9375
+          }
+        },
+        "own": {
+          "serial": {
+            "native": {
+              "target": {
+                "tokens": [
+                  18016,
+                  16002
+                ],
+                "exact": true,
+                "first_margin": 0.625
+              },
+              "archive": {
+                "tokens": [
+                  6105,
+                  65003
+                ],
+                "exact": true,
+                "first_margin": 1.0625
+              }
+            },
+            "audit": {
+              "audit_target": {
+                "tokens": [
+                  18016,
+                  16002
+                ],
+                "exact": true,
+                "first_margin": 0.75
+              },
+              "audit_archive": {
+                "tokens": [
+                  6105,
+                  65003
+                ],
+                "exact": true,
+                "first_margin": 1.0
+              }
+            },
+            "exact": true,
+            "seconds": 4.213654199964367,
+            "token_differences": 0,
+            "max_margin_error": 0.0
+          },
+          "warm_scan": {
+            "native": {
+              "target": {
+                "tokens": [
+                  18016,
+                  16002
+                ],
+                "exact": true,
+                "first_margin": 0.625
+              },
+              "archive": {
+                "tokens": [
+                  6105,
+                  65003
+                ],
+                "exact": true,
+                "first_margin": 1.0625
+              }
+            },
+            "audit": {
+              "audit_target": {
+                "tokens": [
+                  18016,
+                  16002
+                ],
+                "exact": true,
+                "first_margin": 0.75
+              },
+              "audit_archive": {
+                "tokens": [
+                  6105,
+                  65003
+                ],
+                "exact": true,
+                "first_margin": 1.125
+              }
+            },
+            "exact": true,
+            "seconds": 1.256645799963735,
+            "token_differences": 0,
+            "max_margin_error": 0.125
+          },
+          "warm_block": {
+            "native": {
+              "target": {
+                "tokens": [
+                  18016,
+                  16002
+                ],
+                "exact": true,
+                "first_margin": 0.625
+              },
+              "archive": {
+                "tokens": [
+                  6105,
+                  65003
+                ],
+                "exact": true,
+                "first_margin": 1.0
+              }
+            },
+            "audit": {
+              "audit_target": {
+                "tokens": [
+                  18016,
+                  16002
+                ],
+                "exact": true,
+                "first_margin": 0.75
+              },
+              "audit_archive": {
+                "tokens": [
+                  6105,
+                  65003
+                ],
+                "exact": true,
+                "first_margin": 1.0
+              }
+            },
+            "exact": true,
+            "seconds": 1.2553955999901518,
+            "token_differences": 0,
+            "max_margin_error": 0.0625
+          }
+        }
+      }
+    },
+    {
+      "entity": "Ecuador",
+      "routes": {
+        "direct": {
+          "warm_scan": {
+            "native": {
+              "target": {
+                "tokens": [
+                  2438,
+                  22544
+                ],
+                "exact": true,
+                "first_margin": 1.0625
+              },
+              "archive": {
+                "tokens": [
+                  5983,
+                  8628
+                ],
+                "exact": true,
+                "first_margin": 1.1875
+              }
+            },
+            "audit": {
+              "audit_target": {
+                "tokens": [
+                  2438,
+                  22544
+                ],
+                "exact": true,
+                "first_margin": 1.4375
+              },
+              "audit_archive": {
+                "tokens": [
+                  5983,
+                  8628
+                ],
+                "exact": true,
+                "first_margin": 1.5625
+              }
+            },
+            "exact": true,
+            "seconds": 1.3055609000148252,
+            "token_differences": 0,
+            "max_margin_error": 0.0625
+          },
+          "warm_block": {
+            "native": {
+              "target": {
+                "tokens": [
+                  2438,
+                  22544
+                ],
+                "exact": true,
+                "first_margin": 1.0625
+              },
+              "archive": {
+                "tokens": [
+                  5983,
+                  8628
+                ],
+                "exact": true,
+                "first_margin": 1.25
+              }
+            },
+            "audit": {
+              "audit_target": {
+                "tokens": [
+                  2438,
+                  22544
+                ],
+                "exact": true,
+                "first_margin": 1.5
+              },
+              "audit_archive": {
+                "tokens": [
+                  5983,
+                  8628
+                ],
+                "exact": true,
+                "first_margin": 1.5625
+              }
+            },
+            "exact": true,
+            "seconds": 1.4319024999858811,
+            "token_differences": 0,
+            "max_margin_error": 0.0625
+          },
+          "serial": {
+            "native": {
+              "target": {
+                "tokens": [
+                  2438,
+                  22544
+                ],
+                "exact": true,
+                "first_margin": 1.0
+              },
+              "archive": {
+                "tokens": [
+                  5983,
+                  8628
+                ],
+                "exact": true,
+                "first_margin": 1.1875
+              }
+            },
+            "audit": {
+              "audit_target": {
+                "tokens": [
+                  2438,
+                  22544
+                ],
+                "exact": true,
+                "first_margin": 1.5
+              },
+              "audit_archive": {
+                "tokens": [
+                  5983,
+                  8628
+                ],
+                "exact": true,
+                "first_margin": 1.5625
+              }
+            },
+            "exact": true,
+            "seconds": 4.0072392000001855,
+            "token_differences": 0,
+            "max_margin_error": 0.0
+          },
+          "cold": {
+            "native": {
+              "target": {
+                "tokens": [
+                  198,
+                  2
+                ],
+                "exact": false,
+                "first_margin": -4.75
+              },
+              "archive": {
+                "tokens": [
+                  5983,
+                  8925
+                ],
+                "exact": false,
+                "first_margin": 0.25
+              }
+            },
+            "audit": {},
+            "exact": false,
+            "seconds": 1.0321782000246458,
+            "token_differences": 4,
+            "max_margin_error": 5.75
+          },
+          "convolution_only": {
+            "native": {
+              "target": {
+                "tokens": [
+                  6105,
+                  21655
+                ],
+                "exact": false,
+                "first_margin": -4.4375
+              },
+              "archive": {
+                "tokens": [
+                  5983,
+                  8628
+                ],
+                "exact": true,
+                "first_margin": 1.625
+              }
+            },
+            "audit": {},
+            "exact": false,
+            "seconds": 0.9953133999952115,
+            "token_differences": 3,
+            "max_margin_error": 5.4375
+          },
+          "recurrent_only": {
+            "native": {
+              "target": {
+                "tokens": [
+                  2438,
+                  22544
+                ],
+                "exact": true,
+                "first_margin": 1.0625
+              },
+              "archive": {
+                "tokens": [
+                  5983,
+                  8628
+                ],
+                "exact": true,
+                "first_margin": 0.875
+              }
+            },
+            "audit": {
+              "audit_target": {
+                "tokens": [
+                  2438,
+                  22544
+                ],
+                "exact": true,
+                "first_margin": 0.5
+              },
+              "audit_archive": {
+                "tokens": [
+                  5983,
+                  8628
+                ],
+                "exact": true,
+                "first_margin": 1.3125
+              }
+            },
+            "exact": true,
+            "seconds": 1.1149619999923743,
+            "token_differences": 0,
+            "max_margin_error": 1.0
+          }
+        },
+        "own": {
+          "warm_scan": {
+            "native": {
+              "target": {
+                "tokens": [
+                  2438,
+                  22544
+                ],
+                "exact": true,
+                "first_margin": 0.8125
+              },
+              "archive": {
+                "tokens": [
+                  5983,
+                  8628
+                ],
+                "exact": true,
+                "first_margin": 1.0625
+              }
+            },
+            "audit": {
+              "audit_target": {
+                "tokens": [
+                  2438,
+                  22544
+                ],
+                "exact": true,
+                "first_margin": 0.8125
+              },
+              "audit_archive": {
+                "tokens": [
+                  5983,
+                  8628
+                ],
+                "exact": true,
+                "first_margin": 1.0625
+              }
+            },
+            "exact": true,
+            "seconds": 1.1106122999917716,
+            "token_differences": 0,
+            "max_margin_error": 0.0625
+          },
+          "warm_block": {
+            "native": {
+              "target": {
+                "tokens": [
+                  2438,
+                  22544
+                ],
+                "exact": true,
+                "first_margin": 0.8125
+              },
+              "archive": {
+                "tokens": [
+                  5983,
+                  8628
+                ],
+                "exact": true,
+                "first_margin": 1.0625
+              }
+            },
+            "audit": {
+              "audit_target": {
+                "tokens": [
+                  2438,
+                  22544
+                ],
+                "exact": true,
+                "first_margin": 0.75
+              },
+              "audit_archive": {
+                "tokens": [
+                  5983,
+                  8628
+                ],
+                "exact": true,
+                "first_margin": 1.0
+              }
+            },
+            "exact": true,
+            "seconds": 1.1387413999764249,
+            "token_differences": 0,
+            "max_margin_error": 0.0625
+          },
+          "serial": {
+            "native": {
+              "target": {
+                "tokens": [
+                  2438,
+                  22544
+                ],
+                "exact": true,
+                "first_margin": 0.8125
+              },
+              "archive": {
+                "tokens": [
+                  5983,
+                  8628
+                ],
+                "exact": true,
+                "first_margin": 1.0625
+              }
+            },
+            "audit": {
+              "audit_target": {
+                "tokens": [
+                  2438,
+                  22544
+                ],
+                "exact": true,
+                "first_margin": 0.75
+              },
+              "audit_archive": {
+                "tokens": [
+                  5983,
+                  8628
+                ],
+                "exact": true,
+                "first_margin": 1.0625
+              }
+            },
+            "exact": true,
+            "seconds": 3.797964100027457,
+            "token_differences": 0,
+            "max_margin_error": 0.0
+          }
+        }
+      }
+    },
+    {
+      "entity": "Kenya",
+      "routes": {
+        "direct": {
+          "warm_block": {
+            "native": {
+              "target": {
+                "tokens": [
+                  3565,
+                  2236
+                ],
+                "exact": true,
+                "first_margin": 1.25
+              },
+              "archive": {
+                "tokens": [
+                  18016,
+                  49755
+                ],
+                "exact": true,
+                "first_margin": 0.9375
+              }
+            },
+            "audit": {
+              "audit_target": {
+                "tokens": [
+                  3565,
+                  2236
+                ],
+                "exact": true,
+                "first_margin": 1.75
+              },
+              "audit_archive": {
+                "tokens": [
+                  18016,
+                  49755
+                ],
+                "exact": true,
+                "first_margin": 1.0625
+              }
+            },
+            "exact": true,
+            "seconds": 1.15285179996863,
+            "token_differences": 0,
+            "max_margin_error": 0.0625
+          },
+          "serial": {
+            "native": {
+              "target": {
+                "tokens": [
+                  3565,
+                  2236
+                ],
+                "exact": true,
+                "first_margin": 1.25
+              },
+              "archive": {
+                "tokens": [
+                  18016,
+                  49755
+                ],
+                "exact": true,
+                "first_margin": 0.9375
+              }
+            },
+            "audit": {
+              "audit_target": {
+                "tokens": [
+                  3565,
+                  2236
+                ],
+                "exact": true,
+                "first_margin": 1.8125
+              },
+              "audit_archive": {
+                "tokens": [
+                  18016,
+                  49755
+                ],
+                "exact": true,
+                "first_margin": 1.0
+              }
+            },
+            "exact": true,
+            "seconds": 3.873013100004755,
+            "token_differences": 0,
+            "max_margin_error": 0.0
+          },
+          "cold": {
+            "native": {
+              "target": {
+                "tokens": [
+                  198,
+                  2
+                ],
+                "exact": false,
+                "first_margin": -6.0
+              },
+              "archive": {
+                "tokens": [
+                  18016,
+                  49755
+                ],
+                "exact": true,
+                "first_margin": 0.0625
+              }
+            },
+            "audit": {},
+            "exact": false,
+            "seconds": 1.1073470000410452,
+            "token_differences": 3,
+            "max_margin_error": 7.25
+          },
+          "convolution_only": {
+            "native": {
+              "target": {
+                "tokens": [
+                  2438,
+                  5572
+                ],
+                "exact": false,
+                "first_margin": -4.8125
+              },
+              "archive": {
+                "tokens": [
+                  18016,
+                  49755
+                ],
+                "exact": true,
+                "first_margin": 1.1875
+              }
+            },
+            "audit": {},
+            "exact": false,
+            "seconds": 1.2234563000383787,
+            "token_differences": 3,
+            "max_margin_error": 6.0625
+          },
+          "recurrent_only": {
+            "native": {
+              "target": {
+                "tokens": [
+                  3565,
+                  2236
+                ],
+                "exact": true,
+                "first_margin": 0.9375
+              },
+              "archive": {
+                "tokens": [
+                  18016,
+                  49755
+                ],
+                "exact": true,
+                "first_margin": 0.375
+              }
+            },
+            "audit": {
+              "audit_target": {
+                "tokens": [
+                  3565,
+                  2236
+                ],
+                "exact": true,
+                "first_margin": 0.8125
+              },
+              "audit_archive": {
+                "tokens": [
+                  18016,
+                  49755
+                ],
+                "exact": true,
+                "first_margin": 0.5625
+              }
+            },
+            "exact": true,
+            "seconds": 1.2480214000097476,
+            "token_differences": 0,
+            "max_margin_error": 1.0
+          },
+          "warm_scan": {
+            "native": {
+              "target": {
+                "tokens": [
+                  3565,
+                  2236
+                ],
+                "exact": true,
+                "first_margin": 1.25
+              },
+              "archive": {
+                "tokens": [
+                  18016,
+                  49755
+                ],
+                "exact": true,
+                "first_margin": 0.9375
+              }
+            },
+            "audit": {
+              "audit_target": {
+                "tokens": [
+                  3565,
+                  2236
+                ],
+                "exact": true,
+                "first_margin": 1.75
+              },
+              "audit_archive": {
+                "tokens": [
+                  18016,
+                  49755
+                ],
+                "exact": true,
+                "first_margin": 1.0
+              }
+            },
+            "exact": true,
+            "seconds": 1.0228810000116937,
+            "token_differences": 0,
+            "max_margin_error": 0.0625
+          }
+        },
+        "own": {
+          "warm_block": {
+            "native": {
+              "target": {
+                "tokens": [
+                  3565,
+                  2236
+                ],
+                "exact": true,
+                "first_margin": 1.3125
+              },
+              "archive": {
+                "tokens": [
+                  18016,
+                  49755
+                ],
+                "exact": true,
+                "first_margin": 1.0625
+              }
+            },
+            "audit": {
+              "audit_target": {
+                "tokens": [
+                  3565,
+                  2236
+                ],
+                "exact": true,
+                "first_margin": 0.3125
+              },
+              "audit_archive": {
+                "tokens": [
+                  18016,
+                  49755
+                ],
+                "exact": true,
+                "first_margin": 1.0
+              }
+            },
+            "exact": true,
+            "seconds": 1.1579743000329472,
+            "token_differences": 0,
+            "max_margin_error": 0.0625
+          },
+          "serial": {
+            "native": {
+              "target": {
+                "tokens": [
+                  3565,
+                  2236
+                ],
+                "exact": true,
+                "first_margin": 1.375
+              },
+              "archive": {
+                "tokens": [
+                  18016,
+                  49755
+                ],
+                "exact": true,
+                "first_margin": 1.125
+              }
+            },
+            "audit": {
+              "audit_target": {
+                "tokens": [
+                  3565,
+                  2236
+                ],
+                "exact": true,
+                "first_margin": 0.375
+              },
+              "audit_archive": {
+                "tokens": [
+                  18016,
+                  49755
+                ],
+                "exact": true,
+                "first_margin": 1.0625
+              }
+            },
+            "exact": true,
+            "seconds": 3.9453613000223413,
+            "token_differences": 0,
+            "max_margin_error": 0.0
+          },
+          "warm_scan": {
+            "native": {
+              "target": {
+                "tokens": [
+                  3565,
+                  2236
+                ],
+                "exact": true,
+                "first_margin": 1.375
+              },
+              "archive": {
+                "tokens": [
+                  18016,
+                  49755
+                ],
+                "exact": true,
+                "first_margin": 1.125
+              }
+            },
+            "audit": {
+              "audit_target": {
+                "tokens": [
+                  3565,
+                  2236
+                ],
+                "exact": true,
+                "first_margin": 0.375
+              },
+              "audit_archive": {
+                "tokens": [
+                  18016,
+                  49755
+                ],
+                "exact": true,
+                "first_margin": 1.125
+              }
+            },
+            "exact": true,
+            "seconds": 1.0580480999778956,
+            "token_differences": 0,
+            "max_margin_error": 0.0625
+          }
+        }
+      }
+    },
+    {
+      "entity": "Nepal",
+      "routes": {
+        "direct": {
+          "serial": {
+            "native": {
+              "target": {
+                "tokens": [
+                  4022,
+                  12168
+                ],
+                "exact": true,
+                "first_margin": 0.5
+              },
+              "archive": {
+                "tokens": [
+                  24142,
+                  94736
+                ],
+                "exact": true,
+                "first_margin": 0.3125
+              }
+            },
+            "audit": {
+              "audit_target": {
+                "tokens": [
+                  4022,
+                  12168
+                ],
+                "exact": true,
+                "first_margin": 0.8125
+              },
+              "audit_archive": {
+                "tokens": [
+                  24142,
+                  94736
+                ],
+                "exact": true,
+                "first_margin": 0.3125
+              }
+            },
+            "exact": true,
+            "seconds": 3.8291072999709286,
+            "token_differences": 0,
+            "max_margin_error": 0.0
+          },
+          "cold": {
+            "native": {
+              "target": {
+                "tokens": [
+                  198,
+                  2
+                ],
+                "exact": false,
+                "first_margin": -6.0
+              },
+              "archive": {
+                "tokens": [
+                  24142,
+                  4546
+                ],
+                "exact": false,
+                "first_margin": 0.9375
+              }
+            },
+            "audit": {},
+            "exact": false,
+            "seconds": 1.1350070999469608,
+            "token_differences": 4,
+            "max_margin_error": 6.5
+          },
+          "convolution_only": {
+            "native": {
+              "target": {
+                "tokens": [
+                  3565,
+                  17032
+                ],
+                "exact": false,
+                "first_margin": -4.8125
+              },
+              "archive": {
+                "tokens": [
+                  24142,
+                  94736
+                ],
+                "exact": true,
+                "first_margin": 0.8125
+              }
+            },
+            "audit": {},
+            "exact": false,
+            "seconds": 1.1754619000130333,
+            "token_differences": 3,
+            "max_margin_error": 5.3125
+          },
+          "recurrent_only": {
+            "native": {
+              "target": {
+                "tokens": [
+                  4022,
+                  12168
+                ],
+                "exact": true,
+                "first_margin": 0.5625
+              },
+              "archive": {
+                "tokens": [
+                  24142,
+                  94736
+                ],
+                "exact": true,
+                "first_margin": 0.125
+              }
+            },
+            "audit": {
+              "audit_target": {
+                "tokens": [
+                  4022,
+                  12168
+                ],
+                "exact": true,
+                "first_margin": 0.3125
+              },
+              "audit_archive": {
+                "tokens": [
+                  24142,
+                  94736
+                ],
+                "exact": true,
+                "first_margin": 0.125
+              }
+            },
+            "exact": true,
+            "seconds": 1.7001204999978654,
+            "token_differences": 0,
+            "max_margin_error": 0.5
+          },
+          "warm_scan": {
+            "native": {
+              "target": {
+                "tokens": [
+                  4022,
+                  12168
+                ],
+                "exact": true,
+                "first_margin": 0.4375
+              },
+              "archive": {
+                "tokens": [
+                  24142,
+                  94736
+                ],
+                "exact": true,
+                "first_margin": 0.25
+              }
+            },
+            "audit": {
+              "audit_target": {
+                "tokens": [
+                  4022,
+                  12168
+                ],
+                "exact": true,
+                "first_margin": 0.8125
+              },
+              "audit_archive": {
+                "tokens": [
+                  24142,
+                  94736
+                ],
+                "exact": true,
+                "first_margin": 0.3125
+              }
+            },
+            "exact": true,
+            "seconds": 1.5800963999936357,
+            "token_differences": 0,
+            "max_margin_error": 0.0625
+          },
+          "warm_block": {
+            "native": {
+              "target": {
+                "tokens": [
+                  4022,
+                  12168
+                ],
+                "exact": true,
+                "first_margin": 0.5
+              },
+              "archive": {
+                "tokens": [
+                  24142,
+                  94736
+                ],
+                "exact": true,
+                "first_margin": 0.25
+              }
+            },
+            "audit": {
+              "audit_target": {
+                "tokens": [
+                  4022,
+                  12168
+                ],
+                "exact": true,
+                "first_margin": 0.8125
+              },
+              "audit_archive": {
+                "tokens": [
+                  24142,
+                  94736
+                ],
+                "exact": true,
+                "first_margin": 0.375
+              }
+            },
+            "exact": true,
+            "seconds": 1.4493412000010721,
+            "token_differences": 0,
+            "max_margin_error": 0.0625
+          }
+        },
+        "own": {
+          "serial": {
+            "native": {
+              "target": {
+                "tokens": [
+                  4022,
+                  12168
+                ],
+                "exact": true,
+                "first_margin": 1.0625
+              },
+              "archive": {
+                "tokens": [
+                  24142,
+                  94736
+                ],
+                "exact": true,
+                "first_margin": 0.1875
+              }
+            },
+            "audit": {
+              "audit_target": {
+                "tokens": [
+                  4022,
+                  12168
+                ],
+                "exact": true,
+                "first_margin": 0.625
+              },
+              "audit_archive": {
+                "tokens": [
+                  24142,
+                  94736
+                ],
+                "exact": true,
+                "first_margin": 0.3125
+              }
+            },
+            "exact": true,
+            "seconds": 5.043418899993412,
+            "token_differences": 0,
+            "max_margin_error": 0.0
+          },
+          "warm_scan": {
+            "native": {
+              "target": {
+                "tokens": [
+                  4022,
+                  12168
+                ],
+                "exact": true,
+                "first_margin": 1.125
+              },
+              "archive": {
+                "tokens": [
+                  24142,
+                  94736
+                ],
+                "exact": true,
+                "first_margin": 0.25
+              }
+            },
+            "audit": {
+              "audit_target": {
+                "tokens": [
+                  4022,
+                  12168
+                ],
+                "exact": true,
+                "first_margin": 0.625
+              },
+              "audit_archive": {
+                "tokens": [
+                  24142,
+                  94736
+                ],
+                "exact": true,
+                "first_margin": 0.3125
+              }
+            },
+            "exact": true,
+            "seconds": 1.2439416000270285,
+            "token_differences": 0,
+            "max_margin_error": 0.0625
+          },
+          "warm_block": {
+            "native": {
+              "target": {
+                "tokens": [
+                  4022,
+                  12168
+                ],
+                "exact": true,
+                "first_margin": 1.125
+              },
+              "archive": {
+                "tokens": [
+                  24142,
+                  94736
+                ],
+                "exact": true,
+                "first_margin": 0.25
+              }
+            },
+            "audit": {
+              "audit_target": {
+                "tokens": [
+                  4022,
+                  12168
+                ],
+                "exact": true,
+                "first_margin": 0.5625
+              },
+              "audit_archive": {
+                "tokens": [
+                  24142,
+                  94736
+                ],
+                "exact": true,
+                "first_margin": 0.3125
+              }
+            },
+            "exact": true,
+            "seconds": 1.3218650999478996,
+            "token_differences": 0,
+            "max_margin_error": 0.0625
+          }
+        }
+      }
+    },
+    {
+      "entity": "Norway",
+      "routes": {
+        "direct": {
+          "cold": {
+            "native": {
+              "target": {
+                "tokens": [
+                  198,
+                  2
+                ],
+                "exact": false,
+                "first_margin": -5.5
+              },
+              "archive": {
+                "tokens": [
+                  13358,
+                  27491
+                ],
+                "exact": true,
+                "first_margin": 0.25
+              }
+            },
+            "audit": {},
+            "exact": false,
+            "seconds": 1.3329956000088714,
+            "token_differences": 3,
+            "max_margin_error": 6.0625
+          },
+          "convolution_only": {
+            "native": {
+              "target": {
+                "tokens": [
+                  2438,
+                  15024
+                ],
+                "exact": false,
+                "first_margin": -4.3125
+              },
+              "archive": {
+                "tokens": [
+                  13358,
+                  27491
+                ],
+                "exact": true,
+                "first_margin": 1.5
+              }
+            },
+            "audit": {},
+            "exact": false,
+            "seconds": 1.2915156000526622,
+            "token_differences": 3,
+            "max_margin_error": 4.875
+          },
+          "recurrent_only": {
+            "native": {
+              "target": {
+                "tokens": [
+                  5983,
+                  1328
+                ],
+                "exact": true,
+                "first_margin": 0.875
+              },
+              "archive": {
+                "tokens": [
+                  13358,
+                  27491
+                ],
+                "exact": true,
+                "first_margin": 0.8125
+              }
+            },
+            "audit": {
+              "audit_target": {
+                "tokens": [
+                  5983,
+                  1328
+                ],
+                "exact": true,
+                "first_margin": 0.4375
+              },
+              "audit_archive": {
+                "tokens": [
+                  13358,
+                  27491
+                ],
+                "exact": true,
+                "first_margin": 1.0
+              }
+            },
+            "exact": true,
+            "seconds": 1.0542934999684803,
+            "token_differences": 0,
+            "max_margin_error": 0.75
+          },
+          "warm_scan": {
+            "native": {
+              "target": {
+                "tokens": [
+                  5983,
+                  1328
+                ],
+                "exact": true,
+                "first_margin": 0.625
+              },
+              "archive": {
+                "tokens": [
+                  13358,
+                  27491
+                ],
+                "exact": true,
+                "first_margin": 0.875
+              }
+            },
+            "audit": {
+              "audit_target": {
+                "tokens": [
+                  5983,
+                  1328
+                ],
+                "exact": true,
+                "first_margin": 1.1875
+              },
+              "audit_archive": {
+                "tokens": [
+                  13358,
+                  27491
+                ],
+                "exact": true,
+                "first_margin": 1.1875
+              }
+            },
+            "exact": true,
+            "seconds": 0.9722621000255458,
+            "token_differences": 0,
+            "max_margin_error": 0.0625
+          },
+          "warm_block": {
+            "native": {
+              "target": {
+                "tokens": [
+                  5983,
+                  1328
+                ],
+                "exact": true,
+                "first_margin": 0.5625
+              },
+              "archive": {
+                "tokens": [
+                  13358,
+                  27491
+                ],
+                "exact": true,
+                "first_margin": 0.9375
+              }
+            },
+            "audit": {
+              "audit_target": {
+                "tokens": [
+                  5983,
+                  1328
+                ],
+                "exact": true,
+                "first_margin": 1.1875
+              },
+              "audit_archive": {
+                "tokens": [
+                  13358,
+                  27491
+                ],
+                "exact": true,
+                "first_margin": 1.1875
+              }
+            },
+            "exact": true,
+            "seconds": 1.3129790999810211,
+            "token_differences": 0,
+            "max_margin_error": 0.0625
+          },
+          "serial": {
+            "native": {
+              "target": {
+                "tokens": [
+                  5983,
+                  1328
+                ],
+                "exact": true,
+                "first_margin": 0.5625
+              },
+              "archive": {
+                "tokens": [
+                  13358,
+                  27491
+                ],
+                "exact": true,
+                "first_margin": 0.875
+              }
+            },
+            "audit": {
+              "audit_target": {
+                "tokens": [
+                  5983,
+                  1328
+                ],
+                "exact": true,
+                "first_margin": 1.1875
+              },
+              "audit_archive": {
+                "tokens": [
+                  13358,
+                  27491
+                ],
+                "exact": true,
+                "first_margin": 1.1875
+              }
+            },
+            "exact": true,
+            "seconds": 4.269447699945886,
+            "token_differences": 0,
+            "max_margin_error": 0.0
+          }
+        },
+        "own": {
+          "warm_scan": {
+            "native": {
+              "target": {
+                "tokens": [
+                  5983,
+                  1328
+                ],
+                "exact": true,
+                "first_margin": 0.8125
+              },
+              "archive": {
+                "tokens": [
+                  13358,
+                  27491
+                ],
+                "exact": true,
+                "first_margin": 0.8125
+              }
+            },
+            "audit": {
+              "audit_target": {
+                "tokens": [
+                  5983,
+                  1328
+                ],
+                "exact": true,
+                "first_margin": 0.6875
+              },
+              "audit_archive": {
+                "tokens": [
+                  13358,
+                  27491
+                ],
+                "exact": true,
+                "first_margin": 0.9375
+              }
+            },
+            "exact": true,
+            "seconds": 1.109279099968262,
+            "token_differences": 0,
+            "max_margin_error": 0.0625
+          },
+          "warm_block": {
+            "native": {
+              "target": {
+                "tokens": [
+                  5983,
+                  1328
+                ],
+                "exact": true,
+                "first_margin": 0.8125
+              },
+              "archive": {
+                "tokens": [
+                  13358,
+                  27491
+                ],
+                "exact": true,
+                "first_margin": 0.75
+              }
+            },
+            "audit": {
+              "audit_target": {
+                "tokens": [
+                  5983,
+                  1328
+                ],
+                "exact": true,
+                "first_margin": 0.6875
+              },
+              "audit_archive": {
+                "tokens": [
+                  13358,
+                  27491
+                ],
+                "exact": true,
+                "first_margin": 0.9375
+              }
+            },
+            "exact": true,
+            "seconds": 1.1064660000265576,
+            "token_differences": 0,
+            "max_margin_error": 0.0
+          },
+          "serial": {
+            "native": {
+              "target": {
+                "tokens": [
+                  5983,
+                  1328
+                ],
+                "exact": true,
+                "first_margin": 0.8125
+              },
+              "archive": {
+                "tokens": [
+                  13358,
+                  27491
+                ],
+                "exact": true,
+                "first_margin": 0.75
+              }
+            },
+            "audit": {
+              "audit_target": {
+                "tokens": [
+                  5983,
+                  1328
+                ],
+                "exact": true,
+                "first_margin": 0.6875
+              },
+              "audit_archive": {
+                "tokens": [
+                  13358,
+                  27491
+                ],
+                "exact": true,
+                "first_margin": 0.9375
+              }
+            },
+            "exact": true,
+            "seconds": 3.9278925999533385,
+            "token_differences": 0,
+            "max_margin_error": 0.0
+          }
+        }
+      }
+    },
+    {
+      "entity": "Romania",
+      "routes": {
+        "direct": {
+          "convolution_only": {
+            "native": {
+              "target": {
+                "tokens": [
+                  6105,
+                  5572
+                ],
+                "exact": false,
+                "first_margin": -3.4375
+              },
+              "archive": {
+                "tokens": [
+                  17676,
+                  22162
+                ],
+                "exact": true,
+                "first_margin": 0.9375
+              }
+            },
+            "audit": {},
+            "exact": false,
+            "seconds": 1.3559763000230305,
+            "token_differences": 3,
+            "max_margin_error": 4.0
+          },
+          "recurrent_only": {
+            "native": {
+              "target": {
+                "tokens": [
+                  3565,
+                  27056
+                ],
+                "exact": true,
+                "first_margin": 0.4375
+              },
+              "archive": {
+                "tokens": [
+                  17676,
+                  22162
+                ],
+                "exact": true,
+                "first_margin": 0.75
+              }
+            },
+            "audit": {
+              "audit_target": {
+                "tokens": [
+                  3565,
+                  27056
+                ],
+                "exact": true,
+                "first_margin": 0.3125
+              },
+              "audit_archive": {
+                "tokens": [
+                  17676,
+                  22162
+                ],
+                "exact": true,
+                "first_margin": 0.5625
+              }
+            },
+            "exact": true,
+            "seconds": 1.0681907000252977,
+            "token_differences": 0,
+            "max_margin_error": 0.75
+          },
+          "warm_scan": {
+            "native": {
+              "target": {
+                "tokens": [
+                  3565,
+                  27056
+                ],
+                "exact": true,
+                "first_margin": 0.625
+              },
+              "archive": {
+                "tokens": [
+                  17676,
+                  22162
+                ],
+                "exact": true,
+                "first_margin": 1.0625
+              }
+            },
+            "audit": {
+              "audit_target": {
+                "tokens": [
+                  3565,
+                  27056
+                ],
+                "exact": true,
+                "first_margin": 1.0625
+              },
+              "audit_archive": {
+                "tokens": [
+                  17676,
+                  22162
+                ],
+                "exact": true,
+                "first_margin": 1.0
+              }
+            },
+            "exact": true,
+            "seconds": 1.1350668999948539,
+            "token_differences": 0,
+            "max_margin_error": 0.125
+          },
+          "warm_block": {
+            "native": {
+              "target": {
+                "tokens": [
+                  3565,
+                  27056
+                ],
+                "exact": true,
+                "first_margin": 0.5625
+              },
+              "archive": {
+                "tokens": [
+                  17676,
+                  22162
+                ],
+                "exact": true,
+                "first_margin": 1.0
+              }
+            },
+            "audit": {
+              "audit_target": {
+                "tokens": [
+                  3565,
+                  27056
+                ],
+                "exact": true,
+                "first_margin": 1.0625
+              },
+              "audit_archive": {
+                "tokens": [
+                  17676,
+                  22162
+                ],
+                "exact": true,
+                "first_margin": 0.9375
+              }
+            },
+            "exact": true,
+            "seconds": 1.269978300028015,
+            "token_differences": 0,
+            "max_margin_error": 0.0625
+          },
+          "serial": {
+            "native": {
+              "target": {
+                "tokens": [
+                  3565,
+                  27056
+                ],
+                "exact": true,
+                "first_margin": 0.5625
+              },
+              "archive": {
+                "tokens": [
+                  17676,
+                  22162
+                ],
+                "exact": true,
+                "first_margin": 1.0625
+              }
+            },
+            "audit": {
+              "audit_target": {
+                "tokens": [
+                  3565,
+                  27056
+                ],
+                "exact": true,
+                "first_margin": 1.0625
+              },
+              "audit_archive": {
+                "tokens": [
+                  17676,
+                  22162
+                ],
+                "exact": true,
+                "first_margin": 0.875
+              }
+            },
+            "exact": true,
+            "seconds": 3.7244841000065207,
+            "token_differences": 0,
+            "max_margin_error": 0.0
+          },
+          "cold": {
+            "native": {
+              "target": {
+                "tokens": [
+                  198,
+                  2
+                ],
+                "exact": false,
+                "first_margin": -5.875
+              },
+              "archive": {
+                "tokens": [
+                  220,
+                  16
+                ],
+                "exact": false,
+                "first_margin": 0.0
+              }
+            },
+            "audit": {},
+            "exact": false,
+            "seconds": 1.0216498000081629,
+            "token_differences": 4,
+            "max_margin_error": 6.4375
+          }
+        },
+        "own": {
+          "warm_block": {
+            "native": {
+              "target": {
+                "tokens": [
+                  3565,
+                  27056
+                ],
+                "exact": true,
+                "first_margin": 1.125
+              },
+              "archive": {
+                "tokens": [
+                  17676,
+                  22162
+                ],
+                "exact": true,
+                "first_margin": 1.1875
+              }
+            },
+            "audit": {
+              "audit_target": {
+                "tokens": [
+                  3565,
+                  27056
+                ],
+                "exact": true,
+                "first_margin": 0.8125
+              },
+              "audit_archive": {
+                "tokens": [
+                  17676,
+                  22162
+                ],
+                "exact": true,
+                "first_margin": 0.875
+              }
+            },
+            "exact": true,
+            "seconds": 1.1672546999761835,
+            "token_differences": 0,
+            "max_margin_error": 0.0625
+          },
+          "serial": {
+            "native": {
+              "target": {
+                "tokens": [
+                  3565,
+                  27056
+                ],
+                "exact": true,
+                "first_margin": 1.1875
+              },
+              "archive": {
+                "tokens": [
+                  17676,
+                  22162
+                ],
+                "exact": true,
+                "first_margin": 1.1875
+              }
+            },
+            "audit": {
+              "audit_target": {
+                "tokens": [
+                  3565,
+                  27056
+                ],
+                "exact": true,
+                "first_margin": 0.75
+              },
+              "audit_archive": {
+                "tokens": [
+                  17676,
+                  22162
+                ],
+                "exact": true,
+                "first_margin": 0.875
+              }
+            },
+            "exact": true,
+            "seconds": 4.12756559997797,
+            "token_differences": 0,
+            "max_margin_error": 0.0
+          },
+          "warm_scan": {
+            "native": {
+              "target": {
+                "tokens": [
+                  3565,
+                  27056
+                ],
+                "exact": true,
+                "first_margin": 1.1875
+              },
+              "archive": {
+                "tokens": [
+                  17676,
+                  22162
+                ],
+                "exact": true,
+                "first_margin": 1.1875
+              }
+            },
+            "audit": {
+              "audit_target": {
+                "tokens": [
+                  3565,
+                  27056
+                ],
+                "exact": true,
+                "first_margin": 0.75
+              },
+              "audit_archive": {
+                "tokens": [
+                  17676,
+                  22162
+                ],
+                "exact": true,
+                "first_margin": 0.9375
+              }
+            },
+            "exact": true,
+            "seconds": 1.911717500013765,
+            "token_differences": 0,
+            "max_margin_error": 0.0625
+          }
+        }
+      }
+    },
+    {
+      "entity": "Serbia",
+      "routes": {
+        "direct": {
+          "recurrent_only": {
+            "native": {
+              "target": {
+                "tokens": [
+                  3565,
+                  13
+                ],
+                "exact": false,
+                "first_margin": -1.1875
+              },
+              "archive": {
+                "tokens": [
+                  6414,
+                  15463
+                ],
+                "exact": true,
+                "first_margin": 1.0625
+              }
+            },
+            "audit": {},
+            "exact": false,
+            "seconds": 0.520423199981451,
+            "token_differences": 0,
+            "max_margin_error": 0.5
+          },
+          "warm_scan": {
+            "native": {
+              "target": {
+                "tokens": [
+                  3565,
+                  13
+                ],
+                "exact": false,
+                "first_margin": -0.75
+              },
+              "archive": {
+                "tokens": [
+                  6414,
+                  15463
+                ],
+                "exact": true,
+                "first_margin": 1.625
+              }
+            },
+            "audit": {},
+            "exact": false,
+            "seconds": 0.5282514999853447,
+            "token_differences": 0,
+            "max_margin_error": 0.0625
+          },
+          "warm_block": {
+            "native": {
+              "target": {
+                "tokens": [
+                  3565,
+                  13
+                ],
+                "exact": false,
+                "first_margin": -0.75
+              },
+              "archive": {
+                "tokens": [
+                  6414,
+                  15463
+                ],
+                "exact": true,
+                "first_margin": 1.625
+              }
+            },
+            "audit": {},
+            "exact": false,
+            "seconds": 0.6711545999860391,
+            "token_differences": 0,
+            "max_margin_error": 0.0625
+          },
+          "serial": {
+            "native": {
+              "target": {
+                "tokens": [
+                  3565,
+                  13
+                ],
+                "exact": false,
+                "first_margin": -0.75
+              },
+              "archive": {
+                "tokens": [
+                  6414,
+                  15463
+                ],
+                "exact": true,
+                "first_margin": 1.5625
+              }
+            },
+            "audit": {},
+            "exact": false,
+            "seconds": 1.1180079000187106,
+            "token_differences": 0,
+            "max_margin_error": 0.0
+          },
+          "cold": {
+            "native": {
+              "target": {
+                "tokens": [
+                  198,
+                  2
+                ],
+                "exact": false,
+                "first_margin": -7.625
+              },
+              "archive": {
+                "tokens": [
+                  220,
+                  16
+                ],
+                "exact": false,
+                "first_margin": -0.3125
+              }
+            },
+            "audit": {},
+            "exact": false,
+            "seconds": 1.1468689999892376,
+            "token_differences": 2,
+            "max_margin_error": 6.875
+          },
+          "convolution_only": {
+            "native": {
+              "target": {
+                "tokens": [
+                  6105,
+                  13
+                ],
+                "exact": false,
+                "first_margin": -4.1875
+              },
+              "archive": {
+                "tokens": [
+                  6414,
+                  15463
+                ],
+                "exact": true,
+                "first_margin": 3.125
+              }
+            },
+            "audit": {},
+            "exact": false,
+            "seconds": 1.3379303000401706,
+            "token_differences": 1,
+            "max_margin_error": 3.4375
+          }
+        },
+        "own": {
+          "serial": {
+            "native": {
+              "target": {
+                "tokens": [
+                  17024,
+                  18632
+                ],
+                "exact": true,
+                "first_margin": 0.0625
+              },
+              "archive": {
+                "tokens": [
+                  6414,
+                  15463
+                ],
+                "exact": true,
+                "first_margin": 1.5
+              }
+            },
+            "audit": {
+              "audit_target": {
+                "tokens": [
+                  17024,
+                  18632
+                ],
+                "exact": true,
+                "first_margin": 0.375
+              },
+              "audit_archive": {
+                "tokens": [
+                  6414,
+                  15463
+                ],
+                "exact": true,
+                "first_margin": 1.25
+              }
+            },
+            "exact": true,
+            "seconds": 5.037723999994341,
+            "token_differences": 0,
+            "max_margin_error": 0.0
+          },
+          "warm_scan": {
+            "native": {
+              "target": {
+                "tokens": [
+                  17024,
+                  18632
+                ],
+                "exact": true,
+                "first_margin": 0.0625
+              },
+              "archive": {
+                "tokens": [
+                  6414,
+                  15463
+                ],
+                "exact": true,
+                "first_margin": 1.5
+              }
+            },
+            "audit": {
+              "audit_target": {
+                "tokens": [
+                  17024,
+                  18632
+                ],
+                "exact": true,
+                "first_margin": 0.375
+              },
+              "audit_archive": {
+                "tokens": [
+                  6414,
+                  15463
+                ],
+                "exact": true,
+                "first_margin": 1.1875
+              }
+            },
+            "exact": true,
+            "seconds": 1.5587679999880493,
+            "token_differences": 0,
+            "max_margin_error": 0.0625
+          },
+          "warm_block": {
+            "native": {
+              "target": {
+                "tokens": [
+                  17024,
+                  18632
+                ],
+                "exact": true,
+                "first_margin": 0.125
+              },
+              "archive": {
+                "tokens": [
+                  6414,
+                  15463
+                ],
+                "exact": true,
+                "first_margin": 1.4375
+              }
+            },
+            "audit": {
+              "audit_target": {
+                "tokens": [
+                  17024,
+                  18632
+                ],
+                "exact": true,
+                "first_margin": 0.3125
+              },
+              "audit_archive": {
+                "tokens": [
+                  6414,
+                  15463
+                ],
+                "exact": true,
+                "first_margin": 1.1875
+              }
+            },
+            "exact": true,
+            "seconds": 1.2120347999734804,
+            "token_differences": 0,
+            "max_margin_error": 0.0625
+          }
+        }
+      }
+    },
+    {
+      "entity": "Tunisia",
+      "routes": {
+        "direct": {
+          "warm_scan": {
+            "native": {
+              "target": {
+                "tokens": [
+                  14527,
+                  43988
+                ],
+                "exact": true,
+                "first_margin": 2.1875
+              },
+              "archive": {
+                "tokens": [
+                  6105,
+                  11629
+                ],
+                "exact": true,
+                "first_margin": 1.125
+              }
+            },
+            "audit": {
+              "audit_target": {
+                "tokens": [
+                  14527,
+                  43988
+                ],
+                "exact": true,
+                "first_margin": 2.9375
+              },
+              "audit_archive": {
+                "tokens": [
+                  6105,
+                  11629
+                ],
+                "exact": true,
+                "first_margin": 1.125
+              }
+            },
+            "exact": true,
+            "seconds": 1.272743800014723,
+            "token_differences": 0,
+            "max_margin_error": 0.0625
+          },
+          "warm_block": {
+            "native": {
+              "target": {
+                "tokens": [
+                  14527,
+                  43988
+                ],
+                "exact": true,
+                "first_margin": 2.1875
+              },
+              "archive": {
+                "tokens": [
+                  6105,
+                  11629
+                ],
+                "exact": true,
+                "first_margin": 1.125
+              }
+            },
+            "audit": {
+              "audit_target": {
+                "tokens": [
+                  14527,
+                  43988
+                ],
+                "exact": true,
+                "first_margin": 3.0
+              },
+              "audit_archive": {
+                "tokens": [
+                  6105,
+                  11629
+                ],
+                "exact": true,
+                "first_margin": 1.1875
+              }
+            },
+            "exact": true,
+            "seconds": 1.1575942000490613,
+            "token_differences": 0,
+            "max_margin_error": 0.0625
+          },
+          "serial": {
+            "native": {
+              "target": {
+                "tokens": [
+                  14527,
+                  43988
+                ],
+                "exact": true,
+                "first_margin": 2.1875
+              },
+              "archive": {
+                "tokens": [
+                  6105,
+                  11629
+                ],
+                "exact": true,
+                "first_margin": 1.125
+              }
+            },
+            "audit": {
+              "audit_target": {
+                "tokens": [
+                  14527,
+                  43988
+                ],
+                "exact": true,
+                "first_margin": 2.9375
+              },
+              "audit_archive": {
+                "tokens": [
+                  6105,
+                  11629
+                ],
+                "exact": true,
+                "first_margin": 1.1875
+              }
+            },
+            "exact": true,
+            "seconds": 4.109909699996933,
+            "token_differences": 0,
+            "max_margin_error": 0.0
+          },
+          "cold": {
+            "native": {
+              "target": {
+                "tokens": [
+                  198,
+                  2
+                ],
+                "exact": false,
+                "first_margin": -8.5625
+              },
+              "archive": {
+                "tokens": [
+                  220,
+                  16
+                ],
+                "exact": false,
+                "first_margin": -0.125
+              }
+            },
+            "audit": {},
+            "exact": false,
+            "seconds": 1.112789899983909,
+            "token_differences": 4,
+            "max_margin_error": 10.75
+          },
+          "convolution_only": {
+            "native": {
+              "target": {
+                "tokens": [
+                  6414,
+                  321
+                ],
+                "exact": false,
+                "first_margin": -1.3125
+              },
+              "archive": {
+                "tokens": [
+                  6105,
+                  11629
+                ],
+                "exact": true,
+                "first_margin": 1.375
+              }
+            },
+            "audit": {},
+            "exact": false,
+            "seconds": 1.5724224000005051,
+            "token_differences": 3,
+            "max_margin_error": 3.5
+          },
+          "recurrent_only": {
+            "native": {
+              "target": {
+                "tokens": [
+                  14527,
+                  43988
+                ],
+                "exact": true,
+                "first_margin": 1.8125
+              },
+              "archive": {
+                "tokens": [
+                  6105,
+                  11629
+                ],
+                "exact": true,
+                "first_margin": 1.0
+              }
+            },
+            "audit": {
+              "audit_target": {
+                "tokens": [
+                  14527,
+                  43988
+                ],
+                "exact": true,
+                "first_margin": 1.3125
+              },
+              "audit_archive": {
+                "tokens": [
+                  6105,
+                  11629
+                ],
+                "exact": true,
+                "first_margin": 0.9375
+              }
+            },
+            "exact": true,
+            "seconds": 2.0990815000259317,
+            "token_differences": 0,
+            "max_margin_error": 1.625
+          }
+        },
+        "own": {
+          "warm_scan": {
+            "native": {
+              "target": {
+                "tokens": [
+                  14527,
+                  43988
+                ],
+                "exact": true,
+                "first_margin": 1.9375
+              },
+              "archive": {
+                "tokens": [
+                  6105,
+                  11629
+                ],
+                "exact": true,
+                "first_margin": 1.1875
+              }
+            },
+            "audit": {
+              "audit_target": {
+                "tokens": [
+                  14527,
+                  43988
+                ],
+                "exact": true,
+                "first_margin": 1.6875
+              },
+              "audit_archive": {
+                "tokens": [
+                  6105,
+                  11629
+                ],
+                "exact": true,
+                "first_margin": 1.4375
+              }
+            },
+            "exact": true,
+            "seconds": 1.1637821999611333,
+            "token_differences": 0,
+            "max_margin_error": 0.0625
+          },
+          "warm_block": {
+            "native": {
+              "target": {
+                "tokens": [
+                  14527,
+                  43988
+                ],
+                "exact": true,
+                "first_margin": 1.875
+              },
+              "archive": {
+                "tokens": [
+                  6105,
+                  11629
+                ],
+                "exact": true,
+                "first_margin": 1.25
+              }
+            },
+            "audit": {
+              "audit_target": {
+                "tokens": [
+                  14527,
+                  43988
+                ],
+                "exact": true,
+                "first_margin": 1.75
+              },
+              "audit_archive": {
+                "tokens": [
+                  6105,
+                  11629
+                ],
+                "exact": true,
+                "first_margin": 1.4375
+              }
+            },
+            "exact": true,
+            "seconds": 1.2646895000361837,
+            "token_differences": 0,
+            "max_margin_error": 0.125
+          },
+          "serial": {
+            "native": {
+              "target": {
+                "tokens": [
+                  14527,
+                  43988
+                ],
+                "exact": true,
+                "first_margin": 2.0
+              },
+              "archive": {
+                "tokens": [
+                  6105,
+                  11629
+                ],
+                "exact": true,
+                "first_margin": 1.25
+              }
+            },
+            "audit": {
+              "audit_target": {
+                "tokens": [
+                  14527,
+                  43988
+                ],
+                "exact": true,
+                "first_margin": 1.6875
+              },
+              "audit_archive": {
+                "tokens": [
+                  6105,
+                  11629
+                ],
+                "exact": true,
+                "first_margin": 1.5
+              }
+            },
+            "exact": true,
+            "seconds": 4.294521700008772,
+            "token_differences": 0,
+            "max_margin_error": 0.0
+          }
+        }
+      }
+    }
+  ]
+}

@@ -39,10 +39,27 @@ def summarize_partitions(data):
     return {"checkpoint": data["checkpoint"], "cases": rows}
 
 
+def summarize_guarded(data):
+    routes = {}
+    for route in ("own", "direct"):
+        rows = [(row["entity"], row["routes"][route]) for row in data["results"]]
+        routes[route] = {
+            "accepted": sum(arm["exact"] for _, arm in rows),
+            "acceptance_changes": [entity for entity, arm in rows if arm["exact"] != arm["serial_exact"]],
+            "fallbacks": [entity for entity, arm in rows if arm["fallback"]],
+            "token_differences": sum(arm["token_differences"] for _, arm in rows),
+            "guarded_seconds": sum(arm["actual_seconds"] for _, arm in rows),
+            "serial_seconds": sum(arm["serial_seconds"] for _, arm in rows),
+        }
+    return {"checkpoint": data["checkpoint"], "guard_margin": data["guard_margin"], "routes": routes}
+
+
 if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("receipts", nargs="+", type=Path)
-    parser.add_argument("--partitions", action="store_true")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--partitions", action="store_true")
+    modes.add_argument("--guarded", action="store_true")
     args = parser.parse_args()
-    report = summarize_partitions if args.partitions else summarize_recall
+    report = summarize_partitions if args.partitions else summarize_guarded if args.guarded else summarize_recall
     print(json.dumps([report(json.loads(path.read_text(encoding="utf8"))) for path in args.receipts], indent=2))

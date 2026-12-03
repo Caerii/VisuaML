@@ -261,6 +261,26 @@ recipient stage from 17.66 to 4.36 seconds at identical readbacks.
 The pinned hybrid implementation drops cached recurrent state on the
 multi-token path and changed nine direct acceptance decisions.
 [Prospective selection, cost bound, and replay audit](QWEN_TRANSFER_SELECTION.md)
+
+A scoped hybrid warm adapter restored the two missing states.
+Recurrent-only restoration recovered eight of nine prior direct
+passes. Convolution-only restored none, but combining them cut the
+maximum comparable margin deviation from 2.0 to 0.125 logits.
+Own verification retained all 11 passes at 3.50× speed.
+A separate margin-triggered restart recovered the near-tie direct
+case and matched every serial readback on the cohort, with
+smaller speed gains. Fresh partition tests matched short greedy
+continuations on 0.8B and 2B while showing numerical cache drift.
+[Hybrid repair, ablations, and Lean transport proof](QWEN_WARM_CHUNK.md)
+
+The hybrid repair supplies both saved states to the stock cue
+forward. On 0.8B, recurrent restoration recovered eight of the nine
+serial direct passes while convolution restoration alone recovered
+zero. Restoring both reduced cache and logit error and reproduced
+the entire own-reconstruction cohort at 3.50× the verification
+speed. The remaining direct failure was a BF16 tie. Fresh tests on
+0.8B and 2B also measured retained state and greedy continuations
+across chunk partitions. [Warm-state repair and transport proof](QWEN_WARM_CHUNK.md)
 [Scientist-guided protocol](FUNCTIONAL_DISCOVERY_NEXT_PHASE.md)
 
 The desired end state is a library whose entries earn reuse: a mechanism
