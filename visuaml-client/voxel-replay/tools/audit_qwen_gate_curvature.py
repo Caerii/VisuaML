@@ -8,10 +8,28 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from bench_qwen_transfer_gate import basis, condition, patch, token_margins
+from bench_qwen_transfer_gate import all_exact, basis, condition, patch, split_modes, stage_verify, token_margins
+from bench_qwen_recall_evaluation import timed
 from qualify_local_archive_transfer import CausalLM
 from qualify_stable_archive_tail import stable_condition
+from qwen_attention_code_edit import generate_from_output
 from trace_qwen_memory_edit import Experiment
+
+
+def chunked_verify(exp, cache_for, case):
+    outputs = {}
+    for mode, fixture in zip(("native", "audit"), split_modes(case), strict=True):
+        cache = cache_for()
+        reads = {}
+        for name, cue in fixture["cues"].items():
+            answer = case["new"][0 if name.endswith("target") else 1]
+            result = exp.step([cue], exp.repeat_cache(cache, 1))
+            reads[name] = generate_from_output(exp, result, answer)[0]
+        outputs[mode] = reads
+        if not all_exact(reads):
+            break
+    outputs.setdefault("audit", {})
+    return outputs
 
 
 @torch.inference_mode()
@@ -57,10 +75,36 @@ def run(args):
         full = margins([write, write])
         np.testing.assert_allclose(full[0], full[1], atol=1e-9, rtol=0.)
         greedy_canonical = all(read["exact"] for read in prediction["audit"]["direct"]["native"].values())
+
+        def full_cache():
+            return patch(exp, recipient_caches[0], original, layers, window, [write])
+
+        callbacks = {"serial": lambda: stage_verify(exp, full_cache, distinct),
+                     "chunked": lambda: chunked_verify(exp, full_cache, distinct)}
+        order = ("serial", "chunked") if len(rows) % 2 == 0 else ("chunked", "serial")
+        verify = {name: timed(exp.device, callbacks[name]) for name in order}
+        serial, serial_seconds = verify["serial"]
+        chunked, chunked_seconds = verify["chunked"]
+        native = prediction["audit"]["direct"]
+        if any(serial[mode] != native[mode] for mode in ("native", "audit")):
+            raise RuntimeError(f"Full serial readback differs from the prospective receipt for {row['entity']}.")
+        chunked_exact = bool(chunked["audit"]) and all_exact(chunked["audit"])
+        different = []
+        margin_differences = []
+        for mode in ("native", "audit"):
+            for cue in sorted(serial[mode].keys() | chunked[mode].keys()):
+                a, b = serial[mode].get(cue), chunked[mode].get(cue)
+                if a is None or b is None or a["tokens"] != b["tokens"]:
+                    different.append(cue)
+                if a is not None and b is not None:
+                    margin_differences.append(abs(a["first_margin"] - b["first_margin"]))
         rows.append({"entity": row["entity"], "full_dose_margins": full[0].tolist(),
                      "prediction_error": (full[0] - np.asarray(prediction["predicted_margins"])).tolist(),
                      "strict_full_dose": bool(np.min(full[0]) > 0.), "native_canonical": greedy_canonical,
-                     "native_all": prediction["audit"]["direct"]["exact"]})
+                     "native_all": native["exact"], "chunked": chunked, "chunked_exact": chunked_exact,
+                     "serial_seconds": serial_seconds, "chunked_seconds": chunked_seconds,
+                     "different_chunked_readbacks": different,
+                     "max_chunked_margin_difference": max(margin_differences, default=None)})
         print(row["entity"], greedy_canonical, flush=True)
     return {"checkpoint": prior["checkpoint"], "device": str(exp.device),
             "source_sha256": sha256(source).hexdigest(),

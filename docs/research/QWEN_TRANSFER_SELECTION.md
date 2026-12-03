@@ -58,6 +58,12 @@ $M/4$ bound on that error. The measured margins use the strongest
 rival at each dose, which can switch. Pointwise audit errors do not
 give a uniform certificate for new inputs.
 
+A paired verification check also feeds the complete recall cue in
+one forward call against the candidate cache. It uses the same
+greedy continuations and early exit as token-at-a-time replay.
+The audit times both paths in alternating order, reproduces the
+frozen serial readbacks, and checks emitted tokens and acceptance.
+
 [Frozen selector runner](../../visuaml-client/voxel-replay/tools/bench_qwen_transfer_gate.py) ·
 [Curvature audit](../../visuaml-client/voxel-replay/tools/audit_qwen_gate_curvature.py) ·
 [Stage ledger](../../visuaml-client/voxel-replay/tools/summarize_qwen_transfer_gate.py)

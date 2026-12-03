@@ -4,6 +4,7 @@ from argparse import ArgumentParser
 from collections import Counter
 import json
 from pathlib import Path
+from statistics import median
 
 
 def replay(row, policy, *, source_warm=False):
@@ -78,8 +79,28 @@ def summarize(receipt):
             "source_warm": summarize_policies(rows, source_warm=True)}
 
 
+def summarize_audit(receipt):
+    rows = receipt["results"]
+    errors = [list(map(abs, row["prediction_error"])) for row in rows]
+    return {"checkpoint": receipt["checkpoint"], "paired": len(rows),
+            "median_abs_prediction_error": [median(column) for column in zip(*errors)],
+            "max_abs_prediction_error": max((max(row) for row in errors), default=None),
+            "strict_full_dose_differs_from_native": sum(
+                row["strict_full_dose"] != row["native_canonical"] for row in rows),
+            "canonical_pass_then_audit_fail": sum(row["native_canonical"] and not row["native_all"] for row in rows),
+            "chunked_acceptance_differences": sum(row["native_all"] != row["chunked_exact"] for row in rows),
+            "chunked_token_differences": sum(len(row["different_chunked_readbacks"]) for row in rows),
+            "max_chunked_margin_difference": max(
+                (row["max_chunked_margin_difference"] for row in rows
+                 if row["max_chunked_margin_difference"] is not None), default=None),
+            "serial_seconds": sum(row["serial_seconds"] for row in rows),
+            "chunked_seconds": sum(row["chunked_seconds"] for row in rows)}
+
+
 if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("receipts", nargs="+", type=Path)
+    parser.add_argument("--audit", action="store_true")
     args = parser.parse_args()
-    print(json.dumps([summarize(json.loads(path.read_text(encoding="utf8"))) for path in args.receipts], indent=2))
+    summary = summarize_audit if args.audit else summarize
+    print(json.dumps([summary(json.loads(path.read_text(encoding="utf8"))) for path in args.receipts], indent=2))
