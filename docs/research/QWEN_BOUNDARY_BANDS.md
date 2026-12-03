@@ -72,5 +72,21 @@ the causal readouts. The warm comparison checks emitted tokens and
 logit gaps under these wider state interventions. Timing covers
 only the two readout paths after cache construction.
 
+## Indexed evidence
+
+From the replay directory, compile the two native receipts alongside
+the original recall studies with the existing motif index.
+
+```powershell
+uv run --project ../.. --locked --group research python tools/recall_discovery.py evidence evidence/local-recall-boundary-index.json --boundary-bands --benchmark
+```
+
+Boundary observations carry checkpoint, band, attention dose,
+discovery or held-out split, and canonical or audited scope. The
+index requires absolute archive correctness for a joint success
+and measures losses relative to the unedited batched condition.
+Foil contrasts stay in the linked native receipts so that an
+unrelated notebook answer cannot count as a successful donor edit.
+
 [Intervention runner](../../visuaml-client/voxel-replay/tools/bench_qwen35_boundary_bands.py) ·
 [Receipt summary](../../visuaml-client/voxel-replay/tools/summarize_qwen35_boundary_bands.py)

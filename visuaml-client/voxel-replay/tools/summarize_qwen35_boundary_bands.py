@@ -72,12 +72,15 @@ def summarize(receipt):
     warm_gaps = [abs((cond["reads"]["target"]["logits"][1] - cond["reads"]["target"]["logits"][0])
                      - (cond["warm"]["target"]["logits"][1] - cond["warm"]["target"]["logits"][0]))
                  for row in rows for cond in row["conditions"]]
+    norm_errors = [abs(foil_norm - new_norm) / new_norm for row in rows
+                   for new_norm, foil_norm in row["recurrent_norms"].values() if new_norm]
     return {"checkpoint": receipt["checkpoint"], "attempted": len(receipt["results"]), "qualified": len(rows),
             "audit_qualified": sum(row["audit_qualified"] for row in rows),
             "foil_qualified": sum(row["foil_qualified"] for row in rows),
             "arms": arms, "interactions": interactions, "foil": foil, "warm_token_differences": warm_diff,
             "total_readbacks": sum(len(cond["reads"]) for row in rows for cond in row["conditions"]),
             "max_warm_target_gap_error": max(warm_gaps, default=None),
+            "max_relative_foil_norm_error": max(norm_errors, default=None),
             "seconds": {mode: sum(row["seconds"][mode] for row in rows) for mode in ("serial", "warm")}}
 
 

@@ -22,6 +22,7 @@ class BoundarySummaryTest(unittest.TestCase):
         for group in [(band,) for band in bands] + [bands]:
             factorial.append(arm(True, "foil", group, 0., 1.))
         row = {"conditions": factorial, "audit_qualified": False, "foil_qualified": True,
+               "recurrent_norms": {band: [1., 1.] for band in bands},
                "answer_ids": {"foil": [8, 9]}, "seconds": {"serial": 4., "warm": 1.}}
         receipt = {"checkpoint": "synthetic", "recurrent_bands": bands, "results": [row]}
         report = summarize(receipt)

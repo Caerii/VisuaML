@@ -21,6 +21,10 @@ SOURCES = {
     "order": "local-qwen2b-distractor-order-cuda.json",
     "verification": "local-qwen2b-verify-recall-swap-cuda.json",
 }
+BOUNDARY_SOURCES = {
+    "boundary-0.8b": "local-qwen3.5-0.8b-base-boundary-bands-cuda.json",
+    "boundary-2b": "local-qwen3.5-2b-base-boundary-bands-cuda.json",
+}
 
 
 @dataclass(frozen=True, slots=True)
@@ -47,21 +51,25 @@ def paired(old, new, targets, guards):
             new[targets[-1]]["first_margin"] - old[targets[-1]]["first_margin"])
 
 
-def compile_observations(root):
+def compile_observations(root, *, boundary_bands=False):
     """Parse each receipt once and preserve condition, policy, and baseline scope."""
     rows, digests, exclusions = [], {}, []
 
     def append(receipt, digest, model, group, condition, entity, policy, baseline, candidate, locator,
-               targets=("completion", "question"), guards=("archive", "country"), *, control):
+               targets=("completion", "question"), guards=("archive", "country"),
+               *, control, extra_tags=(), require_guards=False):
         joint, lost, denominator, correct, gain = paired(baseline, candidate, targets, guards)
+        if require_guards:
+            joint = joint and all(candidate[label]["exact"] for label in guards)
         key = f"{group}:{condition}:{entity}:{policy}"
         tags = (f"checkpoint:{model}", f"study:{group}", f"context:{condition}",
                 f"policy:{policy}", f"joint:{str(joint).lower()}", f"guard-loss:{str(bool(lost)).lower()}",
-                f"receipt-sha256:{digest}")
+                f"receipt-sha256:{digest}", *extra_tags)
         record = MotifRecord(key, FAMILY, SIGNATURE, ("paired-recall",), tags, f"{receipt}#{locator}")
         rows.append(Observation(record, f"{receipt}#{control}", joint, lost, denominator, correct, gain))
 
-    for group, receipt in SOURCES.items():
+    sources = SOURCES | BOUNDARY_SOURCES if boundary_bands else SOURCES
+    for group, receipt in sources.items():
         raw = (root / receipt).read_bytes()
         digest = digests[receipt] = sha256(raw).hexdigest()
         data = json.loads(raw)
@@ -88,6 +96,33 @@ def compile_observations(root):
                             append(receipt, digest, model, group, context or "none", row["entity"], policy,
                                    outputs["old"], candidate, f"/rows/{context}/{i}/outputs/{policy}",
                                    control=f"/rows/{context}/{i}/outputs/old")
+        elif group in BOUNDARY_SOURCES:
+            for i, trial in enumerate(data["results"]):
+                if "conditions" not in trial:
+                    exclusions.append({"source": f"{receipt}#/results/{i}",
+                                       "reason": trial.get("excluded", "canonical controls failed")})
+                    continue
+                conditions = trial["conditions"]
+                reference = next(j for j, arm in enumerate(conditions)
+                                 if not arm["attention"] and arm["identity"] == "new" and not arm["bands"])
+                control = f"/results/{i}/conditions/{reference}/reads"
+                for j, arm in enumerate(conditions):
+                    if arm["identity"] != "new" or j == reference:
+                        continue
+                    policy = "+".join(arm["bands"]) or "none"
+                    dose = "half" if arm["attention"] else "zero"
+                    for scope, targets, guards in (
+                        ("canonical", ("target",), ("archive",)),
+                        ("audited", ("target", "audit_target"), ("archive", "audit_archive")),
+                    ):
+                        if scope == "audited" and not trial["audit_qualified"]:
+                            continue
+                        append(receipt, digest, model, group, f"{scope}/{dose}", trial["entity"], policy,
+                               conditions[reference]["reads"], arm["reads"], f"/results/{i}/conditions/{j}/reads",
+                               targets, guards, control=control, require_guards=True,
+                               extra_tags=("boundary:post-distractor", f"attention-dose:{dose}",
+                                           f"bands:{policy}", "guard-mode:exact",
+                                           f"split:{'discovery' if i < 6 else 'heldout'}"))
         else:
             for i, row in enumerate(data["results"]):
                 for scope, targets, guards in (
@@ -129,13 +164,13 @@ def summarize(rows):
             for group, values in counts.items()]
 
 
-def benchmark(records, replicas=128, repeats=100):
+def benchmark(records, replicas=128, repeats=100,
+              selectors=("study:verification", "context:heldout", "policy:verified")):
     """Measure native receipt lookup and a distinctly marked replicated load."""
     large = tuple(replace(row, key=f"{i}:{row.key}") for i in range(replicas) for row in records)
     start = perf_counter()
     index = MotifIndex(large)
     index_build = perf_counter() - start
-    selectors = ("study:verification", "context:heldout", "policy:verified")
 
     def scan():
         return tuple(row for row in large if all(tag in row.tags for tag in selectors))
@@ -160,6 +195,7 @@ def benchmark(records, replicas=128, repeats=100):
         else:
             timings.append((time(indexed), time(scan)))
     return {"replicated_records": len(large), "source_records": len(records), "query_hits": len(expected),
+            "selector_tags": selectors,
             "build_seconds": index_build, "indexed_median_seconds": median(t[0] for t in timings),
             "scan_median_seconds": median(t[1] for t in timings)}
 
@@ -169,9 +205,10 @@ def main():
     parser.add_argument("evidence_root", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--benchmark", action="store_true")
+    parser.add_argument("--boundary-bands", action="store_true")
     args = parser.parse_args()
     start = perf_counter()
-    rows, digests, exclusions = compile_observations(args.evidence_root)
+    rows, digests, exclusions = compile_observations(args.evidence_root, boundary_bands=args.boundary_bands)
     records = tuple(row.record for row in rows)
     index = MotifIndex(records)
     ingress_seconds = perf_counter() - start
@@ -179,7 +216,9 @@ def main():
               "index_fingerprint": index.fingerprint(), "ingress_seconds": ingress_seconds,
               "summary": summarize(rows), "observations": [asdict(row) for row in rows]}
     if args.benchmark:
-        result["benchmark"] = benchmark(records)
+        result["benchmark"] = (benchmark(records, selectors=("study:boundary-0.8b", "split:heldout",
+                                                            "guard-mode:exact"))
+                               if args.boundary_bands else benchmark(records))
     with TemporaryDirectory(dir=args.output.parent) as directory:
         staged = Path(directory) / args.output.name
         staged.write_text(json.dumps(result, separators=(",", ":"), allow_nan=False) + "\n", encoding="utf8")
