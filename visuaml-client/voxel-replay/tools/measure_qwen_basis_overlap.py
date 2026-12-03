@@ -8,6 +8,8 @@ from pathlib import Path
 import torch
 
 from bench_qwen_crossed_answer import condition, obtain_bases, paired_alignment
+from qualify_local_archive_transfer import CausalLM
+from qualify_stable_archive_tail import stable_condition
 from trace_qwen_memory_edit import Experiment
 
 
@@ -37,13 +39,20 @@ def run(args):
     tokenizer = sha256((args.checkpoint / "tokenizer.json").read_bytes()).hexdigest()
     if (prior["checkpoint"], prior["tokenizer_sha256"]) != (args.checkpoint.name, tokenizer):
         raise ValueError("Checkpoint differs from the crossed-answer run.")
-    exp = Experiment(args.checkpoint, args.device)
+    if "model_type" in prior:
+        exp = CausalLM(args.checkpoint)
+        exp.device = torch.device(args.device)
+        exp.model.to(exp.device)
+        prepare_condition = stable_condition
+    else:
+        exp = Experiment(args.checkpoint, args.device)
+        prepare_condition = condition
     rows = []
     for row in prior["results"]:
         if not row.get("measurements"):
             continue
         entity, old, new = (row[name] for name in ("entity", "old", "new"))
-        fixtures = [condition(exp, prior["wordings"], entity, old, new, archive)
+        fixtures = [prepare_condition(exp, prior["wordings"], entity, old, new, archive)
                     for archive in (old, row["distinct_archive"])]
         if not paired_alignment(fixtures):
             raise RuntimeError(f"Crossed-answer alignment changed for {entity}.")

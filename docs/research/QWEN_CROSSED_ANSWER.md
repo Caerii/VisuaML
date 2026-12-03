@@ -169,6 +169,68 @@ pairs under the stricter control requiring archive recall on both
 original and corrected text.
 [2B CUDA receipt](../../visuaml-client/voxel-replay/evidence/local-qwen-crossed-answer-2B-cuda.json)
 
+## Qwen2.5-0.5B full attention
+
+The stable-tail CUDA run qualified the same nine shared-code and seven
+distinct-code controls as CPU. Six fact tuples qualified in both archive
+conditions.
+
+| Edit | Shared, all 9 | Shared, paired 6 | Distinct, all 7 |
+| --- | ---: | ---: | ---: |
+| Own reconstruction | 8 | 5 | 7 |
+| Own basis, first-token fit | 8 | 5 | 7 |
+| Own basis, whole-answer fit | 8 | 5 | 7 |
+| Crossed reconstruction | 3 | 2 | 1 |
+| Crossed basis, whole-answer fit | 4 | 2 | 1 |
+| Direct transfer | 3 | 2 | 0 |
+
+Native rank-two edits in the recipient's own basis worked on the
+distinct-code records in both model architectures. Direct transfer into
+the distinct context passed **7/9** on Qwen3.5-0.8B and **0/7** on
+Qwen2.5-0.5B. Whole-answer refinement in the crossed basis produced
+**8/9** and **1/7** respectively. The same intervention procedure thus
+travels further than the direction or the local fitting improvement.
+These checkpoints vary in width, architecture, and pretraining. The
+comparison does not isolate the cause of the transfer difference.
+
+Five pairs qualified on both checkpoints. On those same pairs,
+Qwen2.5 retained a median **0.832** of the shared donor direction
+under orthogonal projection into the distinct space. Qwen3.5-0.8B
+retained **0.789**. Direct native transfer passed **0/5** and **3/5**,
+respectively. Across all ten Qwen2.5 pairs with edits, median position
+cosines were **1.000** and **0.999**, and feature cosines were
+**0.921** and **0.797**. Larger geometric overlap accompanied poorer
+behavioral transfer. The response and finite-edit terms of the transfer
+bound need separate measurements.
+[Qwen2.5 overlap receipt](../../visuaml-client/voxel-replay/evidence/local-qwen25-0.5B-crossed-overlap-cuda.json)
+
+The memoized verifier reused **38 of 96** candidate readbacks. Each
+reuse was within one recipient, one basis, and identical coefficients.
+Each omitted readback would otherwise run all four greedy queries.
+[Qwen2.5 CUDA intervention receipt](../../visuaml-client/voxel-replay/evidence/local-qwen25-0.5B-crossed-answer-cuda.json)
+
+## Next comparison
+
+Measure source and recipient responses to the identical write in
+matched coordinates. Estimate target and archive changes at both
+answer positions before committing to a full write. On new qualified
+pairs, compare an overlap-only selector with a response-aware selector,
+always reconstructing in the recipient basis, and direct transfer.
+Charge the extra probes and any fallback against verified complete
+recall. This tests whether measuring the recipient response earns
+back its cost.
+
+## Reproduction
+
+Use the local CUDA Torch and locked Transformers setup from the
+[rank-two run](QWEN_RESPONSE_RANK_RESULTS.md). The hybrid Qwen runner
+was frozen at \`b915973\`. It takes a checkpoint, a scoped qualified
+wording receipt, and an output path. The first-token ablation takes
+that run's output in place of the wording receipt. The full-attention
+runner takes a checkpoint and output path, and requalifies the
+stable-tail controls before fitting.
+
 [Experiment](../../visuaml-client/voxel-replay/tools/bench_qwen_crossed_answer.py) ·
 [Overlap measurement](../../visuaml-client/voxel-replay/tools/measure_qwen_basis_overlap.py) ·
+[Full-attention runner](../../visuaml-client/voxel-replay/tools/bench_stable_archive_answer.py) ·
 [Summary](../../visuaml-client/voxel-replay/tools/summarize_qwen_crossed_answer.py)

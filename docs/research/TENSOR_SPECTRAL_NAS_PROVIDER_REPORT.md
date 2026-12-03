@@ -236,9 +236,21 @@ from three to seven joint passes on seven aligned 0.8B cases. It also
 changed the apparent local conflict, and the effect depended on the
 choice of rival token. Both response-designed writes scored zero. A
 reader clamp changed the archive response without reliably increasing
-the protected target gain. The next assay will qualify independent
-records, exchange write bases, and fit complete answers.
+the protected target gain.
 [Archive identity and reader evidence](QWEN_ARCHIVE_IDENTITY.md)
+
+With independently qualified records, Qwen3.5-0.8B transferred a shared
+write direction directly into seven of nine distinct-code recipients.
+One-token and two-token refinements in the crossed basis passed seven
+and eight, respectively. A stable-token-prefix port extended the same
+experiment to full-attention Qwen2.5-0.5B. Own-basis reconstruction
+passed all seven distinct-code recipients, while direct transfer
+passed zero and crossed refinement passed one. On five common
+qualified pairs, Qwen2.5 retained more of the source write under
+geometric projection and achieved fewer direct native passes.
+Overlaps quantify one term of a transfer bound. The recipient's
+response and finite-edit error need independent measurements.
+[Crossed-basis study and transfer bounds](QWEN_CROSSED_ANSWER.md)
 [Scientist-guided protocol](FUNCTIONAL_DISCOVERY_NEXT_PHASE.md)
 
 The desired end state is a library whose entries earn reuse: a mechanism
