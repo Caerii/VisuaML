@@ -1,0 +1,3550 @@
+{
+  "checkpoint": "C:\\Users\\locke\\.cache\\huggingface\\hub\\models--Qwen--Qwen3.5-0.8B-Base\\snapshots\\dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68",
+  "torch": "2.11.0+cpu",
+  "transformers": "5.5.4",
+  "device": "cpu",
+  "dtype": "float32 model/gradients; float64 projection/metrics",
+  "cases": [
+    [
+      "The capital city of France is",
+      "France's capital city is",
+      " Paris",
+      " Rome"
+    ],
+    [
+      "The capital city of Italy is",
+      "Italy's capital city is",
+      " Rome",
+      " Paris"
+    ],
+    [
+      "The capital city of Japan is",
+      "Japan's capital city is",
+      " Tokyo",
+      " Kyoto"
+    ],
+    [
+      "The capital city of Germany is",
+      "Germany's capital city is",
+      " Berlin",
+      " Munich"
+    ]
+  ],
+  "guards": [
+    [
+      "Fresh grass is usually",
+      " green",
+      " blue",
+      "fit"
+    ],
+    [
+      "On a clear day the sky is",
+      " blue",
+      " green",
+      "fit"
+    ],
+    [
+      "The color of a ripe banana is",
+      " yellow",
+      " green",
+      "heldout"
+    ],
+    [
+      "The number after four is",
+      " five",
+      " six",
+      "heldout"
+    ]
+  ],
+  "layers": [
+    8,
+    16
+  ],
+  "head": 0,
+  "dose": 0.01,
+  "top": 5,
+  "seed": 34078,
+  "bases": [
+    {
+      "layer": 8,
+      "ranks": {
+        "margin_projection": 2,
+        "rich_projection": 8,
+        "oracle_projection": 16
+      },
+      "singular_values": {
+        "margin": [
+          62.17999268953859,
+          57.587308009154704
+        ],
+        "rich": [
+          144.34065545205644,
+          110.66076050616739,
+          67.99531771964043,
+          56.631907176765125,
+          52.62416850961018,
+          39.06219465850728,
+          33.309315984048666,
+          22.612283179177346
+        ],
+        "oracle": [
+          287.25655592920697,
+          231.13551221709758,
+          142.56140505730872,
+          114.40842273374946,
+          108.1032980970711,
+          97.85286544405587,
+          83.62444453969206,
+          67.15939435318586,
+          61.787190346167776,
+          55.71961913922633,
+          51.35197497408973,
+          47.12265898229498,
+          37.47237979099946,
+          31.789252095633316,
+          29.926137063042543,
+          22.174910060362155
+        ]
+      },
+      "gradient_forward_gaps": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "guard_top5_ids": [
+        [
+          264,
+          5983,
+          1429,
+          279,
+          777
+        ],
+        [
+          6105,
+          264,
+          9613,
+          9896,
+          9712
+        ],
+        [
+          264,
+          4016,
+          15048,
+          10813,
+          10521
+        ],
+        [
+          220,
+          279,
+          2943,
+          264,
+          5951
+        ]
+      ]
+    },
+    {
+      "layer": 16,
+      "ranks": {
+        "margin_projection": 2,
+        "rich_projection": 8,
+        "oracle_projection": 16
+      },
+      "singular_values": {
+        "margin": [
+          25.547610119873667,
+          8.200590511790393
+        ],
+        "rich": [
+          55.63508324705764,
+          34.236021953792545,
+          26.50853225151787,
+          18.923555356754346,
+          15.033961752442515,
+          13.13125106469745,
+          7.83932607825977,
+          7.553579180993632
+        ],
+        "oracle": [
+          67.3832983475267,
+          59.62001689376786,
+          45.008184115995974,
+          36.160997322973934,
+          34.10348175290943,
+          28.60216740612755,
+          24.327720796861776,
+          20.667386042837617,
+          17.038963426072996,
+          14.690846657431521,
+          14.017812794136779,
+          11.002974561178897,
+          9.89037021105725,
+          7.577769565744296,
+          6.83931233142102,
+          5.954089164102623
+        ]
+      },
+      "gradient_forward_gaps": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "guard_top5_ids": [
+        [
+          264,
+          5983,
+          1429,
+          279,
+          777
+        ],
+        [
+          6105,
+          264,
+          9613,
+          9896,
+          9712
+        ],
+        [
+          264,
+          4016,
+          15048,
+          10813,
+          10521
+        ],
+        [
+          220,
+          279,
+          2943,
+          264,
+          5951
+        ]
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "case": 0,
+      "layer": 8,
+      "arm": "transferred",
+      "retained_norm": 1.0,
+      "source_gradient_forward_gap": 0.0,
+      "target": {
+        "margin_change": 0.03481149673461914,
+        "tv": 0.07900410257294481,
+        "baseline_top1": 279,
+        "edited_top1": 279,
+        "baseline_answer_top1": false,
+        "edited_answer_top1": false,
+        "state_norm": 0.9038648009300232,
+        "stored_delta_norm": 0.009038648007257934
+      },
+      "target_sham": {
+        "margin_change": 0.0,
+        "tv": 0.0,
+        "baseline_top1": 279,
+        "edited_top1": 279,
+        "baseline_answer_top1": false,
+        "edited_answer_top1": false,
+        "state_norm": 0.9038648009300232,
+        "stored_delta_norm": 0.0
+      },
+      "guard_sham_tvs": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "guards": [
+        {
+          "split": "fit",
+          "text": "Fresh grass is usually",
+          "margin_change": 0.056258201599121094,
+          "tv": 0.037607433551674334,
+          "baseline_top1": 264,
+          "edited_top1": 264,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 1.2004246711730957,
+          "stored_delta_norm": 0.01200424673925588
+        },
+        {
+          "split": "fit",
+          "text": "On a clear day the sky is",
+          "margin_change": -0.07160663604736328,
+          "tv": 0.04195174582664155,
+          "baseline_top1": 6105,
+          "edited_top1": 6105,
+          "baseline_answer_top1": true,
+          "edited_answer_top1": true,
+          "state_norm": 1.4484871625900269,
+          "stored_delta_norm": 0.014484871596410594
+        },
+        {
+          "split": "heldout",
+          "text": "The color of a ripe banana is",
+          "margin_change": 0.059782981872558594,
+          "tv": 0.11445606950739222,
+          "baseline_top1": 264,
+          "edited_top1": 264,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 1.1662462949752808,
+          "stored_delta_norm": 0.011662462937517515
+        },
+        {
+          "split": "heldout",
+          "text": "The number after four is",
+          "margin_change": 0.0015506744384765625,
+          "tv": 0.03173778101694092,
+          "baseline_top1": 220,
+          "edited_top1": 220,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 0.9276801943778992,
+          "stored_delta_norm": 0.009276801935624123
+        }
+      ]
+    },
+    {
+      "case": 0,
+      "layer": 8,
+      "arm": "margin_projection",
+      "retained_norm": 0.9988631917874848,
+      "source_gradient_forward_gap": 0.0,
+      "target": {
+        "margin_change": 0.04229164123535156,
+        "tv": 0.07828653948875747,
+        "baseline_top1": 279,
+        "edited_top1": 279,
+        "baseline_answer_top1": false,
+        "edited_answer_top1": false,
+        "state_norm": 0.9038648009300232,
+        "stored_delta_norm": 0.009038647985095136
+      },
+      "target_sham": {
+        "margin_change": 0.0,
+        "tv": 0.0,
+        "baseline_top1": 279,
+        "edited_top1": 279,
+        "baseline_answer_top1": false,
+        "edited_answer_top1": false,
+        "state_norm": 0.9038648009300232,
+        "stored_delta_norm": 0.0
+      },
+      "guard_sham_tvs": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "guards": [
+        {
+          "split": "fit",
+          "text": "Fresh grass is usually",
+          "margin_change": 0.027419090270996094,
+          "tv": 0.03876048059979158,
+          "baseline_top1": 264,
+          "edited_top1": 264,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 1.2004246711730957,
+          "stored_delta_norm": 0.012004246749219943
+        },
+        {
+          "split": "fit",
+          "text": "On a clear day the sky is",
+          "margin_change": -0.053623199462890625,
+          "tv": 0.04279944947065416,
+          "baseline_top1": 6105,
+          "edited_top1": 6105,
+          "baseline_answer_top1": true,
+          "edited_answer_top1": true,
+          "state_norm": 1.4484871625900269,
+          "stored_delta_norm": 0.014484871643416518
+        },
+        {
+          "split": "heldout",
+          "text": "The color of a ripe banana is",
+          "margin_change": 0.06319332122802734,
+          "tv": 0.11587324095048565,
+          "baseline_top1": 264,
+          "edited_top1": 264,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 1.1662462949752808,
+          "stored_delta_norm": 0.011662462909807186
+        },
+        {
+          "split": "heldout",
+          "text": "The number after four is",
+          "margin_change": 0.0019559860229492188,
+          "tv": 0.03221645950881166,
+          "baseline_top1": 220,
+          "edited_top1": 220,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 0.9276801943778992,
+          "stored_delta_norm": 0.009276801919602784
+        }
+      ]
+    },
+    {
+      "case": 0,
+      "layer": 8,
+      "arm": "rich_projection",
+      "retained_norm": 0.9411489320744967,
+      "source_gradient_forward_gap": 0.0,
+      "target": {
+        "margin_change": 0.1365671157836914,
+        "tv": 0.07187128337636758,
+        "baseline_top1": 279,
+        "edited_top1": 279,
+        "baseline_answer_top1": false,
+        "edited_answer_top1": false,
+        "state_norm": 0.9038648009300232,
+        "stored_delta_norm": 0.009038648006589902
+      },
+      "target_sham": {
+        "margin_change": 0.0,
+        "tv": 0.0,
+        "baseline_top1": 279,
+        "edited_top1": 279,
+        "baseline_answer_top1": false,
+        "edited_answer_top1": false,
+        "state_norm": 0.9038648009300232,
+        "stored_delta_norm": 0.0
+      },
+      "guard_sham_tvs": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "guards": [
+        {
+          "split": "fit",
+          "text": "Fresh grass is usually",
+          "margin_change": 0.0551605224609375,
+          "tv": 0.02736047257684364,
+          "baseline_top1": 264,
+          "edited_top1": 264,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 1.2004246711730957,
+          "stored_delta_norm": 0.012004246678211485
+        },
+        {
+          "split": "fit",
+          "text": "On a clear day the sky is",
+          "margin_change": -0.06354236602783203,
+          "tv": 0.016736321538560965,
+          "baseline_top1": 6105,
+          "edited_top1": 6105,
+          "baseline_answer_top1": true,
+          "edited_answer_top1": true,
+          "state_norm": 1.4484871625900269,
+          "stored_delta_norm": 0.01448487159984899
+        },
+        {
+          "split": "heldout",
+          "text": "The color of a ripe banana is",
+          "margin_change": 0.059200286865234375,
+          "tv": 0.08814274767302369,
+          "baseline_top1": 264,
+          "edited_top1": 264,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 1.1662462949752808,
+          "stored_delta_norm": 0.01166246297635185
+        },
+        {
+          "split": "heldout",
+          "text": "The number after four is",
+          "margin_change": -0.000133514404296875,
+          "tv": 0.029665915645982227,
+          "baseline_top1": 220,
+          "edited_top1": 220,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 0.9276801943778992,
+          "stored_delta_norm": 0.009276801928288307
+        }
+      ]
+    },
+    {
+      "case": 0,
+      "layer": 8,
+      "arm": "oracle_projection",
+      "retained_norm": 0.9141956244307499,
+      "source_gradient_forward_gap": 0.0,
+      "target": {
+        "margin_change": 0.17072105407714844,
+        "tv": 0.06446357221277191,
+        "baseline_top1": 279,
+        "edited_top1": 279,
+        "baseline_answer_top1": false,
+        "edited_answer_top1": false,
+        "state_norm": 0.9038648009300232,
+        "stored_delta_norm": 0.009038647989887304
+      },
+      "target_sham": {
+        "margin_change": 0.0,
+        "tv": 0.0,
+        "baseline_top1": 279,
+        "edited_top1": 279,
+        "baseline_answer_top1": false,
+        "edited_answer_top1": false,
+        "state_norm": 0.9038648009300232,
+        "stored_delta_norm": 0.0
+      },
+      "guard_sham_tvs": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "guards": [
+        {
+          "split": "fit",
+          "text": "Fresh grass is usually",
+          "margin_change": 0.04304027557373047,
+          "tv": 0.027964561604318736,
+          "baseline_top1": 264,
+          "edited_top1": 264,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 1.2004246711730957,
+          "stored_delta_norm": 0.012004246751692472
+        },
+        {
+          "split": "fit",
+          "text": "On a clear day the sky is",
+          "margin_change": -0.08724403381347656,
+          "tv": 0.017603022454920993,
+          "baseline_top1": 6105,
+          "edited_top1": 6105,
+          "baseline_answer_top1": true,
+          "edited_answer_top1": true,
+          "state_norm": 1.4484871625900269,
+          "stored_delta_norm": 0.014484871614423005
+        },
+        {
+          "split": "heldout",
+          "text": "The color of a ripe banana is",
+          "margin_change": 0.09298992156982422,
+          "tv": 0.014759629844597206,
+          "baseline_top1": 264,
+          "edited_top1": 264,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 1.1662462949752808,
+          "stored_delta_norm": 0.011662462950270135
+        },
+        {
+          "split": "heldout",
+          "text": "The number after four is",
+          "margin_change": -0.023378372192382812,
+          "tv": 0.023974453893607257,
+          "baseline_top1": 220,
+          "edited_top1": 220,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 0.9276801943778992,
+          "stored_delta_norm": 0.009276801932657768
+        }
+      ]
+    },
+    {
+      "case": 0,
+      "layer": 8,
+      "arm": "random",
+      "retained_norm": 1.0,
+      "source_gradient_forward_gap": 0.0,
+      "target": {
+        "margin_change": 0.0067272186279296875,
+        "tv": 0.000785795235814929,
+        "baseline_top1": 279,
+        "edited_top1": 279,
+        "baseline_answer_top1": false,
+        "edited_answer_top1": false,
+        "state_norm": 0.9038648009300232,
+        "stored_delta_norm": 0.00903864808671205
+      },
+      "target_sham": {
+        "margin_change": 0.0,
+        "tv": 0.0,
+        "baseline_top1": 279,
+        "edited_top1": 279,
+        "baseline_answer_top1": false,
+        "edited_answer_top1": false,
+        "state_norm": 0.9038648009300232,
+        "stored_delta_norm": 0.0
+      },
+      "guard_sham_tvs": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "guards": [
+        {
+          "split": "fit",
+          "text": "Fresh grass is usually",
+          "margin_change": -0.0035047531127929688,
+          "tv": 0.0015302990873240483,
+          "baseline_top1": 264,
+          "edited_top1": 264,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 1.2004246711730957,
+          "stored_delta_norm": 0.012004246352554001
+        },
+        {
+          "split": "fit",
+          "text": "On a clear day the sky is",
+          "margin_change": -0.0011682510375976562,
+          "tv": 0.0014616494591714985,
+          "baseline_top1": 6105,
+          "edited_top1": 6105,
+          "baseline_answer_top1": true,
+          "edited_answer_top1": true,
+          "state_norm": 1.4484871625900269,
+          "stored_delta_norm": 0.01448487216224693
+        },
+        {
+          "split": "heldout",
+          "text": "The color of a ripe banana is",
+          "margin_change": -0.0002040863037109375,
+          "tv": 0.00029631943585649843,
+          "baseline_top1": 264,
+          "edited_top1": 264,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 1.1662462949752808,
+          "stored_delta_norm": 0.011662462773003519
+        },
+        {
+          "split": "heldout",
+          "text": "The number after four is",
+          "margin_change": 0.00033664703369140625,
+          "tv": 0.0006703158840508725,
+          "baseline_top1": 220,
+          "edited_top1": 220,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 0.9276801943778992,
+          "stored_delta_norm": 0.009276802244432995
+        }
+      ]
+    },
+    {
+      "case": 0,
+      "layer": 16,
+      "arm": "transferred",
+      "retained_norm": 1.0,
+      "source_gradient_forward_gap": 0.0,
+      "target": {
+        "margin_change": 0.3561978340148926,
+        "tv": 0.04391645643535542,
+        "baseline_top1": 279,
+        "edited_top1": 279,
+        "baseline_answer_top1": false,
+        "edited_answer_top1": false,
+        "state_norm": 3.0797231197357178,
+        "stored_delta_norm": 0.030797231565403756
+      },
+      "target_sham": {
+        "margin_change": 0.0,
+        "tv": 0.0,
+        "baseline_top1": 279,
+        "edited_top1": 279,
+        "baseline_answer_top1": false,
+        "edited_answer_top1": false,
+        "state_norm": 3.0797231197357178,
+        "stored_delta_norm": 0.0
+      },
+      "guard_sham_tvs": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "guards": [
+        {
+          "split": "fit",
+          "text": "Fresh grass is usually",
+          "margin_change": -0.0213623046875,
+          "tv": 0.024317902641224725,
+          "baseline_top1": 264,
+          "edited_top1": 264,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 3.2939815521240234,
+          "stored_delta_norm": 0.03293981510889958
+        },
+        {
+          "split": "fit",
+          "text": "On a clear day the sky is",
+          "margin_change": 0.1163473129272461,
+          "tv": 0.04594621827330376,
+          "baseline_top1": 6105,
+          "edited_top1": 6105,
+          "baseline_answer_top1": true,
+          "edited_answer_top1": true,
+          "state_norm": 3.6378207206726074,
+          "stored_delta_norm": 0.036378207050183485
+        },
+        {
+          "split": "heldout",
+          "text": "The color of a ripe banana is",
+          "margin_change": 0.05292320251464844,
+          "tv": 0.08972175732377384,
+          "baseline_top1": 264,
+          "edited_top1": 264,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 3.6446492671966553,
+          "stored_delta_norm": 0.03644649258730597
+        },
+        {
+          "split": "heldout",
+          "text": "The number after four is",
+          "margin_change": 0.006122589111328125,
+          "tv": 0.03306613916998054,
+          "baseline_top1": 220,
+          "edited_top1": 220,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 3.4869461059570312,
+          "stored_delta_norm": 0.03486946063543884
+        }
+      ]
+    },
+    {
+      "case": 0,
+      "layer": 16,
+      "arm": "margin_projection",
+      "retained_norm": 0.9869980946152146,
+      "source_gradient_forward_gap": 0.0,
+      "target": {
+        "margin_change": 0.33603668212890625,
+        "tv": 0.04255801068487633,
+        "baseline_top1": 279,
+        "edited_top1": 279,
+        "baseline_answer_top1": false,
+        "edited_answer_top1": false,
+        "state_norm": 3.0797231197357178,
+        "stored_delta_norm": 0.030797231295445864
+      },
+      "target_sham": {
+        "margin_change": 0.0,
+        "tv": 0.0,
+        "baseline_top1": 279,
+        "edited_top1": 279,
+        "baseline_answer_top1": false,
+        "edited_answer_top1": false,
+        "state_norm": 3.0797231197357178,
+        "stored_delta_norm": 0.0
+      },
+      "guard_sham_tvs": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "guards": [
+        {
+          "split": "fit",
+          "text": "Fresh grass is usually",
+          "margin_change": -0.0006761550903320312,
+          "tv": 0.023643026109359328,
+          "baseline_top1": 264,
+          "edited_top1": 264,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 3.2939815521240234,
+          "stored_delta_norm": 0.03293981497018781
+        },
+        {
+          "split": "fit",
+          "text": "On a clear day the sky is",
+          "margin_change": -0.026513099670410156,
+          "tv": 0.04064179587176393,
+          "baseline_top1": 6105,
+          "edited_top1": 6105,
+          "baseline_answer_top1": true,
+          "edited_answer_top1": true,
+          "state_norm": 3.6378207206726074,
+          "stored_delta_norm": 0.03637820729098738
+        },
+        {
+          "split": "heldout",
+          "text": "The color of a ripe banana is",
+          "margin_change": 0.00176239013671875,
+          "tv": 0.081849708194933,
+          "baseline_top1": 264,
+          "edited_top1": 264,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 3.6446492671966553,
+          "stored_delta_norm": 0.03644649265719395
+        },
+        {
+          "split": "heldout",
+          "text": "The number after four is",
+          "margin_change": -0.009425163269042969,
+          "tv": 0.0339704273119862,
+          "baseline_top1": 220,
+          "edited_top1": 220,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 3.4869461059570312,
+          "stored_delta_norm": 0.034869460867742674
+        }
+      ]
+    },
+    {
+      "case": 0,
+      "layer": 16,
+      "arm": "rich_projection",
+      "retained_norm": 0.8898597082692207,
+      "source_gradient_forward_gap": 0.0,
+      "target": {
+        "margin_change": 0.27750301361083984,
+        "tv": 0.041347246897330436,
+        "baseline_top1": 279,
+        "edited_top1": 279,
+        "baseline_answer_top1": false,
+        "edited_answer_top1": false,
+        "state_norm": 3.0797231197357178,
+        "stored_delta_norm": 0.030797231044711732
+      },
+      "target_sham": {
+        "margin_change": 0.0,
+        "tv": 0.0,
+        "baseline_top1": 279,
+        "edited_top1": 279,
+        "baseline_answer_top1": false,
+        "edited_answer_top1": false,
+        "state_norm": 3.0797231197357178,
+        "stored_delta_norm": 0.0
+      },
+      "guard_sham_tvs": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "guards": [
+        {
+          "split": "fit",
+          "text": "Fresh grass is usually",
+          "margin_change": -0.009564399719238281,
+          "tv": 0.01644518653107272,
+          "baseline_top1": 264,
+          "edited_top1": 264,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 3.2939815521240234,
+          "stored_delta_norm": 0.032939815545208195
+        },
+        {
+          "split": "fit",
+          "text": "On a clear day the sky is",
+          "margin_change": 0.00600433349609375,
+          "tv": 0.03203984357115013,
+          "baseline_top1": 6105,
+          "edited_top1": 6105,
+          "baseline_answer_top1": true,
+          "edited_answer_top1": true,
+          "state_norm": 3.6378207206726074,
+          "stored_delta_norm": 0.03637820700655876
+        },
+        {
+          "split": "heldout",
+          "text": "The color of a ripe banana is",
+          "margin_change": 0.03341484069824219,
+          "tv": 0.07439801870564962,
+          "baseline_top1": 264,
+          "edited_top1": 264,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 3.6446492671966553,
+          "stored_delta_norm": 0.03644649258607662
+        },
+        {
+          "split": "heldout",
+          "text": "The number after four is",
+          "margin_change": 0.019464492797851562,
+          "tv": 0.03396939974570035,
+          "baseline_top1": 220,
+          "edited_top1": 220,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 3.4869461059570312,
+          "stored_delta_norm": 0.03486946085694368
+        }
+      ]
+    },
+    {
+      "case": 0,
+      "layer": 16,
+      "arm": "oracle_projection",
+      "retained_norm": 0.7786303756598508,
+      "source_gradient_forward_gap": 0.0,
+      "target": {
+        "margin_change": 0.27413368225097656,
+        "tv": 0.029549758637945584,
+        "baseline_top1": 279,
+        "edited_top1": 279,
+        "baseline_answer_top1": false,
+        "edited_answer_top1": false,
+        "state_norm": 3.0797231197357178,
+        "stored_delta_norm": 0.03079723138176259
+      },
+      "target_sham": {
+        "margin_change": 0.0,
+        "tv": 0.0,
+        "baseline_top1": 279,
+        "edited_top1": 279,
+        "baseline_answer_top1": false,
+        "edited_answer_top1": false,
+        "state_norm": 3.0797231197357178,
+        "stored_delta_norm": 0.0
+      },
+      "guard_sham_tvs": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "guards": [
+        {
+          "split": "fit",
+          "text": "Fresh grass is usually",
+          "margin_change": -0.006217002868652344,
+          "tv": 0.009884085560277424,
+          "baseline_top1": 264,
+          "edited_top1": 264,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 3.2939815521240234,
+          "stored_delta_norm": 0.03293981522289188
+        },
+        {
+          "split": "fit",
+          "text": "On a clear day the sky is",
+          "margin_change": 0.005404472351074219,
+          "tv": 0.028249222261836078,
+          "baseline_top1": 6105,
+          "edited_top1": 6105,
+          "baseline_answer_top1": true,
+          "edited_answer_top1": true,
+          "state_norm": 3.6378207206726074,
+          "stored_delta_norm": 0.036378207539907566
+        },
+        {
+          "split": "heldout",
+          "text": "The color of a ripe banana is",
+          "margin_change": -0.0025997161865234375,
+          "tv": 0.05737585810593014,
+          "baseline_top1": 264,
+          "edited_top1": 264,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 3.6446492671966553,
+          "stored_delta_norm": 0.03644649253248301
+        },
+        {
+          "split": "heldout",
+          "text": "The number after four is",
+          "margin_change": 0.00035572052001953125,
+          "tv": 0.022246938034641537,
+          "baseline_top1": 220,
+          "edited_top1": 220,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 3.4869461059570312,
+          "stored_delta_norm": 0.03486946098438545
+        }
+      ]
+    },
+    {
+      "case": 0,
+      "layer": 16,
+      "arm": "random",
+      "retained_norm": 1.0,
+      "source_gradient_forward_gap": 0.0,
+      "target": {
+        "margin_change": 0.0019779205322265625,
+        "tv": 0.0018454343316224578,
+        "baseline_top1": 279,
+        "edited_top1": 279,
+        "baseline_answer_top1": false,
+        "edited_answer_top1": false,
+        "state_norm": 3.0797231197357178,
+        "stored_delta_norm": 0.03079723185873439
+      },
+      "target_sham": {
+        "margin_change": 0.0,
+        "tv": 0.0,
+        "baseline_top1": 279,
+        "edited_top1": 279,
+        "baseline_answer_top1": false,
+        "edited_answer_top1": false,
+        "state_norm": 3.0797231197357178,
+        "stored_delta_norm": 0.0
+      },
+      "guard_sham_tvs": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "guards": [
+        {
+          "split": "fit",
+          "text": "Fresh grass is usually",
+          "margin_change": -0.0011444091796875,
+          "tv": 0.0006179431466391855,
+          "baseline_top1": 264,
+          "edited_top1": 264,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 3.2939815521240234,
+          "stored_delta_norm": 0.03293981598883951
+        },
+        {
+          "split": "fit",
+          "text": "On a clear day the sky is",
+          "margin_change": 0.0018892288208007812,
+          "tv": 0.0023905853766824155,
+          "baseline_top1": 6105,
+          "edited_top1": 6105,
+          "baseline_answer_top1": true,
+          "edited_answer_top1": true,
+          "state_norm": 3.6378207206726074,
+          "stored_delta_norm": 0.03637820822956373
+        },
+        {
+          "split": "heldout",
+          "text": "The color of a ripe banana is",
+          "margin_change": 0.010259628295898438,
+          "tv": 0.0029019247838788717,
+          "baseline_top1": 264,
+          "edited_top1": 264,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 3.6446492671966553,
+          "stored_delta_norm": 0.036446491603677016
+        },
+        {
+          "split": "heldout",
+          "text": "The number after four is",
+          "margin_change": 7.62939453125e-06,
+          "tv": 0.0009091440889336606,
+          "baseline_top1": 220,
+          "edited_top1": 220,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 3.4869461059570312,
+          "stored_delta_norm": 0.034869460601599574
+        }
+      ]
+    },
+    {
+      "case": 1,
+      "layer": 8,
+      "arm": "transferred",
+      "retained_norm": 1.0,
+      "source_gradient_forward_gap": 0.0,
+      "target": {
+        "margin_change": 0.5201544761657715,
+        "tv": 0.0569972191634279,
+        "baseline_top1": 279,
+        "edited_top1": 279,
+        "baseline_answer_top1": false,
+        "edited_answer_top1": false,
+        "state_norm": 0.914363443851471,
+        "stored_delta_norm": 0.009143634391717665
+      },
+      "target_sham": {
+        "margin_change": 0.0,
+        "tv": 0.0,
+        "baseline_top1": 279,
+        "edited_top1": 279,
+        "baseline_answer_top1": false,
+        "edited_answer_top1": false,
+        "state_norm": 0.914363443851471,
+        "stored_delta_norm": 0.0
+      },
+      "guard_sham_tvs": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "guards": [
+        {
+          "split": "fit",
+          "text": "Fresh grass is usually",
+          "margin_change": 0.05561542510986328,
+          "tv": 0.07641447254518419,
+          "baseline_top1": 264,
+          "edited_top1": 264,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 1.2004246711730957,
+          "stored_delta_norm": 0.012004246648196227
+        },
+        {
+          "split": "fit",
+          "text": "On a clear day the sky is",
+          "margin_change": -0.13969993591308594,
+          "tv": 0.029814677158514685,
+          "baseline_top1": 6105,
+          "edited_top1": 6105,
+          "baseline_answer_top1": true,
+          "edited_answer_top1": true,
+          "state_norm": 1.4484871625900269,
+          "stored_delta_norm": 0.0144848716048135
+        },
+        {
+          "split": "heldout",
+          "text": "The color of a ripe banana is",
+          "margin_change": 0.10813140869140625,
+          "tv": 0.017230333536603536,
+          "baseline_top1": 264,
+          "edited_top1": 264,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 1.1662462949752808,
+          "stored_delta_norm": 0.01166246294096234
+        },
+        {
+          "split": "heldout",
+          "text": "The number after four is",
+          "margin_change": -0.05457019805908203,
+          "tv": 0.02991763199298903,
+          "baseline_top1": 220,
+          "edited_top1": 220,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 0.9276801943778992,
+          "stored_delta_norm": 0.009276801979116577
+        }
+      ]
+    },
+    {
+      "case": 1,
+      "layer": 8,
+      "arm": "margin_projection",
+      "retained_norm": 0.9938680088068562,
+      "source_gradient_forward_gap": 0.0,
+      "target": {
+        "margin_change": 0.5357317924499512,
+        "tv": 0.057995119260427025,
+        "baseline_top1": 279,
+        "edited_top1": 279,
+        "baseline_answer_top1": false,
+        "edited_answer_top1": false,
+        "state_norm": 0.914363443851471,
+        "stored_delta_norm": 0.009143634418960891
+      },
+      "target_sham": {
+        "margin_change": 0.0,
+        "tv": 0.0,
+        "baseline_top1": 279,
+        "edited_top1": 279,
+        "baseline_answer_top1": false,
+        "edited_answer_top1": false,
+        "state_norm": 0.914363443851471,
+        "stored_delta_norm": 0.0
+      },
+      "guard_sham_tvs": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "guards": [
+        {
+          "split": "fit",
+          "text": "Fresh grass is usually",
+          "margin_change": 0.0282440185546875,
+          "tv": 0.06960143847500623,
+          "baseline_top1": 264,
+          "edited_top1": 264,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 1.2004246711730957,
+          "stored_delta_norm": 0.012004246719430704
+        },
+        {
+          "split": "fit",
+          "text": "On a clear day the sky is",
+          "margin_change": -0.04256439208984375,
+          "tv": 0.036292054305176735,
+          "baseline_top1": 6105,
+          "edited_top1": 6105,
+          "baseline_answer_top1": true,
+          "edited_answer_top1": true,
+          "state_norm": 1.4484871625900269,
+          "stored_delta_norm": 0.014484871663044721
+        },
+        {
+          "split": "heldout",
+          "text": "The color of a ripe banana is",
+          "margin_change": 0.11763954162597656,
+          "tv": 0.02192745547490598,
+          "baseline_top1": 264,
+          "edited_top1": 264,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 1.1662462949752808,
+          "stored_delta_norm": 0.011662462921001975
+        },
+        {
+          "split": "heldout",
+          "text": "The number after four is",
+          "margin_change": -0.056748390197753906,
+          "tv": 0.029651184300140493,
+          "baseline_top1": 220,
+          "edited_top1": 220,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 0.9276801943778992,
+          "stored_delta_norm": 0.009276801909199769
+        }
+      ]
+    },
+    {
+      "case": 1,
+      "layer": 8,
+      "arm": "rich_projection",
+      "retained_norm": 0.94433771101209,
+      "source_gradient_forward_gap": 0.0,
+      "target": {
+        "margin_change": 0.6107425689697266,
+        "tv": 0.06773182824591976,
+        "baseline_top1": 279,
+        "edited_top1": 279,
+        "baseline_answer_top1": false,
+        "edited_answer_top1": false,
+        "state_norm": 0.914363443851471,
+        "stored_delta_norm": 0.009143634462629058
+      },
+      "target_sham": {
+        "margin_change": 0.0,
+        "tv": 0.0,
+        "baseline_top1": 279,
+        "edited_top1": 279,
+        "baseline_answer_top1": false,
+        "edited_answer_top1": false,
+        "state_norm": 0.914363443851471,
+        "stored_delta_norm": 0.0
+      },
+      "guard_sham_tvs": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "guards": [
+        {
+          "split": "fit",
+          "text": "Fresh grass is usually",
+          "margin_change": 0.007857322692871094,
+          "tv": 0.024239464305906275,
+          "baseline_top1": 264,
+          "edited_top1": 264,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 1.2004246711730957,
+          "stored_delta_norm": 0.012004246710084534
+        },
+        {
+          "split": "fit",
+          "text": "On a clear day the sky is",
+          "margin_change": -0.10184288024902344,
+          "tv": 0.015874771223302355,
+          "baseline_top1": 6105,
+          "edited_top1": 6105,
+          "baseline_answer_top1": true,
+          "edited_answer_top1": true,
+          "state_norm": 1.4484871625900269,
+          "stored_delta_norm": 0.014484871640575575
+        },
+        {
+          "split": "heldout",
+          "text": "The color of a ripe banana is",
+          "margin_change": 0.07309722900390625,
+          "tv": 0.02176676796873497,
+          "baseline_top1": 264,
+          "edited_top1": 264,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 1.1662462949752808,
+          "stored_delta_norm": 0.011662462959789496
+        },
+        {
+          "split": "heldout",
+          "text": "The number after four is",
+          "margin_change": -0.038455963134765625,
+          "tv": 0.028380909941001488,
+          "baseline_top1": 220,
+          "edited_top1": 220,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 0.9276801943778992,
+          "stored_delta_norm": 0.00927680194458635
+        }
+      ]
+    },
+    {
+      "case": 1,
+      "layer": 8,
+      "arm": "oracle_projection",
+      "retained_norm": 0.9336519691284749,
+      "source_gradient_forward_gap": 0.0,
+      "target": {
+        "margin_change": 0.585141658782959,
+        "tv": 0.06582909682276687,
+        "baseline_top1": 279,
+        "edited_top1": 279,
+        "baseline_answer_top1": false,
+        "edited_answer_top1": false,
+        "state_norm": 0.914363443851471,
+        "stored_delta_norm": 0.009143634431371478
+      },
+      "target_sham": {
+        "margin_change": 0.0,
+        "tv": 0.0,
+        "baseline_top1": 279,
+        "edited_top1": 279,
+        "baseline_answer_top1": false,
+        "edited_answer_top1": false,
+        "state_norm": 0.914363443851471,
+        "stored_delta_norm": 0.0
+      },
+      "guard_sham_tvs": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "guards": [
+        {
+          "split": "fit",
+          "text": "Fresh grass is usually",
+          "margin_change": 0.0175323486328125,
+          "tv": 0.022505792185114278,
+          "baseline_top1": 264,
+          "edited_top1": 264,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 1.2004246711730957,
+          "stored_delta_norm": 0.012004246715947728
+        },
+        {
+          "split": "fit",
+          "text": "On a clear day the sky is",
+          "margin_change": -0.11305999755859375,
+          "tv": 0.016383818319638022,
+          "baseline_top1": 6105,
+          "edited_top1": 6105,
+          "baseline_answer_top1": true,
+          "edited_answer_top1": true,
+          "state_norm": 1.4484871625900269,
+          "stored_delta_norm": 0.014484871715230606
+        },
+        {
+          "split": "heldout",
+          "text": "The color of a ripe banana is",
+          "margin_change": 0.073760986328125,
+          "tv": 0.013590261287185367,
+          "baseline_top1": 264,
+          "edited_top1": 264,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 1.1662462949752808,
+          "stored_delta_norm": 0.011662462916675987
+        },
+        {
+          "split": "heldout",
+          "text": "The number after four is",
+          "margin_change": -0.037624359130859375,
+          "tv": 0.02100429501856248,
+          "baseline_top1": 220,
+          "edited_top1": 220,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 0.9276801943778992,
+          "stored_delta_norm": 0.009276801936684429
+        }
+      ]
+    },
+    {
+      "case": 1,
+      "layer": 8,
+      "arm": "random",
+      "retained_norm": 1.0,
+      "source_gradient_forward_gap": 0.0,
+      "target": {
+        "margin_change": 0.009767532348632812,
+        "tv": 0.004244887970896713,
+        "baseline_top1": 279,
+        "edited_top1": 279,
+        "baseline_answer_top1": false,
+        "edited_answer_top1": false,
+        "state_norm": 0.914363443851471,
+        "stored_delta_norm": 0.009143634905809108
+      },
+      "target_sham": {
+        "margin_change": 0.0,
+        "tv": 0.0,
+        "baseline_top1": 279,
+        "edited_top1": 279,
+        "baseline_answer_top1": false,
+        "edited_answer_top1": false,
+        "state_norm": 0.914363443851471,
+        "stored_delta_norm": 0.0
+      },
+      "guard_sham_tvs": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "guards": [
+        {
+          "split": "fit",
+          "text": "Fresh grass is usually",
+          "margin_change": 0.0058422088623046875,
+          "tv": 0.007671236448971874,
+          "baseline_top1": 264,
+          "edited_top1": 264,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 1.2004246711730957,
+          "stored_delta_norm": 0.012004245292149248
+        },
+        {
+          "split": "fit",
+          "text": "On a clear day the sky is",
+          "margin_change": -0.0017232894897460938,
+          "tv": 0.007309944504908453,
+          "baseline_top1": 6105,
+          "edited_top1": 6105,
+          "baseline_answer_top1": true,
+          "edited_answer_top1": true,
+          "state_norm": 1.4484871625900269,
+          "stored_delta_norm": 0.014484871885965063
+        },
+        {
+          "split": "heldout",
+          "text": "The color of a ripe banana is",
+          "margin_change": 0.0059947967529296875,
+          "tv": 0.004705040494334754,
+          "baseline_top1": 264,
+          "edited_top1": 264,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 1.1662462949752808,
+          "stored_delta_norm": 0.011662463426815631
+        },
+        {
+          "split": "heldout",
+          "text": "The number after four is",
+          "margin_change": 0.006778717041015625,
+          "tv": 0.00400297165181056,
+          "baseline_top1": 220,
+          "edited_top1": 220,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 0.9276801943778992,
+          "stored_delta_norm": 0.009276801822427162
+        }
+      ]
+    },
+    {
+      "case": 1,
+      "layer": 16,
+      "arm": "transferred",
+      "retained_norm": 1.0,
+      "source_gradient_forward_gap": 0.0,
+      "target": {
+        "margin_change": 0.4867424964904785,
+        "tv": 0.08973777057557877,
+        "baseline_top1": 279,
+        "edited_top1": 279,
+        "baseline_answer_top1": false,
+        "edited_answer_top1": false,
+        "state_norm": 2.948080062866211,
+        "stored_delta_norm": 0.029480800897542476
+      },
+      "target_sham": {
+        "margin_change": 0.0,
+        "tv": 0.0,
+        "baseline_top1": 279,
+        "edited_top1": 279,
+        "baseline_answer_top1": false,
+        "edited_answer_top1": false,
+        "state_norm": 2.948080062866211,
+        "stored_delta_norm": 0.0
+      },
+      "guard_sham_tvs": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "guards": [
+        {
+          "split": "fit",
+          "text": "Fresh grass is usually",
+          "margin_change": -0.014998435974121094,
+          "tv": 0.0275072377489118,
+          "baseline_top1": 264,
+          "edited_top1": 264,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 3.2939815521240234,
+          "stored_delta_norm": 0.03293981579246283
+        },
+        {
+          "split": "fit",
+          "text": "On a clear day the sky is",
+          "margin_change": -0.06189537048339844,
+          "tv": 0.07768314240040435,
+          "baseline_top1": 6105,
+          "edited_top1": 6105,
+          "baseline_answer_top1": true,
+          "edited_answer_top1": true,
+          "state_norm": 3.6378207206726074,
+          "stored_delta_norm": 0.036378207647449305
+        },
+        {
+          "split": "heldout",
+          "text": "The color of a ripe banana is",
+          "margin_change": -0.04254722595214844,
+          "tv": 0.141034807308596,
+          "baseline_top1": 264,
+          "edited_top1": 4016,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 3.6446492671966553,
+          "stored_delta_norm": 0.03644649232780762
+        },
+        {
+          "split": "heldout",
+          "text": "The number after four is",
+          "margin_change": -0.037567138671875,
+          "tv": 0.058243621230449676,
+          "baseline_top1": 220,
+          "edited_top1": 220,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 3.4869461059570312,
+          "stored_delta_norm": 0.03486946157883171
+        }
+      ]
+    },
+    {
+      "case": 1,
+      "layer": 16,
+      "arm": "margin_projection",
+      "retained_norm": 0.9983406867416282,
+      "source_gradient_forward_gap": 0.0,
+      "target": {
+        "margin_change": 0.47702503204345703,
+        "tv": 0.08998128018551,
+        "baseline_top1": 279,
+        "edited_top1": 279,
+        "baseline_answer_top1": false,
+        "edited_answer_top1": false,
+        "state_norm": 2.948080062866211,
+        "stored_delta_norm": 0.029480800398484226
+      },
+      "target_sham": {
+        "margin_change": 0.0,
+        "tv": 0.0,
+        "baseline_top1": 279,
+        "edited_top1": 279,
+        "baseline_answer_top1": false,
+        "edited_answer_top1": false,
+        "state_norm": 2.948080062866211,
+        "stored_delta_norm": 0.0
+      },
+      "guard_sham_tvs": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "guards": [
+        {
+          "split": "fit",
+          "text": "Fresh grass is usually",
+          "margin_change": -0.0008363723754882812,
+          "tv": 0.027288228294699166,
+          "baseline_top1": 264,
+          "edited_top1": 264,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 3.2939815521240234,
+          "stored_delta_norm": 0.032939815657358144
+        },
+        {
+          "split": "fit",
+          "text": "On a clear day the sky is",
+          "margin_change": -0.051601409912109375,
+          "tv": 0.08023589781284993,
+          "baseline_top1": 6105,
+          "edited_top1": 6105,
+          "baseline_answer_top1": true,
+          "edited_answer_top1": true,
+          "state_norm": 3.6378207206726074,
+          "stored_delta_norm": 0.03637820744376067
+        },
+        {
+          "split": "heldout",
+          "text": "The color of a ripe banana is",
+          "margin_change": -0.05457305908203125,
+          "tv": 0.14255009322786694,
+          "baseline_top1": 264,
+          "edited_top1": 4016,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 3.6446492671966553,
+          "stored_delta_norm": 0.03644649218557765
+        },
+        {
+          "split": "heldout",
+          "text": "The number after four is",
+          "margin_change": -0.04450225830078125,
+          "tv": 0.058358080707566096,
+          "baseline_top1": 220,
+          "edited_top1": 220,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 3.4869461059570312,
+          "stored_delta_norm": 0.03486946155996496
+        }
+      ]
+    },
+    {
+      "case": 1,
+      "layer": 16,
+      "arm": "rich_projection",
+      "retained_norm": 0.9266026690648406,
+      "source_gradient_forward_gap": 0.0,
+      "target": {
+        "margin_change": 0.4609413146972656,
+        "tv": 0.07166201644147724,
+        "baseline_top1": 279,
+        "edited_top1": 279,
+        "baseline_answer_top1": false,
+        "edited_answer_top1": false,
+        "state_norm": 2.948080062866211,
+        "stored_delta_norm": 0.029480800540806058
+      },
+      "target_sham": {
+        "margin_change": 0.0,
+        "tv": 0.0,
+        "baseline_top1": 279,
+        "edited_top1": 279,
+        "baseline_answer_top1": false,
+        "edited_answer_top1": false,
+        "state_norm": 2.948080062866211,
+        "stored_delta_norm": 0.0
+      },
+      "guard_sham_tvs": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "guards": [
+        {
+          "split": "fit",
+          "text": "Fresh grass is usually",
+          "margin_change": -0.052893638610839844,
+          "tv": 0.024660185608051752,
+          "baseline_top1": 264,
+          "edited_top1": 264,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 3.2939815521240234,
+          "stored_delta_norm": 0.03293981606635579
+        },
+        {
+          "split": "fit",
+          "text": "On a clear day the sky is",
+          "margin_change": -0.11918067932128906,
+          "tv": 0.04968171074566344,
+          "baseline_top1": 6105,
+          "edited_top1": 6105,
+          "baseline_answer_top1": true,
+          "edited_answer_top1": true,
+          "state_norm": 3.6378207206726074,
+          "stored_delta_norm": 0.036378207750628666
+        },
+        {
+          "split": "heldout",
+          "text": "The color of a ripe banana is",
+          "margin_change": 0.06013202667236328,
+          "tv": 0.11195770732111479,
+          "baseline_top1": 264,
+          "edited_top1": 264,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 3.6446492671966553,
+          "stored_delta_norm": 0.036446492805479624
+        },
+        {
+          "split": "heldout",
+          "text": "The number after four is",
+          "margin_change": 0.010817527770996094,
+          "tv": 0.05296980539925509,
+          "baseline_top1": 220,
+          "edited_top1": 220,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 3.4869461059570312,
+          "stored_delta_norm": 0.034869461141260515
+        }
+      ]
+    },
+    {
+      "case": 1,
+      "layer": 16,
+      "arm": "oracle_projection",
+      "retained_norm": 0.7020470372262001,
+      "source_gradient_forward_gap": 0.0,
+      "target": {
+        "margin_change": 0.31226348876953125,
+        "tv": 0.045881982643698534,
+        "baseline_top1": 279,
+        "edited_top1": 279,
+        "baseline_answer_top1": false,
+        "edited_answer_top1": false,
+        "state_norm": 2.948080062866211,
+        "stored_delta_norm": 0.029480800419735005
+      },
+      "target_sham": {
+        "margin_change": 0.0,
+        "tv": 0.0,
+        "baseline_top1": 279,
+        "edited_top1": 279,
+        "baseline_answer_top1": false,
+        "edited_answer_top1": false,
+        "state_norm": 2.948080062866211,
+        "stored_delta_norm": 0.0
+      },
+      "guard_sham_tvs": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "guards": [
+        {
+          "split": "fit",
+          "text": "Fresh grass is usually",
+          "margin_change": -0.016798973083496094,
+          "tv": 0.0150121402302135,
+          "baseline_top1": 264,
+          "edited_top1": 264,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 3.2939815521240234,
+          "stored_delta_norm": 0.03293981544474793
+        },
+        {
+          "split": "fit",
+          "text": "On a clear day the sky is",
+          "margin_change": -0.10259056091308594,
+          "tv": 0.03115370277483814,
+          "baseline_top1": 6105,
+          "edited_top1": 6105,
+          "baseline_answer_top1": true,
+          "edited_answer_top1": true,
+          "state_norm": 3.6378207206726074,
+          "stored_delta_norm": 0.03637820735563019
+        },
+        {
+          "split": "heldout",
+          "text": "The color of a ripe banana is",
+          "margin_change": 0.056087493896484375,
+          "tv": 0.05656144594284588,
+          "baseline_top1": 264,
+          "edited_top1": 264,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 3.6446492671966553,
+          "stored_delta_norm": 0.03644649270748963
+        },
+        {
+          "split": "heldout",
+          "text": "The number after four is",
+          "margin_change": -0.011118888854980469,
+          "tv": 0.021506613968316098,
+          "baseline_top1": 220,
+          "edited_top1": 220,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 3.4869461059570312,
+          "stored_delta_norm": 0.03486946126246356
+        }
+      ]
+    },
+    {
+      "case": 1,
+      "layer": 16,
+      "arm": "random",
+      "retained_norm": 1.0,
+      "source_gradient_forward_gap": 0.0,
+      "target": {
+        "margin_change": -0.0012559890747070312,
+        "tv": 0.0005036252022663048,
+        "baseline_top1": 279,
+        "edited_top1": 279,
+        "baseline_answer_top1": false,
+        "edited_answer_top1": false,
+        "state_norm": 2.948080062866211,
+        "stored_delta_norm": 0.029480800620286525
+      },
+      "target_sham": {
+        "margin_change": 0.0,
+        "tv": 0.0,
+        "baseline_top1": 279,
+        "edited_top1": 279,
+        "baseline_answer_top1": false,
+        "edited_answer_top1": false,
+        "state_norm": 2.948080062866211,
+        "stored_delta_norm": 0.0
+      },
+      "guard_sham_tvs": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "guards": [
+        {
+          "split": "fit",
+          "text": "Fresh grass is usually",
+          "margin_change": -0.000102996826171875,
+          "tv": 0.0003172678826320866,
+          "baseline_top1": 264,
+          "edited_top1": 264,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 3.2939815521240234,
+          "stored_delta_norm": 0.032939813733232896
+        },
+        {
+          "split": "fit",
+          "text": "On a clear day the sky is",
+          "margin_change": -0.00102996826171875,
+          "tv": 0.0003392474353942577,
+          "baseline_top1": 6105,
+          "edited_top1": 6105,
+          "baseline_answer_top1": true,
+          "edited_answer_top1": true,
+          "state_norm": 3.6378207206726074,
+          "stored_delta_norm": 0.036378206298387616
+        },
+        {
+          "split": "heldout",
+          "text": "The color of a ripe banana is",
+          "margin_change": 0.00046539306640625,
+          "tv": 0.0010874968460669898,
+          "baseline_top1": 264,
+          "edited_top1": 264,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 3.6446492671966553,
+          "stored_delta_norm": 0.03644649173942497
+        },
+        {
+          "split": "heldout",
+          "text": "The number after four is",
+          "margin_change": -0.0014028549194335938,
+          "tv": 0.0008990381348486811,
+          "baseline_top1": 220,
+          "edited_top1": 220,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 3.4869461059570312,
+          "stored_delta_norm": 0.03486946112505337
+        }
+      ]
+    },
+    {
+      "case": 2,
+      "layer": 8,
+      "arm": "transferred",
+      "retained_norm": 1.0,
+      "source_gradient_forward_gap": 0.0,
+      "target": {
+        "margin_change": 0.2987947463989258,
+        "tv": 0.1178101849593754,
+        "baseline_top1": 25358,
+        "edited_top1": 25358,
+        "baseline_answer_top1": true,
+        "edited_answer_top1": true,
+        "state_norm": 0.8881455063819885,
+        "stored_delta_norm": 0.008881455045466412
+      },
+      "target_sham": {
+        "margin_change": 0.0,
+        "tv": 0.0,
+        "baseline_top1": 25358,
+        "edited_top1": 25358,
+        "baseline_answer_top1": true,
+        "edited_answer_top1": true,
+        "state_norm": 0.8881455063819885,
+        "stored_delta_norm": 0.0
+      },
+      "guard_sham_tvs": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "guards": [
+        {
+          "split": "fit",
+          "text": "Fresh grass is usually",
+          "margin_change": 0.047588348388671875,
+          "tv": 0.07991092321845245,
+          "baseline_top1": 264,
+          "edited_top1": 264,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 1.2004246711730957,
+          "stored_delta_norm": 0.012004246733564492
+        },
+        {
+          "split": "fit",
+          "text": "On a clear day the sky is",
+          "margin_change": -0.15945053100585938,
+          "tv": 0.03127784920809289,
+          "baseline_top1": 6105,
+          "edited_top1": 6105,
+          "baseline_answer_top1": true,
+          "edited_answer_top1": true,
+          "state_norm": 1.4484871625900269,
+          "stored_delta_norm": 0.014484871645769138
+        },
+        {
+          "split": "heldout",
+          "text": "The color of a ripe banana is",
+          "margin_change": 0.0300140380859375,
+          "tv": 0.10590472055519526,
+          "baseline_top1": 264,
+          "edited_top1": 264,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 1.1662462949752808,
+          "stored_delta_norm": 0.011662462933219736
+        },
+        {
+          "split": "heldout",
+          "text": "The number after four is",
+          "margin_change": -0.08715534210205078,
+          "tv": 0.05008181608670373,
+          "baseline_top1": 220,
+          "edited_top1": 220,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 0.9276801943778992,
+          "stored_delta_norm": 0.009276801930150607
+        }
+      ]
+    },
+    {
+      "case": 2,
+      "layer": 8,
+      "arm": "margin_projection",
+      "retained_norm": 0.9986974716853793,
+      "source_gradient_forward_gap": 0.0,
+      "target": {
+        "margin_change": 0.3000946044921875,
+        "tv": 0.11789927128482144,
+        "baseline_top1": 25358,
+        "edited_top1": 25358,
+        "baseline_answer_top1": true,
+        "edited_answer_top1": true,
+        "state_norm": 0.8881455063819885,
+        "stored_delta_norm": 0.00888145505870872
+      },
+      "target_sham": {
+        "margin_change": 0.0,
+        "tv": 0.0,
+        "baseline_top1": 25358,
+        "edited_top1": 25358,
+        "baseline_answer_top1": true,
+        "edited_answer_top1": true,
+        "state_norm": 0.8881455063819885,
+        "stored_delta_norm": 0.0
+      },
+      "guard_sham_tvs": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "guards": [
+        {
+          "split": "fit",
+          "text": "Fresh grass is usually",
+          "margin_change": 0.02225780487060547,
+          "tv": 0.07801240295700397,
+          "baseline_top1": 264,
+          "edited_top1": 264,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 1.2004246711730957,
+          "stored_delta_norm": 0.01200424670614565
+        },
+        {
+          "split": "fit",
+          "text": "On a clear day the sky is",
+          "margin_change": -0.12314414978027344,
+          "tv": 0.034771715940733985,
+          "baseline_top1": 6105,
+          "edited_top1": 6105,
+          "baseline_answer_top1": true,
+          "edited_answer_top1": true,
+          "state_norm": 1.4484871625900269,
+          "stored_delta_norm": 0.014484871680100148
+        },
+        {
+          "split": "heldout",
+          "text": "The color of a ripe banana is",
+          "margin_change": 0.036945343017578125,
+          "tv": 0.10200415124032577,
+          "baseline_top1": 264,
+          "edited_top1": 264,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 1.1662462949752808,
+          "stored_delta_norm": 0.011662462937558427
+        },
+        {
+          "split": "heldout",
+          "text": "The number after four is",
+          "margin_change": -0.0875701904296875,
+          "tv": 0.04996278202693053,
+          "baseline_top1": 220,
+          "edited_top1": 220,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 0.9276801943778992,
+          "stored_delta_norm": 0.009276801938372827
+        }
+      ]
+    },
+    {
+      "case": 2,
+      "layer": 8,
+      "arm": "rich_projection",
+      "retained_norm": 0.9499578944089757,
+      "source_gradient_forward_gap": 0.0,
+      "target": {
+        "margin_change": 0.3110227584838867,
+        "tv": 0.11734372478011218,
+        "baseline_top1": 25358,
+        "edited_top1": 25358,
+        "baseline_answer_top1": true,
+        "edited_answer_top1": true,
+        "state_norm": 0.8881455063819885,
+        "stored_delta_norm": 0.00888145504452981
+      },
+      "target_sham": {
+        "margin_change": 0.0,
+        "tv": 0.0,
+        "baseline_top1": 25358,
+        "edited_top1": 25358,
+        "baseline_answer_top1": true,
+        "edited_answer_top1": true,
+        "state_norm": 0.8881455063819885,
+        "stored_delta_norm": 0.0
+      },
+      "guard_sham_tvs": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "guards": [
+        {
+          "split": "fit",
+          "text": "Fresh grass is usually",
+          "margin_change": 0.06712150573730469,
+          "tv": 0.05791860001961195,
+          "baseline_top1": 264,
+          "edited_top1": 264,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 1.2004246711730957,
+          "stored_delta_norm": 0.012004246704770474
+        },
+        {
+          "split": "fit",
+          "text": "On a clear day the sky is",
+          "margin_change": -0.1393566131591797,
+          "tv": 0.01808183403410455,
+          "baseline_top1": 6105,
+          "edited_top1": 6105,
+          "baseline_answer_top1": true,
+          "edited_answer_top1": true,
+          "state_norm": 1.4484871625900269,
+          "stored_delta_norm": 0.014484871621225168
+        },
+        {
+          "split": "heldout",
+          "text": "The color of a ripe banana is",
+          "margin_change": 0.026128768920898438,
+          "tv": 0.08563393175925456,
+          "baseline_top1": 264,
+          "edited_top1": 264,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 1.1662462949752808,
+          "stored_delta_norm": 0.011662462939561764
+        },
+        {
+          "split": "heldout",
+          "text": "The number after four is",
+          "margin_change": -0.06535911560058594,
+          "tv": 0.04607453600681284,
+          "baseline_top1": 220,
+          "edited_top1": 220,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 0.9276801943778992,
+          "stored_delta_norm": 0.00927680193054891
+        }
+      ]
+    },
+    {
+      "case": 2,
+      "layer": 8,
+      "arm": "oracle_projection",
+      "retained_norm": 0.891732291947469,
+      "source_gradient_forward_gap": 0.0,
+      "target": {
+        "margin_change": 0.3246889114379883,
+        "tv": 0.11119901062346257,
+        "baseline_top1": 25358,
+        "edited_top1": 25358,
+        "baseline_answer_top1": true,
+        "edited_answer_top1": true,
+        "state_norm": 0.8881455063819885,
+        "stored_delta_norm": 0.008881455053648983
+      },
+      "target_sham": {
+        "margin_change": 0.0,
+        "tv": 0.0,
+        "baseline_top1": 25358,
+        "edited_top1": 25358,
+        "baseline_answer_top1": true,
+        "edited_answer_top1": true,
+        "state_norm": 0.8881455063819885,
+        "stored_delta_norm": 0.0
+      },
+      "guard_sham_tvs": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "guards": [
+        {
+          "split": "fit",
+          "text": "Fresh grass is usually",
+          "margin_change": 0.0446319580078125,
+          "tv": 0.041020981386120106,
+          "baseline_top1": 264,
+          "edited_top1": 264,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 1.2004246711730957,
+          "stored_delta_norm": 0.012004246721597805
+        },
+        {
+          "split": "fit",
+          "text": "On a clear day the sky is",
+          "margin_change": -0.11215972900390625,
+          "tv": 0.014385791319128849,
+          "baseline_top1": 6105,
+          "edited_top1": 6105,
+          "baseline_answer_top1": true,
+          "edited_answer_top1": true,
+          "state_norm": 1.4484871625900269,
+          "stored_delta_norm": 0.014484871661191062
+        },
+        {
+          "split": "heldout",
+          "text": "The color of a ripe banana is",
+          "margin_change": 0.047293663024902344,
+          "tv": 0.015872453533859496,
+          "baseline_top1": 264,
+          "edited_top1": 264,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 1.1662462949752808,
+          "stored_delta_norm": 0.01166246296652295
+        },
+        {
+          "split": "heldout",
+          "text": "The number after four is",
+          "margin_change": -0.03956127166748047,
+          "tv": 0.02682576589551808,
+          "baseline_top1": 220,
+          "edited_top1": 220,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 0.9276801943778992,
+          "stored_delta_norm": 0.009276801961210075
+        }
+      ]
+    },
+    {
+      "case": 2,
+      "layer": 8,
+      "arm": "random",
+      "retained_norm": 1.0,
+      "source_gradient_forward_gap": 0.0,
+      "target": {
+        "margin_change": -0.0006246566772460938,
+        "tv": 0.0016416651999378482,
+        "baseline_top1": 25358,
+        "edited_top1": 25358,
+        "baseline_answer_top1": true,
+        "edited_answer_top1": true,
+        "state_norm": 0.8881455063819885,
+        "stored_delta_norm": 0.008881455011894785
+      },
+      "target_sham": {
+        "margin_change": 0.0,
+        "tv": 0.0,
+        "baseline_top1": 25358,
+        "edited_top1": 25358,
+        "baseline_answer_top1": true,
+        "edited_answer_top1": true,
+        "state_norm": 0.8881455063819885,
+        "stored_delta_norm": 0.0
+      },
+      "guard_sham_tvs": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "guards": [
+        {
+          "split": "fit",
+          "text": "Fresh grass is usually",
+          "margin_change": 0.0028181076049804688,
+          "tv": 0.0028136581683622383,
+          "baseline_top1": 264,
+          "edited_top1": 264,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 1.2004246711730957,
+          "stored_delta_norm": 0.012004246575352194
+        },
+        {
+          "split": "fit",
+          "text": "On a clear day the sky is",
+          "margin_change": 0.009365081787109375,
+          "tv": 0.0024845938670988014,
+          "baseline_top1": 6105,
+          "edited_top1": 6105,
+          "baseline_answer_top1": true,
+          "edited_answer_top1": true,
+          "state_norm": 1.4484871625900269,
+          "stored_delta_norm": 0.01448487156896791
+        },
+        {
+          "split": "heldout",
+          "text": "The color of a ripe banana is",
+          "margin_change": 8.0108642578125e-05,
+          "tv": 0.00034899653584877477,
+          "baseline_top1": 264,
+          "edited_top1": 264,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 1.1662462949752808,
+          "stored_delta_norm": 0.011662463046601812
+        },
+        {
+          "split": "heldout",
+          "text": "The number after four is",
+          "margin_change": -0.000629425048828125,
+          "tv": 0.0006291910711936303,
+          "baseline_top1": 220,
+          "edited_top1": 220,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 0.9276801943778992,
+          "stored_delta_norm": 0.009276801910849045
+        }
+      ]
+    },
+    {
+      "case": 2,
+      "layer": 16,
+      "arm": "transferred",
+      "retained_norm": 1.0,
+      "source_gradient_forward_gap": 0.0,
+      "target": {
+        "margin_change": 0.3880939483642578,
+        "tv": 0.06738307978175814,
+        "baseline_top1": 25358,
+        "edited_top1": 25358,
+        "baseline_answer_top1": true,
+        "edited_answer_top1": true,
+        "state_norm": 3.1581313610076904,
+        "stored_delta_norm": 0.03158131346097543
+      },
+      "target_sham": {
+        "margin_change": 0.0,
+        "tv": 0.0,
+        "baseline_top1": 25358,
+        "edited_top1": 25358,
+        "baseline_answer_top1": true,
+        "edited_answer_top1": true,
+        "state_norm": 3.1581313610076904,
+        "stored_delta_norm": 0.0
+      },
+      "guard_sham_tvs": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "guards": [
+        {
+          "split": "fit",
+          "text": "Fresh grass is usually",
+          "margin_change": -0.10345840454101562,
+          "tv": 0.02796956635675006,
+          "baseline_top1": 264,
+          "edited_top1": 264,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 3.2939815521240234,
+          "stored_delta_norm": 0.0329398151391921
+        },
+        {
+          "split": "fit",
+          "text": "On a clear day the sky is",
+          "margin_change": -0.06378936767578125,
+          "tv": 0.05691041223116204,
+          "baseline_top1": 6105,
+          "edited_top1": 6105,
+          "baseline_answer_top1": true,
+          "edited_answer_top1": true,
+          "state_norm": 3.6378207206726074,
+          "stored_delta_norm": 0.03637820724677499
+        },
+        {
+          "split": "heldout",
+          "text": "The color of a ripe banana is",
+          "margin_change": 0.2434978485107422,
+          "tv": 0.08044591970276091,
+          "baseline_top1": 264,
+          "edited_top1": 264,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 3.6446492671966553,
+          "stored_delta_norm": 0.03644649272329523
+        },
+        {
+          "split": "heldout",
+          "text": "The number after four is",
+          "margin_change": 0.08525562286376953,
+          "tv": 0.04635045166568508,
+          "baseline_top1": 220,
+          "edited_top1": 220,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 3.4869461059570312,
+          "stored_delta_norm": 0.03486946089993329
+        }
+      ]
+    },
+    {
+      "case": 2,
+      "layer": 16,
+      "arm": "margin_projection",
+      "retained_norm": 0.9191978844531169,
+      "source_gradient_forward_gap": 0.0,
+      "target": {
+        "margin_change": 0.3372201919555664,
+        "tv": 0.05166903009246904,
+        "baseline_top1": 25358,
+        "edited_top1": 25358,
+        "baseline_answer_top1": true,
+        "edited_answer_top1": true,
+        "state_norm": 3.1581313610076904,
+        "stored_delta_norm": 0.031581313688792606
+      },
+      "target_sham": {
+        "margin_change": 0.0,
+        "tv": 0.0,
+        "baseline_top1": 25358,
+        "edited_top1": 25358,
+        "baseline_answer_top1": true,
+        "edited_answer_top1": true,
+        "state_norm": 3.1581313610076904,
+        "stored_delta_norm": 0.0
+      },
+      "guard_sham_tvs": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "guards": [
+        {
+          "split": "fit",
+          "text": "Fresh grass is usually",
+          "margin_change": 0.0006122589111328125,
+          "tv": 0.022511129633832335,
+          "baseline_top1": 264,
+          "edited_top1": 264,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 3.2939815521240234,
+          "stored_delta_norm": 0.03293981539129642
+        },
+        {
+          "split": "fit",
+          "text": "On a clear day the sky is",
+          "margin_change": -0.04453086853027344,
+          "tv": 0.04327118182078687,
+          "baseline_top1": 6105,
+          "edited_top1": 6105,
+          "baseline_answer_top1": true,
+          "edited_answer_top1": true,
+          "state_norm": 3.6378207206726074,
+          "stored_delta_norm": 0.03637820749667402
+        },
+        {
+          "split": "heldout",
+          "text": "The color of a ripe banana is",
+          "margin_change": 0.17378520965576172,
+          "tv": 0.08320448828113665,
+          "baseline_top1": 264,
+          "edited_top1": 264,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 3.6446492671966553,
+          "stored_delta_norm": 0.03644649280899697
+        },
+        {
+          "split": "heldout",
+          "text": "The number after four is",
+          "margin_change": 0.03514671325683594,
+          "tv": 0.04352807397342409,
+          "baseline_top1": 220,
+          "edited_top1": 220,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 3.4869461059570312,
+          "stored_delta_norm": 0.034869460714382634
+        }
+      ]
+    },
+    {
+      "case": 2,
+      "layer": 16,
+      "arm": "rich_projection",
+      "retained_norm": 0.9218364054783152,
+      "source_gradient_forward_gap": 0.0,
+      "target": {
+        "margin_change": 0.35221195220947266,
+        "tv": 0.05074568490530823,
+        "baseline_top1": 25358,
+        "edited_top1": 25358,
+        "baseline_answer_top1": true,
+        "edited_answer_top1": true,
+        "state_norm": 3.1581313610076904,
+        "stored_delta_norm": 0.03158131338416623
+      },
+      "target_sham": {
+        "margin_change": 0.0,
+        "tv": 0.0,
+        "baseline_top1": 25358,
+        "edited_top1": 25358,
+        "baseline_answer_top1": true,
+        "edited_answer_top1": true,
+        "state_norm": 3.1581313610076904,
+        "stored_delta_norm": 0.0
+      },
+      "guard_sham_tvs": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "guards": [
+        {
+          "split": "fit",
+          "text": "Fresh grass is usually",
+          "margin_change": -0.07804584503173828,
+          "tv": 0.02216745675798477,
+          "baseline_top1": 264,
+          "edited_top1": 264,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 3.2939815521240234,
+          "stored_delta_norm": 0.03293981509870791
+        },
+        {
+          "split": "fit",
+          "text": "On a clear day the sky is",
+          "margin_change": -0.06804084777832031,
+          "tv": 0.035302119788512276,
+          "baseline_top1": 6105,
+          "edited_top1": 6105,
+          "baseline_answer_top1": true,
+          "edited_answer_top1": true,
+          "state_norm": 3.6378207206726074,
+          "stored_delta_norm": 0.036378207142121505
+        },
+        {
+          "split": "heldout",
+          "text": "The color of a ripe banana is",
+          "margin_change": 0.24898147583007812,
+          "tv": 0.08436851649968274,
+          "baseline_top1": 264,
+          "edited_top1": 264,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 3.6446492671966553,
+          "stored_delta_norm": 0.03644649279164231
+        },
+        {
+          "split": "heldout",
+          "text": "The number after four is",
+          "margin_change": 0.0977926254272461,
+          "tv": 0.0407867050649141,
+          "baseline_top1": 220,
+          "edited_top1": 220,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 3.4869461059570312,
+          "stored_delta_norm": 0.034869460641517844
+        }
+      ]
+    },
+    {
+      "case": 2,
+      "layer": 16,
+      "arm": "oracle_projection",
+      "retained_norm": 0.7951604514331014,
+      "source_gradient_forward_gap": 0.0,
+      "target": {
+        "margin_change": 0.3023967742919922,
+        "tv": 0.045643203896889424,
+        "baseline_top1": 25358,
+        "edited_top1": 25358,
+        "baseline_answer_top1": true,
+        "edited_answer_top1": true,
+        "state_norm": 3.1581313610076904,
+        "stored_delta_norm": 0.031581313240583456
+      },
+      "target_sham": {
+        "margin_change": 0.0,
+        "tv": 0.0,
+        "baseline_top1": 25358,
+        "edited_top1": 25358,
+        "baseline_answer_top1": true,
+        "edited_answer_top1": true,
+        "state_norm": 3.1581313610076904,
+        "stored_delta_norm": 0.0
+      },
+      "guard_sham_tvs": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "guards": [
+        {
+          "split": "fit",
+          "text": "Fresh grass is usually",
+          "margin_change": -0.0783681869506836,
+          "tv": 0.017274939894552043,
+          "baseline_top1": 264,
+          "edited_top1": 264,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 3.2939815521240234,
+          "stored_delta_norm": 0.03293981516509912
+        },
+        {
+          "split": "fit",
+          "text": "On a clear day the sky is",
+          "margin_change": 0.08507919311523438,
+          "tv": 0.028975436590046245,
+          "baseline_top1": 6105,
+          "edited_top1": 6105,
+          "baseline_answer_top1": true,
+          "edited_answer_top1": true,
+          "state_norm": 3.6378207206726074,
+          "stored_delta_norm": 0.03637820691756259
+        },
+        {
+          "split": "heldout",
+          "text": "The color of a ripe banana is",
+          "margin_change": 0.30788516998291016,
+          "tv": 0.04631873389112401,
+          "baseline_top1": 264,
+          "edited_top1": 264,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 3.6446492671966553,
+          "stored_delta_norm": 0.036446492846366495
+        },
+        {
+          "split": "heldout",
+          "text": "The number after four is",
+          "margin_change": 0.06686782836914062,
+          "tv": 0.03182103779488088,
+          "baseline_top1": 220,
+          "edited_top1": 220,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 3.4869461059570312,
+          "stored_delta_norm": 0.034869460965912834
+        }
+      ]
+    },
+    {
+      "case": 2,
+      "layer": 16,
+      "arm": "random",
+      "retained_norm": 1.0,
+      "source_gradient_forward_gap": 0.0,
+      "target": {
+        "margin_change": -0.0057811737060546875,
+        "tv": 0.0016403664284768572,
+        "baseline_top1": 25358,
+        "edited_top1": 25358,
+        "baseline_answer_top1": true,
+        "edited_answer_top1": true,
+        "state_norm": 3.1581313610076904,
+        "stored_delta_norm": 0.03158131376684196
+      },
+      "target_sham": {
+        "margin_change": 0.0,
+        "tv": 0.0,
+        "baseline_top1": 25358,
+        "edited_top1": 25358,
+        "baseline_answer_top1": true,
+        "edited_answer_top1": true,
+        "state_norm": 3.1581313610076904,
+        "stored_delta_norm": 0.0
+      },
+      "guard_sham_tvs": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "guards": [
+        {
+          "split": "fit",
+          "text": "Fresh grass is usually",
+          "margin_change": -0.0023031234741210938,
+          "tv": 0.0012536781531749446,
+          "baseline_top1": 264,
+          "edited_top1": 264,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 3.2939815521240234,
+          "stored_delta_norm": 0.03293981539687961
+        },
+        {
+          "split": "fit",
+          "text": "On a clear day the sky is",
+          "margin_change": 0.00911712646484375,
+          "tv": 0.003981084821657768,
+          "baseline_top1": 6105,
+          "edited_top1": 6105,
+          "baseline_answer_top1": true,
+          "edited_answer_top1": true,
+          "state_norm": 3.6378207206726074,
+          "stored_delta_norm": 0.03637820677895542
+        },
+        {
+          "split": "heldout",
+          "text": "The color of a ripe banana is",
+          "margin_change": 0.0004138946533203125,
+          "tv": 0.004185923860879081,
+          "baseline_top1": 264,
+          "edited_top1": 264,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 3.6446492671966553,
+          "stored_delta_norm": 0.03644649350045192
+        },
+        {
+          "split": "heldout",
+          "text": "The number after four is",
+          "margin_change": -0.00045490264892578125,
+          "tv": 0.0013459734075346934,
+          "baseline_top1": 220,
+          "edited_top1": 220,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 3.4869461059570312,
+          "stored_delta_norm": 0.034869461110095985
+        }
+      ]
+    },
+    {
+      "case": 3,
+      "layer": 8,
+      "arm": "transferred",
+      "retained_norm": 1.0,
+      "source_gradient_forward_gap": 0.0,
+      "target": {
+        "margin_change": 0.17010211944580078,
+        "tv": 0.16289994005592492,
+        "baseline_top1": 19241,
+        "edited_top1": 279,
+        "baseline_answer_top1": true,
+        "edited_answer_top1": false,
+        "state_norm": 0.8977743983268738,
+        "stored_delta_norm": 0.00897774399664769
+      },
+      "target_sham": {
+        "margin_change": 0.0,
+        "tv": 0.0,
+        "baseline_top1": 19241,
+        "edited_top1": 19241,
+        "baseline_answer_top1": true,
+        "edited_answer_top1": true,
+        "state_norm": 0.8977743983268738,
+        "stored_delta_norm": 0.0
+      },
+      "guard_sham_tvs": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "guards": [
+        {
+          "split": "fit",
+          "text": "Fresh grass is usually",
+          "margin_change": 0.0760965347290039,
+          "tv": 0.04714895336892649,
+          "baseline_top1": 264,
+          "edited_top1": 264,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 1.2004246711730957,
+          "stored_delta_norm": 0.012004246800092265
+        },
+        {
+          "split": "fit",
+          "text": "On a clear day the sky is",
+          "margin_change": 0.08651924133300781,
+          "tv": 0.04544543991660238,
+          "baseline_top1": 6105,
+          "edited_top1": 6105,
+          "baseline_answer_top1": true,
+          "edited_answer_top1": true,
+          "state_norm": 1.4484871625900269,
+          "stored_delta_norm": 0.014484871643506078
+        },
+        {
+          "split": "heldout",
+          "text": "The color of a ripe banana is",
+          "margin_change": -0.01738262176513672,
+          "tv": 0.11122879409921452,
+          "baseline_top1": 264,
+          "edited_top1": 264,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 1.1662462949752808,
+          "stored_delta_norm": 0.011662462932130793
+        },
+        {
+          "split": "heldout",
+          "text": "The number after four is",
+          "margin_change": 0.009410858154296875,
+          "tv": 0.030281369763225263,
+          "baseline_top1": 220,
+          "edited_top1": 220,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 0.9276801943778992,
+          "stored_delta_norm": 0.009276801956395091
+        }
+      ]
+    },
+    {
+      "case": 3,
+      "layer": 8,
+      "arm": "margin_projection",
+      "retained_norm": 0.9693426753744054,
+      "source_gradient_forward_gap": 0.0,
+      "target": {
+        "margin_change": 0.15788936614990234,
+        "tv": 0.16188161036539708,
+        "baseline_top1": 19241,
+        "edited_top1": 279,
+        "baseline_answer_top1": true,
+        "edited_answer_top1": false,
+        "state_norm": 0.8977743983268738,
+        "stored_delta_norm": 0.008977743951480951
+      },
+      "target_sham": {
+        "margin_change": 0.0,
+        "tv": 0.0,
+        "baseline_top1": 19241,
+        "edited_top1": 19241,
+        "baseline_answer_top1": true,
+        "edited_answer_top1": true,
+        "state_norm": 0.8977743983268738,
+        "stored_delta_norm": 0.0
+      },
+      "guard_sham_tvs": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "guards": [
+        {
+          "split": "fit",
+          "text": "Fresh grass is usually",
+          "margin_change": 0.018448829650878906,
+          "tv": 0.045983000518138605,
+          "baseline_top1": 264,
+          "edited_top1": 264,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 1.2004246711730957,
+          "stored_delta_norm": 0.012004246710168979
+        },
+        {
+          "split": "fit",
+          "text": "On a clear day the sky is",
+          "margin_change": -0.054558753967285156,
+          "tv": 0.03432867285263915,
+          "baseline_top1": 6105,
+          "edited_top1": 6105,
+          "baseline_answer_top1": true,
+          "edited_answer_top1": true,
+          "state_norm": 1.4484871625900269,
+          "stored_delta_norm": 0.014484871590986954
+        },
+        {
+          "split": "heldout",
+          "text": "The color of a ripe banana is",
+          "margin_change": -0.023738861083984375,
+          "tv": 0.10292179956236573,
+          "baseline_top1": 264,
+          "edited_top1": 264,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 1.1662462949752808,
+          "stored_delta_norm": 0.011662463003428922
+        },
+        {
+          "split": "heldout",
+          "text": "The number after four is",
+          "margin_change": 0.014448165893554688,
+          "tv": 0.02612545304079843,
+          "baseline_top1": 220,
+          "edited_top1": 220,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 0.9276801943778992,
+          "stored_delta_norm": 0.009276801937459625
+        }
+      ]
+    },
+    {
+      "case": 3,
+      "layer": 8,
+      "arm": "rich_projection",
+      "retained_norm": 0.9525283740531918,
+      "source_gradient_forward_gap": 0.0,
+      "target": {
+        "margin_change": 0.17399311065673828,
+        "tv": 0.15721529536753442,
+        "baseline_top1": 19241,
+        "edited_top1": 279,
+        "baseline_answer_top1": true,
+        "edited_answer_top1": false,
+        "state_norm": 0.8977743983268738,
+        "stored_delta_norm": 0.008977743972502722
+      },
+      "target_sham": {
+        "margin_change": 0.0,
+        "tv": 0.0,
+        "baseline_top1": 19241,
+        "edited_top1": 19241,
+        "baseline_answer_top1": true,
+        "edited_answer_top1": true,
+        "state_norm": 0.8977743983268738,
+        "stored_delta_norm": 0.0
+      },
+      "guard_sham_tvs": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "guards": [
+        {
+          "split": "fit",
+          "text": "Fresh grass is usually",
+          "margin_change": 0.10220050811767578,
+          "tv": 0.034883576401945254,
+          "baseline_top1": 264,
+          "edited_top1": 264,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 1.2004246711730957,
+          "stored_delta_norm": 0.012004246713733329
+        },
+        {
+          "split": "fit",
+          "text": "On a clear day the sky is",
+          "margin_change": 0.10056114196777344,
+          "tv": 0.019309060556431407,
+          "baseline_top1": 6105,
+          "edited_top1": 6105,
+          "baseline_answer_top1": true,
+          "edited_answer_top1": true,
+          "state_norm": 1.4484871625900269,
+          "stored_delta_norm": 0.01448487165489365
+        },
+        {
+          "split": "heldout",
+          "text": "The color of a ripe banana is",
+          "margin_change": -0.006161689758300781,
+          "tv": 0.09820735698339543,
+          "baseline_top1": 264,
+          "edited_top1": 264,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 1.1662462949752808,
+          "stored_delta_norm": 0.011662462975312511
+        },
+        {
+          "split": "heldout",
+          "text": "The number after four is",
+          "margin_change": 0.006999015808105469,
+          "tv": 0.031043547408565665,
+          "baseline_top1": 220,
+          "edited_top1": 220,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 0.9276801943778992,
+          "stored_delta_norm": 0.009276801921897445
+        }
+      ]
+    },
+    {
+      "case": 3,
+      "layer": 8,
+      "arm": "oracle_projection",
+      "retained_norm": 0.8988475036832807,
+      "source_gradient_forward_gap": 0.0,
+      "target": {
+        "margin_change": 0.17209243774414062,
+        "tv": 0.1408928593488255,
+        "baseline_top1": 19241,
+        "edited_top1": 279,
+        "baseline_answer_top1": true,
+        "edited_answer_top1": false,
+        "state_norm": 0.8977743983268738,
+        "stored_delta_norm": 0.00897774396276683
+      },
+      "target_sham": {
+        "margin_change": 0.0,
+        "tv": 0.0,
+        "baseline_top1": 19241,
+        "edited_top1": 19241,
+        "baseline_answer_top1": true,
+        "edited_answer_top1": true,
+        "state_norm": 0.8977743983268738,
+        "stored_delta_norm": 0.0
+      },
+      "guard_sham_tvs": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "guards": [
+        {
+          "split": "fit",
+          "text": "Fresh grass is usually",
+          "margin_change": 0.061806678771972656,
+          "tv": 0.028314029693585655,
+          "baseline_top1": 264,
+          "edited_top1": 264,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 1.2004246711730957,
+          "stored_delta_norm": 0.012004246706294665
+        },
+        {
+          "split": "fit",
+          "text": "On a clear day the sky is",
+          "margin_change": 0.10342979431152344,
+          "tv": 0.01889191435932438,
+          "baseline_top1": 6105,
+          "edited_top1": 6105,
+          "baseline_answer_top1": true,
+          "edited_answer_top1": true,
+          "state_norm": 1.4484871625900269,
+          "stored_delta_norm": 0.014484871621099248
+        },
+        {
+          "split": "heldout",
+          "text": "The color of a ripe banana is",
+          "margin_change": 0.024265289306640625,
+          "tv": 0.0197150632414655,
+          "baseline_top1": 264,
+          "edited_top1": 264,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 1.1662462949752808,
+          "stored_delta_norm": 0.011662462942948388
+        },
+        {
+          "split": "heldout",
+          "text": "The number after four is",
+          "margin_change": -0.012646675109863281,
+          "tv": 0.021496444614622974,
+          "baseline_top1": 220,
+          "edited_top1": 220,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 0.9276801943778992,
+          "stored_delta_norm": 0.009276801949228752
+        }
+      ]
+    },
+    {
+      "case": 3,
+      "layer": 8,
+      "arm": "random",
+      "retained_norm": 1.0,
+      "source_gradient_forward_gap": 0.0,
+      "target": {
+        "margin_change": -0.000125885009765625,
+        "tv": 0.0001741896700675033,
+        "baseline_top1": 19241,
+        "edited_top1": 19241,
+        "baseline_answer_top1": true,
+        "edited_answer_top1": true,
+        "state_norm": 0.8977743983268738,
+        "stored_delta_norm": 0.008977744041494535
+      },
+      "target_sham": {
+        "margin_change": 0.0,
+        "tv": 0.0,
+        "baseline_top1": 19241,
+        "edited_top1": 19241,
+        "baseline_answer_top1": true,
+        "edited_answer_top1": true,
+        "state_norm": 0.8977743983268738,
+        "stored_delta_norm": 0.0
+      },
+      "guard_sham_tvs": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "guards": [
+        {
+          "split": "fit",
+          "text": "Fresh grass is usually",
+          "margin_change": 0.0019483566284179688,
+          "tv": 0.002835380226059311,
+          "baseline_top1": 264,
+          "edited_top1": 264,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 1.2004246711730957,
+          "stored_delta_norm": 0.012004246657211866
+        },
+        {
+          "split": "fit",
+          "text": "On a clear day the sky is",
+          "margin_change": 0.001079559326171875,
+          "tv": 0.0037900969337602633,
+          "baseline_top1": 6105,
+          "edited_top1": 6105,
+          "baseline_answer_top1": true,
+          "edited_answer_top1": true,
+          "state_norm": 1.4484871625900269,
+          "stored_delta_norm": 0.014484871777899403
+        },
+        {
+          "split": "heldout",
+          "text": "The color of a ripe banana is",
+          "margin_change": 0.00057220458984375,
+          "tv": 0.0003681269424724784,
+          "baseline_top1": 264,
+          "edited_top1": 264,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 1.1662462949752808,
+          "stored_delta_norm": 0.01166246316635613
+        },
+        {
+          "split": "heldout",
+          "text": "The number after four is",
+          "margin_change": -0.0007200241088867188,
+          "tv": 0.001103998779911433,
+          "baseline_top1": 220,
+          "edited_top1": 220,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 0.9276801943778992,
+          "stored_delta_norm": 0.00927680181026462
+        }
+      ]
+    },
+    {
+      "case": 3,
+      "layer": 16,
+      "arm": "transferred",
+      "retained_norm": 1.0,
+      "source_gradient_forward_gap": 0.0,
+      "target": {
+        "margin_change": 0.35723876953125,
+        "tv": 0.05169140965943683,
+        "baseline_top1": 19241,
+        "edited_top1": 19241,
+        "baseline_answer_top1": true,
+        "edited_answer_top1": true,
+        "state_norm": 2.9489171504974365,
+        "stored_delta_norm": 0.029489172011991027
+      },
+      "target_sham": {
+        "margin_change": 0.0,
+        "tv": 0.0,
+        "baseline_top1": 19241,
+        "edited_top1": 19241,
+        "baseline_answer_top1": true,
+        "edited_answer_top1": true,
+        "state_norm": 2.9489171504974365,
+        "stored_delta_norm": 0.0
+      },
+      "guard_sham_tvs": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "guards": [
+        {
+          "split": "fit",
+          "text": "Fresh grass is usually",
+          "margin_change": -0.03318309783935547,
+          "tv": 0.020976071348890506,
+          "baseline_top1": 264,
+          "edited_top1": 264,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 3.2939815521240234,
+          "stored_delta_norm": 0.03293981539899883
+        },
+        {
+          "split": "fit",
+          "text": "On a clear day the sky is",
+          "margin_change": -0.1394491195678711,
+          "tv": 0.06607810568632518,
+          "baseline_top1": 6105,
+          "edited_top1": 6105,
+          "baseline_answer_top1": true,
+          "edited_answer_top1": true,
+          "state_norm": 3.6378207206726074,
+          "stored_delta_norm": 0.036378207166511606
+        },
+        {
+          "split": "heldout",
+          "text": "The color of a ripe banana is",
+          "margin_change": 0.07533645629882812,
+          "tv": 0.10740822874851162,
+          "baseline_top1": 264,
+          "edited_top1": 264,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 3.6446492671966553,
+          "stored_delta_norm": 0.03644649258952543
+        },
+        {
+          "split": "heldout",
+          "text": "The number after four is",
+          "margin_change": 0.059433937072753906,
+          "tv": 0.02641679883975853,
+          "baseline_top1": 220,
+          "edited_top1": 220,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 3.4869461059570312,
+          "stored_delta_norm": 0.034869460925499855
+        }
+      ]
+    },
+    {
+      "case": 3,
+      "layer": 16,
+      "arm": "margin_projection",
+      "retained_norm": 0.9787694031870229,
+      "source_gradient_forward_gap": 0.0,
+      "target": {
+        "margin_change": 0.3455495834350586,
+        "tv": 0.04905084408890718,
+        "baseline_top1": 19241,
+        "edited_top1": 19241,
+        "baseline_answer_top1": true,
+        "edited_answer_top1": true,
+        "state_norm": 2.9489171504974365,
+        "stored_delta_norm": 0.02948917156857545
+      },
+      "target_sham": {
+        "margin_change": 0.0,
+        "tv": 0.0,
+        "baseline_top1": 19241,
+        "edited_top1": 19241,
+        "baseline_answer_top1": true,
+        "edited_answer_top1": true,
+        "state_norm": 2.9489171504974365,
+        "stored_delta_norm": 0.0
+      },
+      "guard_sham_tvs": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "guards": [
+        {
+          "split": "fit",
+          "text": "Fresh grass is usually",
+          "margin_change": -0.0008440017700195312,
+          "tv": 0.021756301158010388,
+          "baseline_top1": 264,
+          "edited_top1": 264,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 3.2939815521240234,
+          "stored_delta_norm": 0.03293981536307578
+        },
+        {
+          "split": "fit",
+          "text": "On a clear day the sky is",
+          "margin_change": -0.030542373657226562,
+          "tv": 0.06458194054065154,
+          "baseline_top1": 6105,
+          "edited_top1": 6105,
+          "baseline_answer_top1": true,
+          "edited_answer_top1": true,
+          "state_norm": 3.6378207206726074,
+          "stored_delta_norm": 0.03637820706891715
+        },
+        {
+          "split": "heldout",
+          "text": "The color of a ripe banana is",
+          "margin_change": 0.07826995849609375,
+          "tv": 0.10062219281970723,
+          "baseline_top1": 264,
+          "edited_top1": 264,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 3.6446492671966553,
+          "stored_delta_norm": 0.036446492801774276
+        },
+        {
+          "split": "heldout",
+          "text": "The number after four is",
+          "margin_change": 0.046729087829589844,
+          "tv": 0.02578115615228803,
+          "baseline_top1": 220,
+          "edited_top1": 220,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 3.4869461059570312,
+          "stored_delta_norm": 0.03486946078884431
+        }
+      ]
+    },
+    {
+      "case": 3,
+      "layer": 16,
+      "arm": "rich_projection",
+      "retained_norm": 0.9132054918189083,
+      "source_gradient_forward_gap": 0.0,
+      "target": {
+        "margin_change": 0.2969703674316406,
+        "tv": 0.04421072853266064,
+        "baseline_top1": 19241,
+        "edited_top1": 19241,
+        "baseline_answer_top1": true,
+        "edited_answer_top1": true,
+        "state_norm": 2.9489171504974365,
+        "stored_delta_norm": 0.029489171490335395
+      },
+      "target_sham": {
+        "margin_change": 0.0,
+        "tv": 0.0,
+        "baseline_top1": 19241,
+        "edited_top1": 19241,
+        "baseline_answer_top1": true,
+        "edited_answer_top1": true,
+        "state_norm": 2.9489171504974365,
+        "stored_delta_norm": 0.0
+      },
+      "guard_sham_tvs": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "guards": [
+        {
+          "split": "fit",
+          "text": "Fresh grass is usually",
+          "margin_change": 0.009663581848144531,
+          "tv": 0.015614471562777689,
+          "baseline_top1": 264,
+          "edited_top1": 264,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 3.2939815521240234,
+          "stored_delta_norm": 0.032939815521512796
+        },
+        {
+          "split": "fit",
+          "text": "On a clear day the sky is",
+          "margin_change": -0.20899009704589844,
+          "tv": 0.03895666100619054,
+          "baseline_top1": 6105,
+          "edited_top1": 6105,
+          "baseline_answer_top1": true,
+          "edited_answer_top1": true,
+          "state_norm": 3.6378207206726074,
+          "stored_delta_norm": 0.03637820706907625
+        },
+        {
+          "split": "heldout",
+          "text": "The color of a ripe banana is",
+          "margin_change": 0.0941925048828125,
+          "tv": 0.0963864623762949,
+          "baseline_top1": 264,
+          "edited_top1": 264,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 3.6446492671966553,
+          "stored_delta_norm": 0.036446492662040815
+        },
+        {
+          "split": "heldout",
+          "text": "The number after four is",
+          "margin_change": 0.057605743408203125,
+          "tv": 0.030832669735295748,
+          "baseline_top1": 220,
+          "edited_top1": 220,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 3.4869461059570312,
+          "stored_delta_norm": 0.03486946084593407
+        }
+      ]
+    },
+    {
+      "case": 3,
+      "layer": 16,
+      "arm": "oracle_projection",
+      "retained_norm": 0.8031670819248689,
+      "source_gradient_forward_gap": 0.0,
+      "target": {
+        "margin_change": 0.2473735809326172,
+        "tv": 0.033488832566953466,
+        "baseline_top1": 19241,
+        "edited_top1": 19241,
+        "baseline_answer_top1": true,
+        "edited_answer_top1": true,
+        "state_norm": 2.9489171504974365,
+        "stored_delta_norm": 0.02948917174376786
+      },
+      "target_sham": {
+        "margin_change": 0.0,
+        "tv": 0.0,
+        "baseline_top1": 19241,
+        "edited_top1": 19241,
+        "baseline_answer_top1": true,
+        "edited_answer_top1": true,
+        "state_norm": 2.9489171504974365,
+        "stored_delta_norm": 0.0
+      },
+      "guard_sham_tvs": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "guards": [
+        {
+          "split": "fit",
+          "text": "Fresh grass is usually",
+          "margin_change": -0.026744842529296875,
+          "tv": 0.010819188758240984,
+          "baseline_top1": 264,
+          "edited_top1": 264,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 3.2939815521240234,
+          "stored_delta_norm": 0.032939815263364924
+        },
+        {
+          "split": "fit",
+          "text": "On a clear day the sky is",
+          "margin_change": -0.08616828918457031,
+          "tv": 0.026923603150675737,
+          "baseline_top1": 6105,
+          "edited_top1": 6105,
+          "baseline_answer_top1": true,
+          "edited_answer_top1": true,
+          "state_norm": 3.6378207206726074,
+          "stored_delta_norm": 0.036378207290191124
+        },
+        {
+          "split": "heldout",
+          "text": "The color of a ripe banana is",
+          "margin_change": 0.14957809448242188,
+          "tv": 0.04684295759187515,
+          "baseline_top1": 264,
+          "edited_top1": 264,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 3.6446492671966553,
+          "stored_delta_norm": 0.03644649284654641
+        },
+        {
+          "split": "heldout",
+          "text": "The number after four is",
+          "margin_change": 0.08283615112304688,
+          "tv": 0.024079225192937374,
+          "baseline_top1": 220,
+          "edited_top1": 220,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 3.4869461059570312,
+          "stored_delta_norm": 0.034869461099140485
+        }
+      ]
+    },
+    {
+      "case": 3,
+      "layer": 16,
+      "arm": "random",
+      "retained_norm": 1.0,
+      "source_gradient_forward_gap": 0.0,
+      "target": {
+        "margin_change": 0.00180816650390625,
+        "tv": 0.001031624201414797,
+        "baseline_top1": 19241,
+        "edited_top1": 19241,
+        "baseline_answer_top1": true,
+        "edited_answer_top1": true,
+        "state_norm": 2.9489171504974365,
+        "stored_delta_norm": 0.02948917163081499
+      },
+      "target_sham": {
+        "margin_change": 0.0,
+        "tv": 0.0,
+        "baseline_top1": 19241,
+        "edited_top1": 19241,
+        "baseline_answer_top1": true,
+        "edited_answer_top1": true,
+        "state_norm": 2.9489171504974365,
+        "stored_delta_norm": 0.0
+      },
+      "guard_sham_tvs": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "guards": [
+        {
+          "split": "fit",
+          "text": "Fresh grass is usually",
+          "margin_change": -0.00034046173095703125,
+          "tv": 0.0005127480575125098,
+          "baseline_top1": 264,
+          "edited_top1": 264,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 3.2939815521240234,
+          "stored_delta_norm": 0.03293981538402133
+        },
+        {
+          "split": "fit",
+          "text": "On a clear day the sky is",
+          "margin_change": 0.0009918212890625,
+          "tv": 0.001462968737485105,
+          "baseline_top1": 6105,
+          "edited_top1": 6105,
+          "baseline_answer_top1": true,
+          "edited_answer_top1": true,
+          "state_norm": 3.6378207206726074,
+          "stored_delta_norm": 0.03637820681212352
+        },
+        {
+          "split": "heldout",
+          "text": "The color of a ripe banana is",
+          "margin_change": 0.00560760498046875,
+          "tv": 0.0015023137094716782,
+          "baseline_top1": 264,
+          "edited_top1": 264,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 3.6446492671966553,
+          "stored_delta_norm": 0.03644649203143328
+        },
+        {
+          "split": "heldout",
+          "text": "The number after four is",
+          "margin_change": 0.001129150390625,
+          "tv": 0.0005834522739765523,
+          "baseline_top1": 220,
+          "edited_top1": 220,
+          "baseline_answer_top1": false,
+          "edited_answer_top1": false,
+          "state_norm": 3.4869461059570312,
+          "stored_delta_norm": 0.03486946095009689
+        }
+      ]
+    }
+  ],
+  "source_sha256": "eb77828a208ff6a4b1230af3519472725160fb6fe5dfad142f80fc18109c6439",
+  "case_fixture_sha256": "f0b406184bf76983ddeb59ddecc078f8b3f933f01ec72b9a49c55b6ddff8c46f",
+  "guard_fixture_sha256": "262b8dc7655bc1520a1bb213aed4d5b0f65a8f055d142656b7bb768b128d60c0"
+}
