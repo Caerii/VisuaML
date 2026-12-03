@@ -332,6 +332,15 @@ one planned path. The additional probes raise proposal time from
 9.09 to 37.02 ms on this host. Six indexed records retain the tested
 architectures and conditions. [Recurrent rollback and guarded follow-up](RECURRENT_ROLLBACK_MOTIFS.md)
 
+The native Qwen follow-up used a rank-two attention write, a fixed late
+recurrent band, and an exact port reset. A finite-difference fit reduced
+the canonical trace on the designed interlude in 5/9 matched 0.8B
+cases and 5/5 matched 2B cases. Against a same-length orthogonal control
+the 2B win count fell to 2/5. The corresponding unseen-interlude wins
+over the anchor were 2/9 and 0/2. One 0.8B write changed a complete live
+answer despite meeting the first-token score tolerance. Both results
+are indexed as finite native experiments. [Native rollback directions](QWEN_ROLLBACK_DIRECTIONS.md)
+
 The piecewise discovery benchmark tests whether an indexed rule has an
 identifiable domain. The initial dictionary found 16/16 aligned switches
 and 0/16 moved ones. Local boundary scans recovered 12/16 on a fresh

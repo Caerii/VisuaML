@@ -38,6 +38,10 @@ RECURRENT_POLAR_RECEIPT = "recurrent-polar-motifs.json"
 RECURRENT_POLAR_SIGNATURE = ("f64[state:plane]", "f64:control", "->", "evidence:radius-and-phase")
 RECURRENT_ROLLBACK_RECEIPT = "recurrent-rollback-motifs.json"
 GUARDED_ROLLBACK_RECEIPT = "guarded-recurrent-rollback.json"
+NATIVE_ROLLBACK_RECEIPTS = {
+    "qwen3.5-0.8b": "local-qwen3.5-0.8b-base-rollback-directions-cuda.json",
+    "qwen3.5-2b": "local-qwen3.5-2b-base-rollback-directions-cuda.json",
+}
 RECURRENT_ROLLBACK_SIGNATURE = ("f64[recurrent-state]", "edit:writable-port", "future:fixed-inputs",
                                 "->", "evidence:partial-reset-output-residue")
 PIECEWISE_TRANSITION_RECEIPT = "piecewise-motif-discovery.json"
@@ -785,6 +789,23 @@ def _recurrent_rollback_records(root, *, guarded):
                           RECURRENT_ROLLBACK_SIGNATURE, operations,
                           ("synthetic-trained-model", "finite-replay", *conditions, f"trials:{len(trials)}"),
                           f"{path}#models:{architecture}")
+
+
+def _native_rollback_record(root, model, path):
+    receipt = _read(root, path)
+    trials = [row["trial"] for row in receipt["results"] if "trial" in row]
+    for trial in trials:
+        for arm in trial["arms"].values():
+            for name in receipt["interludes"]:
+                footprint = arm[name]["footprint"]
+                if footprint["attention_window"] != 0. or footprint["late_recurrent"] != 0.:
+                    raise ValueError(f"{path}: report contains an inexact port reset")
+    return MotifRecord(f"recurrent-rollback:{model}:native", "recurrent-partial-reset",
+                       ("state:qwen-cache", "edit:rank-two-attention-window-and-recurrent-band",
+                        "future:text-interlude", "->", "evidence:partial-reset-output-residue"),
+                       ("finite-difference-probe", "native-greedy-readout", "partial-reset"),
+                       ("frozen-model", "bf16", "unseen-interlude", "alternate-wording", f"trials:{len(trials)}"),
+                       f"{path}#results")
 
 
 def _piecewise_transition_records(root):
@@ -2115,6 +2136,10 @@ def load_catalog(evidence_root=None):
 
     if (root / GUARDED_ROLLBACK_RECEIPT).is_file():
         found.extend(_recurrent_rollback_records(root, guarded=True))
+
+    for model, path in NATIVE_ROLLBACK_RECEIPTS.items():
+        if (root / path).is_file():
+            found.append(_native_rollback_record(root, model, path))
 
     if (root / PIECEWISE_TRANSITION_RECEIPT).is_file():
         found.extend(_piecewise_transition_records(root))

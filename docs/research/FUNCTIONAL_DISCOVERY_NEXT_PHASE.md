@@ -126,6 +126,14 @@ improves held-out residue modestly at measurable proposal cost. For a
 learned mechanism, test whether it improves the target's access to the
 low-leakage subspace on fresh models before measuring search savings.
 
+The [native rollback fit](QWEN_ROLLBACK_DIRECTIONS.md) uses a fixed donor
+basis with a same-length orthogonal control. The planned-path gains
+did not establish a held-out advantage on either Qwen checkpoint.
+The next geometry measurement must distinguish a response that changes
+with the interlude from limited room in the port and from the precision
+of the native readout. Keep the full live-answer check even when the
+first-token matching constraint passes.
+
 The [piecewise discovery test](PIECEWISE_MOTIF_DISCOVERY.md) adds a
 condition for when to split a motif into regimes. Measure local model
 order and boundary position separately. Require a boundary-crossing

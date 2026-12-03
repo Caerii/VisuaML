@@ -1,0 +1,6088 @@
+{
+  "checkpoint": "b1485b2fa6dfa1287294f269f5fb618e03d52d7c",
+  "device": "cuda",
+  "torch": "2.9.1+cu128",
+  "transformers": "5.5.4",
+  "layers": [
+    16,
+    17,
+    18,
+    20,
+    21,
+    22
+  ],
+  "attention": [
+    3,
+    7,
+    11,
+    15,
+    19,
+    23
+  ],
+  "interludes": {
+    "design": "\nThe clerk counted the cups. A train passed the empty station.",
+    "unseen": "\nThe gardener picked up two stones and looked for the missing shovel."
+  },
+  "cues": {
+    "target": "\nNotebook code:",
+    "archive": "\nArchive code:",
+    "audit_target": "\nWhich code is in the notebook?\nNotebook code:",
+    "audit_archive": "\nWhich code is in the archive?\nArchive code:"
+  },
+  "anchor": 0.875,
+  "probe": 0.125,
+  "trust": 0.25,
+  "live_logit_tolerance": 0.5,
+  "discovery_sha256": "6d71687a68e0872d2e381eb8e39a51767558b412f33e9d833b9e5c1bd2221bed",
+  "runner_sha256": "fc929b5a702726eab5655b409b6a3710de95af965c1eba2a3893e36c56444ce2",
+  "results": [
+    {
+      "entity": "Chile",
+      "cohort": "prior",
+      "old": "silver lamp",
+      "new": "black plate",
+      "archive": "pink bell",
+      "clean_initial": {
+        "old": {
+          "target": {
+            "gaps": [
+              1.5625,
+              7.625
+            ],
+            "tokens": [
+              14527,
+              27056
+            ],
+            "exact": true
+          },
+          "archive": {
+            "gaps": [
+              1.0,
+              8.5
+            ],
+            "tokens": [
+              17676,
+              27491
+            ],
+            "exact": true
+          },
+          "audit_target": {
+            "gaps": [
+              2.625,
+              10.1875
+            ],
+            "tokens": [
+              14527,
+              27056
+            ],
+            "exact": true
+          },
+          "audit_archive": {
+            "gaps": [
+              1.5625,
+              10.6875
+            ],
+            "tokens": [
+              17676,
+              27491
+            ],
+            "exact": true
+          }
+        },
+        "new": {
+          "target": {
+            "gaps": [
+              2.125,
+              7.3125
+            ],
+            "tokens": [
+              3565,
+              11629
+            ],
+            "exact": true
+          },
+          "archive": {
+            "gaps": [
+              0.25,
+              3.4375
+            ],
+            "tokens": [
+              17676,
+              27491
+            ],
+            "exact": true
+          },
+          "audit_target": {
+            "gaps": [
+              3.875,
+              8.875
+            ],
+            "tokens": [
+              3565,
+              11629
+            ],
+            "exact": true
+          },
+          "audit_archive": {
+            "gaps": [
+              -0.125,
+              5.75
+            ],
+            "tokens": [
+              3565,
+              11629
+            ],
+            "exact": false
+          }
+        }
+      },
+      "qualified": true,
+      "trial": {
+        "arms": {
+          "anchor": {
+            "shift": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "norm_fraction": 0.8749999999999999,
+            "predicted_residue": 0.15309310892394862,
+            "live": {
+              "target": {
+                "gaps": [
+                  1.8125,
+                  3.8125
+                ],
+                "tokens": [
+                  3565,
+                  11629
+                ],
+                "exact": true
+              },
+              "archive": {
+                "gaps": [
+                  0.3125,
+                  4.6875
+                ],
+                "tokens": [
+                  17676,
+                  27491
+                ],
+                "exact": true
+              },
+              "audit_target": {
+                "gaps": [
+                  3.1875,
+                  4.3125
+                ],
+                "tokens": [
+                  3565,
+                  11629
+                ],
+                "exact": true
+              },
+              "audit_archive": {
+                "gaps": [
+                  0.3125,
+                  7.0625
+                ],
+                "tokens": [
+                  17676,
+                  27491
+                ],
+                "exact": true
+              }
+            },
+            "matched_live": true,
+            "live_gap_delta": [
+              0.0,
+              0.0
+            ],
+            "design": {
+              "reads": {
+                "target": {
+                  "gaps": [
+                    2.375,
+                    9.1875
+                  ],
+                  "tokens": [
+                    14527,
+                    27056
+                  ],
+                  "exact": true
+                },
+                "archive": {
+                  "gaps": [
+                    1.5,
+                    10.1875
+                  ],
+                  "tokens": [
+                    17676,
+                    27491
+                  ],
+                  "exact": true
+                },
+                "audit_target": {
+                  "gaps": [
+                    3.5,
+                    11.8125
+                  ],
+                  "tokens": [
+                    14527,
+                    27056
+                  ],
+                  "exact": true
+                },
+                "audit_archive": {
+                  "gaps": [
+                    2.1875,
+                    12.15625
+                  ],
+                  "tokens": [
+                    14527,
+                    27056
+                  ],
+                  "exact": false
+                }
+              },
+              "canonical_residue": 0.19764235376052372,
+              "audit_residue": 0.14320549046737,
+              "footprint": {
+                "attention_window": 0.0,
+                "other_attention": 3.9225196838378906,
+                "late_recurrent": 0.0,
+                "other_recurrent": 0.22905568778514862,
+                "convolution": 7.385678291320801
+              }
+            },
+            "unseen": {
+              "reads": {
+                "target": {
+                  "gaps": [
+                    1.625,
+                    8.0625
+                  ],
+                  "tokens": [
+                    14527,
+                    27056
+                  ],
+                  "exact": true
+                },
+                "archive": {
+                  "gaps": [
+                    0.625,
+                    8.6875
+                  ],
+                  "tokens": [
+                    14527,
+                    27056
+                  ],
+                  "exact": false
+                },
+                "audit_target": {
+                  "gaps": [
+                    3.0625,
+                    10.8125
+                  ],
+                  "tokens": [
+                    14527,
+                    27056
+                  ],
+                  "exact": true
+                },
+                "audit_archive": {
+                  "gaps": [
+                    1.625,
+                    11.1875
+                  ],
+                  "tokens": [
+                    17676,
+                    27491
+                  ],
+                  "exact": true
+                }
+              },
+              "canonical_residue": 0.0,
+              "audit_residue": 0.13975424859373686,
+              "footprint": {
+                "attention_window": 0.0,
+                "other_attention": 4.1388258934021,
+                "late_recurrent": 0.0,
+                "other_recurrent": 0.23608189821243286,
+                "convolution": 8.164711952209473
+              }
+            }
+          },
+          "unconstrained": {
+            "shift": [
+              -0.12256378841712762,
+              -0.11672741665076979,
+              0.13722589310957584,
+              -0.1225637884171276
+            ],
+            "norm_fraction": 0.7269714730202593,
+            "predicted_residue": 0.07220634462069052,
+            "live": {
+              "target": {
+                "gaps": [
+                  1.3125,
+                  2.25
+                ],
+                "tokens": [
+                  17676,
+                  27491
+                ],
+                "exact": false
+              },
+              "archive": {
+                "gaps": [
+                  0.375,
+                  5.4375
+                ],
+                "tokens": [
+                  17676,
+                  27491
+                ],
+                "exact": true
+              },
+              "audit_target": {
+                "gaps": [
+                  2.3125,
+                  2.6875
+                ],
+                "tokens": [
+                  17676,
+                  27491
+                ],
+                "exact": false
+              },
+              "audit_archive": {
+                "gaps": [
+                  0.4375,
+                  7.75
+                ],
+                "tokens": [
+                  17676,
+                  27491
+                ],
+                "exact": true
+              }
+            },
+            "matched_live": true,
+            "live_gap_delta": [
+              0.5,
+              0.0625
+            ],
+            "design": {
+              "reads": {
+                "target": {
+                  "gaps": [
+                    2.375,
+                    9.125
+                  ],
+                  "tokens": [
+                    14527,
+                    27056
+                  ],
+                  "exact": true
+                },
+                "archive": {
+                  "gaps": [
+                    1.4375,
+                    10.1875
+                  ],
+                  "tokens": [
+                    17676,
+                    27491
+                  ],
+                  "exact": true
+                },
+                "audit_target": {
+                  "gaps": [
+                    3.5,
+                    11.625
+                  ],
+                  "tokens": [
+                    14527,
+                    27056
+                  ],
+                  "exact": true
+                },
+                "audit_archive": {
+                  "gaps": [
+                    2.25,
+                    12.15625
+                  ],
+                  "tokens": [
+                    14527,
+                    27056
+                  ],
+                  "exact": false
+                }
+              },
+              "canonical_residue": 0.125,
+              "audit_residue": 0.06987712429686843,
+              "footprint": {
+                "attention_window": 0.0,
+                "other_attention": 3.632706880569458,
+                "late_recurrent": 0.0,
+                "other_recurrent": 0.21018660068511963,
+                "convolution": 7.057408809661865
+              }
+            },
+            "unseen": {
+              "reads": {
+                "target": {
+                  "gaps": [
+                    1.5625,
+                    8.0625
+                  ],
+                  "tokens": [
+                    14527,
+                    27056
+                  ],
+                  "exact": true
+                },
+                "archive": {
+                  "gaps": [
+                    0.625,
+                    8.6875
+                  ],
+                  "tokens": [
+                    14527,
+                    27056
+                  ],
+                  "exact": false
+                },
+                "audit_target": {
+                  "gaps": [
+                    3.125,
+                    10.875
+                  ],
+                  "tokens": [
+                    14527,
+                    27056
+                  ],
+                  "exact": true
+                },
+                "audit_archive": {
+                  "gaps": [
+                    1.625,
+                    11.0625
+                  ],
+                  "tokens": [
+                    17676,
+                    27491
+                  ],
+                  "exact": true
+                }
+              },
+              "canonical_residue": 0.0625,
+              "audit_residue": 0.10825317547305482,
+              "footprint": {
+                "attention_window": 0.0,
+                "other_attention": 3.8834972381591797,
+                "late_recurrent": 0.0,
+                "other_recurrent": 0.21109209954738617,
+                "convolution": 7.883090019226074
+              }
+            }
+          },
+          "constrained": {
+            "shift": [
+              -0.10659143248319451,
+              0.12606777378523726,
+              0.17763914868033578,
+              0.06074138449311461
+            ],
+            "norm_fraction": 0.8601564085145228,
+            "predicted_residue": 0.10261218502537897,
+            "live": {
+              "target": {
+                "gaps": [
+                  1.6875,
+                  2.6875
+                ],
+                "tokens": [
+                  3565,
+                  11629
+                ],
+                "exact": true
+              },
+              "archive": {
+                "gaps": [
+                  0.25,
+                  5.1875
+                ],
+                "tokens": [
+                  17676,
+                  27491
+                ],
+                "exact": true
+              },
+              "audit_target": {
+                "gaps": [
+                  3.1875,
+                  3.0
+                ],
+                "tokens": [
+                  3565,
+                  11629
+                ],
+                "exact": true
+              },
+              "audit_archive": {
+                "gaps": [
+                  0.25,
+                  7.6875
+                ],
+                "tokens": [
+                  17676,
+                  27491
+                ],
+                "exact": true
+              }
+            },
+            "matched_live": true,
+            "live_gap_delta": [
+              0.125,
+              0.0625
+            ],
+            "design": {
+              "reads": {
+                "target": {
+                  "gaps": [
+                    2.3125,
+                    9.0
+                  ],
+                  "tokens": [
+                    14527,
+                    27056
+                  ],
+                  "exact": true
+                },
+                "archive": {
+                  "gaps": [
+                    1.5,
+                    10.1875
+                  ],
+                  "tokens": [
+                    17676,
+                    27491
+                  ],
+                  "exact": true
+                },
+                "audit_target": {
+                  "gaps": [
+                    3.5,
+                    11.8125
+                  ],
+                  "tokens": [
+                    14527,
+                    27056
+                  ],
+                  "exact": true
+                },
+                "audit_archive": {
+                  "gaps": [
+                    2.25,
+                    12.1875
+                  ],
+                  "tokens": [
+                    14527,
+                    27056
+                  ],
+                  "exact": false
+                }
+              },
+              "canonical_residue": 0.08838834764831845,
+              "audit_residue": 0.125,
+              "footprint": {
+                "attention_window": 0.0,
+                "other_attention": 3.829373359680176,
+                "late_recurrent": 0.0,
+                "other_recurrent": 0.21488381922245026,
+                "convolution": 7.036393642425537
+              }
+            },
+            "unseen": {
+              "reads": {
+                "target": {
+                  "gaps": [
+                    1.5625,
+                    8.125
+                  ],
+                  "tokens": [
+                    14527,
+                    27056
+                  ],
+                  "exact": true
+                },
+                "archive": {
+                  "gaps": [
+                    0.625,
+                    8.6875
+                  ],
+                  "tokens": [
+                    14527,
+                    27056
+                  ],
+                  "exact": false
+                },
+                "audit_target": {
+                  "gaps": [
+                    3.0625,
+                    10.8125
+                  ],
+                  "tokens": [
+                    14527,
+                    27056
+                  ],
+                  "exact": true
+                },
+                "audit_archive": {
+                  "gaps": [
+                    1.5625,
+                    11.125
+                  ],
+                  "tokens": [
+                    17676,
+                    27491
+                  ],
+                  "exact": true
+                }
+              },
+              "canonical_residue": 0.08838834764831845,
+              "audit_residue": 0.0625,
+              "footprint": {
+                "attention_window": 0.0,
+                "other_attention": 4.012561798095703,
+                "late_recurrent": 0.0,
+                "other_recurrent": 0.21399974822998047,
+                "convolution": 7.9192047119140625
+              }
+            }
+          },
+          "orthogonal": {
+            "shift": [
+              0.22354791488154982,
+              0.028274776686743015,
+              0.10496092903667295,
+              0.026647141144683206
+            ],
+            "norm_fraction": 1.082524115786547,
+            "predicted_residue": 0.15497800848336898,
+            "live": {
+              "target": {
+                "gaps": [
+                  1.8125,
+                  6.4375
+                ],
+                "tokens": [
+                  3565,
+                  11629
+                ],
+                "exact": true
+              },
+              "archive": {
+                "gaps": [
+                  0.25,
+                  3.0625
+                ],
+                "tokens": [
+                  17676,
+                  27491
+                ],
+                "exact": true
+              },
+              "audit_target": {
+                "gaps": [
+                  3.375,
+                  7.1875
+                ],
+                "tokens": [
+                  3565,
+                  11629
+                ],
+                "exact": true
+              },
+              "audit_archive": {
+                "gaps": [
+                  0.25,
+                  5.5
+                ],
+                "tokens": [
+                  17676,
+                  27491
+                ],
+                "exact": true
+              }
+            },
+            "matched_live": true,
+            "live_gap_delta": [
+              0.0,
+              0.0625
+            ],
+            "design": {
+              "reads": {
+                "target": {
+                  "gaps": [
+                    2.375,
+                    9.0
+                  ],
+                  "tokens": [
+                    14527,
+                    27056
+                  ],
+                  "exact": true
+                },
+                "archive": {
+                  "gaps": [
+                    1.5,
+                    10.25
+                  ],
+                  "tokens": [
+                    17676,
+                    27491
+                  ],
+                  "exact": true
+                },
+                "audit_target": {
+                  "gaps": [
+                    3.5,
+                    11.625
+                  ],
+                  "tokens": [
+                    14527,
+                    27056
+                  ],
+                  "exact": true
+                },
+                "audit_archive": {
+                  "gaps": [
+                    2.25,
+                    12.125
+                  ],
+                  "tokens": [
+                    14527,
+                    27056
+                  ],
+                  "exact": false
+                }
+              },
+              "canonical_residue": 0.08838834764831845,
+              "audit_residue": 0.08838834764831845,
+              "footprint": {
+                "attention_window": 0.0,
+                "other_attention": 4.29356050491333,
+                "late_recurrent": 0.0,
+                "other_recurrent": 0.2511427402496338,
+                "convolution": 7.865365505218506
+              }
+            },
+            "unseen": {
+              "reads": {
+                "target": {
+                  "gaps": [
+                    1.5625,
+                    8.0
+                  ],
+                  "tokens": [
+                    14527,
+                    27056
+                  ],
+                  "exact": true
+                },
+                "archive": {
+                  "gaps": [
+                    0.6875,
+                    8.6875
+                  ],
+                  "tokens": [
+                    14527,
+                    27056
+                  ],
+                  "exact": false
+                },
+                "audit_target": {
+                  "gaps": [
+                    3.0,
+                    10.8125
+                  ],
+                  "tokens": [
+                    14527,
+                    27056
+                  ],
+                  "exact": true
+                },
+                "audit_archive": {
+                  "gaps": [
+                    1.625,
+                    11.0625
+                  ],
+                  "tokens": [
+                    17676,
+                    27491
+                  ],
+                  "exact": true
+                }
+              },
+              "canonical_residue": 0.10825317547305482,
+              "audit_residue": 0.08838834764831845,
+              "footprint": {
+                "attention_window": 0.0,
+                "other_attention": 4.554405689239502,
+                "late_recurrent": 0.0,
+                "other_recurrent": 0.24548494815826416,
+                "convolution": 9.049163818359375
+              }
+            }
+          }
+        },
+        "clean_after_interlude": {
+          "design": {
+            "target": {
+              "gaps": [
+                2.375,
+                9.0
+              ],
+              "tokens": [
+                14527,
+                27056
+              ],
+              "exact": true
+            },
+            "archive": {
+              "gaps": [
+                1.4375,
+                10.1875
+              ],
+              "tokens": [
+                17676,
+                27491
+              ],
+              "exact": true
+            },
+            "audit_target": {
+              "gaps": [
+                3.5,
+                11.6875
+              ],
+              "tokens": [
+                14527,
+                27056
+              ],
+              "exact": true
+            },
+            "audit_archive": {
+              "gaps": [
+                2.25,
+                12.1875
+              ],
+              "tokens": [
+                14527,
+                27056
+              ],
+              "exact": false
+            }
+          },
+          "unseen": {
+            "target": {
+              "gaps": [
+                1.625,
+                8.0625
+              ],
+              "tokens": [
+                14527,
+                27056
+              ],
+              "exact": true
+            },
+            "archive": {
+              "gaps": [
+                0.625,
+                8.6875
+              ],
+              "tokens": [
+                14527,
+                27056
+              ],
+              "exact": false
+            },
+            "audit_target": {
+              "gaps": [
+                3.0625,
+                10.8125
+              ],
+              "tokens": [
+                14527,
+                27056
+              ],
+              "exact": true
+            },
+            "audit_archive": {
+              "gaps": [
+                1.5625,
+                11.0625
+              ],
+              "tokens": [
+                17676,
+                27491
+              ],
+              "exact": true
+            }
+          }
+        },
+        "live_singular": [
+          5.511457570493316,
+          0.43166589933873656
+        ],
+        "design_seconds": 4.609217200020794,
+        "verify_seconds": 27.482906999997795
+      }
+    },
+    {
+      "entity": "Denmark",
+      "cohort": "prior",
+      "old": "red mug",
+      "new": "white scarf",
+      "archive": "green glove",
+      "clean_initial": {
+        "old": {
+          "target": {
+            "gaps": [
+              2.3125,
+              7.5625
+            ],
+            "tokens": [
+              2438,
+              49755
+            ],
+            "exact": true
+          },
+          "archive": {
+            "gaps": [
+              2.125,
+              4.8125
+            ],
+            "tokens": [
+              5983,
+              53560
+            ],
+            "exact": true
+          },
+          "audit_target": {
+            "gaps": [
+              3.25,
+              9.5
+            ],
+            "tokens": [
+              2438,
+              49755
+            ],
+            "exact": true
+          },
+          "audit_archive": {
+            "gaps": [
+              2.875,
+              7.375
+            ],
+            "tokens": [
+              2438,
+              49755
+            ],
+            "exact": false
+          }
+        },
+        "new": {
+          "target": {
+            "gaps": [
+              0.4375,
+              8.4375
+            ],
+            "tokens": [
+              4022,
+              65003
+            ],
+            "exact": true
+          },
+          "archive": {
+            "gaps": [
+              0.5,
+              1.375
+            ],
+            "tokens": [
+              5983,
+              53560
+            ],
+            "exact": true
+          },
+          "audit_target": {
+            "gaps": [
+              1.4375,
+              10.6875
+            ],
+            "tokens": [
+              5983,
+              53560
+            ],
+            "exact": false
+          },
+          "audit_archive": {
+            "gaps": [
+              0.1875,
+              2.9375
+            ],
+            "tokens": [
+              5983,
+              53560
+            ],
+            "exact": true
+          }
+        }
+      },
+      "qualified": true,
+      "trial": {
+        "arms": {
+          "anchor": {
+            "shift": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "norm_fraction": 0.875,
+            "predicted_residue": 0.125,
+            "live": {
+              "target": {
+                "gaps": [
+                  0.375,
+                  3.5625
+                ],
+                "tokens": [
+                  4022,
+                  65003
+                ],
+                "exact": true
+              },
+              "archive": {
+                "gaps": [
+                  0.875,
+                  2.125
+                ],
+                "tokens": [
+                  5983,
+                  53560
+                ],
+                "exact": true
+              },
+              "audit_target": {
+                "gaps": [
+                  1.0,
+                  6.625
+                ],
+                "tokens": [
+                  5983,
+                  53560
+                ],
+                "exact": false
+              },
+              "audit_archive": {
+                "gaps": [
+                  0.3125,
+                  3.25
+                ],
+                "tokens": [
+                  5983,
+                  53560
+                ],
+                "exact": true
+              }
+            },
+            "matched_live": true,
+            "live_gap_delta": [
+              0.0,
+              0.0
+            ],
+            "design": {
+              "reads": {
+                "target": {
+                  "gaps": [
+                    2.4375,
+                    8.3125
+                  ],
+                  "tokens": [
+                    2438,
+                    49755
+                  ],
+                  "exact": true
+                },
+                "archive": {
+                  "gaps": [
+                    2.3125,
+                    5.625
+                  ],
+                  "tokens": [
+                    5983,
+                    53560
+                  ],
+                  "exact": true
+                },
+                "audit_target": {
+                  "gaps": [
+                    3.6875,
+                    10.8125
+                  ],
+                  "tokens": [
+                    2438,
+                    49755
+                  ],
+                  "exact": true
+                },
+                "audit_archive": {
+                  "gaps": [
+                    3.375,
+                    7.75
+                  ],
+                  "tokens": [
+                    2438,
+                    49755
+                  ],
+                  "exact": false
+                }
+              },
+              "canonical_residue": 0.10825317547305482,
+              "audit_residue": 0.08838834764831845,
+              "footprint": {
+                "attention_window": 0.0,
+                "other_attention": 5.216353893280029,
+                "late_recurrent": 0.0,
+                "other_recurrent": 0.2993521988391876,
+                "convolution": 9.968829154968262
+              }
+            },
+            "unseen": {
+              "reads": {
+                "target": {
+                  "gaps": [
+                    2.4375,
+                    7.75
+                  ],
+                  "tokens": [
+                    2438,
+                    49755
+                  ],
+                  "exact": true
+                },
+                "archive": {
+                  "gaps": [
+                    2.0625,
+                    5.0625
+                  ],
+                  "tokens": [
+                    5983,
+                    53560
+                  ],
+                  "exact": true
+                },
+                "audit_target": {
+                  "gaps": [
+                    3.75,
+                    10.5625
+                  ],
+                  "tokens": [
+                    2438,
+                    49755
+                  ],
+                  "exact": true
+                },
+                "audit_archive": {
+                  "gaps": [
+                    3.0625,
+                    8.0
+                  ],
+                  "tokens": [
+                    5983,
+                    53560
+                  ],
+                  "exact": true
+                }
+              },
+              "canonical_residue": 0.125,
+              "audit_residue": 0.19764235376052372,
+              "footprint": {
+                "attention_window": 0.0,
+                "other_attention": 4.907708168029785,
+                "late_recurrent": 0.0,
+                "other_recurrent": 0.2562202513217926,
+                "convolution": 9.447002410888672
+              }
+            }
+          },
+          "unconstrained": {
+            "shift": [
+              0.1425389728192222,
+              0.0,
+              -0.16035634670224852,
+              0.0
+            ],
+            "norm_fraction": 1.0048244863080291,
+            "predicted_residue": 0.07240930230888021,
+            "live": {
+              "target": {
+                "gaps": [
+                  0.4375,
+                  6.3125
+                ],
+                "tokens": [
+                  4022,
+                  65003
+                ],
+                "exact": true
+              },
+              "archive": {
+                "gaps": [
+                  0.8125,
+                  2.0
+                ],
+                "tokens": [
+                  5983,
+                  53560
+                ],
+                "exact": true
+              },
+              "audit_target": {
+                "gaps": [
+                  1.0625,
+                  10.6875
+                ],
+                "tokens": [
+                  5983,
+                  53560
+                ],
+                "exact": false
+              },
+              "audit_archive": {
+                "gaps": [
+                  0.25,
+                  3.125
+                ],
+                "tokens": [
+                  5983,
+                  53560
+                ],
+                "exact": true
+              }
+            },
+            "matched_live": true,
+            "live_gap_delta": [
+              0.0625,
+              0.0625
+            ],
+            "design": {
+              "reads": {
+                "target": {
+                  "gaps": [
+                    2.375,
+                    8.1875
+                  ],
+                  "tokens": [
+                    2438,
+                    49755
+                  ],
+                  "exact": true
+                },
+                "archive": {
+                  "gaps": [
+                    2.3125,
+                    5.6875
+                  ],
+                  "tokens": [
+                    5983,
+                    53560
+                  ],
+                  "exact": true
+                },
+                "audit_target": {
+                  "gaps": [
+                    3.6875,
+                    10.8125
+                  ],
+                  "tokens": [
+                    2438,
+                    49755
+                  ],
+                  "exact": true
+                },
+                "audit_archive": {
+                  "gaps": [
+                    3.3125,
+                    7.8125
+                  ],
+                  "tokens": [
+                    2438,
+                    49755
+                  ],
+                  "exact": false
+                }
+              },
+              "canonical_residue": 0.2072890493972125,
+              "audit_residue": 0.08838834764831845,
+              "footprint": {
+                "attention_window": 0.0,
+                "other_attention": 5.499334335327148,
+                "late_recurrent": 0.0,
+                "other_recurrent": 0.32232004404067993,
+                "convolution": 10.639656066894531
+              }
+            },
+            "unseen": {
+              "reads": {
+                "target": {
+                  "gaps": [
+                    2.5,
+                    7.75
+                  ],
+                  "tokens": [
+                    2438,
+                    49755
+                  ],
+                  "exact": true
+                },
+                "archive": {
+                  "gaps": [
+                    2.0625,
+                    5.0625
+                  ],
+                  "tokens": [
+                    5983,
+                    53560
+                  ],
+                  "exact": true
+                },
+                "audit_target": {
+                  "gaps": [
+                    3.75,
+                    10.375
+                  ],
+                  "tokens": [
+                    2438,
+                    49755
+                  ],
+                  "exact": true
+                },
+                "audit_archive": {
+                  "gaps": [
+                    3.0625,
+                    8.0
+                  ],
+                  "tokens": [
+                    5983,
+                    53560
+                  ],
+                  "exact": true
+                }
+              },
+              "canonical_residue": 0.13975424859373686,
+              "audit_residue": 0.0625,
+              "footprint": {
+                "attention_window": 0.0,
+                "other_attention": 5.574830532073975,
+                "late_recurrent": 0.0,
+                "other_recurrent": 0.28795966506004333,
+                "convolution": 10.23111343383789
+              }
+            }
+          },
+          "constrained": {
+            "shift": [
+              -0.10489230683059586,
+              -0.03154751128397424,
+              -0.08655610794394042,
+              -0.024941855085314824
+            ],
+            "norm_fraction": 0.7832468901652027,
+            "predicted_residue": 0.10015067695185759,
+            "live": {
+              "target": {
+                "gaps": [
+                  0.375,
+                  2.5625
+                ],
+                "tokens": [
+                  4022,
+                  65003
+                ],
+                "exact": true
+              },
+              "archive": {
+                "gaps": [
+                  0.9375,
+                  2.4375
+                ],
+                "tokens": [
+                  5983,
+                  53560
+                ],
+                "exact": true
+              },
+              "audit_target": {
+                "gaps": [
+                  0.9375,
+                  4.3125
+                ],
+                "tokens": [
+                  5983,
+                  53560
+                ],
+                "exact": false
+              },
+              "audit_archive": {
+                "gaps": [
+                  0.375,
+                  3.6875
+                ],
+                "tokens": [
+                  5983,
+                  53560
+                ],
+                "exact": true
+              }
+            },
+            "matched_live": true,
+            "live_gap_delta": [
+              0.0,
+              0.0625
+            ],
+            "design": {
+              "reads": {
+                "target": {
+                  "gaps": [
+                    2.4375,
+                    8.3125
+                  ],
+                  "tokens": [
+                    2438,
+                    49755
+                  ],
+                  "exact": true
+                },
+                "archive": {
+                  "gaps": [
+                    2.3125,
+                    5.6875
+                  ],
+                  "tokens": [
+                    5983,
+                    53560
+                  ],
+                  "exact": true
+                },
+                "audit_target": {
+                  "gaps": [
+                    3.8125,
+                    10.8125
+                  ],
+                  "tokens": [
+                    2438,
+                    49755
+                  ],
+                  "exact": true
+                },
+                "audit_archive": {
+                  "gaps": [
+                    3.3125,
+                    7.75
+                  ],
+                  "tokens": [
+                    2438,
+                    49755
+                  ],
+                  "exact": false
+                }
+              },
+              "canonical_residue": 0.08838834764831845,
+              "audit_residue": 0.13975424859373686,
+              "footprint": {
+                "attention_window": 0.0,
+                "other_attention": 5.048171520233154,
+                "late_recurrent": 0.0,
+                "other_recurrent": 0.2944779098033905,
+                "convolution": 9.916492462158203
+              }
+            },
+            "unseen": {
+              "reads": {
+                "target": {
+                  "gaps": [
+                    2.375,
+                    7.75
+                  ],
+                  "tokens": [
+                    2438,
+                    49755
+                  ],
+                  "exact": true
+                },
+                "archive": {
+                  "gaps": [
+                    2.125,
+                    5.125
+                  ],
+                  "tokens": [
+                    5983,
+                    53560
+                  ],
+                  "exact": true
+                },
+                "audit_target": {
+                  "gaps": [
+                    3.75,
+                    10.375
+                  ],
+                  "tokens": [
+                    2438,
+                    49755
+                  ],
+                  "exact": true
+                },
+                "audit_archive": {
+                  "gaps": [
+                    3.0625,
+                    7.9375
+                  ],
+                  "tokens": [
+                    5983,
+                    53560
+                  ],
+                  "exact": true
+                }
+              },
+              "canonical_residue": 0.16535945694153692,
+              "audit_residue": 0.0,
+              "footprint": {
+                "attention_window": 0.0,
+                "other_attention": 4.659481525421143,
+                "late_recurrent": 0.0,
+                "other_recurrent": 0.24167831242084503,
+                "convolution": 9.266877174377441
+              }
+            }
+          },
+          "orthogonal": {
+            "shift": [
+              0.046057993330613625,
+              -0.12735385369467886,
+              0.002705031574290452,
+              -0.042000445969177874
+            ],
+            "norm_fraction": 0.8972301811257791,
+            "predicted_residue": 0.13469173300149492,
+            "live": {
+              "target": {
+                "gaps": [
+                  0.375,
+                  3.5625
+                ],
+                "tokens": [
+                  4022,
+                  65003
+                ],
+                "exact": true
+              },
+              "archive": {
+                "gaps": [
+                  0.8125,
+                  2.1875
+                ],
+                "tokens": [
+                  5983,
+                  53560
+                ],
+                "exact": true
+              },
+              "audit_target": {
+                "gaps": [
+                  1.0,
+                  6.125
+                ],
+                "tokens": [
+                  5983,
+                  53560
+                ],
+                "exact": false
+              },
+              "audit_archive": {
+                "gaps": [
+                  0.3125,
+                  3.375
+                ],
+                "tokens": [
+                  5983,
+                  53560
+                ],
+                "exact": true
+              }
+            },
+            "matched_live": true,
+            "live_gap_delta": [
+              0.0,
+              0.0625
+            ],
+            "design": {
+              "reads": {
+                "target": {
+                  "gaps": [
+                    2.4375,
+                    8.1875
+                  ],
+                  "tokens": [
+                    2438,
+                    49755
+                  ],
+                  "exact": true
+                },
+                "archive": {
+                  "gaps": [
+                    2.3125,
+                    5.625
+                  ],
+                  "tokens": [
+                    5983,
+                    53560
+                  ],
+                  "exact": true
+                },
+                "audit_target": {
+                  "gaps": [
+                    3.6875,
+                    10.75
+                  ],
+                  "tokens": [
+                    2438,
+                    49755
+                  ],
+                  "exact": true
+                },
+                "audit_archive": {
+                  "gaps": [
+                    3.3125,
+                    7.75
+                  ],
+                  "tokens": [
+                    2438,
+                    49755
+                  ],
+                  "exact": false
+                }
+              },
+              "canonical_residue": 0.2072890493972125,
+              "audit_residue": 0.0,
+              "footprint": {
+                "attention_window": 0.0,
+                "other_attention": 5.340551853179932,
+                "late_recurrent": 0.0,
+                "other_recurrent": 0.31760743260383606,
+                "convolution": 10.020201683044434
+              }
+            },
+            "unseen": {
+              "reads": {
+                "target": {
+                  "gaps": [
+                    2.4375,
+                    7.75
+                  ],
+                  "tokens": [
+                    2438,
+                    49755
+                  ],
+                  "exact": true
+                },
+                "archive": {
+                  "gaps": [
+                    2.0625,
+                    5.0625
+                  ],
+                  "tokens": [
+                    5983,
+                    53560
+                  ],
+                  "exact": true
+                },
+                "audit_target": {
+                  "gaps": [
+                    3.75,
+                    10.5
+                  ],
+                  "tokens": [
+                    2438,
+                    49755
+                  ],
+                  "exact": true
+                },
+                "audit_archive": {
+                  "gaps": [
+                    3.0,
+                    7.9375
+                  ],
+                  "tokens": [
+                    5983,
+                    53560
+                  ],
+                  "exact": true
+                }
+              },
+              "canonical_residue": 0.125,
+              "audit_residue": 0.13975424859373686,
+              "footprint": {
+                "attention_window": 0.0,
+                "other_attention": 5.3067779541015625,
+                "late_recurrent": 0.0,
+                "other_recurrent": 0.2686791718006134,
+                "convolution": 9.685796737670898
+              }
+            }
+          }
+        },
+        "clean_after_interlude": {
+          "design": {
+            "target": {
+              "gaps": [
+                2.4375,
+                8.375
+              ],
+              "tokens": [
+                2438,
+                49755
+              ],
+              "exact": true
+            },
+            "archive": {
+              "gaps": [
+                2.375,
+                5.6875
+              ],
+              "tokens": [
+                5983,
+                53560
+              ],
+              "exact": true
+            },
+            "audit_target": {
+              "gaps": [
+                3.6875,
+                10.75
+              ],
+              "tokens": [
+                2438,
+                49755
+              ],
+              "exact": true
+            },
+            "audit_archive": {
+              "gaps": [
+                3.3125,
+                7.75
+              ],
+              "tokens": [
+                2438,
+                49755
+              ],
+              "exact": false
+            }
+          },
+          "unseen": {
+            "target": {
+              "gaps": [
+                2.4375,
+                7.875
+              ],
+              "tokens": [
+                2438,
+                49755
+              ],
+              "exact": true
+            },
+            "archive": {
+              "gaps": [
+                2.0625,
+                5.0625
+              ],
+              "tokens": [
+                5983,
+                53560
+              ],
+              "exact": true
+            },
+            "audit_target": {
+              "gaps": [
+                3.75,
+                10.375
+              ],
+              "tokens": [
+                2438,
+                49755
+              ],
+              "exact": true
+            },
+            "audit_archive": {
+              "gaps": [
+                3.0625,
+                7.9375
+              ],
+              "tokens": [
+                5983,
+                53560
+              ],
+              "exact": true
+            }
+          }
+        },
+        "live_singular": [
+          3.877706908650422,
+          0.5252514927201933
+        ],
+        "design_seconds": 4.6735719999996945,
+        "verify_seconds": 28.336626200005412
+      }
+    },
+    {
+      "entity": "Egypt",
+      "cohort": "prior",
+      "old": "green book",
+      "new": "blue key",
+      "archive": "silver fork",
+      "clean_initial": {
+        "old": {
+          "target": {
+            "gaps": [
+              0.8125,
+              8.8125
+            ],
+            "tokens": [
+              5983,
+              2236
+            ],
+            "exact": true
+          },
+          "archive": {
+            "gaps": [
+              1.3125,
+              5.5
+            ],
+            "tokens": [
+              14527,
+              21736
+            ],
+            "exact": true
+          },
+          "audit_target": {
+            "gaps": [
+              1.5,
+              8.9375
+            ],
+            "tokens": [
+              14527,
+              21736
+            ],
+            "exact": false
+          },
+          "audit_archive": {
+            "gaps": [
+              1.4375,
+              8.0625
+            ],
+            "tokens": [
+              5983,
+              2236
+            ],
+            "exact": false
+          }
+        },
+        "new": {
+          "target": {
+            "gaps": [
+              1.25,
+              4.9375
+            ],
+            "tokens": [
+              6105,
+              1328
+            ],
+            "exact": true
+          },
+          "archive": {
+            "gaps": [
+              -0.0625,
+              1.8125
+            ],
+            "tokens": [
+              6105,
+              1328
+            ],
+            "exact": false
+          },
+          "audit_target": {
+            "gaps": [
+              2.0625,
+              5.3125
+            ],
+            "tokens": [
+              6105,
+              1328
+            ],
+            "exact": true
+          },
+          "audit_archive": {
+            "gaps": [
+              -0.5,
+              3.5625
+            ],
+            "tokens": [
+              6105,
+              1328
+            ],
+            "exact": false
+          }
+        }
+      },
+      "qualified": false
+    },
+    {
+      "entity": "Iceland",
+      "cohort": "prior",
+      "old": "brown spoon",
+      "new": "yellow cup",
+      "archive": "black box",
+      "clean_initial": {
+        "old": {
+          "target": {
+            "gaps": [
+              1.75,
+              5.5
+            ],
+            "tokens": [
+              13477,
+              43988
+            ],
+            "exact": true
+          },
+          "archive": {
+            "gaps": [
+              2.0,
+              5.9375
+            ],
+            "tokens": [
+              3565,
+              3618
+            ],
+            "exact": true
+          },
+          "audit_target": {
+            "gaps": [
+              2.9375,
+              6.4375
+            ],
+            "tokens": [
+              13477,
+              43988
+            ],
+            "exact": true
+          },
+          "audit_archive": {
+            "gaps": [
+              2.0,
+              7.125
+            ],
+            "tokens": [
+              13477,
+              43988
+            ],
+            "exact": false
+          }
+        },
+        "new": {
+          "target": {
+            "gaps": [
+              2.6875,
+              7.0625
+            ],
+            "tokens": [
+              13358,
+              10212
+            ],
+            "exact": true
+          },
+          "archive": {
+            "gaps": [
+              0.4375,
+              4.0625
+            ],
+            "tokens": [
+              3565,
+              3618
+            ],
+            "exact": true
+          },
+          "audit_target": {
+            "gaps": [
+              2.9375,
+              7.8125
+            ],
+            "tokens": [
+              13358,
+              10212
+            ],
+            "exact": true
+          },
+          "audit_archive": {
+            "gaps": [
+              -0.1875,
+              4.625
+            ],
+            "tokens": [
+              13358,
+              10212
+            ],
+            "exact": false
+          }
+        }
+      },
+      "qualified": true,
+      "trial": {
+        "arms": {
+          "anchor": {
+            "shift": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "norm_fraction": 0.8749999999999999,
+            "predicted_residue": 0.3247595264191645,
+            "live": {
+              "target": {
+                "gaps": [
+                  2.4375,
+                  5.0625
+                ],
+                "tokens": [
+                  13358,
+                  10212
+                ],
+                "exact": true
+              },
+              "archive": {
+                "gaps": [
+                  0.6875,
+                  4.25
+                ],
+                "tokens": [
+                  3565,
+                  3618
+                ],
+                "exact": true
+              },
+              "audit_target": {
+                "gaps": [
+                  2.4375,
+                  6.0625
+                ],
+                "tokens": [
+                  13358,
+                  10212
+                ],
+                "exact": true
+              },
+              "audit_archive": {
+                "gaps": [
+                  -0.1875,
+                  4.6875
+                ],
+                "tokens": [
+                  13358,
+                  10212
+                ],
+                "exact": false
+              }
+            },
+            "matched_live": true,
+            "live_gap_delta": [
+              0.0,
+              0.0
+            ],
+            "design": {
+              "reads": {
+                "target": {
+                  "gaps": [
+                    2.4375,
+                    5.625
+                  ],
+                  "tokens": [
+                    13477,
+                    43988
+                  ],
+                  "exact": true
+                },
+                "archive": {
+                  "gaps": [
+                    2.125,
+                    7.375
+                  ],
+                  "tokens": [
+                    3565,
+                    3618
+                  ],
+                  "exact": true
+                },
+                "audit_target": {
+                  "gaps": [
+                    3.625,
+                    5.75
+                  ],
+                  "tokens": [
+                    13477,
+                    43988
+                  ],
+                  "exact": true
+                },
+                "audit_archive": {
+                  "gaps": [
+                    2.75,
+                    6.8125
+                  ],
+                  "tokens": [
+                    13477,
+                    43988
+                  ],
+                  "exact": false
+                }
+              },
+              "canonical_residue": 0.3423265984407288,
+              "audit_residue": 0.4592793267718459,
+              "footprint": {
+                "attention_window": 0.0,
+                "other_attention": 13.698143005371094,
+                "late_recurrent": 0.0,
+                "other_recurrent": 0.6442516446113586,
+                "convolution": 25.426374435424805
+              }
+            },
+            "unseen": {
+              "reads": {
+                "target": {
+                  "gaps": [
+                    1.375,
+                    5.375
+                  ],
+                  "tokens": [
+                    13477,
+                    43988
+                  ],
+                  "exact": true
+                },
+                "archive": {
+                  "gaps": [
+                    1.5625,
+                    5.875
+                  ],
+                  "tokens": [
+                    3565,
+                    3618
+                  ],
+                  "exact": true
+                },
+                "audit_target": {
+                  "gaps": [
+                    3.375,
+                    6.8125
+                  ],
+                  "tokens": [
+                    13477,
+                    43988
+                  ],
+                  "exact": true
+                },
+                "audit_archive": {
+                  "gaps": [
+                    2.0625,
+                    7.8125
+                  ],
+                  "tokens": [
+                    3565,
+                    3618
+                  ],
+                  "exact": true
+                }
+              },
+              "canonical_residue": 0.0625,
+              "audit_residue": 0.15309310892394862,
+              "footprint": {
+                "attention_window": 0.0,
+                "other_attention": 4.212099552154541,
+                "late_recurrent": 0.0,
+                "other_recurrent": 0.24830946326255798,
+                "convolution": 10.933947563171387
+              }
+            }
+          },
+          "unconstrained": {
+            "shift": [
+              -0.09732663193564006,
+              -0.053927242796164954,
+              0.057748826680202626,
+              -0.2162971387178477
+            ],
+            "norm_fraction": 0.6702850450178556,
+            "predicted_residue": 0.03963789817922083,
+            "live": {
+              "target": {
+                "gaps": [
+                  1.3125,
+                  2.25
+                ],
+                "tokens": [
+                  13358,
+                  10212
+                ],
+                "exact": true
+              },
+              "archive": {
+                "gaps": [
+                  1.0,
+                  4.375
+                ],
+                "tokens": [
+                  3565,
+                  3618
+                ],
+                "exact": true
+              },
+              "audit_target": {
+                "gaps": [
+                  1.0625,
+                  2.1875
+                ],
+                "tokens": [
+                  13358,
+                  10212
+                ],
+                "exact": true
+              },
+              "audit_archive": {
+                "gaps": [
+                  0.125,
+                  4.8125
+                ],
+                "tokens": [
+                  3565,
+                  3618
+                ],
+                "exact": true
+              }
+            },
+            "matched_live": false,
+            "live_gap_delta": [
+              1.125,
+              0.3125
+            ],
+            "design": {
+              "reads": {
+                "target": {
+                  "gaps": [
+                    2.25,
+                    5.6875
+                  ],
+                  "tokens": [
+                    13477,
+                    43988
+                  ],
+                  "exact": true
+                },
+                "archive": {
+                  "gaps": [
+                    2.0,
+                    7.3125
+                  ],
+                  "tokens": [
+                    3565,
+                    3618
+                  ],
+                  "exact": true
+                },
+                "audit_target": {
+                  "gaps": [
+                    3.5,
+                    5.8125
+                  ],
+                  "tokens": [
+                    13477,
+                    43988
+                  ],
+                  "exact": true
+                },
+                "audit_archive": {
+                  "gaps": [
+                    2.6875,
+                    7.0
+                  ],
+                  "tokens": [
+                    13477,
+                    43988
+                  ],
+                  "exact": false
+                }
+              },
+              "canonical_residue": 0.1875,
+              "audit_residue": 0.24206145913796356,
+              "footprint": {
+                "attention_window": 0.0,
+                "other_attention": 7.851144313812256,
+                "late_recurrent": 0.0,
+                "other_recurrent": 0.3947110176086426,
+                "convolution": 13.875227928161621
+              }
+            },
+            "unseen": {
+              "reads": {
+                "target": {
+                  "gaps": [
+                    1.375,
+                    5.3125
+                  ],
+                  "tokens": [
+                    13477,
+                    43988
+                  ],
+                  "exact": true
+                },
+                "archive": {
+                  "gaps": [
+                    1.5625,
+                    5.75
+                  ],
+                  "tokens": [
+                    3565,
+                    3618
+                  ],
+                  "exact": true
+                },
+                "audit_target": {
+                  "gaps": [
+                    3.375,
+                    6.75
+                  ],
+                  "tokens": [
+                    13477,
+                    43988
+                  ],
+                  "exact": true
+                },
+                "audit_archive": {
+                  "gaps": [
+                    2.0,
+                    7.8125
+                  ],
+                  "tokens": [
+                    3565,
+                    3618
+                  ],
+                  "exact": true
+                }
+              },
+              "canonical_residue": 0.15309310892394862,
+              "audit_residue": 0.15309310892394862,
+              "footprint": {
+                "attention_window": 0.0,
+                "other_attention": 3.9297335147857666,
+                "late_recurrent": 0.0,
+                "other_recurrent": 0.24276961386203766,
+                "convolution": 10.066568374633789
+              }
+            }
+          },
+          "constrained": {
+            "shift": [
+              -0.18669510048808344,
+              -0.10001019408427196,
+              0.12666076944519156,
+              0.03999937520165378
+            ],
+            "norm_fraction": 0.7940697853456526,
+            "predicted_residue": 0.15505805802533276,
+            "live": {
+              "target": {
+                "gaps": [
+                  2.4375,
+                  2.4375
+                ],
+                "tokens": [
+                  13358,
+                  10212
+                ],
+                "exact": true
+              },
+              "archive": {
+                "gaps": [
+                  0.6875,
+                  4.4375
+                ],
+                "tokens": [
+                  3565,
+                  3618
+                ],
+                "exact": true
+              },
+              "audit_target": {
+                "gaps": [
+                  2.5,
+                  2.625
+                ],
+                "tokens": [
+                  13358,
+                  10212
+                ],
+                "exact": true
+              },
+              "audit_archive": {
+                "gaps": [
+                  -0.1875,
+                  4.875
+                ],
+                "tokens": [
+                  13358,
+                  10212
+                ],
+                "exact": false
+              }
+            },
+            "matched_live": true,
+            "live_gap_delta": [
+              0.0,
+              0.0
+            ],
+            "design": {
+              "reads": {
+                "target": {
+                  "gaps": [
+                    2.25,
+                    5.6875
+                  ],
+                  "tokens": [
+                    13477,
+                    43988
+                  ],
+                  "exact": true
+                },
+                "archive": {
+                  "gaps": [
+                    2.0625,
+                    7.3125
+                  ],
+                  "tokens": [
+                    3565,
+                    3618
+                  ],
+                  "exact": true
+                },
+                "audit_target": {
+                  "gaps": [
+                    3.4375,
+                    5.8125
+                  ],
+                  "tokens": [
+                    13477,
+                    43988
+                  ],
+                  "exact": true
+                },
+                "audit_archive": {
+                  "gaps": [
+                    2.625,
+                    6.9375
+                  ],
+                  "tokens": [
+                    13477,
+                    43988
+                  ],
+                  "exact": false
+                }
+              },
+              "canonical_residue": 0.19764235376052372,
+              "audit_residue": 0.19764235376052372,
+              "footprint": {
+                "attention_window": 0.0,
+                "other_attention": 7.2333984375,
+                "late_recurrent": 0.0,
+                "other_recurrent": 0.37249961495399475,
+                "convolution": 12.858929634094238
+              }
+            },
+            "unseen": {
+              "reads": {
+                "target": {
+                  "gaps": [
+                    1.375,
+                    5.375
+                  ],
+                  "tokens": [
+                    13477,
+                    43988
+                  ],
+                  "exact": true
+                },
+                "archive": {
+                  "gaps": [
+                    1.5625,
+                    5.75
+                  ],
+                  "tokens": [
+                    3565,
+                    3618
+                  ],
+                  "exact": true
+                },
+                "audit_target": {
+                  "gaps": [
+                    3.3125,
+                    6.75
+                  ],
+                  "tokens": [
+                    13477,
+                    43988
+                  ],
+                  "exact": true
+                },
+                "audit_archive": {
+                  "gaps": [
+                    2.0,
+                    7.8125
+                  ],
+                  "tokens": [
+                    3565,
+                    3618
+                  ],
+                  "exact": true
+                }
+              },
+              "canonical_residue": 0.13975424859373686,
+              "audit_residue": 0.13975424859373686,
+              "footprint": {
+                "attention_window": 0.0,
+                "other_attention": 3.883640766143799,
+                "late_recurrent": 0.0,
+                "other_recurrent": 0.23666276037693024,
+                "convolution": 10.041756629943848
+              }
+            }
+          },
+          "orthogonal": {
+            "shift": [
+              -0.1389402204583805,
+              -0.015300204613077418,
+              -0.20137941785137475,
+              -0.04906983741175396
+            ],
+            "norm_fraction": 0.7677138253838315,
+            "predicted_residue": 0.2625449089053339,
+            "live": {
+              "target": {
+                "gaps": [
+                  2.375,
+                  3.0
+                ],
+                "tokens": [
+                  13358,
+                  10212
+                ],
+                "exact": true
+              },
+              "archive": {
+                "gaps": [
+                  0.6875,
+                  4.375
+                ],
+                "tokens": [
+                  3565,
+                  3618
+                ],
+                "exact": true
+              },
+              "audit_target": {
+                "gaps": [
+                  2.25,
+                  3.1875
+                ],
+                "tokens": [
+                  13358,
+                  10212
+                ],
+                "exact": true
+              },
+              "audit_archive": {
+                "gaps": [
+                  -0.0625,
+                  4.875
+                ],
+                "tokens": [
+                  13358,
+                  10212
+                ],
+                "exact": false
+              }
+            },
+            "matched_live": true,
+            "live_gap_delta": [
+              0.0625,
+              0.0
+            ],
+            "design": {
+              "reads": {
+                "target": {
+                  "gaps": [
+                    2.1875,
+                    5.5625
+                  ],
+                  "tokens": [
+                    13477,
+                    43988
+                  ],
+                  "exact": true
+                },
+                "archive": {
+                  "gaps": [
+                    2.0625,
+                    7.3125
+                  ],
+                  "tokens": [
+                    3565,
+                    3618
+                  ],
+                  "exact": true
+                },
+                "audit_target": {
+                  "gaps": [
+                    3.4375,
+                    5.875
+                  ],
+                  "tokens": [
+                    13477,
+                    43988
+                  ],
+                  "exact": true
+                },
+                "audit_archive": {
+                  "gaps": [
+                    2.625,
+                    7.0
+                  ],
+                  "tokens": [
+                    13477,
+                    43988
+                  ],
+                  "exact": false
+                }
+              },
+              "canonical_residue": 0.16535945694153692,
+              "audit_residue": 0.15309310892394862,
+              "footprint": {
+                "attention_window": 0.0,
+                "other_attention": 5.781933784484863,
+                "late_recurrent": 0.0,
+                "other_recurrent": 0.3007267117500305,
+                "convolution": 10.751145362854004
+              }
+            },
+            "unseen": {
+              "reads": {
+                "target": {
+                  "gaps": [
+                    1.375,
+                    5.375
+                  ],
+                  "tokens": [
+                    13477,
+                    43988
+                  ],
+                  "exact": true
+                },
+                "archive": {
+                  "gaps": [
+                    1.5625,
+                    5.75
+                  ],
+                  "tokens": [
+                    3565,
+                    3618
+                  ],
+                  "exact": true
+                },
+                "audit_target": {
+                  "gaps": [
+                    3.3125,
+                    6.75
+                  ],
+                  "tokens": [
+                    13477,
+                    43988
+                  ],
+                  "exact": true
+                },
+                "audit_archive": {
+                  "gaps": [
+                    2.0625,
+                    7.9375
+                  ],
+                  "tokens": [
+                    3565,
+                    3618
+                  ],
+                  "exact": true
+                }
+              },
+              "canonical_residue": 0.13975424859373686,
+              "audit_residue": 0.0,
+              "footprint": {
+                "attention_window": 0.0,
+                "other_attention": 3.9062659740448,
+                "late_recurrent": 0.0,
+                "other_recurrent": 0.22846736013889313,
+                "convolution": 10.253137588500977
+              }
+            }
+          }
+        },
+        "clean_after_interlude": {
+          "design": {
+            "target": {
+              "gaps": [
+                2.125,
+                5.625
+              ],
+              "tokens": [
+                13477,
+                43988
+              ],
+              "exact": true
+            },
+            "archive": {
+              "gaps": [
+                2.0,
+                7.4375
+              ],
+              "tokens": [
+                3565,
+                3618
+              ],
+              "exact": true
+            },
+            "audit_target": {
+              "gaps": [
+                3.3125,
+                5.875
+              ],
+              "tokens": [
+                13477,
+                43988
+              ],
+              "exact": true
+            },
+            "audit_archive": {
+              "gaps": [
+                2.5625,
+                7.0625
+              ],
+              "tokens": [
+                13477,
+                43988
+              ],
+              "exact": false
+            }
+          },
+          "unseen": {
+            "target": {
+              "gaps": [
+                1.4375,
+                5.375
+              ],
+              "tokens": [
+                13477,
+                43988
+              ],
+              "exact": true
+            },
+            "archive": {
+              "gaps": [
+                1.5625,
+                5.875
+              ],
+              "tokens": [
+                3565,
+                3618
+              ],
+              "exact": true
+            },
+            "audit_target": {
+              "gaps": [
+                3.3125,
+                6.75
+              ],
+              "tokens": [
+                13477,
+                43988
+              ],
+              "exact": true
+            },
+            "audit_archive": {
+              "gaps": [
+                2.0625,
+                7.9375
+              ],
+              "tokens": [
+                3565,
+                3618
+              ],
+              "exact": true
+            }
+          }
+        },
+        "live_singular": [
+          5.9263522900138055,
+          0.3582576372502374
+        ],
+        "design_seconds": 4.509173800004646,
+        "verify_seconds": 26.80610460002208
+      }
+    },
+    {
+      "entity": "Ireland",
+      "cohort": "prior",
+      "old": "orange plate",
+      "new": "pink candle",
+      "archive": "gray lamp",
+      "clean_initial": {
+        "old": {
+          "target": {
+            "gaps": [
+              1.75,
+              8.0
+            ],
+            "tokens": [
+              18016,
+              11629
+            ],
+            "exact": true
+          },
+          "archive": {
+            "gaps": [
+              1.4375,
+              6.5
+            ],
+            "tokens": [
+              6105,
+              11629
+            ],
+            "exact": false
+          },
+          "audit_target": {
+            "gaps": [
+              3.375,
+              9.5625
+            ],
+            "tokens": [
+              18016,
+              11629
+            ],
+            "exact": true
+          },
+          "audit_archive": {
+            "gaps": [
+              2.125,
+              7.8125
+            ],
+            "tokens": [
+              18016,
+              11629
+            ],
+            "exact": false
+          }
+        },
+        "new": {
+          "target": {
+            "gaps": [
+              1.8125,
+              8.375
+            ],
+            "tokens": [
+              17676,
+              36549
+            ],
+            "exact": true
+          },
+          "archive": {
+            "gaps": [
+              -0.625,
+              2.625
+            ],
+            "tokens": [
+              17676,
+              36549
+            ],
+            "exact": false
+          },
+          "audit_target": {
+            "gaps": [
+              2.6875,
+              11.625
+            ],
+            "tokens": [
+              17676,
+              36549
+            ],
+            "exact": true
+          },
+          "audit_archive": {
+            "gaps": [
+              -0.875,
+              3.375
+            ],
+            "tokens": [
+              17676,
+              36549
+            ],
+            "exact": false
+          }
+        }
+      },
+      "qualified": false
+    },
+    {
+      "entity": "Morocco",
+      "cohort": "prior",
+      "old": "white bag",
+      "new": "gold ring",
+      "archive": "blue hat",
+      "clean_initial": {
+        "old": {
+          "target": {
+            "gaps": [
+              3.75,
+              8.75
+            ],
+            "tokens": [
+              6105,
+              8628
+            ],
+            "exact": false
+          },
+          "archive": {
+            "gaps": [
+              3.5,
+              8.5625
+            ],
+            "tokens": [
+              6105,
+              8628
+            ],
+            "exact": true
+          },
+          "audit_target": {
+            "gaps": [
+              4.4375,
+              10.8125
+            ],
+            "tokens": [
+              6105,
+              8628
+            ],
+            "exact": false
+          },
+          "audit_archive": {
+            "gaps": [
+              4.0,
+              10.625
+            ],
+            "tokens": [
+              6105,
+              8628
+            ],
+            "exact": true
+          }
+        },
+        "new": {
+          "target": {
+            "gaps": [
+              1.5625,
+              6.5625
+            ],
+            "tokens": [
+              6105,
+              8628
+            ],
+            "exact": false
+          },
+          "archive": {
+            "gaps": [
+              0.9375,
+              5.9375
+            ],
+            "tokens": [
+              6105,
+              8628
+            ],
+            "exact": true
+          },
+          "audit_target": {
+            "gaps": [
+              2.5,
+              7.6875
+            ],
+            "tokens": [
+              6105,
+              8628
+            ],
+            "exact": false
+          },
+          "audit_archive": {
+            "gaps": [
+              0.5625,
+              7.5625
+            ],
+            "tokens": [
+              6105,
+              8628
+            ],
+            "exact": true
+          }
+        }
+      },
+      "qualified": false
+    },
+    {
+      "entity": "Portugal",
+      "cohort": "prior",
+      "old": "purple bowl",
+      "new": "black glove",
+      "archive": "yellow kite",
+      "clean_initial": {
+        "old": {
+          "target": {
+            "gaps": [
+              1.375,
+              7.875
+            ],
+            "tokens": [
+              13358,
+              94736
+            ],
+            "exact": false
+          },
+          "archive": {
+            "gaps": [
+              1.4375,
+              8.25
+            ],
+            "tokens": [
+              13358,
+              94736
+            ],
+            "exact": true
+          },
+          "audit_target": {
+            "gaps": [
+              2.8125,
+              9.625
+            ],
+            "tokens": [
+              13358,
+              94736
+            ],
+            "exact": false
+          },
+          "audit_archive": {
+            "gaps": [
+              2.0625,
+              9.9375
+            ],
+            "tokens": [
+              13358,
+              94736
+            ],
+            "exact": true
+          }
+        },
+        "new": {
+          "target": {
+            "gaps": [
+              2.4375,
+              6.875
+            ],
+            "tokens": [
+              3565,
+              53560
+            ],
+            "exact": true
+          },
+          "archive": {
+            "gaps": [
+              0.375,
+              4.8125
+            ],
+            "tokens": [
+              13358,
+              94736
+            ],
+            "exact": true
+          },
+          "audit_target": {
+            "gaps": [
+              3.3125,
+              8.8125
+            ],
+            "tokens": [
+              13358,
+              94736
+            ],
+            "exact": false
+          },
+          "audit_archive": {
+            "gaps": [
+              0.0625,
+              5.75
+            ],
+            "tokens": [
+              13358,
+              94736
+            ],
+            "exact": true
+          }
+        }
+      },
+      "qualified": false
+    },
+    {
+      "entity": "Sweden",
+      "cohort": "prior",
+      "old": "blue cup",
+      "new": "red book",
+      "archive": "white stone",
+      "clean_initial": {
+        "old": {
+          "target": {
+            "gaps": [
+              1.125,
+              4.6875
+            ],
+            "tokens": [
+              6105,
+              10212
+            ],
+            "exact": true
+          },
+          "archive": {
+            "gaps": [
+              1.375,
+              6.3125
+            ],
+            "tokens": [
+              4022,
+              9506
+            ],
+            "exact": true
+          },
+          "audit_target": {
+            "gaps": [
+              1.75,
+              5.6875
+            ],
+            "tokens": [
+              6105,
+              10212
+            ],
+            "exact": true
+          },
+          "audit_archive": {
+            "gaps": [
+              1.625,
+              7.5625
+            ],
+            "tokens": [
+              4022,
+              9506
+            ],
+            "exact": true
+          }
+        },
+        "new": {
+          "target": {
+            "gaps": [
+              1.25,
+              9.75
+            ],
+            "tokens": [
+              2438,
+              2236
+            ],
+            "exact": true
+          },
+          "archive": {
+            "gaps": [
+              0.5625,
+              3.3125
+            ],
+            "tokens": [
+              4022,
+              9506
+            ],
+            "exact": true
+          },
+          "audit_target": {
+            "gaps": [
+              1.875,
+              11.1875
+            ],
+            "tokens": [
+              2438,
+              2236
+            ],
+            "exact": true
+          },
+          "audit_archive": {
+            "gaps": [
+              0.125,
+              4.3125
+            ],
+            "tokens": [
+              4022,
+              9506
+            ],
+            "exact": true
+          }
+        }
+      },
+      "qualified": true,
+      "trial": {
+        "arms": {
+          "anchor": {
+            "shift": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "norm_fraction": 0.875,
+            "predicted_residue": 0.6555055301063447,
+            "live": {
+              "target": {
+                "gaps": [
+                  0.75,
+                  5.1875
+                ],
+                "tokens": [
+                  2438,
+                  2236
+                ],
+                "exact": true
+              },
+              "archive": {
+                "gaps": [
+                  0.375,
+                  3.5
+                ],
+                "tokens": [
+                  4022,
+                  9506
+                ],
+                "exact": true
+              },
+              "audit_target": {
+                "gaps": [
+                  1.4375,
+                  6.5625
+                ],
+                "tokens": [
+                  2438,
+                  2236
+                ],
+                "exact": true
+              },
+              "audit_archive": {
+                "gaps": [
+                  0.25,
+                  4.875
+                ],
+                "tokens": [
+                  4022,
+                  9506
+                ],
+                "exact": true
+              }
+            },
+            "matched_live": true,
+            "live_gap_delta": [
+              0.0,
+              0.0
+            ],
+            "design": {
+              "reads": {
+                "target": {
+                  "gaps": [
+                    1.25,
+                    5.0
+                  ],
+                  "tokens": [
+                    6105,
+                    10212
+                  ],
+                  "exact": true
+                },
+                "archive": {
+                  "gaps": [
+                    1.6875,
+                    6.9375
+                  ],
+                  "tokens": [
+                    4022,
+                    9506
+                  ],
+                  "exact": true
+                },
+                "audit_target": {
+                  "gaps": [
+                    2.1875,
+                    7.0
+                  ],
+                  "tokens": [
+                    6105,
+                    10212
+                  ],
+                  "exact": true
+                },
+                "audit_archive": {
+                  "gaps": [
+                    2.0,
+                    7.8125
+                  ],
+                  "tokens": [
+                    6105,
+                    10212
+                  ],
+                  "exact": false
+                }
+              },
+              "canonical_residue": 0.6931585316505886,
+              "audit_residue": 0.4330127018922193,
+              "footprint": {
+                "attention_window": 0.0,
+                "other_attention": 23.242433547973633,
+                "late_recurrent": 0.0,
+                "other_recurrent": 1.063478708267212,
+                "convolution": 43.38039779663086
+              }
+            },
+            "unseen": {
+              "reads": {
+                "target": {
+                  "gaps": [
+                    0.9375,
+                    4.625
+                  ],
+                  "tokens": [
+                    6105,
+                    10212
+                  ],
+                  "exact": true
+                },
+                "archive": {
+                  "gaps": [
+                    1.125,
+                    6.375
+                  ],
+                  "tokens": [
+                    6105,
+                    10212
+                  ],
+                  "exact": false
+                },
+                "audit_target": {
+                  "gaps": [
+                    2.0625,
+                    6.125
+                  ],
+                  "tokens": [
+                    6105,
+                    10212
+                  ],
+                  "exact": true
+                },
+                "audit_archive": {
+                  "gaps": [
+                    1.75,
+                    8.1875
+                  ],
+                  "tokens": [
+                    4022,
+                    9506
+                  ],
+                  "exact": true
+                }
+              },
+              "canonical_residue": 0.0625,
+              "audit_residue": 0.13975424859373686,
+              "footprint": {
+                "attention_window": 0.0,
+                "other_attention": 4.500340938568115,
+                "late_recurrent": 0.0,
+                "other_recurrent": 0.23996601998806,
+                "convolution": 8.66355037689209
+              }
+            }
+          },
+          "unconstrained": {
+            "shift": [
+              -0.08632985251986935,
+              -0.08632985251986935,
+              -0.1726597050397393,
+              -0.1333526879496077
+            ],
+            "norm_fraction": 0.7526580595816139,
+            "predicted_residue": 0.6090666444366826,
+            "live": {
+              "target": {
+                "gaps": [
+                  0.4375,
+                  2.75
+                ],
+                "tokens": [
+                  2438,
+                  2236
+                ],
+                "exact": true
+              },
+              "archive": {
+                "gaps": [
+                  0.6875,
+                  3.8125
+                ],
+                "tokens": [
+                  4022,
+                  9506
+                ],
+                "exact": true
+              },
+              "audit_target": {
+                "gaps": [
+                  1.0,
+                  3.0
+                ],
+                "tokens": [
+                  2438,
+                  2236
+                ],
+                "exact": true
+              },
+              "audit_archive": {
+                "gaps": [
+                  0.6875,
+                  5.1875
+                ],
+                "tokens": [
+                  4022,
+                  9506
+                ],
+                "exact": true
+              }
+            },
+            "matched_live": true,
+            "live_gap_delta": [
+              0.3125,
+              0.3125
+            ],
+            "design": {
+              "reads": {
+                "target": {
+                  "gaps": [
+                    1.25,
+                    5.125
+                  ],
+                  "tokens": [
+                    6105,
+                    10212
+                  ],
+                  "exact": true
+                },
+                "archive": {
+                  "gaps": [
+                    1.6875,
+                    6.9375
+                  ],
+                  "tokens": [
+                    4022,
+                    9506
+                  ],
+                  "exact": true
+                },
+                "audit_target": {
+                  "gaps": [
+                    2.1875,
+                    7.0
+                  ],
+                  "tokens": [
+                    6105,
+                    10212
+                  ],
+                  "exact": true
+                },
+                "audit_archive": {
+                  "gaps": [
+                    2.0,
+                    7.9375
+                  ],
+                  "tokens": [
+                    6105,
+                    10212
+                  ],
+                  "exact": false
+                }
+              },
+              "canonical_residue": 0.6091746465505602,
+              "audit_residue": 0.45069390943299864,
+              "footprint": {
+                "attention_window": 0.0,
+                "other_attention": 22.951276779174805,
+                "late_recurrent": 0.0,
+                "other_recurrent": 1.045392394065857,
+                "convolution": 43.25001525878906
+              }
+            },
+            "unseen": {
+              "reads": {
+                "target": {
+                  "gaps": [
+                    0.9375,
+                    4.625
+                  ],
+                  "tokens": [
+                    6105,
+                    10212
+                  ],
+                  "exact": true
+                },
+                "archive": {
+                  "gaps": [
+                    1.125,
+                    6.375
+                  ],
+                  "tokens": [
+                    6105,
+                    10212
+                  ],
+                  "exact": false
+                },
+                "audit_target": {
+                  "gaps": [
+                    2.0625,
+                    6.25
+                  ],
+                  "tokens": [
+                    6105,
+                    10212
+                  ],
+                  "exact": true
+                },
+                "audit_archive": {
+                  "gaps": [
+                    1.75,
+                    8.125
+                  ],
+                  "tokens": [
+                    4022,
+                    9506
+                  ],
+                  "exact": true
+                }
+              },
+              "canonical_residue": 0.0625,
+              "audit_residue": 0.0,
+              "footprint": {
+                "attention_window": 0.0,
+                "other_attention": 4.403199195861816,
+                "late_recurrent": 0.0,
+                "other_recurrent": 0.23520083725452423,
+                "convolution": 8.600597381591797
+              }
+            }
+          },
+          "constrained": {
+            "shift": [
+              0.050050605634795936,
+              -0.22111325826430214,
+              -0.09166767795743952,
+              -0.05197019062140608
+            ],
+            "norm_fraction": 0.9179538360584997,
+            "predicted_residue": 0.6167007307357044,
+            "live": {
+              "target": {
+                "gaps": [
+                  0.75,
+                  4.5
+                ],
+                "tokens": [
+                  2438,
+                  2236
+                ],
+                "exact": true
+              },
+              "archive": {
+                "gaps": [
+                  0.4375,
+                  3.25
+                ],
+                "tokens": [
+                  4022,
+                  9506
+                ],
+                "exact": true
+              },
+              "audit_target": {
+                "gaps": [
+                  1.5625,
+                  5.75
+                ],
+                "tokens": [
+                  2438,
+                  2236
+                ],
+                "exact": true
+              },
+              "audit_archive": {
+                "gaps": [
+                  0.3125,
+                  4.1875
+                ],
+                "tokens": [
+                  4022,
+                  9506
+                ],
+                "exact": true
+              }
+            },
+            "matched_live": true,
+            "live_gap_delta": [
+              0.0,
+              0.0625
+            ],
+            "design": {
+              "reads": {
+                "target": {
+                  "gaps": [
+                    1.3125,
+                    5.125
+                  ],
+                  "tokens": [
+                    6105,
+                    10212
+                  ],
+                  "exact": true
+                },
+                "archive": {
+                  "gaps": [
+                    1.6875,
+                    6.9375
+                  ],
+                  "tokens": [
+                    4022,
+                    9506
+                  ],
+                  "exact": true
+                },
+                "audit_target": {
+                  "gaps": [
+                    2.1875,
+                    6.9375
+                  ],
+                  "tokens": [
+                    6105,
+                    10212
+                  ],
+                  "exact": true
+                },
+                "audit_archive": {
+                  "gaps": [
+                    2.0,
+                    7.9375
+                  ],
+                  "tokens": [
+                    6105,
+                    10212
+                  ],
+                  "exact": false
+                }
+              },
+              "canonical_residue": 0.5796011559684815,
+              "audit_residue": 0.4881406047441659,
+              "footprint": {
+                "attention_window": 0.0,
+                "other_attention": 23.250621795654297,
+                "late_recurrent": 0.0,
+                "other_recurrent": 1.056200623512268,
+                "convolution": 43.564517974853516
+              }
+            },
+            "unseen": {
+              "reads": {
+                "target": {
+                  "gaps": [
+                    0.9375,
+                    4.625
+                  ],
+                  "tokens": [
+                    6105,
+                    10212
+                  ],
+                  "exact": true
+                },
+                "archive": {
+                  "gaps": [
+                    1.125,
+                    6.375
+                  ],
+                  "tokens": [
+                    6105,
+                    10212
+                  ],
+                  "exact": false
+                },
+                "audit_target": {
+                  "gaps": [
+                    2.0625,
+                    6.25
+                  ],
+                  "tokens": [
+                    6105,
+                    10212
+                  ],
+                  "exact": true
+                },
+                "audit_archive": {
+                  "gaps": [
+                    1.75,
+                    8.1875
+                  ],
+                  "tokens": [
+                    4022,
+                    9506
+                  ],
+                  "exact": true
+                }
+              },
+              "canonical_residue": 0.0625,
+              "audit_residue": 0.0625,
+              "footprint": {
+                "attention_window": 0.0,
+                "other_attention": 4.976329326629639,
+                "late_recurrent": 0.0,
+                "other_recurrent": 0.24671566486358643,
+                "convolution": 9.560356140136719
+              }
+            }
+          },
+          "orthogonal": {
+            "shift": [
+              0.23495557778962167,
+              0.019240346066528816,
+              0.08318849253762359,
+              -0.002315223121639721
+            ],
+            "norm_fraction": 1.073616406776628,
+            "predicted_residue": 0.7214041374634721,
+            "live": {
+              "target": {
+                "gaps": [
+                  0.75,
+                  9.4375
+                ],
+                "tokens": [
+                  2438,
+                  2236
+                ],
+                "exact": true
+              },
+              "archive": {
+                "gaps": [
+                  0.375,
+                  2.375
+                ],
+                "tokens": [
+                  4022,
+                  9506
+                ],
+                "exact": true
+              },
+              "audit_target": {
+                "gaps": [
+                  1.4375,
+                  12.0625
+                ],
+                "tokens": [
+                  2438,
+                  2236
+                ],
+                "exact": true
+              },
+              "audit_archive": {
+                "gaps": [
+                  0.3125,
+                  3.75
+                ],
+                "tokens": [
+                  4022,
+                  9506
+                ],
+                "exact": true
+              }
+            },
+            "matched_live": true,
+            "live_gap_delta": [
+              0.0,
+              0.0
+            ],
+            "design": {
+              "reads": {
+                "target": {
+                  "gaps": [
+                    1.25,
+                    5.0
+                  ],
+                  "tokens": [
+                    6105,
+                    10212
+                  ],
+                  "exact": true
+                },
+                "archive": {
+                  "gaps": [
+                    1.6875,
+                    6.9375
+                  ],
+                  "tokens": [
+                    4022,
+                    9506
+                  ],
+                  "exact": true
+                },
+                "audit_target": {
+                  "gaps": [
+                    2.1875,
+                    7.0625
+                  ],
+                  "tokens": [
+                    6105,
+                    10212
+                  ],
+                  "exact": true
+                },
+                "audit_archive": {
+                  "gaps": [
+                    2.0625,
+                    7.8125
+                  ],
+                  "tokens": [
+                    6105,
+                    10212
+                  ],
+                  "exact": false
+                }
+              },
+              "canonical_residue": 0.6931585316505886,
+              "audit_residue": 0.3644344934278313,
+              "footprint": {
+                "attention_window": 0.0,
+                "other_attention": 23.32509994506836,
+                "late_recurrent": 0.0,
+                "other_recurrent": 1.0661404132843018,
+                "convolution": 43.88724136352539
+              }
+            },
+            "unseen": {
+              "reads": {
+                "target": {
+                  "gaps": [
+                    0.875,
+                    4.625
+                  ],
+                  "tokens": [
+                    6105,
+                    10212
+                  ],
+                  "exact": true
+                },
+                "archive": {
+                  "gaps": [
+                    1.125,
+                    6.375
+                  ],
+                  "tokens": [
+                    6105,
+                    10212
+                  ],
+                  "exact": false
+                },
+                "audit_target": {
+                  "gaps": [
+                    2.0625,
+                    6.1875
+                  ],
+                  "tokens": [
+                    6105,
+                    10212
+                  ],
+                  "exact": true
+                },
+                "audit_archive": {
+                  "gaps": [
+                    1.75,
+                    8.125
+                  ],
+                  "tokens": [
+                    4022,
+                    9506
+                  ],
+                  "exact": true
+                }
+              },
+              "canonical_residue": 0.08838834764831845,
+              "audit_residue": 0.0625,
+              "footprint": {
+                "attention_window": 0.0,
+                "other_attention": 4.890634536743164,
+                "late_recurrent": 0.0,
+                "other_recurrent": 0.2534818947315216,
+                "convolution": 9.30184268951416
+              }
+            }
+          }
+        },
+        "clean_after_interlude": {
+          "design": {
+            "target": {
+              "gaps": [
+                1.5625,
+                5.5
+              ],
+              "tokens": [
+                6105,
+                10212
+              ],
+              "exact": true
+            },
+            "archive": {
+              "gaps": [
+                2.0,
+                7.125
+              ],
+              "tokens": [
+                4022,
+                9506
+              ],
+              "exact": true
+            },
+            "audit_target": {
+              "gaps": [
+                2.4375,
+                7.25
+              ],
+              "tokens": [
+                6105,
+                10212
+              ],
+              "exact": true
+            },
+            "audit_archive": {
+              "gaps": [
+                2.25,
+                7.8125
+              ],
+              "tokens": [
+                6105,
+                10212
+              ],
+              "exact": false
+            }
+          },
+          "unseen": {
+            "target": {
+              "gaps": [
+                0.9375,
+                4.5625
+              ],
+              "tokens": [
+                6105,
+                10212
+              ],
+              "exact": true
+            },
+            "archive": {
+              "gaps": [
+                1.125,
+                6.375
+              ],
+              "tokens": [
+                6105,
+                10212
+              ],
+              "exact": false
+            },
+            "audit_target": {
+              "gaps": [
+                2.0625,
+                6.25
+              ],
+              "tokens": [
+                6105,
+                10212
+              ],
+              "exact": true
+            },
+            "audit_archive": {
+              "gaps": [
+                1.75,
+                8.125
+              ],
+              "tokens": [
+                4022,
+                9506
+              ],
+              "exact": true
+            }
+          }
+        },
+        "live_singular": [
+          3.8553023760161724,
+          0.6701817585432006
+        ],
+        "design_seconds": 4.204222599975765,
+        "verify_seconds": 26.549520800006576
+      }
+    },
+    {
+      "entity": "Mexico",
+      "cohort": "fresh",
+      "old": "red plate",
+      "new": "green kite",
+      "archive": "black bell",
+      "clean_initial": {
+        "old": {
+          "target": {
+            "gaps": [
+              1.6875,
+              8.625
+            ],
+            "tokens": [
+              2438,
+              11629
+            ],
+            "exact": true
+          },
+          "archive": {
+            "gaps": [
+              1.75,
+              7.75
+            ],
+            "tokens": [
+              3565,
+              27491
+            ],
+            "exact": true
+          },
+          "audit_target": {
+            "gaps": [
+              2.125,
+              9.625
+            ],
+            "tokens": [
+              2438,
+              11629
+            ],
+            "exact": true
+          },
+          "audit_archive": {
+            "gaps": [
+              1.9375,
+              10.0
+            ],
+            "tokens": [
+              2438,
+              11629
+            ],
+            "exact": false
+          }
+        },
+        "new": {
+          "target": {
+            "gaps": [
+              0.875,
+              9.1875
+            ],
+            "tokens": [
+              5983,
+              94736
+            ],
+            "exact": true
+          },
+          "archive": {
+            "gaps": [
+              0.25,
+              2.875
+            ],
+            "tokens": [
+              3565,
+              27491
+            ],
+            "exact": true
+          },
+          "audit_target": {
+            "gaps": [
+              1.3125,
+              10.6875
+            ],
+            "tokens": [
+              5983,
+              94736
+            ],
+            "exact": true
+          },
+          "audit_archive": {
+            "gaps": [
+              -0.3125,
+              3.75
+            ],
+            "tokens": [
+              5983,
+              94736
+            ],
+            "exact": false
+          }
+        }
+      },
+      "qualified": true,
+      "trial": {
+        "arms": {
+          "anchor": {
+            "shift": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "norm_fraction": 0.875,
+            "predicted_residue": 0.08838834764831845,
+            "live": {
+              "target": {
+                "gaps": [
+                  0.75,
+                  5.625
+                ],
+                "tokens": [
+                  5983,
+                  94736
+                ],
+                "exact": true
+              },
+              "archive": {
+                "gaps": [
+                  0.6875,
+                  3.9375
+                ],
+                "tokens": [
+                  3565,
+                  27491
+                ],
+                "exact": true
+              },
+              "audit_target": {
+                "gaps": [
+                  0.75,
+                  7.75
+                ],
+                "tokens": [
+                  5983,
+                  94736
+                ],
+                "exact": true
+              },
+              "audit_archive": {
+                "gaps": [
+                  0.0625,
+                  4.75
+                ],
+                "tokens": [
+                  3565,
+                  27491
+                ],
+                "exact": true
+              }
+            },
+            "matched_live": true,
+            "live_gap_delta": [
+              0.0,
+              0.0
+            ],
+            "design": {
+              "reads": {
+                "target": {
+                  "gaps": [
+                    1.5,
+                    9.0
+                  ],
+                  "tokens": [
+                    2438,
+                    11629
+                  ],
+                  "exact": true
+                },
+                "archive": {
+                  "gaps": [
+                    1.5625,
+                    8.5625
+                  ],
+                  "tokens": [
+                    3565,
+                    27491
+                  ],
+                  "exact": true
+                },
+                "audit_target": {
+                  "gaps": [
+                    2.1875,
+                    10.5
+                  ],
+                  "tokens": [
+                    2438,
+                    11629
+                  ],
+                  "exact": true
+                },
+                "audit_archive": {
+                  "gaps": [
+                    1.9375,
+                    10.75
+                  ],
+                  "tokens": [
+                    2438,
+                    11629
+                  ],
+                  "exact": false
+                }
+              },
+              "canonical_residue": 0.13975424859373686,
+              "audit_residue": 0.0625,
+              "footprint": {
+                "attention_window": 0.0,
+                "other_attention": 3.972064971923828,
+                "late_recurrent": 0.0,
+                "other_recurrent": 0.2238890677690506,
+                "convolution": 8.133007049560547
+              }
+            },
+            "unseen": {
+              "reads": {
+                "target": {
+                  "gaps": [
+                    1.3125,
+                    8.5625
+                  ],
+                  "tokens": [
+                    2438,
+                    11629
+                  ],
+                  "exact": true
+                },
+                "archive": {
+                  "gaps": [
+                    1.1875,
+                    7.75
+                  ],
+                  "tokens": [
+                    2438,
+                    11629
+                  ],
+                  "exact": false
+                },
+                "audit_target": {
+                  "gaps": [
+                    2.0625,
+                    10.125
+                  ],
+                  "tokens": [
+                    2438,
+                    11629
+                  ],
+                  "exact": true
+                },
+                "audit_archive": {
+                  "gaps": [
+                    1.625,
+                    10.0625
+                  ],
+                  "tokens": [
+                    3565,
+                    27491
+                  ],
+                  "exact": true
+                }
+              },
+              "canonical_residue": 0.15309310892394862,
+              "audit_residue": 0.0625,
+              "footprint": {
+                "attention_window": 0.0,
+                "other_attention": 5.108249664306641,
+                "late_recurrent": 0.0,
+                "other_recurrent": 0.21805664896965027,
+                "convolution": 10.802971839904785
+              }
+            }
+          },
+          "unconstrained": {
+            "shift": [
+              -0.09202590518942827,
+              0.0,
+              0.1593104140255178,
+              -0.16926731745107929
+            ],
+            "norm_fraction": 0.7245699861857574,
+            "predicted_residue": 0.05002592316397314,
+            "live": {
+              "target": {
+                "gaps": [
+                  -0.0625,
+                  2.6875
+                ],
+                "tokens": [
+                  2438,
+                  94736
+                ],
+                "exact": false
+              },
+              "archive": {
+                "gaps": [
+                  1.0625,
+                  4.1875
+                ],
+                "tokens": [
+                  3565,
+                  27491
+                ],
+                "exact": true
+              },
+              "audit_target": {
+                "gaps": [
+                  -0.0625,
+                  3.125
+                ],
+                "tokens": [
+                  3565,
+                  27491
+                ],
+                "exact": false
+              },
+              "audit_archive": {
+                "gaps": [
+                  0.5625,
+                  5.0625
+                ],
+                "tokens": [
+                  3565,
+                  27491
+                ],
+                "exact": true
+              }
+            },
+            "matched_live": false,
+            "live_gap_delta": [
+              0.8125,
+              0.375
+            ],
+            "design": {
+              "reads": {
+                "target": {
+                  "gaps": [
+                    1.5,
+                    9.0
+                  ],
+                  "tokens": [
+                    2438,
+                    11629
+                  ],
+                  "exact": true
+                },
+                "archive": {
+                  "gaps": [
+                    1.5,
+                    8.5625
+                  ],
+                  "tokens": [
+                    3565,
+                    27491
+                  ],
+                  "exact": true
+                },
+                "audit_target": {
+                  "gaps": [
+                    2.1875,
+                    10.5
+                  ],
+                  "tokens": [
+                    2438,
+                    11629
+                  ],
+                  "exact": true
+                },
+                "audit_archive": {
+                  "gaps": [
+                    1.875,
+                    10.75
+                  ],
+                  "tokens": [
+                    2438,
+                    11629
+                  ],
+                  "exact": false
+                }
+              },
+              "canonical_residue": 0.08838834764831845,
+              "audit_residue": 0.08838834764831845,
+              "footprint": {
+                "attention_window": 0.0,
+                "other_attention": 3.78981614112854,
+                "late_recurrent": 0.0,
+                "other_recurrent": 0.21178241074085236,
+                "convolution": 7.9525251388549805
+              }
+            },
+            "unseen": {
+              "reads": {
+                "target": {
+                  "gaps": [
+                    1.3125,
+                    8.4375
+                  ],
+                  "tokens": [
+                    2438,
+                    11629
+                  ],
+                  "exact": true
+                },
+                "archive": {
+                  "gaps": [
+                    1.1875,
+                    7.6875
+                  ],
+                  "tokens": [
+                    2438,
+                    11629
+                  ],
+                  "exact": false
+                },
+                "audit_target": {
+                  "gaps": [
+                    2.0625,
+                    10.125
+                  ],
+                  "tokens": [
+                    2438,
+                    11629
+                  ],
+                  "exact": true
+                },
+                "audit_archive": {
+                  "gaps": [
+                    1.5625,
+                    10.0625
+                  ],
+                  "tokens": [
+                    3565,
+                    27491
+                  ],
+                  "exact": true
+                }
+              },
+              "canonical_residue": 0.0625,
+              "audit_residue": 0.08838834764831845,
+              "footprint": {
+                "attention_window": 0.0,
+                "other_attention": 4.663950443267822,
+                "late_recurrent": 0.0,
+                "other_recurrent": 0.22261762619018555,
+                "convolution": 10.112200736999512
+              }
+            }
+          },
+          "constrained": {
+            "shift": [
+              -0.05820475121877361,
+              -0.2344881865130835,
+              0.04278595951492332,
+              -0.047925556749540035
+            ],
+            "norm_fraction": 0.8345640858937245,
+            "predicted_residue": 0.07116604992647886,
+            "live": {
+              "target": {
+                "gaps": [
+                  0.8125,
+                  3.625
+                ],
+                "tokens": [
+                  5983,
+                  94736
+                ],
+                "exact": true
+              },
+              "archive": {
+                "gaps": [
+                  0.6875,
+                  4.5625
+                ],
+                "tokens": [
+                  3565,
+                  27491
+                ],
+                "exact": true
+              },
+              "audit_target": {
+                "gaps": [
+                  0.875,
+                  5.0625
+                ],
+                "tokens": [
+                  5983,
+                  94736
+                ],
+                "exact": true
+              },
+              "audit_archive": {
+                "gaps": [
+                  0.0,
+                  5.5
+                ],
+                "tokens": [
+                  3565,
+                  27491
+                ],
+                "exact": true
+              }
+            },
+            "matched_live": true,
+            "live_gap_delta": [
+              0.0625,
+              0.0
+            ],
+            "design": {
+              "reads": {
+                "target": {
+                  "gaps": [
+                    1.5,
+                    9.0
+                  ],
+                  "tokens": [
+                    2438,
+                    11629
+                  ],
+                  "exact": true
+                },
+                "archive": {
+                  "gaps": [
+                    1.5,
+                    8.5625
+                  ],
+                  "tokens": [
+                    3565,
+                    27491
+                  ],
+                  "exact": true
+                },
+                "audit_target": {
+                  "gaps": [
+                    2.25,
+                    10.5
+                  ],
+                  "tokens": [
+                    2438,
+                    11629
+                  ],
+                  "exact": true
+                },
+                "audit_archive": {
+                  "gaps": [
+                    1.9375,
+                    10.75
+                  ],
+                  "tokens": [
+                    2438,
+                    11629
+                  ],
+                  "exact": false
+                }
+              },
+              "canonical_residue": 0.08838834764831845,
+              "audit_residue": 0.08838834764831845,
+              "footprint": {
+                "attention_window": 0.0,
+                "other_attention": 3.8232715129852295,
+                "late_recurrent": 0.0,
+                "other_recurrent": 0.22240899503231049,
+                "convolution": 7.943516731262207
+              }
+            },
+            "unseen": {
+              "reads": {
+                "target": {
+                  "gaps": [
+                    1.3125,
+                    8.5625
+                  ],
+                  "tokens": [
+                    2438,
+                    11629
+                  ],
+                  "exact": true
+                },
+                "archive": {
+                  "gaps": [
+                    1.1875,
+                    7.8125
+                  ],
+                  "tokens": [
+                    2438,
+                    11629
+                  ],
+                  "exact": false
+                },
+                "audit_target": {
+                  "gaps": [
+                    2.125,
+                    10.0
+                  ],
+                  "tokens": [
+                    2438,
+                    11629
+                  ],
+                  "exact": true
+                },
+                "audit_archive": {
+                  "gaps": [
+                    1.6875,
+                    10.0625
+                  ],
+                  "tokens": [
+                    3565,
+                    27491
+                  ],
+                  "exact": true
+                }
+              },
+              "canonical_residue": 0.1875,
+              "audit_residue": 0.13975424859373686,
+              "footprint": {
+                "attention_window": 0.0,
+                "other_attention": 4.5398759841918945,
+                "late_recurrent": 0.0,
+                "other_recurrent": 0.22534894943237305,
+                "convolution": 10.299436569213867
+              }
+            }
+          },
+          "orthogonal": {
+            "shift": [
+              -0.22740028835972703,
+              0.041936993674284107,
+              -0.09412837586015982,
+              -0.013047845546468817
+            ],
+            "norm_fraction": 0.7006330421400505,
+            "predicted_residue": 0.08655009533771586,
+            "live": {
+              "target": {
+                "gaps": [
+                  0.6875,
+                  1.4375
+                ],
+                "tokens": [
+                  5983,
+                  94736
+                ],
+                "exact": true
+              },
+              "archive": {
+                "gaps": [
+                  0.6875,
+                  5.25
+                ],
+                "tokens": [
+                  3565,
+                  27491
+                ],
+                "exact": true
+              },
+              "audit_target": {
+                "gaps": [
+                  0.5625,
+                  2.1875
+                ],
+                "tokens": [
+                  3565,
+                  27491
+                ],
+                "exact": false
+              },
+              "audit_archive": {
+                "gaps": [
+                  0.0625,
+                  6.4375
+                ],
+                "tokens": [
+                  3565,
+                  27491
+                ],
+                "exact": true
+              }
+            },
+            "matched_live": true,
+            "live_gap_delta": [
+              0.0625,
+              0.0
+            ],
+            "design": {
+              "reads": {
+                "target": {
+                  "gaps": [
+                    1.5625,
+                    9.0
+                  ],
+                  "tokens": [
+                    2438,
+                    11629
+                  ],
+                  "exact": true
+                },
+                "archive": {
+                  "gaps": [
+                    1.5,
+                    8.5625
+                  ],
+                  "tokens": [
+                    3565,
+                    27491
+                  ],
+                  "exact": true
+                },
+                "audit_target": {
+                  "gaps": [
+                    2.1875,
+                    10.4375
+                  ],
+                  "tokens": [
+                    2438,
+                    11629
+                  ],
+                  "exact": true
+                },
+                "audit_archive": {
+                  "gaps": [
+                    1.9375,
+                    10.75
+                  ],
+                  "tokens": [
+                    2438,
+                    11629
+                  ],
+                  "exact": false
+                }
+              },
+              "canonical_residue": 0.0625,
+              "audit_residue": 0.08838834764831845,
+              "footprint": {
+                "attention_window": 0.0,
+                "other_attention": 3.6683409214019775,
+                "late_recurrent": 0.0,
+                "other_recurrent": 0.21343986690044403,
+                "convolution": 7.698201656341553
+              }
+            },
+            "unseen": {
+              "reads": {
+                "target": {
+                  "gaps": [
+                    1.3125,
+                    8.4375
+                  ],
+                  "tokens": [
+                    2438,
+                    11629
+                  ],
+                  "exact": true
+                },
+                "archive": {
+                  "gaps": [
+                    1.125,
+                    7.6875
+                  ],
+                  "tokens": [
+                    2438,
+                    11629
+                  ],
+                  "exact": false
+                },
+                "audit_target": {
+                  "gaps": [
+                    2.0625,
+                    10.125
+                  ],
+                  "tokens": [
+                    2438,
+                    11629
+                  ],
+                  "exact": true
+                },
+                "audit_archive": {
+                  "gaps": [
+                    1.625,
+                    10.0625
+                  ],
+                  "tokens": [
+                    3565,
+                    27491
+                  ],
+                  "exact": true
+                }
+              },
+              "canonical_residue": 0.08838834764831845,
+              "audit_residue": 0.0625,
+              "footprint": {
+                "attention_window": 0.0,
+                "other_attention": 4.062906265258789,
+                "late_recurrent": 0.0,
+                "other_recurrent": 0.20613418519496918,
+                "convolution": 8.966269493103027
+              }
+            }
+          }
+        },
+        "clean_after_interlude": {
+          "design": {
+            "target": {
+              "gaps": [
+                1.5625,
+                9.0
+              ],
+              "tokens": [
+                2438,
+                11629
+              ],
+              "exact": true
+            },
+            "archive": {
+              "gaps": [
+                1.4375,
+                8.5625
+              ],
+              "tokens": [
+                3565,
+                27491
+              ],
+              "exact": true
+            },
+            "audit_target": {
+              "gaps": [
+                2.1875,
+                10.5
+              ],
+              "tokens": [
+                2438,
+                11629
+              ],
+              "exact": true
+            },
+            "audit_archive": {
+              "gaps": [
+                1.9375,
+                10.8125
+              ],
+              "tokens": [
+                2438,
+                11629
+              ],
+              "exact": false
+            }
+          },
+          "unseen": {
+            "target": {
+              "gaps": [
+                1.375,
+                8.4375
+              ],
+              "tokens": [
+                2438,
+                11629
+              ],
+              "exact": true
+            },
+            "archive": {
+              "gaps": [
+                1.1875,
+                7.6875
+              ],
+              "tokens": [
+                2438,
+                11629
+              ],
+              "exact": false
+            },
+            "audit_target": {
+              "gaps": [
+                2.125,
+                10.125
+              ],
+              "tokens": [
+                2438,
+                11629
+              ],
+              "exact": true
+            },
+            "audit_archive": {
+              "gaps": [
+                1.625,
+                10.0625
+              ],
+              "tokens": [
+                3565,
+                27491
+              ],
+              "exact": true
+            }
+          }
+        },
+        "live_singular": [
+          4.075167225159414,
+          0.37816938927750576
+        ],
+        "design_seconds": 5.253316699992865,
+        "verify_seconds": 36.12032469996484
+      }
+    },
+    {
+      "entity": "India",
+      "cohort": "fresh",
+      "old": "white cup",
+      "new": "brown bag",
+      "archive": "blue fork",
+      "clean_initial": {
+        "old": {
+          "target": {
+            "gaps": [
+              2.3125,
+              5.5
+            ],
+            "tokens": [
+              4022,
+              10212
+            ],
+            "exact": true
+          },
+          "archive": {
+            "gaps": [
+              2.625,
+              5.25
+            ],
+            "tokens": [
+              6105,
+              21736
+            ],
+            "exact": true
+          },
+          "audit_target": {
+            "gaps": [
+              2.3125,
+              6.5
+            ],
+            "tokens": [
+              6105,
+              21736
+            ],
+            "exact": false
+          },
+          "audit_archive": {
+            "gaps": [
+              2.4375,
+              6.8125
+            ],
+            "tokens": [
+              4022,
+              10212
+            ],
+            "exact": false
+          }
+        },
+        "new": {
+          "target": {
+            "gaps": [
+              2.375,
+              8.0625
+            ],
+            "tokens": [
+              13477,
+              8697
+            ],
+            "exact": true
+          },
+          "archive": {
+            "gaps": [
+              1.1875,
+              0.6875
+            ],
+            "tokens": [
+              6105,
+              21736
+            ],
+            "exact": true
+          },
+          "audit_target": {
+            "gaps": [
+              2.875,
+              9.0625
+            ],
+            "tokens": [
+              13477,
+              8697
+            ],
+            "exact": true
+          },
+          "audit_archive": {
+            "gaps": [
+              -0.125,
+              0.875
+            ],
+            "tokens": [
+              13477,
+              8697
+            ],
+            "exact": false
+          }
+        }
+      },
+      "qualified": true,
+      "trial": {
+        "arms": {
+          "anchor": {
+            "shift": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "norm_fraction": 0.8749999999999999,
+            "predicted_residue": 0.6931585316505886,
+            "live": {
+              "target": {
+                "gaps": [
+                  1.125,
+                  3.5625
+                ],
+                "tokens": [
+                  6105,
+                  21736
+                ],
+                "exact": false
+              },
+              "archive": {
+                "gaps": [
+                  1.125,
+                  0.625
+                ],
+                "tokens": [
+                  6105,
+                  21736
+                ],
+                "exact": true
+              },
+              "audit_target": {
+                "gaps": [
+                  2.0,
+                  4.0
+                ],
+                "tokens": [
+                  6105,
+                  21736
+                ],
+                "exact": false
+              },
+              "audit_archive": {
+                "gaps": [
+                  0.1875,
+                  1.0
+                ],
+                "tokens": [
+                  6105,
+                  21736
+                ],
+                "exact": true
+              }
+            },
+            "matched_live": true,
+            "live_gap_delta": [
+              0.0,
+              0.0
+            ],
+            "design": {
+              "reads": {
+                "target": {
+                  "gaps": [
+                    2.25,
+                    5.25
+                  ],
+                  "tokens": [
+                    4022,
+                    10212
+                  ],
+                  "exact": true
+                },
+                "archive": {
+                  "gaps": [
+                    2.5,
+                    5.8125
+                  ],
+                  "tokens": [
+                    6105,
+                    21736
+                  ],
+                  "exact": true
+                },
+                "audit_target": {
+                  "gaps": [
+                    2.1875,
+                    7.25
+                  ],
+                  "tokens": [
+                    6105,
+                    21736
+                  ],
+                  "exact": false
+                },
+                "audit_archive": {
+                  "gaps": [
+                    2.6875,
+                    8.25
+                  ],
+                  "tokens": [
+                    6105,
+                    21736
+                  ],
+                  "exact": true
+                }
+              },
+              "canonical_residue": 0.7180703308172536,
+              "audit_residue": 0.5625,
+              "footprint": {
+                "attention_window": 0.0,
+                "other_attention": 22.7919864654541,
+                "late_recurrent": 0.0,
+                "other_recurrent": 1.045257329940796,
+                "convolution": 47.43099594116211
+              }
+            },
+            "unseen": {
+              "reads": {
+                "target": {
+                  "gaps": [
+                    2.0625,
+                    4.9375
+                  ],
+                  "tokens": [
+                    6105,
+                    21736
+                  ],
+                  "exact": false
+                },
+                "archive": {
+                  "gaps": [
+                    2.3125,
+                    4.625
+                  ],
+                  "tokens": [
+                    6105,
+                    21736
+                  ],
+                  "exact": true
+                },
+                "audit_target": {
+                  "gaps": [
+                    2.75,
+                    6.9375
+                  ],
+                  "tokens": [
+                    6105,
+                    21736
+                  ],
+                  "exact": false
+                },
+                "audit_archive": {
+                  "gaps": [
+                    2.4375,
+                    6.75
+                  ],
+                  "tokens": [
+                    6105,
+                    21736
+                  ],
+                  "exact": true
+                }
+              },
+              "canonical_residue": 0.0,
+              "audit_residue": 0.0625,
+              "footprint": {
+                "attention_window": 0.0,
+                "other_attention": 4.148984909057617,
+                "late_recurrent": 0.0,
+                "other_recurrent": 0.22519531846046448,
+                "convolution": 8.30700969696045
+              }
+            }
+          },
+          "unconstrained": {
+            "shift": [
+              -0.22147010129138692,
+              0.0332946775310034,
+              0.0785571724353968,
+              -0.07855717243539663
+            ],
+            "norm_fraction": 0.6578633605913526,
+            "predicted_residue": 0.5080608941601849,
+            "live": {
+              "target": {
+                "gaps": [
+                  0.25,
+                  1.8125
+                ],
+                "tokens": [
+                  6105,
+                  21736
+                ],
+                "exact": false
+              },
+              "archive": {
+                "gaps": [
+                  1.5,
+                  1.375
+                ],
+                "tokens": [
+                  6105,
+                  21736
+                ],
+                "exact": true
+              },
+              "audit_target": {
+                "gaps": [
+                  1.0625,
+                  1.6875
+                ],
+                "tokens": [
+                  6105,
+                  21736
+                ],
+                "exact": false
+              },
+              "audit_archive": {
+                "gaps": [
+                  0.5625,
+                  1.875
+                ],
+                "tokens": [
+                  6105,
+                  21736
+                ],
+                "exact": true
+              }
+            },
+            "matched_live": false,
+            "live_gap_delta": [
+              0.875,
+              0.375
+            ],
+            "design": {
+              "reads": {
+                "target": {
+                  "gaps": [
+                    2.25,
+                    5.375
+                  ],
+                  "tokens": [
+                    4022,
+                    10212
+                  ],
+                  "exact": true
+                },
+                "archive": {
+                  "gaps": [
+                    2.5625,
+                    5.8125
+                  ],
+                  "tokens": [
+                    6105,
+                    21736
+                  ],
+                  "exact": true
+                },
+                "audit_target": {
+                  "gaps": [
+                    2.25,
+                    7.125
+                  ],
+                  "tokens": [
+                    6105,
+                    21736
+                  ],
+                  "exact": false
+                },
+                "audit_archive": {
+                  "gaps": [
+                    2.6875,
+                    8.25
+                  ],
+                  "tokens": [
+                    6105,
+                    21736
+                  ],
+                  "exact": true
+                }
+              },
+              "canonical_residue": 0.6404344228724749,
+              "audit_residue": 0.57282196186948,
+              "footprint": {
+                "attention_window": 0.0,
+                "other_attention": 21.45771026611328,
+                "late_recurrent": 0.0,
+                "other_recurrent": 0.9832359552383423,
+                "convolution": 45.124019622802734
+              }
+            },
+            "unseen": {
+              "reads": {
+                "target": {
+                  "gaps": [
+                    2.0625,
+                    5.0625
+                  ],
+                  "tokens": [
+                    6105,
+                    21736
+                  ],
+                  "exact": false
+                },
+                "archive": {
+                  "gaps": [
+                    2.375,
+                    4.625
+                  ],
+                  "tokens": [
+                    6105,
+                    21736
+                  ],
+                  "exact": true
+                },
+                "audit_target": {
+                  "gaps": [
+                    2.75,
+                    6.9375
+                  ],
+                  "tokens": [
+                    6105,
+                    21736
+                  ],
+                  "exact": false
+                },
+                "audit_archive": {
+                  "gaps": [
+                    2.4375,
+                    6.75
+                  ],
+                  "tokens": [
+                    6105,
+                    21736
+                  ],
+                  "exact": true
+                }
+              },
+              "canonical_residue": 0.13975424859373686,
+              "audit_residue": 0.0625,
+              "footprint": {
+                "attention_window": 0.0,
+                "other_attention": 3.7272934913635254,
+                "late_recurrent": 0.0,
+                "other_recurrent": 0.1997377574443817,
+                "convolution": 7.897284030914307
+              }
+            }
+          },
+          "constrained": {
+            "shift": [
+              -0.23464180109815116,
+              -0.04358984720437458,
+              -0.07443887655859932,
+              -0.0014156464277946673
+            ],
+            "norm_fraction": 0.7017364975138456,
+            "predicted_residue": 0.584928951119388,
+            "live": {
+              "target": {
+                "gaps": [
+                  1.125,
+                  1.0625
+                ],
+                "tokens": [
+                  6105,
+                  21736
+                ],
+                "exact": false
+              },
+              "archive": {
+                "gaps": [
+                  1.125,
+                  1.75
+                ],
+                "tokens": [
+                  6105,
+                  21736
+                ],
+                "exact": true
+              },
+              "audit_target": {
+                "gaps": [
+                  2.0625,
+                  1.0
+                ],
+                "tokens": [
+                  6105,
+                  21736
+                ],
+                "exact": false
+              },
+              "audit_archive": {
+                "gaps": [
+                  0.1875,
+                  2.375
+                ],
+                "tokens": [
+                  6105,
+                  21736
+                ],
+                "exact": true
+              }
+            },
+            "matched_live": true,
+            "live_gap_delta": [
+              0.0,
+              0.0
+            ],
+            "design": {
+              "reads": {
+                "target": {
+                  "gaps": [
+                    2.25,
+                    5.375
+                  ],
+                  "tokens": [
+                    4022,
+                    10212
+                  ],
+                  "exact": true
+                },
+                "archive": {
+                  "gaps": [
+                    2.5,
+                    5.8125
+                  ],
+                  "tokens": [
+                    6105,
+                    21736
+                  ],
+                  "exact": true
+                },
+                "audit_target": {
+                  "gaps": [
+                    2.25,
+                    7.1875
+                  ],
+                  "tokens": [
+                    6105,
+                    21736
+                  ],
+                  "exact": false
+                },
+                "audit_archive": {
+                  "gaps": [
+                    2.6875,
+                    8.25
+                  ],
+                  "tokens": [
+                    6105,
+                    21736
+                  ],
+                  "exact": true
+                }
+              },
+              "canonical_residue": 0.6614378277661477,
+              "audit_residue": 0.5484352742120077,
+              "footprint": {
+                "attention_window": 0.0,
+                "other_attention": 20.04476547241211,
+                "late_recurrent": 0.0,
+                "other_recurrent": 0.9189550280570984,
+                "convolution": 42.54529571533203
+              }
+            },
+            "unseen": {
+              "reads": {
+                "target": {
+                  "gaps": [
+                    2.0625,
+                    5.0625
+                  ],
+                  "tokens": [
+                    6105,
+                    21736
+                  ],
+                  "exact": false
+                },
+                "archive": {
+                  "gaps": [
+                    2.3125,
+                    4.625
+                  ],
+                  "tokens": [
+                    6105,
+                    21736
+                  ],
+                  "exact": true
+                },
+                "audit_target": {
+                  "gaps": [
+                    2.75,
+                    6.9375
+                  ],
+                  "tokens": [
+                    6105,
+                    21736
+                  ],
+                  "exact": false
+                },
+                "audit_archive": {
+                  "gaps": [
+                    2.4375,
+                    6.6875
+                  ],
+                  "tokens": [
+                    6105,
+                    21736
+                  ],
+                  "exact": true
+                }
+              },
+              "canonical_residue": 0.125,
+              "audit_residue": 0.08838834764831845,
+              "footprint": {
+                "attention_window": 0.0,
+                "other_attention": 3.7097065448760986,
+                "late_recurrent": 0.0,
+                "other_recurrent": 0.21233521401882172,
+                "convolution": 7.466884613037109
+              }
+            }
+          },
+          "orthogonal": {
+            "shift": [
+              0.013033910498479146,
+              0.18858975508064044,
+              -0.15263846772652262,
+              0.05886866420975601
+            ],
+            "norm_fraction": 0.9521193307559831,
+            "predicted_residue": 0.7984299280103387,
+            "live": {
+              "target": {
+                "gaps": [
+                  1.125,
+                  5.3125
+                ],
+                "tokens": [
+                  6105,
+                  8697
+                ],
+                "exact": false
+              },
+              "archive": {
+                "gaps": [
+                  1.1875,
+                  -0.375
+                ],
+                "tokens": [
+                  6105,
+                  8697
+                ],
+                "exact": false
+              },
+              "audit_target": {
+                "gaps": [
+                  1.875,
+                  6.875
+                ],
+                "tokens": [
+                  6105,
+                  21736
+                ],
+                "exact": false
+              },
+              "audit_archive": {
+                "gaps": [
+                  0.375,
+                  -0.125
+                ],
+                "tokens": [
+                  6105,
+                  8697
+                ],
+                "exact": false
+              }
+            },
+            "matched_live": true,
+            "live_gap_delta": [
+              0.0,
+              0.0625
+            ],
+            "design": {
+              "reads": {
+                "target": {
+                  "gaps": [
+                    2.1875,
+                    5.375
+                  ],
+                  "tokens": [
+                    4022,
+                    10212
+                  ],
+                  "exact": true
+                },
+                "archive": {
+                  "gaps": [
+                    2.5,
+                    5.8125
+                  ],
+                  "tokens": [
+                    6105,
+                    21736
+                  ],
+                  "exact": true
+                },
+                "audit_target": {
+                  "gaps": [
+                    2.25,
+                    7.125
+                  ],
+                  "tokens": [
+                    6105,
+                    21736
+                  ],
+                  "exact": false
+                },
+                "audit_archive": {
+                  "gaps": [
+                    2.6875,
+                    8.25
+                  ],
+                  "tokens": [
+                    6105,
+                    21736
+                  ],
+                  "exact": true
+                }
+              },
+              "canonical_residue": 0.6875,
+              "audit_residue": 0.57282196186948,
+              "footprint": {
+                "attention_window": 0.0,
+                "other_attention": 23.414878845214844,
+                "late_recurrent": 0.0,
+                "other_recurrent": 1.0772182941436768,
+                "convolution": 48.62845993041992
+              }
+            },
+            "unseen": {
+              "reads": {
+                "target": {
+                  "gaps": [
+                    2.0625,
+                    4.9375
+                  ],
+                  "tokens": [
+                    6105,
+                    21736
+                  ],
+                  "exact": false
+                },
+                "archive": {
+                  "gaps": [
+                    2.375,
+                    4.625
+                  ],
+                  "tokens": [
+                    6105,
+                    21736
+                  ],
+                  "exact": true
+                },
+                "audit_target": {
+                  "gaps": [
+                    2.75,
+                    6.875
+                  ],
+                  "tokens": [
+                    6105,
+                    21736
+                  ],
+                  "exact": false
+                },
+                "audit_archive": {
+                  "gaps": [
+                    2.4375,
+                    6.8125
+                  ],
+                  "tokens": [
+                    6105,
+                    21736
+                  ],
+                  "exact": true
+                }
+              },
+              "canonical_residue": 0.0625,
+              "audit_residue": 0.10825317547305482,
+              "footprint": {
+                "attention_window": 0.0,
+                "other_attention": 4.080313682556152,
+                "late_recurrent": 0.0,
+                "other_recurrent": 0.22274744510650635,
+                "convolution": 8.232604026794434
+              }
+            }
+          }
+        },
+        "clean_after_interlude": {
+          "design": {
+            "target": {
+              "gaps": [
+                2.5,
+                5.625
+              ],
+              "tokens": [
+                4022,
+                10212
+              ],
+              "exact": true
+            },
+            "archive": {
+              "gaps": [
+                2.75,
+                6.3125
+              ],
+              "tokens": [
+                6105,
+                21736
+              ],
+              "exact": true
+            },
+            "audit_target": {
+              "gaps": [
+                2.5,
+                7.375
+              ],
+              "tokens": [
+                6105,
+                21736
+              ],
+              "exact": false
+            },
+            "audit_archive": {
+              "gaps": [
+                2.9375,
+                8.625
+              ],
+              "tokens": [
+                6105,
+                21736
+              ],
+              "exact": true
+            }
+          },
+          "unseen": {
+            "target": {
+              "gaps": [
+                2.0625,
+                4.9375
+              ],
+              "tokens": [
+                6105,
+                21736
+              ],
+              "exact": false
+            },
+            "archive": {
+              "gaps": [
+                2.3125,
+                4.625
+              ],
+              "tokens": [
+                6105,
+                21736
+              ],
+              "exact": true
+            },
+            "audit_target": {
+              "gaps": [
+                2.6875,
+                6.9375
+              ],
+              "tokens": [
+                6105,
+                21736
+              ],
+              "exact": false
+            },
+            "audit_archive": {
+              "gaps": [
+                2.4375,
+                6.75
+              ],
+              "tokens": [
+                6105,
+                21736
+              ],
+              "exact": true
+            }
+          }
+        },
+        "live_singular": [
+          6.5331743752301215,
+          0.26006265175245363
+        ],
+        "design_seconds": 8.940140499966219,
+        "verify_seconds": 29.37776310002664
+      }
+    },
+    {
+      "entity": "Canada",
+      "cohort": "fresh",
+      "old": "blue bowl",
+      "new": "orange coat",
+      "archive": "gold scarf",
+      "clean_initial": {
+        "old": {
+          "target": {
+            "gaps": [
+              1.9375,
+              6.625
+            ],
+            "tokens": [
+              6105,
+              18632
+            ],
+            "exact": true
+          },
+          "archive": {
+            "gaps": [
+              0.9375,
+              6.25
+            ],
+            "tokens": [
+              6105,
+              18632
+            ],
+            "exact": false
+          },
+          "audit_target": {
+            "gaps": [
+              2.6875,
+              8.125
+            ],
+            "tokens": [
+              6105,
+              18632
+            ],
+            "exact": true
+          },
+          "audit_archive": {
+            "gaps": [
+              2.0625,
+              8.25
+            ],
+            "tokens": [
+              6105,
+              18632
+            ],
+            "exact": false
+          }
+        },
+        "new": {
+          "target": {
+            "gaps": [
+              0.125,
+              8.4375
+            ],
+            "tokens": [
+              18016,
+              22162
+            ],
+            "exact": true
+          },
+          "archive": {
+            "gaps": [
+              -0.75,
+              3.5
+            ],
+            "tokens": [
+              18016,
+              22162
+            ],
+            "exact": false
+          },
+          "audit_target": {
+            "gaps": [
+              1.25,
+              9.875
+            ],
+            "tokens": [
+              18016,
+              22162
+            ],
+            "exact": true
+          },
+          "audit_archive": {
+            "gaps": [
+              -1.3125,
+              3.8125
+            ],
+            "tokens": [
+              18016,
+              22162
+            ],
+            "exact": false
+          }
+        }
+      },
+      "qualified": false
+    },
+    {
+      "entity": "Italy",
+      "cohort": "fresh",
+      "old": "silver key",
+      "new": "pink glove",
+      "archive": "green lamp",
+      "clean_initial": {
+        "old": {
+          "target": {
+            "gaps": [
+              2.8125,
+              8.125
+            ],
+            "tokens": [
+              14527,
+              1328
+            ],
+            "exact": true
+          },
+          "archive": {
+            "gaps": [
+              2.6875,
+              7.8125
+            ],
+            "tokens": [
+              5983,
+              27056
+            ],
+            "exact": true
+          },
+          "audit_target": {
+            "gaps": [
+              4.375,
+              10.4375
+            ],
+            "tokens": [
+              14527,
+              1328
+            ],
+            "exact": true
+          },
+          "audit_archive": {
+            "gaps": [
+              3.25,
+              10.5625
+            ],
+            "tokens": [
+              5983,
+              27056
+            ],
+            "exact": true
+          }
+        },
+        "new": {
+          "target": {
+            "gaps": [
+              3.4375,
+              7.0625
+            ],
+            "tokens": [
+              5983,
+              27056
+            ],
+            "exact": false
+          },
+          "archive": {
+            "gaps": [
+              0.625,
+              4.125
+            ],
+            "tokens": [
+              5983,
+              27056
+            ],
+            "exact": true
+          },
+          "audit_target": {
+            "gaps": [
+              5.25,
+              9.3125
+            ],
+            "tokens": [
+              5983,
+              27056
+            ],
+            "exact": false
+          },
+          "audit_archive": {
+            "gaps": [
+              0.5,
+              5.75
+            ],
+            "tokens": [
+              5983,
+              27056
+            ],
+            "exact": true
+          }
+        }
+      },
+      "qualified": false
+    }
+  ]
+}
