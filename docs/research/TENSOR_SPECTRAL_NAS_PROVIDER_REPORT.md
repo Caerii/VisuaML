@@ -219,6 +219,18 @@ is reducing the number of candidate groups that reach verification,
 with held-out tests for candidates that the screen might discard.
 [Native evaluation throughput](RECALL_EVALUATION_THROUGHPUT.md)
 
+On eight held-out facts, the fixed group found all three cases with an
+audited valid edit in 81.67 seconds of charged stages. Halving found all
+three in 169.09 seconds, and the two short screens each missed one. The
+screening policies first paid to prepare every group.
+[Shortlist comparison and native audit](QWEN_RECALL_SHORTLIST_RESULTS.md)
+
+The next experiment measures whether a response-aware low-rank fit can
+avoid that preparation and improve native recall at a matched edit norm.
+Independent prompts will test semantic generalization and old recall.
+A separate prospective experiment will test which probes distinguish
+mechanisms most efficiently. [Scientist-guided protocol](FUNCTIONAL_DISCOVERY_NEXT_PHASE.md)
+
 The desired end state is a library whose entries earn reuse: a mechanism
 measured in one system predicts a useful, verifiable action in another,
 and the full ledger shows whether we saved compute or avoided damage.
