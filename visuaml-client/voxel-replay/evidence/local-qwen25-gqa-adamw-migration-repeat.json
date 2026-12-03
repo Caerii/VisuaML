@@ -1,0 +1,91 @@
+{
+  "checkpoint": "C:\\Users\\locke\\.cache\\huggingface\\hub\\models--Qwen--Qwen2.5-0.5B\\snapshots\\060db6499f32faf8b98477b0a26969ef7d8b9987",
+  "torch": "2.11.0+cpu",
+  "transformers": "5.5.4",
+  "dtype": "float32",
+  "device": "cpu",
+  "heads": 14,
+  "kv_heads": 2,
+  "layer": 0,
+  "warmup_steps": 2,
+  "post_rewrite_steps": 3,
+  "adamw": {
+    "lr": 0.0001,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-05,
+    "weight_decay": 0.1
+  },
+  "train": [
+    "The small bird landed on the",
+    "A glass of water was placed on the"
+  ],
+  "heldout": [
+    "The scientist wrote the result in a",
+    "A bicycle was leaning against the"
+  ],
+  "warmup_loss": [
+    3.8079845905303955,
+    3.365731716156006
+  ],
+  "traces": [
+    {
+      "step": 0,
+      "max_heldout_logit_gap": {
+        "migrated": 1.811981201171875e-05,
+        "state_only": 1.811981201171875e-05,
+        "reset": 1.811981201171875e-05
+      },
+      "migrated_parameter_gap": 2.9802322387695312e-08,
+      "training_loss": {
+        "native": 3.045112133026123,
+        "migrated": 3.0451102256774902,
+        "state_only": 3.0451102256774902,
+        "reset": 3.0451102256774902
+      }
+    },
+    {
+      "step": 1,
+      "max_heldout_logit_gap": {
+        "migrated": 2.002716064453125e-05,
+        "state_only": 0.11061668395996094,
+        "reset": 0.43604111671447754
+      },
+      "migrated_parameter_gap": 5.960464477539063e-08,
+      "training_loss": {
+        "native": 2.7819509506225586,
+        "migrated": 2.7819502353668213,
+        "state_only": 2.7463366985321045,
+        "reset": 2.7157914638519287
+      }
+    },
+    {
+      "step": 2,
+      "max_heldout_logit_gap": {
+        "migrated": 2.4557113647460938e-05,
+        "state_only": 0.1842641830444336,
+        "reset": 0.7642230987548828
+      },
+      "migrated_parameter_gap": 5.960464477539063e-08,
+      "training_loss": {
+        "native": 2.570284366607666,
+        "migrated": 2.570284843444824,
+        "state_only": 2.5015909671783447,
+        "reset": 2.3336596488952637
+      }
+    },
+    {
+      "step": 3,
+      "max_heldout_logit_gap": {
+        "migrated": 3.0517578125e-05,
+        "state_only": 0.24041461944580078,
+        "reset": 1.3679609298706055
+      },
+      "migrated_parameter_gap": 8.940696716308594e-08,
+      "training_loss": {}
+    }
+  ],
+  "source_sha256": "561df470f0539a12c09e8a0319bf8066a18d4540d56bbee47b63a53cf367deba"
+}
