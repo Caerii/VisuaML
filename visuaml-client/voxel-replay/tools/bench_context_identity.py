@@ -60,6 +60,12 @@ def run(checkpoint):
                     queries = model.encode(key, projected)
                     corrected = logits(model, source, queries[0], torch.zeros_like(source.recurrent[0])).argmax(-1)
                     counts[f"oracle_projection_{scale}_both_exact"] += int(corrected.eq(labels[0]).all())
+                    normalized = (noisy_chart * direction).sum(-1, keepdim=True).sign() * direction
+                    queries = model.encode(key, normalized)
+                    normalized_read = logits(model, source, queries[0], torch.zeros_like(source.recurrent[0])).argmax(-1)
+                    counts[f"normalized_{scale}_both_exact"] += int(normalized_read.eq(labels[0]).all())
+                    counts[f"normalized_{scale}_fail_without_sign_flip"] += int(
+                        not flipped and not normalized_read.eq(labels[0]).all())
     return {"checkpoint_sha256": sha256(checkpoint.read_bytes()).hexdigest(),
             "source_sha256": sha256(Path(__file__).read_bytes()).hexdigest(), "results": results,
             "scope": "two equal keys, distinct labels, opposing synthetic scope directions"}
