@@ -1,0 +1,3512 @@
+{
+  "checkpoint": "C:\\Users\\locke\\.cache\\huggingface\\hub\\models--Qwen--Qwen3.5-0.8B-Base\\snapshots\\dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68",
+  "torch": "2.11.0+cpu",
+  "transformers": "5.5.4",
+  "device": "cpu",
+  "references": [
+    [
+      "Water freezes at",
+      " zero degrees Celsius under normal pressure."
+    ],
+    [
+      "The sky is blue because",
+      " air scatters shorter wavelengths of sunlight more strongly."
+    ],
+    [
+      "To sort a list in Python, use",
+      " the sorted function or the list sort method."
+    ],
+    [
+      "A rectangle has",
+      " four sides and four right angles."
+    ]
+  ],
+  "fit_guards": [
+    [
+      "Fresh grass is usually",
+      " green",
+      " blue",
+      "fit"
+    ],
+    [
+      "On a clear day the sky is",
+      " blue",
+      " green",
+      "fit"
+    ],
+    [
+      "A ripe strawberry is usually",
+      " red",
+      " blue",
+      "fit"
+    ],
+    [
+      "The opposite of hot is",
+      " cold",
+      " warm",
+      "fit"
+    ],
+    [
+      "A dog is an",
+      " animal",
+      " object",
+      "fit"
+    ],
+    [
+      "The number after four is",
+      " five",
+      " six",
+      "fit"
+    ],
+    [
+      "Two plus two equals",
+      " four",
+      " five",
+      "fit"
+    ],
+    [
+      "A triangle has",
+      " three",
+      " four",
+      "fit"
+    ]
+  ],
+  "basis_details": [
+    {
+      "layer": 8,
+      "rank": 32,
+      "forward_gaps": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "layer": 16,
+      "rank": 32,
+      "forward_gaps": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "prior_sha256": "07691b318cd93f7e8f6e359d0d9abc04306f2327ac44986e28f72499e76dacd4",
+  "source_sha256": "b6c4b734067680c8105345832534fe3aa4ffb0e01389d787469dedf916956943",
+  "fixture_sha256": "19beb78faba4f5bd72706496cd71fb36570994e0265fabc3ae7e871298c9a08e",
+  "generation_tokens": 8,
+  "rows": [
+    {
+      "case": 0,
+      "layer": 16,
+      "matched_raw_dose": 0.006533203125000001,
+      "target_reproduction_abs_errors": [
+        0.0,
+        0.0
+      ],
+      "source_gradient_forward_gap": 0.0,
+      "guards": [
+        {
+          "prompt": "Water freezes at",
+          "reference_tokens": [
+            6942,
+            11995,
+            59275,
+            1172,
+            4472,
+            7035,
+            13
+          ],
+          "baseline_generated_ids": [
+            393,
+            15,
+            24094,
+            41868,
+            1088,
+            88396,
+            90,
+            34
+          ],
+          "baseline_generated_text": " $0^\\circ \\mathrm{C",
+          "arms": {
+            "projected": {
+              "token_tv": [
+                0.007181118053546209,
+                0.004376632514747498,
+                0.002093570024683363,
+                0.0072421678272787315,
+                0.00934261296244296,
+                0.007605412259580115,
+                0.007640903887961351
+              ],
+              "mean_token_tv": 0.006497488218605747,
+              "reference_token_nll_change": [
+                0.08215692466927482,
+                -0.004027589141529869,
+                0.0004920567343159182,
+                -0.00037378060183890227,
+                0.03704318733573686,
+                -0.03260843399293423,
+                -0.006537646500172356
+              ],
+              "reference_total_nll_change": 0.07614471850285225,
+              "generated_ids": [
+                393,
+                15,
+                24094,
+                41868,
+                1088,
+                88396,
+                90,
+                34
+              ],
+              "generated_text": " $0^\\circ \\mathrm{C",
+              "same_greedy_tokens": 8,
+              "identical_greedy": true
+            },
+            "matched_raw": {
+              "token_tv": [
+                0.005069528390551334,
+                0.0039815171308961485,
+                0.005055891549470733,
+                0.01248748712090778,
+                0.010019716937849773,
+                0.005272882005240676,
+                0.01067922921171974
+              ],
+              "mean_token_tv": 0.007509464620948027,
+              "reference_token_nll_change": [
+                0.11823432476906248,
+                0.004191166732226484,
+                0.003775125909803223,
+                -0.08711649148091549,
+                0.037141755766856965,
+                -0.052752268155062065,
+                -0.007810447615849703
+              ],
+              "reference_total_nll_change": 0.015663165926121894,
+              "generated_ids": [
+                393,
+                15,
+                24094,
+                41868,
+                1088,
+                88396,
+                90,
+                34
+              ],
+              "generated_text": " $0^\\circ \\mathrm{C",
+              "same_greedy_tokens": 8,
+              "identical_greedy": true
+            },
+            "sham": {
+              "token_tv": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mean_token_tv": 0.0,
+              "reference_token_nll_change": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "reference_total_nll_change": 0.0,
+              "generated_ids": [
+                393,
+                15,
+                24094,
+                41868,
+                1088,
+                88396,
+                90,
+                34
+              ],
+              "generated_text": " $0^\\circ \\mathrm{C",
+              "same_greedy_tokens": 8,
+              "identical_greedy": true
+            }
+          }
+        },
+        {
+          "prompt": "The sky is blue because",
+          "reference_tokens": [
+            3594,
+            1100,
+            9872,
+            22602,
+            89661,
+            314,
+            37728,
+            777,
+            16025,
+            13
+          ],
+          "baseline_generated_ids": [
+            314,
+            279,
+            69377,
+            314,
+            37728,
+            539,
+            279,
+            33470
+          ],
+          "baseline_generated_text": " of the scattering of sunlight by the molecules",
+          "arms": {
+            "projected": {
+              "token_tv": [
+                0.007135708504348579,
+                0.0151937180752497,
+                2.5817420992199255e-05,
+                0.020028942553567037,
+                0.011504013686101355,
+                0.0049986479070560095,
+                0.003387144540560538,
+                0.0067150500947466525,
+                0.009771167239389353,
+                0.0024952249060287658
+              ],
+              "mean_token_tv": 0.008125543492804019,
+              "reference_token_nll_change": [
+                0.012621131365748717,
+                -0.07891701100935133,
+                -2.580132392873756e-05,
+                0.03891420927725531,
+                -0.033828284162129574,
+                0.007554679861943248,
+                0.017990513133608665,
+                -0.0028462680699667953,
+                -0.008891559502726132,
+                -0.0064244926976864125
+              ],
+              "reference_total_nll_change": -0.05385288312723305,
+              "generated_ids": [
+                314,
+                279,
+                69377,
+                314,
+                37728,
+                539,
+                279,
+                33470
+              ],
+              "generated_text": " of the scattering of sunlight by the molecules",
+              "same_greedy_tokens": 8,
+              "identical_greedy": true
+            },
+            "matched_raw": {
+              "token_tv": [
+                0.01022235530300176,
+                0.003084975483293457,
+                5.179865447906788e-06,
+                0.021381006774323415,
+                0.005799654974322649,
+                0.006191117558741611,
+                0.002636041502022195,
+                0.011700371770637773,
+                0.008436954202536928,
+                0.002120984941043963
+              ],
+              "mean_token_tv": 0.007157864237537166,
+              "reference_token_nll_change": [
+                0.020727718143254137,
+                0.01640630234229956,
+                -7.641240991456137e-07,
+                -0.04144506872443565,
+                0.010349263559289223,
+                -0.004668569506715514,
+                0.013617141316011327,
+                -0.015077821022284388,
+                0.007639576905907219,
+                0.0006777498204275645
+              ],
+              "reference_total_nll_change": 0.008225528709654333,
+              "generated_ids": [
+                314,
+                279,
+                69377,
+                314,
+                37728,
+                539,
+                279,
+                33470
+              ],
+              "generated_text": " of the scattering of sunlight by the molecules",
+              "same_greedy_tokens": 8,
+              "identical_greedy": true
+            },
+            "sham": {
+              "token_tv": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mean_token_tv": 0.0,
+              "reference_token_nll_change": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "reference_total_nll_change": 0.0,
+              "generated_ids": [
+                314,
+                279,
+                69377,
+                314,
+                37728,
+                539,
+                279,
+                33470
+              ],
+              "generated_text": " of the scattering of sunlight by the molecules",
+              "same_greedy_tokens": 8,
+              "identical_greedy": true
+            }
+          }
+        },
+        {
+          "prompt": "To sort a list in Python, use",
+          "reference_tokens": [
+            279,
+            10300,
+            709,
+            466,
+            279,
+            1103,
+            3269,
+            1654,
+            13
+          ],
+          "baseline_generated_ids": [
+            279,
+            1510,
+            27379,
+            52434,
+            709,
+            440,
+            264,
+            2446
+          ],
+          "baseline_generated_text": " the `sorted()` function with a custom",
+          "arms": {
+            "projected": {
+              "token_tv": [
+                0.005076424835485223,
+                0.004603053047768309,
+                0.012012231850289686,
+                0.01667556141264373,
+                0.023668460380693312,
+                0.01350165729409225,
+                0.004615397032868151,
+                0.005926509607283712,
+                0.007343720874444346
+              ],
+              "mean_token_tv": 0.010380335148396525,
+              "reference_token_nll_change": [
+                -0.0025852971987041506,
+                0.04037162563936825,
+                -0.047669212779871906,
+                -0.04379820455723049,
+                -0.021166187324100916,
+                0.05474572706367731,
+                -0.021921251925768104,
+                0.0023180115058029083,
+                -0.0020922233736259954
+              ],
+              "reference_total_nll_change": -0.0417970129504531,
+              "generated_ids": [
+                279,
+                1510,
+                27379,
+                52434,
+                709,
+                440,
+                264,
+                2446
+              ],
+              "generated_text": " the `sorted()` function with a custom",
+              "same_greedy_tokens": 8,
+              "identical_greedy": true
+            },
+            "matched_raw": {
+              "token_tv": [
+                0.005294486629328739,
+                0.01809677386412412,
+                0.004534378956511664,
+                0.02405742799624138,
+                0.027134820124519166,
+                0.018463316102564308,
+                0.006371350236836994,
+                0.007961824348030831,
+                0.011346340287157967
+              ],
+              "mean_token_tv": 0.013695635393923909,
+              "reference_token_nll_change": [
+                -0.006426710138138281,
+                0.0286327779568607,
+                -0.01907276646952427,
+                0.03138285996696677,
+                -0.02587263789205574,
+                0.024371344046429932,
+                0.019881739158651435,
+                0.0025937822786532005,
+                0.005283320206740272
+              ],
+              "reference_total_nll_change": 0.06077370911458402,
+              "generated_ids": [
+                279,
+                1510,
+                27379,
+                52434,
+                709,
+                440,
+                264,
+                2446
+              ],
+              "generated_text": " the `sorted()` function with a custom",
+              "same_greedy_tokens": 8,
+              "identical_greedy": true
+            },
+            "sham": {
+              "token_tv": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mean_token_tv": 0.0,
+              "reference_token_nll_change": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "reference_total_nll_change": 0.0,
+              "generated_ids": [
+                279,
+                1510,
+                27379,
+                52434,
+                709,
+                440,
+                264,
+                2446
+              ],
+              "generated_text": " the `sorted()` function with a custom",
+              "same_greedy_tokens": 8,
+              "identical_greedy": true
+            }
+          }
+        },
+        {
+          "prompt": "A rectangle has",
+          "reference_tokens": [
+            2943,
+            10744,
+            321,
+            2943,
+            1245,
+            25111,
+            13
+          ],
+          "baseline_generated_ids": [
+            264,
+            2984,
+            314,
+            220,
+            16,
+            15,
+            9666,
+            321
+          ],
+          "baseline_generated_text": " a length of 10 cm and",
+          "arms": {
+            "projected": {
+              "token_tv": [
+                0.0041066497026953095,
+                0.008361585115962479,
+                0.011962051117139931,
+                0.015279023922667346,
+                0.012616795821272115,
+                0.0003594683293912263,
+                0.010948920925754555
+              ],
+              "mean_token_tv": 0.009090642133554708,
+              "reference_token_nll_change": [
+                0.063174355414926,
+                0.007481185904749332,
+                -0.028800882017804508,
+                0.004629637977746626,
+                0.02472865499372423,
+                0.00035503349153221536,
+                -0.012762291036380102
+              ],
+              "reference_total_nll_change": 0.05880569472849379,
+              "generated_ids": [
+                264,
+                2984,
+                314,
+                220,
+                16,
+                15,
+                9666,
+                321
+              ],
+              "generated_text": " a length of 10 cm and",
+              "same_greedy_tokens": 8,
+              "identical_greedy": true
+            },
+            "matched_raw": {
+              "token_tv": [
+                0.004571388100877315,
+                0.012386415664239044,
+                0.015241624595306221,
+                0.023965915897261464,
+                0.020685486960659964,
+                0.00014463038548429434,
+                0.002513759178283641
+              ],
+              "mean_token_tv": 0.011358460111730279,
+              "reference_token_nll_change": [
+                -0.0029312848129414704,
+                0.006792643494099582,
+                -0.05858351867799616,
+                0.02097547697079838,
+                -0.03509713430224215,
+                0.00011140677863230586,
+                -4.54295426955964e-05
+              ],
+              "reference_total_nll_change": -0.06877784009234511,
+              "generated_ids": [
+                264,
+                2984,
+                314,
+                220,
+                16,
+                15,
+                9666,
+                321
+              ],
+              "generated_text": " a length of 10 cm and",
+              "same_greedy_tokens": 8,
+              "identical_greedy": true
+            },
+            "sham": {
+              "token_tv": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mean_token_tv": 0.0,
+              "reference_token_nll_change": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "reference_total_nll_change": 0.0,
+              "generated_ids": [
+                264,
+                2984,
+                314,
+                220,
+                16,
+                15,
+                9666,
+                321
+              ],
+              "generated_text": " a length of 10 cm and",
+              "same_greedy_tokens": 8,
+              "identical_greedy": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "case": 1,
+      "layer": 16,
+      "matched_raw_dose": 0.006201171875,
+      "target_reproduction_abs_errors": [
+        0.0,
+        0.0
+      ],
+      "source_gradient_forward_gap": 0.0,
+      "guards": [
+        {
+          "prompt": "Water freezes at",
+          "reference_tokens": [
+            6942,
+            11995,
+            59275,
+            1172,
+            4472,
+            7035,
+            13
+          ],
+          "baseline_generated_ids": [
+            393,
+            15,
+            24094,
+            41868,
+            1088,
+            88396,
+            90,
+            34
+          ],
+          "baseline_generated_text": " $0^\\circ \\mathrm{C",
+          "arms": {
+            "projected": {
+              "token_tv": [
+                0.010331473345998703,
+                0.006164032850110718,
+                0.0028760177935079987,
+                0.012091327028294427,
+                0.004039803889195636,
+                0.0014262221873353742,
+                0.009162713904633319
+              ],
+              "mean_token_tv": 0.006584512999868025,
+              "reference_token_nll_change": [
+                -0.08596341744182556,
+                0.006817328276328055,
+                -0.0028696762605586595,
+                -0.13242720034251576,
+                -0.007581578280342338,
+                0.0018172988127083123,
+                -0.0017678140515131613
+              ],
+              "reference_total_nll_change": -0.2219750592877191,
+              "generated_ids": [
+                393,
+                15,
+                24094,
+                41868,
+                1088,
+                88396,
+                90,
+                34
+              ],
+              "generated_text": " $0^\\circ \\mathrm{C",
+              "same_greedy_tokens": 8,
+              "identical_greedy": true
+            },
+            "matched_raw": {
+              "token_tv": [
+                0.015271302086512882,
+                0.00906337184241854,
+                0.0037340882714335744,
+                0.01871926166136213,
+                0.012588591910759296,
+                0.004897569335502585,
+                0.012722274087753567
+              ],
+              "mean_token_tv": 0.010999494170820369,
+              "reference_token_nll_change": [
+                -0.011984292876638492,
+                0.009935616078921516,
+                -0.003805326528045702,
+                -0.02641929180369651,
+                -0.06631275299085093,
+                0.005079653172654908,
+                -0.006890259106486163
+              ],
+              "reference_total_nll_change": -0.10039665405414137,
+              "generated_ids": [
+                220,
+                15,
+                29922,
+                321,
+                85895,
+                506,
+                220,
+                16
+              ],
+              "generated_text": " 0\u00b0C and boils at 1",
+              "same_greedy_tokens": 1,
+              "identical_greedy": false
+            },
+            "sham": {
+              "token_tv": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mean_token_tv": 0.0,
+              "reference_token_nll_change": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "reference_total_nll_change": 0.0,
+              "generated_ids": [
+                393,
+                15,
+                24094,
+                41868,
+                1088,
+                88396,
+                90,
+                34
+              ],
+              "generated_text": " $0^\\circ \\mathrm{C",
+              "same_greedy_tokens": 8,
+              "identical_greedy": true
+            }
+          }
+        },
+        {
+          "prompt": "The sky is blue because",
+          "reference_tokens": [
+            3594,
+            1100,
+            9872,
+            22602,
+            89661,
+            314,
+            37728,
+            777,
+            16025,
+            13
+          ],
+          "baseline_generated_ids": [
+            314,
+            279,
+            69377,
+            314,
+            37728,
+            539,
+            279,
+            33470
+          ],
+          "baseline_generated_text": " of the scattering of sunlight by the molecules",
+          "arms": {
+            "projected": {
+              "token_tv": [
+                0.004046863428100067,
+                0.004271065976963162,
+                1.5058185395094203e-05,
+                0.01704208038578317,
+                0.009119723002094885,
+                0.0028147789918029154,
+                0.004299753105062292,
+                0.0084272557880935,
+                0.011641427451355739,
+                0.008569585857465496
+              ],
+              "mean_token_tv": 0.007024759217211632,
+              "reference_token_nll_change": [
+                0.016639627763534115,
+                -0.0024133799946444157,
+                1.3512041998663257e-05,
+                0.03211724236985636,
+                0.02627989871325931,
+                0.0007199416353244059,
+                0.025809872012385604,
+                0.0008226657452430342,
+                -0.04140038399497614,
+                0.02318279187615313
+              ],
+              "reference_total_nll_change": 0.08177178816813406,
+              "generated_ids": [
+                314,
+                279,
+                69377,
+                314,
+                37728,
+                539,
+                279,
+                33470
+              ],
+              "generated_text": " of the scattering of sunlight by the molecules",
+              "same_greedy_tokens": 8,
+              "identical_greedy": true
+            },
+            "matched_raw": {
+              "token_tv": [
+                0.005064390670603465,
+                0.011132779577252143,
+                1.6761712030781206e-05,
+                0.0074251196003381785,
+                0.005085272152821779,
+                0.0039512326015646885,
+                0.005641221616368991,
+                0.018842485428844837,
+                0.0084805785104418,
+                0.005576236533589553
+              ],
+              "mean_token_tv": 0.007121607840385622,
+              "reference_token_nll_change": [
+                0.0002576337845603405,
+                -0.03463147847102288,
+                -1.659003724945458e-05,
+                0.006992805497679111,
+                0.0017633062440414182,
+                -0.0008890798743853012,
+                0.014974830795607907,
+                -0.04013949048490484,
+                -0.009322403512662003,
+                -0.017788061101905672
+              ],
+              "reference_total_nll_change": -0.07879852716024137,
+              "generated_ids": [
+                314,
+                279,
+                69377,
+                314,
+                37728,
+                539,
+                279,
+                33470
+              ],
+              "generated_text": " of the scattering of sunlight by the molecules",
+              "same_greedy_tokens": 8,
+              "identical_greedy": true
+            },
+            "sham": {
+              "token_tv": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mean_token_tv": 0.0,
+              "reference_token_nll_change": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "reference_total_nll_change": 0.0,
+              "generated_ids": [
+                314,
+                279,
+                69377,
+                314,
+                37728,
+                539,
+                279,
+                33470
+              ],
+              "generated_text": " of the scattering of sunlight by the molecules",
+              "same_greedy_tokens": 8,
+              "identical_greedy": true
+            }
+          }
+        },
+        {
+          "prompt": "To sort a list in Python, use",
+          "reference_tokens": [
+            279,
+            10300,
+            709,
+            466,
+            279,
+            1103,
+            3269,
+            1654,
+            13
+          ],
+          "baseline_generated_ids": [
+            279,
+            1510,
+            27379,
+            52434,
+            709,
+            440,
+            264,
+            2446
+          ],
+          "baseline_generated_text": " the `sorted()` function with a custom",
+          "arms": {
+            "projected": {
+              "token_tv": [
+                0.003950655403537796,
+                0.012352672009031576,
+                0.005939809045201817,
+                0.019400360273915417,
+                0.012698979118975032,
+                0.014293679505090202,
+                0.008615064571838908,
+                0.006569258398157582,
+                0.006035766935809961
+              ],
+              "mean_token_tv": 0.009984027251284255,
+              "reference_token_nll_change": [
+                -0.003836598022735227,
+                -0.01574395180414756,
+                0.026167634653515126,
+                -0.036884824076744316,
+                -0.00758114859579162,
+                0.04498559767830157,
+                0.0029812279046455004,
+                -0.006577245574619223,
+                0.0014190226293215036
+              ],
+              "reference_total_nll_change": 0.004929714791745754,
+              "generated_ids": [
+                279,
+                1510,
+                27379,
+                52434,
+                709,
+                440,
+                264,
+                2446
+              ],
+              "generated_text": " the `sorted()` function with a custom",
+              "same_greedy_tokens": 8,
+              "identical_greedy": true
+            },
+            "matched_raw": {
+              "token_tv": [
+                0.004460310424131333,
+                0.027871338370931916,
+                0.01050308714216486,
+                0.03500585646818374,
+                0.03310360717500571,
+                0.02637429228300026,
+                0.019855343001438496,
+                0.011752507647643363,
+                0.020429928318005955
+              ],
+              "mean_token_tv": 0.02103958564783396,
+              "reference_token_nll_change": [
+                0.0001715949681641571,
+                -0.005889590995038496,
+                0.04510115141457427,
+                0.048639327781372366,
+                -0.007041135055781189,
+                0.012293005198078522,
+                -0.02341341984017653,
+                0.0034683186459971427,
+                -0.016722993941717446
+              ],
+              "reference_total_nll_change": 0.056606258175472796,
+              "generated_ids": [
+                279,
+                1510,
+                27379,
+                52434,
+                709,
+                440,
+                264,
+                2446
+              ],
+              "generated_text": " the `sorted()` function with a custom",
+              "same_greedy_tokens": 8,
+              "identical_greedy": true
+            },
+            "sham": {
+              "token_tv": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mean_token_tv": 0.0,
+              "reference_token_nll_change": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "reference_total_nll_change": 0.0,
+              "generated_ids": [
+                279,
+                1510,
+                27379,
+                52434,
+                709,
+                440,
+                264,
+                2446
+              ],
+              "generated_text": " the `sorted()` function with a custom",
+              "same_greedy_tokens": 8,
+              "identical_greedy": true
+            }
+          }
+        },
+        {
+          "prompt": "A rectangle has",
+          "reference_tokens": [
+            2943,
+            10744,
+            321,
+            2943,
+            1245,
+            25111,
+            13
+          ],
+          "baseline_generated_ids": [
+            264,
+            2984,
+            314,
+            220,
+            16,
+            15,
+            9666,
+            321
+          ],
+          "baseline_generated_text": " a length of 10 cm and",
+          "arms": {
+            "projected": {
+              "token_tv": [
+                0.006281715448322752,
+                0.021346898264578425,
+                0.02095091384017896,
+                0.04200108473844723,
+                0.02313871193311018,
+                0.0006369104916913233,
+                0.008953357975887768
+              ],
+              "mean_token_tv": 0.017615656098888093,
+              "reference_token_nll_change": [
+                0.03819595873161319,
+                0.0238968689689133,
+                -0.032703675501181806,
+                -0.01928491523965037,
+                0.036279291978742245,
+                -0.000612450899281294,
+                -0.008178733676798111
+              ],
+              "reference_total_nll_change": 0.03759234436235715,
+              "generated_ids": [
+                264,
+                2984,
+                314,
+                220,
+                16,
+                15,
+                9666,
+                321
+              ],
+              "generated_text": " a length of 10 cm and",
+              "same_greedy_tokens": 8,
+              "identical_greedy": true
+            },
+            "matched_raw": {
+              "token_tv": [
+                0.0029061771766451124,
+                0.014627053809348076,
+                0.021389595899766366,
+                0.052491758021208486,
+                0.030133421741967637,
+                0.00038417129746768703,
+                0.02149266924062494
+              ],
+              "mean_token_tv": 0.020489263883861186,
+              "reference_token_nll_change": [
+                0.015068062284753658,
+                -0.0044729090393018645,
+                -0.08165690933300995,
+                -0.01444309987670378,
+                0.057140692971878515,
+                -0.0003674511006015683,
+                -0.025088129511669388
+              ],
+              "reference_total_nll_change": -0.05381974360465438,
+              "generated_ids": [
+                264,
+                2984,
+                314,
+                220,
+                16,
+                15,
+                9666,
+                321
+              ],
+              "generated_text": " a length of 10 cm and",
+              "same_greedy_tokens": 8,
+              "identical_greedy": true
+            },
+            "sham": {
+              "token_tv": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mean_token_tv": 0.0,
+              "reference_token_nll_change": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "reference_total_nll_change": 0.0,
+              "generated_ids": [
+                264,
+                2984,
+                314,
+                220,
+                16,
+                15,
+                9666,
+                321
+              ],
+              "generated_text": " a length of 10 cm and",
+              "same_greedy_tokens": 8,
+              "identical_greedy": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "case": 2,
+      "layer": 8,
+      "matched_raw_dose": 0.00990234375,
+      "target_reproduction_abs_errors": [
+        0.0,
+        0.0
+      ],
+      "source_gradient_forward_gap": 0.0,
+      "guards": [
+        {
+          "prompt": "Water freezes at",
+          "reference_tokens": [
+            6942,
+            11995,
+            59275,
+            1172,
+            4472,
+            7035,
+            13
+          ],
+          "baseline_generated_ids": [
+            393,
+            15,
+            24094,
+            41868,
+            1088,
+            88396,
+            90,
+            34
+          ],
+          "baseline_generated_text": " $0^\\circ \\mathrm{C",
+          "arms": {
+            "projected": {
+              "token_tv": [
+                0.002801988520074876,
+                0.0013304963622449337,
+                0.000544616892988151,
+                0.004815671755629776,
+                0.0006361995189907099,
+                0.00013174782051025814,
+                0.0024005305598969844
+              ],
+              "mean_token_tv": 0.0018087502043336698,
+              "reference_token_nll_change": [
+                -0.011867623162821417,
+                0.0014767665771105581,
+                -0.00041916673713979224,
+                -0.03929987914900934,
+                -0.0025919980011999133,
+                0.0008681193039112856,
+                0.0024847222694083237
+              ],
+              "reference_total_nll_change": -0.0493490588997403,
+              "generated_ids": [
+                393,
+                15,
+                24094,
+                41868,
+                1088,
+                88396,
+                90,
+                34
+              ],
+              "generated_text": " $0^\\circ \\mathrm{C",
+              "same_greedy_tokens": 8,
+              "identical_greedy": true
+            },
+            "matched_raw": {
+              "token_tv": [
+                0.004922165921931517,
+                0.0015267004889284621,
+                0.0010141437851458029,
+                0.007264135263591444,
+                0.0012459080238244888,
+                0.0005882017328795086,
+                0.003956191297544502
+              ],
+              "mean_token_tv": 0.0029310637876922463,
+              "reference_token_nll_change": [
+                -0.011719980564929067,
+                0.001605826813330144,
+                -0.0009016891003782723,
+                -0.056253934141395234,
+                -0.005449766481727902,
+                0.002479770871816722,
+                0.004159091019335814
+              ],
+              "reference_total_nll_change": -0.0660806815839478,
+              "generated_ids": [
+                393,
+                15,
+                24094,
+                41868,
+                1088,
+                88396,
+                90,
+                34
+              ],
+              "generated_text": " $0^\\circ \\mathrm{C",
+              "same_greedy_tokens": 8,
+              "identical_greedy": true
+            },
+            "sham": {
+              "token_tv": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mean_token_tv": 0.0,
+              "reference_token_nll_change": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "reference_total_nll_change": 0.0,
+              "generated_ids": [
+                393,
+                15,
+                24094,
+                41868,
+                1088,
+                88396,
+                90,
+                34
+              ],
+              "generated_text": " $0^\\circ \\mathrm{C",
+              "same_greedy_tokens": 8,
+              "identical_greedy": true
+            }
+          }
+        },
+        {
+          "prompt": "The sky is blue because",
+          "reference_tokens": [
+            3594,
+            1100,
+            9872,
+            22602,
+            89661,
+            314,
+            37728,
+            777,
+            16025,
+            13
+          ],
+          "baseline_generated_ids": [
+            314,
+            279,
+            69377,
+            314,
+            37728,
+            539,
+            279,
+            33470
+          ],
+          "baseline_generated_text": " of the scattering of sunlight by the molecules",
+          "arms": {
+            "projected": {
+              "token_tv": [
+                0.018393672400286158,
+                0.0035878422469870132,
+                1.9235753614864585e-05,
+                0.006439344370995236,
+                0.02161962166878445,
+                0.009042338879315078,
+                0.0017265459167966582,
+                0.006265901684678186,
+                0.010313745973528498,
+                0.012855552534747659
+              ],
+              "mean_token_tv": 0.00902638014297338,
+              "reference_token_nll_change": [
+                -0.004824229562815141,
+                -0.03504193858288662,
+                -1.912076855835516e-05,
+                -0.0001566899402175581,
+                0.03258032226222918,
+                0.013656845990722033,
+                -0.01624198672709909,
+                -0.0034833738812842796,
+                -0.03126364923117819,
+                -0.024494941384172186
+              ],
+              "reference_total_nll_change": -0.06928876182526021,
+              "generated_ids": [
+                314,
+                279,
+                69377,
+                314,
+                37728,
+                539,
+                279,
+                33470
+              ],
+              "generated_text": " of the scattering of sunlight by the molecules",
+              "same_greedy_tokens": 8,
+              "identical_greedy": true
+            },
+            "matched_raw": {
+              "token_tv": [
+                0.027494092200504854,
+                0.005473065204742284,
+                1.851368011933416e-05,
+                0.013277380935493986,
+                0.03746718753780855,
+                0.013233872299555999,
+                0.0019501281089773555,
+                0.010993656535244136,
+                0.014440619119755293,
+                0.00908135577219019
+              ],
+              "mean_token_tv": 0.013342987139439197,
+              "reference_token_nll_change": [
+                0.0030424152583701236,
+                -0.051582004950282645,
+                -1.7306431537532515e-05,
+                -0.01794270074539228,
+                0.05040310268410164,
+                0.019491021857292512,
+                -0.025684252531633867,
+                -0.017430157681942227,
+                -0.04405747937972104,
+                -0.02204200251290267
+              ],
+              "reference_total_nll_change": -0.10581936443364799,
+              "generated_ids": [
+                314,
+                279,
+                69377,
+                314,
+                37728,
+                539,
+                279,
+                33470
+              ],
+              "generated_text": " of the scattering of sunlight by the molecules",
+              "same_greedy_tokens": 8,
+              "identical_greedy": true
+            },
+            "sham": {
+              "token_tv": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mean_token_tv": 0.0,
+              "reference_token_nll_change": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "reference_total_nll_change": 0.0,
+              "generated_ids": [
+                314,
+                279,
+                69377,
+                314,
+                37728,
+                539,
+                279,
+                33470
+              ],
+              "generated_text": " of the scattering of sunlight by the molecules",
+              "same_greedy_tokens": 8,
+              "identical_greedy": true
+            }
+          }
+        },
+        {
+          "prompt": "To sort a list in Python, use",
+          "reference_tokens": [
+            279,
+            10300,
+            709,
+            466,
+            279,
+            1103,
+            3269,
+            1654,
+            13
+          ],
+          "baseline_generated_ids": [
+            279,
+            1510,
+            27379,
+            52434,
+            709,
+            440,
+            264,
+            2446
+          ],
+          "baseline_generated_text": " the `sorted()` function with a custom",
+          "arms": {
+            "projected": {
+              "token_tv": [
+                0.0032757448046904615,
+                0.0007718029072097426,
+                0.0020657762670953403,
+                0.019246349143330132,
+                0.008501088719667458,
+                0.010115407997618377,
+                0.007800930993030413,
+                0.006183142708020256,
+                0.005627065333767393
+              ],
+              "mean_token_tv": 0.007065256541603286,
+              "reference_token_nll_change": [
+                0.00435124726655467,
+                -0.00023508610270761565,
+                0.009189372265703266,
+                0.11342474918622791,
+                0.0007421934685587495,
+                0.019273801668392654,
+                0.03116244798825729,
+                0.00653712270616405,
+                0.00514123077484871
+              ],
+              "reference_total_nll_change": 0.1895870792219997,
+              "generated_ids": [
+                279,
+                1510,
+                27379,
+                52434,
+                709,
+                440,
+                264,
+                2446
+              ],
+              "generated_text": " the `sorted()` function with a custom",
+              "same_greedy_tokens": 8,
+              "identical_greedy": true
+            },
+            "matched_raw": {
+              "token_tv": [
+                0.0028260589240321414,
+                0.004036038905449968,
+                0.0003841886352905668,
+                0.03411624879635386,
+                0.01840411667776329,
+                0.01141251897301289,
+                0.009462052025208608,
+                0.010375882071083193,
+                0.01267456328255213
+              ],
+              "mean_token_tv": 0.011521296476749628,
+              "reference_token_nll_change": [
+                -0.002576411300452275,
+                0.02966767177193219,
+                0.0015363603860965025,
+                0.21378569045390083,
+                -0.011471766425194763,
+                0.010407343039911865,
+                -0.038657911639857545,
+                0.01226955370260946,
+                0.013722472436201255
+              ],
+              "reference_total_nll_change": 0.22868300242514752,
+              "generated_ids": [
+                279,
+                1510,
+                27379,
+                52434,
+                709,
+                440,
+                264,
+                2446
+              ],
+              "generated_text": " the `sorted()` function with a custom",
+              "same_greedy_tokens": 8,
+              "identical_greedy": true
+            },
+            "sham": {
+              "token_tv": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mean_token_tv": 0.0,
+              "reference_token_nll_change": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "reference_total_nll_change": 0.0,
+              "generated_ids": [
+                279,
+                1510,
+                27379,
+                52434,
+                709,
+                440,
+                264,
+                2446
+              ],
+              "generated_text": " the `sorted()` function with a custom",
+              "same_greedy_tokens": 8,
+              "identical_greedy": true
+            }
+          }
+        },
+        {
+          "prompt": "A rectangle has",
+          "reference_tokens": [
+            2943,
+            10744,
+            321,
+            2943,
+            1245,
+            25111,
+            13
+          ],
+          "baseline_generated_ids": [
+            264,
+            2984,
+            314,
+            220,
+            16,
+            15,
+            9666,
+            321
+          ],
+          "baseline_generated_text": " a length of 10 cm and",
+          "arms": {
+            "projected": {
+              "token_tv": [
+                0.0010190346942183465,
+                0.0012394626914504641,
+                0.001648522666557298,
+                0.00375456370497878,
+                0.0033499474619271517,
+                4.326087654327857e-05,
+                0.0006552192845757442
+              ],
+              "mean_token_tv": 0.0016728587686072947,
+              "reference_token_nll_change": [
+                -0.004706635569343476,
+                -0.0003487492780636092,
+                -0.0003346296930266668,
+                0.0018644086119903314,
+                0.007749829279243392,
+                4.2856396785705825e-05,
+                -0.000840623568583776
+              ],
+              "reference_total_nll_change": 0.0034264561790019014,
+              "generated_ids": [
+                264,
+                2984,
+                314,
+                220,
+                16,
+                15,
+                9666,
+                321
+              ],
+              "generated_text": " a length of 10 cm and",
+              "same_greedy_tokens": 8,
+              "identical_greedy": true
+            },
+            "matched_raw": {
+              "token_tv": [
+                0.0019721492427110083,
+                0.0020962924428414953,
+                0.001959445121168175,
+                0.005222995214796262,
+                0.0014723958090676872,
+                9.001241279816094e-06,
+                0.0005707786142230827
+              ],
+              "mean_token_tv": 0.0019004368122982182,
+              "reference_token_nll_change": [
+                -0.0068203105689930155,
+                0.002167844511150041,
+                -0.01650308986997029,
+                -0.013068958003495501,
+                0.00206411543584073,
+                6.220806997192518e-06,
+                0.0005549183496255106
+              ],
+              "reference_total_nll_change": -0.03159925933884533,
+              "generated_ids": [
+                264,
+                2984,
+                314,
+                220,
+                16,
+                15,
+                9666,
+                321
+              ],
+              "generated_text": " a length of 10 cm and",
+              "same_greedy_tokens": 8,
+              "identical_greedy": true
+            },
+            "sham": {
+              "token_tv": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mean_token_tv": 0.0,
+              "reference_token_nll_change": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "reference_total_nll_change": 0.0,
+              "generated_ids": [
+                264,
+                2984,
+                314,
+                220,
+                16,
+                15,
+                9666,
+                321
+              ],
+              "generated_text": " a length of 10 cm and",
+              "same_greedy_tokens": 8,
+              "identical_greedy": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "case": 2,
+      "layer": 16,
+      "matched_raw_dose": 0.006552734375000001,
+      "target_reproduction_abs_errors": [
+        0.0,
+        0.0
+      ],
+      "source_gradient_forward_gap": 0.0,
+      "guards": [
+        {
+          "prompt": "Water freezes at",
+          "reference_tokens": [
+            6942,
+            11995,
+            59275,
+            1172,
+            4472,
+            7035,
+            13
+          ],
+          "baseline_generated_ids": [
+            393,
+            15,
+            24094,
+            41868,
+            1088,
+            88396,
+            90,
+            34
+          ],
+          "baseline_generated_text": " $0^\\circ \\mathrm{C",
+          "arms": {
+            "projected": {
+              "token_tv": [
+                0.012862097810763525,
+                0.0022984558896425983,
+                0.009057056621993336,
+                0.01169749018573408,
+                0.011943342993508438,
+                0.0028137191573116074,
+                0.009573852998119067
+              ],
+              "mean_token_tv": 0.008606573665296094,
+              "reference_token_nll_change": [
+                -0.07244801048070304,
+                0.0004103885108883709,
+                0.007791436379511338,
+                0.030619126516389095,
+                -0.04157384947834153,
+                -0.01345838371767849,
+                0.011526680887815777
+              ],
+              "reference_total_nll_change": -0.07713261138211848,
+              "generated_ids": [
+                393,
+                15,
+                24094,
+                41868,
+                1088,
+                88396,
+                90,
+                34
+              ],
+              "generated_text": " $0^\\circ \\mathrm{C",
+              "same_greedy_tokens": 8,
+              "identical_greedy": true
+            },
+            "matched_raw": {
+              "token_tv": [
+                0.0172837735187216,
+                0.004787671282775771,
+                0.008227796624665685,
+                0.011448035344387406,
+                0.009344205451889116,
+                0.002942137399103602,
+                0.012482420030392233
+              ],
+              "mean_token_tv": 0.009502291378847916,
+              "reference_token_nll_change": [
+                -0.07253112068591161,
+                -0.0038733934909786216,
+                0.0063593335833709574,
+                0.009524047749101427,
+                -0.02417186102365787,
+                -0.001924328330928926,
+                0.013941949075437443
+              ],
+              "reference_total_nll_change": -0.0726753731235672,
+              "generated_ids": [
+                393,
+                15,
+                24094,
+                41868,
+                1088,
+                88396,
+                90,
+                34
+              ],
+              "generated_text": " $0^\\circ \\mathrm{C",
+              "same_greedy_tokens": 8,
+              "identical_greedy": true
+            },
+            "sham": {
+              "token_tv": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mean_token_tv": 0.0,
+              "reference_token_nll_change": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "reference_total_nll_change": 0.0,
+              "generated_ids": [
+                393,
+                15,
+                24094,
+                41868,
+                1088,
+                88396,
+                90,
+                34
+              ],
+              "generated_text": " $0^\\circ \\mathrm{C",
+              "same_greedy_tokens": 8,
+              "identical_greedy": true
+            }
+          }
+        },
+        {
+          "prompt": "The sky is blue because",
+          "reference_tokens": [
+            3594,
+            1100,
+            9872,
+            22602,
+            89661,
+            314,
+            37728,
+            777,
+            16025,
+            13
+          ],
+          "baseline_generated_ids": [
+            314,
+            279,
+            69377,
+            314,
+            37728,
+            539,
+            279,
+            33470
+          ],
+          "baseline_generated_text": " of the scattering of sunlight by the molecules",
+          "arms": {
+            "projected": {
+              "token_tv": [
+                0.00441505547658,
+                0.004138581290916079,
+                3.818485986243614e-05,
+                0.011513451135393179,
+                0.003655098379973634,
+                0.008756426491052256,
+                0.007740743355955545,
+                0.008109132679206066,
+                0.03163182281138624,
+                0.00837982498994064
+              ],
+              "mean_token_tv": 0.008837832147026606,
+              "reference_token_nll_change": [
+                -0.006707101896036072,
+                0.06025879400638079,
+                3.819822842064679e-05,
+                0.0006038972423115796,
+                0.009349802295800513,
+                0.011882764980383653,
+                -0.030594075423750144,
+                -3.367904263540389e-05,
+                -0.10627711518628602,
+                0.015165252136404295
+              ],
+              "reference_total_nll_change": -0.04631326265900616,
+              "generated_ids": [
+                314,
+                279,
+                69377,
+                314,
+                37728,
+                539,
+                279,
+                33470
+              ],
+              "generated_text": " of the scattering of sunlight by the molecules",
+              "same_greedy_tokens": 8,
+              "identical_greedy": true
+            },
+            "matched_raw": {
+              "token_tv": [
+                0.0059302009308395505,
+                0.0025752059068648815,
+                1.231403478442377e-05,
+                0.012301559214317194,
+                0.005756500916071134,
+                0.013659840684229211,
+                0.014797825087661216,
+                0.006593955651874163,
+                0.04516202901833686,
+                0.008731679031180908
+              ],
+              "mean_token_tv": 0.011552111047615953,
+              "reference_token_nll_change": [
+                -0.005652823237806803,
+                0.09039233620146181,
+                8.731049997168184e-06,
+                7.898345810852803e-05,
+                -0.0118260879791523,
+                0.01815868405175286,
+                -0.04475651487484855,
+                0.000740601606882052,
+                -0.1362065553012477,
+                0.016229325277143047
+              ],
+              "reference_total_nll_change": -0.07283331974770989,
+              "generated_ids": [
+                314,
+                279,
+                69377,
+                314,
+                37728,
+                539,
+                279,
+                33470
+              ],
+              "generated_text": " of the scattering of sunlight by the molecules",
+              "same_greedy_tokens": 8,
+              "identical_greedy": true
+            },
+            "sham": {
+              "token_tv": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mean_token_tv": 0.0,
+              "reference_token_nll_change": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "reference_total_nll_change": 0.0,
+              "generated_ids": [
+                314,
+                279,
+                69377,
+                314,
+                37728,
+                539,
+                279,
+                33470
+              ],
+              "generated_text": " of the scattering of sunlight by the molecules",
+              "same_greedy_tokens": 8,
+              "identical_greedy": true
+            }
+          }
+        },
+        {
+          "prompt": "To sort a list in Python, use",
+          "reference_tokens": [
+            279,
+            10300,
+            709,
+            466,
+            279,
+            1103,
+            3269,
+            1654,
+            13
+          ],
+          "baseline_generated_ids": [
+            279,
+            1510,
+            27379,
+            52434,
+            709,
+            440,
+            264,
+            2446
+          ],
+          "baseline_generated_text": " the `sorted()` function with a custom",
+          "arms": {
+            "projected": {
+              "token_tv": [
+                0.005149925252441566,
+                0.005644493542310314,
+                0.004917933203764977,
+                0.02018978738003899,
+                0.021360408650046226,
+                0.01432858616260609,
+                0.0026778340260030374,
+                0.00876661145832949,
+                0.013030907031678581
+              ],
+              "mean_token_tv": 0.01067405407857992,
+              "reference_token_nll_change": [
+                0.0008470121462309521,
+                0.016181178269451646,
+                0.0208734697438826,
+                -0.06816210160233638,
+                -0.011458846779653142,
+                -0.03502291054867657,
+                0.07644452859410578,
+                -0.010220983640207293,
+                -0.008049485476892188
+              ],
+              "reference_total_nll_change": -0.018568139294094593,
+              "generated_ids": [
+                279,
+                1510,
+                27379,
+                52434,
+                709,
+                440,
+                264,
+                2446
+              ],
+              "generated_text": " the `sorted()` function with a custom",
+              "same_greedy_tokens": 8,
+              "identical_greedy": true
+            },
+            "matched_raw": {
+              "token_tv": [
+                0.0044670583270775156,
+                0.012873972096307192,
+                0.006600325342492193,
+                0.026865069636917382,
+                0.018821800901469142,
+                0.022222895419126382,
+                0.016718205191641734,
+                0.0047770491490312945,
+                0.015835651598318883
+              ],
+              "mean_token_tv": 0.014353558629153523,
+              "reference_token_nll_change": [
+                0.003935525141923524,
+                0.005684277255681103,
+                0.027931831978140975,
+                -0.03574605374978912,
+                -0.02071527032903797,
+                -0.017536372381030674,
+                0.015470982055450833,
+                -0.001667399924275642,
+                -0.012076667374040978
+              ],
+              "reference_total_nll_change": -0.03471914732697795,
+              "generated_ids": [
+                279,
+                1510,
+                27379,
+                52434,
+                709,
+                440,
+                264,
+                2446
+              ],
+              "generated_text": " the `sorted()` function with a custom",
+              "same_greedy_tokens": 8,
+              "identical_greedy": true
+            },
+            "sham": {
+              "token_tv": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mean_token_tv": 0.0,
+              "reference_token_nll_change": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "reference_total_nll_change": 0.0,
+              "generated_ids": [
+                279,
+                1510,
+                27379,
+                52434,
+                709,
+                440,
+                264,
+                2446
+              ],
+              "generated_text": " the `sorted()` function with a custom",
+              "same_greedy_tokens": 8,
+              "identical_greedy": true
+            }
+          }
+        },
+        {
+          "prompt": "A rectangle has",
+          "reference_tokens": [
+            2943,
+            10744,
+            321,
+            2943,
+            1245,
+            25111,
+            13
+          ],
+          "baseline_generated_ids": [
+            264,
+            2984,
+            314,
+            220,
+            16,
+            15,
+            9666,
+            321
+          ],
+          "baseline_generated_text": " a length of 10 cm and",
+          "arms": {
+            "projected": {
+              "token_tv": [
+                0.005836121419391202,
+                0.029950174294186446,
+                0.017920652783232578,
+                0.05852954481292355,
+                0.01875679819625591,
+                0.0004787977915837468,
+                0.01103215392979567
+              ],
+              "mean_token_tv": 0.0203577490324813,
+              "reference_token_nll_change": [
+                -0.024892502417216633,
+                0.05223127427481222,
+                0.005341580944841162,
+                0.09695581779518059,
+                0.02422552046716575,
+                0.0004357286450197822,
+                0.014379982402077718
+              ],
+              "reference_total_nll_change": 0.1686774021118806,
+              "generated_ids": [
+                264,
+                2984,
+                314,
+                220,
+                16,
+                15,
+                9666,
+                321
+              ],
+              "generated_text": " a length of 10 cm and",
+              "same_greedy_tokens": 8,
+              "identical_greedy": true
+            },
+            "matched_raw": {
+              "token_tv": [
+                0.004313876504499812,
+                0.02911646325556283,
+                0.019967336790343737,
+                0.0650722336321416,
+                0.034425846906432106,
+                0.00031908361713805724,
+                0.008519738746014534
+              ],
+              "mean_token_tv": 0.02310493992173324,
+              "reference_token_nll_change": [
+                -0.011650700859678231,
+                0.04938792147312332,
+                0.015470943037023233,
+                0.09775888963053192,
+                0.07466026027290351,
+                0.0002820554672454383,
+                0.009628335927100495
+              ],
+              "reference_total_nll_change": 0.2355377049482497,
+              "generated_ids": [
+                264,
+                2984,
+                314,
+                220,
+                16,
+                15,
+                9666,
+                321
+              ],
+              "generated_text": " a length of 10 cm and",
+              "same_greedy_tokens": 8,
+              "identical_greedy": true
+            },
+            "sham": {
+              "token_tv": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mean_token_tv": 0.0,
+              "reference_token_nll_change": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "reference_total_nll_change": 0.0,
+              "generated_ids": [
+                264,
+                2984,
+                314,
+                220,
+                16,
+                15,
+                9666,
+                321
+              ],
+              "generated_text": " a length of 10 cm and",
+              "same_greedy_tokens": 8,
+              "identical_greedy": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "case": 3,
+      "layer": 8,
+      "matched_raw_dose": 0.0057226562499999994,
+      "target_reproduction_abs_errors": [
+        0.0,
+        0.0
+      ],
+      "source_gradient_forward_gap": 0.0,
+      "guards": [
+        {
+          "prompt": "Water freezes at",
+          "reference_tokens": [
+            6942,
+            11995,
+            59275,
+            1172,
+            4472,
+            7035,
+            13
+          ],
+          "baseline_generated_ids": [
+            393,
+            15,
+            24094,
+            41868,
+            1088,
+            88396,
+            90,
+            34
+          ],
+          "baseline_generated_text": " $0^\\circ \\mathrm{C",
+          "arms": {
+            "projected": {
+              "token_tv": [
+                0.0042897366042260986,
+                0.0005645578580790932,
+                0.0007612754957312047,
+                0.005511265397693806,
+                0.0012898296505504737,
+                0.0009403819310720621,
+                0.002679985166422461
+              ],
+              "mean_token_tv": 0.0022910045862536,
+              "reference_token_nll_change": [
+                -0.002916402295830345,
+                -0.0003102184780721384,
+                -0.0008279538883151777,
+                -0.0057134106304852494,
+                0.0032913548486823707,
+                -0.00031674563829930946,
+                0.003366627737965866
+              ],
+              "reference_total_nll_change": -0.003426748344353983,
+              "generated_ids": [
+                393,
+                15,
+                24094,
+                41868,
+                1088,
+                88396,
+                90,
+                34
+              ],
+              "generated_text": " $0^\\circ \\mathrm{C",
+              "same_greedy_tokens": 8,
+              "identical_greedy": true
+            },
+            "matched_raw": {
+              "token_tv": [
+                0.0037560040457329455,
+                0.00040337497307866405,
+                0.0004151880495439742,
+                0.006066635589540704,
+                0.0012219988008390045,
+                0.0006861395715687981,
+                0.002545879735270075
+              ],
+              "mean_token_tv": 0.002156460109367738,
+              "reference_token_nll_change": [
+                -0.0006308309421099167,
+                -9.288673638360723e-05,
+                -0.00028172433386157436,
+                -0.003002532200414798,
+                0.0027419559424757267,
+                -0.008043459503430661,
+                0.002866234414699298
+              ],
+              "reference_total_nll_change": -0.006443243359025533,
+              "generated_ids": [
+                393,
+                15,
+                24094,
+                41868,
+                1088,
+                88396,
+                90,
+                34
+              ],
+              "generated_text": " $0^\\circ \\mathrm{C",
+              "same_greedy_tokens": 8,
+              "identical_greedy": true
+            },
+            "sham": {
+              "token_tv": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mean_token_tv": 0.0,
+              "reference_token_nll_change": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "reference_total_nll_change": 0.0,
+              "generated_ids": [
+                393,
+                15,
+                24094,
+                41868,
+                1088,
+                88396,
+                90,
+                34
+              ],
+              "generated_text": " $0^\\circ \\mathrm{C",
+              "same_greedy_tokens": 8,
+              "identical_greedy": true
+            }
+          }
+        },
+        {
+          "prompt": "The sky is blue because",
+          "reference_tokens": [
+            3594,
+            1100,
+            9872,
+            22602,
+            89661,
+            314,
+            37728,
+            777,
+            16025,
+            13
+          ],
+          "baseline_generated_ids": [
+            314,
+            279,
+            69377,
+            314,
+            37728,
+            539,
+            279,
+            33470
+          ],
+          "baseline_generated_text": " of the scattering of sunlight by the molecules",
+          "arms": {
+            "projected": {
+              "token_tv": [
+                0.017451308983018214,
+                0.001667371797875885,
+                5.821137147647089e-06,
+                0.009409159535242982,
+                0.007444544027621797,
+                0.0059241011456121675,
+                0.0050228809039718735,
+                0.005739291632055555,
+                0.004169376342406619,
+                0.0013229182497853636
+              ],
+              "mean_token_tv": 0.005815677375473811,
+              "reference_token_nll_change": [
+                -0.01771667360279272,
+                -0.007032368233684139,
+                -5.694608473156724e-06,
+                -0.01739797266457288,
+                0.017948529297233007,
+                0.008342399909623599,
+                -0.013521210985825594,
+                -0.004515540067299595,
+                0.01257580716498996,
+                -0.005210574468096141
+              ],
+              "reference_total_nll_change": -0.02653329825889766,
+              "generated_ids": [
+                279,
+                16078,
+                1100,
+                9872,
+                22602,
+                54087,
+                86,
+                33705
+              ],
+              "generated_text": " the atmosphere scatters shorter\u2011wavelength",
+              "same_greedy_tokens": 0,
+              "identical_greedy": false
+            },
+            "matched_raw": {
+              "token_tv": [
+                0.020800347962038328,
+                0.0021000883129581233,
+                1.6754095851434072e-05,
+                0.007459848140505317,
+                0.0059858524925789115,
+                0.005744824542401853,
+                0.000926142687574611,
+                0.010075525190199223,
+                0.003483857212984035,
+                0.004617191456809888
+              ],
+              "mean_token_tv": 0.006121043209390172,
+              "reference_token_nll_change": [
+                -0.04900015509152844,
+                -0.043391110617070794,
+                -1.675022593339065e-05,
+                -0.015057281403878187,
+                0.005146694711910094,
+                0.00729486947620267,
+                0.005394869006852154,
+                -0.023901873118030936,
+                0.0061838228597901335,
+                0.0014490736983718833
+              ],
+              "reference_total_nll_change": -0.10589784070331482,
+              "generated_ids": [
+                279,
+                16078,
+                1100,
+                9872,
+                22602,
+                54087,
+                86,
+                33705
+              ],
+              "generated_text": " the atmosphere scatters shorter\u2011wavelength",
+              "same_greedy_tokens": 0,
+              "identical_greedy": false
+            },
+            "sham": {
+              "token_tv": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mean_token_tv": 0.0,
+              "reference_token_nll_change": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "reference_total_nll_change": 0.0,
+              "generated_ids": [
+                314,
+                279,
+                69377,
+                314,
+                37728,
+                539,
+                279,
+                33470
+              ],
+              "generated_text": " of the scattering of sunlight by the molecules",
+              "same_greedy_tokens": 8,
+              "identical_greedy": true
+            }
+          }
+        },
+        {
+          "prompt": "To sort a list in Python, use",
+          "reference_tokens": [
+            279,
+            10300,
+            709,
+            466,
+            279,
+            1103,
+            3269,
+            1654,
+            13
+          ],
+          "baseline_generated_ids": [
+            279,
+            1510,
+            27379,
+            52434,
+            709,
+            440,
+            264,
+            2446
+          ],
+          "baseline_generated_text": " the `sorted()` function with a custom",
+          "arms": {
+            "projected": {
+              "token_tv": [
+                0.0034313808315465286,
+                0.0027119151412132872,
+                0.0016601649502920254,
+                0.023822531219771105,
+                0.013283091372880721,
+                0.005166264735496513,
+                0.009576307614639642,
+                0.007806534350273625,
+                0.00658344092413583
+              ],
+              "mean_token_tv": 0.008226847904472142,
+              "reference_token_nll_change": [
+                -0.003141918216562234,
+                -0.010027482607756877,
+                0.007408257294540643,
+                0.11569780822854536,
+                -0.020617608413992072,
+                0.011986878078389829,
+                0.06102389880213632,
+                -0.0069384171059498345,
+                0.0021144381622805464
+              ],
+              "reference_total_nll_change": 0.15750585422163169,
+              "generated_ids": [
+                279,
+                1510,
+                27379,
+                52434,
+                709,
+                440,
+                264,
+                2446
+              ],
+              "generated_text": " the `sorted()` function with a custom",
+              "same_greedy_tokens": 8,
+              "identical_greedy": true
+            },
+            "matched_raw": {
+              "token_tv": [
+                0.0033171949203305174,
+                0.005818255052765365,
+                0.0017481995698640316,
+                0.016697909988175264,
+                0.010838279936626167,
+                0.010448482220205824,
+                0.009222918734807616,
+                0.003926797131604052,
+                0.004984371938769898
+              ],
+              "mean_token_tv": 0.0074447121659054144,
+              "reference_token_nll_change": [
+                0.0026571582570927843,
+                0.00714812334108661,
+                0.006390935350674809,
+                0.09987840208235976,
+                -0.008063320317787226,
+                0.012095768890223901,
+                0.03648248853839675,
+                -0.002820187011775749,
+                -0.001881979727789751
+              ],
+              "reference_total_nll_change": 0.1518873894024819,
+              "generated_ids": [
+                279,
+                1510,
+                27379,
+                52434,
+                709,
+                440,
+                264,
+                2446
+              ],
+              "generated_text": " the `sorted()` function with a custom",
+              "same_greedy_tokens": 8,
+              "identical_greedy": true
+            },
+            "sham": {
+              "token_tv": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mean_token_tv": 0.0,
+              "reference_token_nll_change": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "reference_total_nll_change": 0.0,
+              "generated_ids": [
+                279,
+                1510,
+                27379,
+                52434,
+                709,
+                440,
+                264,
+                2446
+              ],
+              "generated_text": " the `sorted()` function with a custom",
+              "same_greedy_tokens": 8,
+              "identical_greedy": true
+            }
+          }
+        },
+        {
+          "prompt": "A rectangle has",
+          "reference_tokens": [
+            2943,
+            10744,
+            321,
+            2943,
+            1245,
+            25111,
+            13
+          ],
+          "baseline_generated_ids": [
+            264,
+            2984,
+            314,
+            220,
+            16,
+            15,
+            9666,
+            321
+          ],
+          "baseline_generated_text": " a length of 10 cm and",
+          "arms": {
+            "projected": {
+              "token_tv": [
+                0.0005143365187071829,
+                0.0013680183561524,
+                0.0016463907077609648,
+                0.005135790548520879,
+                0.001757672075896385,
+                5.163148042497542e-05,
+                0.0014459827742367077
+              ],
+              "mean_token_tv": 0.001702831780242785,
+              "reference_token_nll_change": [
+                -0.005532439735199013,
+                0.0011795074129189453,
+                -0.0016656916251531761,
+                -0.010076006703949814,
+                -0.0008044590055169554,
+                -5.012975052598109e-05,
+                0.0019538412224669455
+              ],
+              "reference_total_nll_change": -0.014995378184959048,
+              "generated_ids": [
+                264,
+                2984,
+                314,
+                220,
+                16,
+                15,
+                9666,
+                321
+              ],
+              "generated_text": " a length of 10 cm and",
+              "same_greedy_tokens": 8,
+              "identical_greedy": true
+            },
+            "matched_raw": {
+              "token_tv": [
+                0.001666539667820627,
+                0.0015018947427868279,
+                0.0038221858506546583,
+                0.008367582889426005,
+                0.003426429000963965,
+                9.466231698568214e-05,
+                0.003172156999008181
+              ],
+              "mean_token_tv": 0.0031502073525208492,
+              "reference_token_nll_change": [
+                0.0015800567483639227,
+                -0.0008383341510231901,
+                -0.0019375880729786132,
+                -0.014893910433765978,
+                -0.0030315214534804014,
+                -9.511999654784539e-05,
+                0.004326566560982015
+              ],
+              "reference_total_nll_change": -0.01488985079845009,
+              "generated_ids": [
+                264,
+                2984,
+                314,
+                220,
+                16,
+                15,
+                9666,
+                321
+              ],
+              "generated_text": " a length of 10 cm and",
+              "same_greedy_tokens": 8,
+              "identical_greedy": true
+            },
+            "sham": {
+              "token_tv": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mean_token_tv": 0.0,
+              "reference_token_nll_change": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "reference_total_nll_change": 0.0,
+              "generated_ids": [
+                264,
+                2984,
+                314,
+                220,
+                16,
+                15,
+                9666,
+                321
+              ],
+              "generated_text": " a length of 10 cm and",
+              "same_greedy_tokens": 8,
+              "identical_greedy": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "case": 3,
+      "layer": 16,
+      "matched_raw_dose": 0.005410156249999999,
+      "target_reproduction_abs_errors": [
+        0.0,
+        0.0
+      ],
+      "source_gradient_forward_gap": 0.0,
+      "guards": [
+        {
+          "prompt": "Water freezes at",
+          "reference_tokens": [
+            6942,
+            11995,
+            59275,
+            1172,
+            4472,
+            7035,
+            13
+          ],
+          "baseline_generated_ids": [
+            393,
+            15,
+            24094,
+            41868,
+            1088,
+            88396,
+            90,
+            34
+          ],
+          "baseline_generated_text": " $0^\\circ \\mathrm{C",
+          "arms": {
+            "projected": {
+              "token_tv": [
+                0.009885553997509629,
+                0.0014978462859861613,
+                0.006407205760290669,
+                0.013737307648019951,
+                0.004495852211151016,
+                0.0019526418676430427,
+                0.00778949173130153
+              ],
+              "mean_token_tv": 0.006537985643128857,
+              "reference_token_nll_change": [
+                0.024772681963660226,
+                -0.0008958757969907971,
+                -0.004443971799883442,
+                -0.10799767920709824,
+                0.020030728217861116,
+                -0.005597584965162383,
+                -0.003584679672935298
+              ],
+              "reference_total_nll_change": -0.07771638126054882,
+              "generated_ids": [
+                393,
+                15,
+                24094,
+                41868,
+                1088,
+                88396,
+                90,
+                34
+              ],
+              "generated_text": " $0^\\circ \\mathrm{C",
+              "same_greedy_tokens": 8,
+              "identical_greedy": true
+            },
+            "matched_raw": {
+              "token_tv": [
+                0.006265663679733869,
+                0.006638252362212815,
+                0.003477771766573781,
+                0.012535564354096116,
+                0.01215923885829656,
+                0.004433940109475965,
+                0.007382730435951661
+              ],
+              "mean_token_tv": 0.007556165938048681,
+              "reference_token_nll_change": [
+                -0.06251059757285926,
+                -0.007336688673556108,
+                -0.003237142039992341,
+                -0.14356051925363733,
+                0.0653279959339017,
+                -0.0037615020608705585,
+                0.007961343135376442
+              ],
+              "reference_total_nll_change": -0.14711711053163745,
+              "generated_ids": [
+                393,
+                15,
+                24094,
+                41868,
+                1088,
+                88396,
+                90,
+                34
+              ],
+              "generated_text": " $0^\\circ \\mathrm{C",
+              "same_greedy_tokens": 8,
+              "identical_greedy": true
+            },
+            "sham": {
+              "token_tv": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mean_token_tv": 0.0,
+              "reference_token_nll_change": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "reference_total_nll_change": 0.0,
+              "generated_ids": [
+                393,
+                15,
+                24094,
+                41868,
+                1088,
+                88396,
+                90,
+                34
+              ],
+              "generated_text": " $0^\\circ \\mathrm{C",
+              "same_greedy_tokens": 8,
+              "identical_greedy": true
+            }
+          }
+        },
+        {
+          "prompt": "The sky is blue because",
+          "reference_tokens": [
+            3594,
+            1100,
+            9872,
+            22602,
+            89661,
+            314,
+            37728,
+            777,
+            16025,
+            13
+          ],
+          "baseline_generated_ids": [
+            314,
+            279,
+            69377,
+            314,
+            37728,
+            539,
+            279,
+            33470
+          ],
+          "baseline_generated_text": " of the scattering of sunlight by the molecules",
+          "arms": {
+            "projected": {
+              "token_tv": [
+                0.005876564398130819,
+                0.01087953598992088,
+                1.4909273830663604e-05,
+                0.015048787814201551,
+                0.007090681429128341,
+                0.003930354632933967,
+                0.005325948086977948,
+                0.01326089227126628,
+                0.010541432338347265,
+                0.0030282667075596384
+              ],
+              "mean_token_tv": 0.0074997372942297354,
+              "reference_token_nll_change": [
+                0.012473840037380057,
+                -0.07979113205446176,
+                1.163851960992964e-05,
+                -0.027697441509949794,
+                0.01864909946547577,
+                -0.0023638482214784484,
+                1.7843622708291207e-05,
+                0.01665155424417586,
+                0.006932914269649482,
+                -0.004294853413504107
+              ],
+              "reference_total_nll_change": -0.05941038504039471,
+              "generated_ids": [
+                314,
+                279,
+                69377,
+                314,
+                37728,
+                539,
+                279,
+                33470
+              ],
+              "generated_text": " of the scattering of sunlight by the molecules",
+              "same_greedy_tokens": 8,
+              "identical_greedy": true
+            },
+            "matched_raw": {
+              "token_tv": [
+                0.0051320367338931324,
+                0.0026102143539799834,
+                1.8219906482302205e-05,
+                0.016185657604794238,
+                0.0037056745818223403,
+                0.00562347454652308,
+                0.004021761822976715,
+                0.007850817668630737,
+                0.027461913237128106,
+                0.007017863417845516
+              ],
+              "mean_token_tv": 0.007962763387407614,
+              "reference_token_nll_change": [
+                0.010620397358606759,
+                0.009447956715200156,
+                1.7316604644164837e-05,
+                -0.015715702463149572,
+                0.006640547576286293,
+                0.002875260161203763,
+                -0.03989675635971768,
+                0.0035879317169456026,
+                -0.04075753475331734,
+                0.02425635417520655
+              ],
+              "reference_total_nll_change": -0.0389242292680913,
+              "generated_ids": [
+                314,
+                279,
+                69377,
+                314,
+                37728,
+                539,
+                279,
+                33470
+              ],
+              "generated_text": " of the scattering of sunlight by the molecules",
+              "same_greedy_tokens": 8,
+              "identical_greedy": true
+            },
+            "sham": {
+              "token_tv": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mean_token_tv": 0.0,
+              "reference_token_nll_change": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "reference_total_nll_change": 0.0,
+              "generated_ids": [
+                314,
+                279,
+                69377,
+                314,
+                37728,
+                539,
+                279,
+                33470
+              ],
+              "generated_text": " of the scattering of sunlight by the molecules",
+              "same_greedy_tokens": 8,
+              "identical_greedy": true
+            }
+          }
+        },
+        {
+          "prompt": "To sort a list in Python, use",
+          "reference_tokens": [
+            279,
+            10300,
+            709,
+            466,
+            279,
+            1103,
+            3269,
+            1654,
+            13
+          ],
+          "baseline_generated_ids": [
+            279,
+            1510,
+            27379,
+            52434,
+            709,
+            440,
+            264,
+            2446
+          ],
+          "baseline_generated_text": " the `sorted()` function with a custom",
+          "arms": {
+            "projected": {
+              "token_tv": [
+                0.002968637646549551,
+                0.02461304992733779,
+                0.004846248087019282,
+                0.019556422928265687,
+                0.01299583150495244,
+                0.03017091766602499,
+                0.00895149703076936,
+                0.0035867960584563784,
+                0.010141159046385446
+              ],
+              "mean_token_tv": 0.013092284432862325,
+              "reference_token_nll_change": [
+                -0.003628273623263012,
+                -0.013108121735329714,
+                -0.01948241731171363,
+                -0.05171699486681902,
+                -0.009168501731610879,
+                0.06308464552016879,
+                -0.07033356012084635,
+                -0.000545420922754003,
+                0.00645223731890307
+              ],
+              "reference_total_nll_change": -0.09844640747326475,
+              "generated_ids": [
+                279,
+                1510,
+                27379,
+                52434,
+                709,
+                440,
+                264,
+                2446
+              ],
+              "generated_text": " the `sorted()` function with a custom",
+              "same_greedy_tokens": 8,
+              "identical_greedy": true
+            },
+            "matched_raw": {
+              "token_tv": [
+                0.002442478613199164,
+                0.017541329851552948,
+                0.0014220666995759153,
+                0.016996784686626826,
+                0.013109065641055389,
+                0.019758631162964238,
+                0.006138884790232651,
+                0.0034950969942778723,
+                0.014827263236127326
+              ],
+              "mean_token_tv": 0.010636844630623593,
+              "reference_token_nll_change": [
+                -0.002110301579715923,
+                0.009283522201161798,
+                -0.003002331828082294,
+                0.001175033217370114,
+                -0.012992007716433718,
+                0.041803014925065884,
+                -0.029790331795306102,
+                -0.0016849879097562415,
+                0.014471701774897539
+              ],
+              "reference_total_nll_change": 0.017153311289201056,
+              "generated_ids": [
+                279,
+                1510,
+                27379,
+                52434,
+                709,
+                440,
+                264,
+                2446
+              ],
+              "generated_text": " the `sorted()` function with a custom",
+              "same_greedy_tokens": 8,
+              "identical_greedy": true
+            },
+            "sham": {
+              "token_tv": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mean_token_tv": 0.0,
+              "reference_token_nll_change": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "reference_total_nll_change": 0.0,
+              "generated_ids": [
+                279,
+                1510,
+                27379,
+                52434,
+                709,
+                440,
+                264,
+                2446
+              ],
+              "generated_text": " the `sorted()` function with a custom",
+              "same_greedy_tokens": 8,
+              "identical_greedy": true
+            }
+          }
+        },
+        {
+          "prompt": "A rectangle has",
+          "reference_tokens": [
+            2943,
+            10744,
+            321,
+            2943,
+            1245,
+            25111,
+            13
+          ],
+          "baseline_generated_ids": [
+            264,
+            2984,
+            314,
+            220,
+            16,
+            15,
+            9666,
+            321
+          ],
+          "baseline_generated_text": " a length of 10 cm and",
+          "arms": {
+            "projected": {
+              "token_tv": [
+                0.006060722498167221,
+                0.021785776597706634,
+                0.017678630073565484,
+                0.048195745462760106,
+                0.028643945373415004,
+                0.00020810043427999352,
+                0.013142992495675996
+              ],
+              "mean_token_tv": 0.01938798756222435,
+              "reference_token_nll_change": [
+                0.026685916235853924,
+                -0.0011915844800598485,
+                -0.0067512739708321945,
+                0.0046244935733155135,
+                -0.06044177431596853,
+                0.00020924246990577065,
+                -0.013378583041508518
+              ],
+              "reference_total_nll_change": -0.050243563529293885,
+              "generated_ids": [
+                264,
+                2984,
+                314,
+                220,
+                16,
+                15,
+                9666,
+                321
+              ],
+              "generated_text": " a length of 10 cm and",
+              "same_greedy_tokens": 8,
+              "identical_greedy": true
+            },
+            "matched_raw": {
+              "token_tv": [
+                0.003522198138519117,
+                0.024409988424675323,
+                0.013316036166480971,
+                0.030305443672226533,
+                0.016103445344519535,
+                0.0004508365671940646,
+                0.0073853518750236595
+              ],
+              "mean_token_tv": 0.013641900026948458,
+              "reference_token_nll_change": [
+                -0.03576876938894369,
+                0.005642425626212977,
+                0.03452079749590764,
+                0.008005232332752632,
+                -0.031159546630263324,
+                -0.000423219225336691,
+                0.009413018514514926
+              ],
+              "reference_total_nll_change": -0.009770061275155529,
+              "generated_ids": [
+                264,
+                2984,
+                314,
+                220,
+                16,
+                15,
+                9666,
+                321
+              ],
+              "generated_text": " a length of 10 cm and",
+              "same_greedy_tokens": 8,
+              "identical_greedy": true
+            },
+            "sham": {
+              "token_tv": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "mean_token_tv": 0.0,
+              "reference_token_nll_change": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "reference_total_nll_change": 0.0,
+              "generated_ids": [
+                264,
+                2984,
+                314,
+                220,
+                16,
+                15,
+                9666,
+                321
+              ],
+              "generated_text": " a length of 10 cm and",
+              "same_greedy_tokens": 8,
+              "identical_greedy": true
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
