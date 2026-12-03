@@ -38,6 +38,16 @@ class ReversibleSearchTests(unittest.TestCase):
         self.assertLessEqual(float(np.linalg.norm(chosen)), 0.25)
         self.assertTrue(all(trial["norm"] <= 0.25 for row in receipt["history"] for trial in row["trials"]))
 
+    def test_all_four_target_tokens_take_part_in_acceptance(self):
+        origin = np.zeros((1, 4), dtype=np.float32)
+
+        def probe(point):
+            return np.concatenate((point.ravel() - .5, [1., 1.])), True
+
+        rows = np.concatenate((np.eye(4), np.zeros((2, 4))))
+        point, _, _ = search(origin, probe, lambda _: rows, target_count=4)
+        self.assertTrue(np.all(point > .5))
+
 
 if __name__ == "__main__":
     unittest.main()

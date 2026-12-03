@@ -39,24 +39,27 @@ def cap_point(point, cap):
     return point.astype(np.float32, copy=False)
 
 
-def objective(scores):
-    return float(np.maximum(GOAL - scores[:2], 0).sum())
+def objective(scores, target_count=2):
+    return float(np.maximum(GOAL - scores[:target_count], 0).sum())
 
 
-def search(origin, probe, jacobian, cap=CAP, radius=RADIUS, rounds=ROUNDS):
+def search(origin, probe, jacobian, cap=CAP, radius=RADIUS, rounds=ROUNDS, *, target_count=2):
     """Backtrack on private candidates, leaving the last protected point intact."""
     point = origin.copy()
     scores, protected = probe(point)
     if not protected:
         raise ValueError("The original cache must pass the protected reads.")
+    if not 0 < target_count < len(scores):
+        raise ValueError("A search requires at least one target and guard margin.")
     initial_scores = scores.copy()
     history = []
     first_direction = None
     for i in range(rounds):
-        if np.all(scores[:2] > 0):
+        if np.all(scores[:target_count] > 0):
             break
         jac = jacobian(point)
-        step, residual = bounded_step(jac[:2], scores[:2], jac[2:], np.zeros(2), GOAL, radius)
+        step, residual = bounded_step(jac[:target_count], scores[:target_count], jac[target_count:],
+                                      np.zeros(len(scores) - target_count), GOAL, radius)
         step = step.reshape(point.shape).astype(np.float32)
         if first_direction is None:
             first_direction = step.copy()
@@ -67,7 +70,7 @@ def search(origin, probe, jacobian, cap=CAP, radius=RADIUS, rounds=ROUNDS):
             if np.array_equal(candidate, point):
                 break
             candidate_scores, safe = probe(candidate)
-            won = safe and objective(candidate_scores) < objective(scores)
+            won = safe and objective(candidate_scores, target_count) < objective(scores, target_count)
             row["trials"].append({"scale": scale, "norm": norm(candidate), "margins": candidate_scores.tolist(),
                                   "protected": safe, "accepted": won})
             if won:
@@ -89,12 +92,14 @@ def selected_cache(exp, original, records, case, values):
 
 
 def solve_recipient(exp, base, records, case, origin):
+    target_count = len(case[2][1])
+
     def probe(values):
         scores, _ = measure(exp, base, records, case, values, False)
         # A positive exact teacher-forced margin at every token certifies greedy recall.
         # If a protected token ties, verify the actual decoding tie-break.
-        safe = bool(np.all(scores[2:] >= 0))
-        if safe and np.any(scores[2:] == 0):
+        safe = bool(np.all(scores[target_count:] >= 0))
+        if safe and np.any(scores[target_count:] == 0):
             reads = readouts(exp, selected_cache(exp, base, records, case, values), case)
             safe = all(reads[name]["exact"] for name in ("archive", "country"))
         return scores, safe
@@ -102,7 +107,7 @@ def solve_recipient(exp, base, records, case, origin):
     def jac(values):
         return measure(exp, base, records, case, values, True)[1]
 
-    return search(origin, probe, jac)
+    return search(origin, probe, jac, target_count=target_count)
 
 
 def run(args):
