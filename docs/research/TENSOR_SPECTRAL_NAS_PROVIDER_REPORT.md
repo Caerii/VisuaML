@@ -394,6 +394,15 @@ probes raised coverage from 56.63% to 94.61% relative to spending all labels
 on recalibration. A state-dependent revision gave a smaller coverage gain.
 [Selective gate calibration and revision repair](CALIBRATED_GATE_ROLLOUTS.md)
 
+For recurring fixed schedules, VisuaML can also compile the whole
+recurrent computation along a line of starting states. For 51 learned
+multi-region cases, 4,096-state batches ran 5.22× faster in the median
+after setup and paid back construction after a median of 17 batches.
+Single-query batches took a median of 361 calls to break even. The
+constructed folding control exhausted the region cap at step 11, exposing
+the cost of building a specialized readout that can never be used.
+[Batched final-state evaluation and break-even](RECURRENT_LINE_READOUT.md)
+
 [Scientist-guided protocol](FUNCTIONAL_DISCOVERY_NEXT_PHASE.md)
 
 The desired end state is a library whose entries earn reuse: a mechanism

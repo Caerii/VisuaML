@@ -48,6 +48,7 @@ PIECEWISE_TRANSITION_RECEIPT = "piecewise-motif-discovery.json"
 PIECEWISE_TRANSITION_SIGNATURE = ("f64[state:2]", "f64:control", "probe:boundary-normal",
                                   "->", "evidence:local-transition-and-boundary")
 RECURRENT_LINE_RECEIPT = "recurrent-line-regions.json"
+RECURRENT_LINE_READOUT_RECEIPT = "recurrent-line-readout.json"
 RECURRENT_GATE_LEARNING_RECEIPT = "recurrent-gate-learning.json"
 RECURRENT_FEATURE_SOLVE_RECEIPT = "recurrent-feature-solve.json"
 RECURRENT_BOUNDARY_TRANSFER_RECEIPT = "recurrent-boundary-transfer.json"
@@ -884,6 +885,39 @@ def _recurrent_line_records(root):
                           ("gate-preimage", "state-region-coalescing", "exact-replay"),
                           ("synthetic-trained-model", f"runs:{len(runs)}", f"max-terminal-state-regions:{regions}"),
                           f"{path}#learned:{family}")
+
+
+def _recurrent_line_readout_records(root):
+    path = RECURRENT_LINE_READOUT_RECEIPT
+    receipt = _read(root, path)
+    if receipt.get("format") != "visuaml-recurrent-line-readout-v1":
+        raise ValueError(f"{path}: unsupported receipt format")
+    groups = defaultdict(int)
+    for row in receipt["rows"]:
+        status = row["status"]
+        if status == "audited":
+            tolerance = receipt["absolute_audit_tolerance"]
+            if (not 0 <= row["native_error"] <= tolerance or not 0 <= row["compiled_error"] <= tolerance
+                    or not 1 <= row["regions"] <= row["peak_gate_regions"] <= receipt["max_regions"]):
+                raise ValueError(f"{path}: inconsistent readout audit")
+            for timing in row["timing"]:
+                saving = timing["native_seconds"] - timing["compiled_seconds"]
+                batches = timing["break_even_batches"]
+                if ((saving <= 0 and batches is not None)
+                        or (saving > 0 and (batches is None or
+                            not (batches - 1) * saving <= row["build_seconds"] < batches * saving))):
+                    raise ValueError(f"{path}: inconsistent setup-cost arithmetic")
+            outcome = "one-region" if row["regions"] == 1 else "piecewise"
+        elif status == "region_limit":
+            outcome = status
+        else:
+            raise ValueError(f"{path}: unsupported readout outcome")
+        groups[row["family"], row.get("training", "constructed"), outcome] += 1
+    for (family, training, outcome), count in sorted(groups.items()):
+        yield MotifRecord(f"recurrent-line-readout:{family}:{training}:{outcome}", "recurrent-line-readout",
+                          RECURRENT_LINE_SIGNATURE, ("batched-final-state", "compile-cost-amortization"),
+                          (f"family:{family}", f"training:{training}", f"outcome:{outcome}", f"cases:{count}"),
+                          f"{path}#rows")
 
 
 def _recurrent_gate_learning_records(root):
@@ -2342,6 +2376,9 @@ def load_catalog(evidence_root=None):
 
     if (root / RECURRENT_LINE_RECEIPT).is_file():
         found.extend(_recurrent_line_records(root))
+
+    if (root / RECURRENT_LINE_READOUT_RECEIPT).is_file():
+        found.extend(_recurrent_line_readout_records(root))
 
     if (root / RECURRENT_GATE_LEARNING_RECEIPT).is_file():
         found.extend(_recurrent_gate_learning_records(root))
