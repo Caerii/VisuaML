@@ -14,8 +14,30 @@ def compare(rows, a, b):
     return {"gained": gained, "lost": lost}
 
 
+def repeated_decodes(results):
+    repeated, reused, differing, seconds = 0, 0, 0, 0.
+    for row in results:
+        for measurement in row.get("measurements", {}).values():
+            seen = {}
+            for label, candidate in measurement["candidates"].items():
+                basis, name = label.split("_", maxsplit=1)
+                key = basis, tuple(candidate["coordinates"])
+                if key in seen:
+                    if candidate.get("verification_reused", False):
+                        reused += 1
+                    else:
+                        repeated += 1
+                        differing += candidate["reads"] != seen[key]
+                        seconds += measurement["seconds"][basis]["verify"][name]
+                else:
+                    seen[key] = candidate["reads"]
+    return {"repeated_candidates": repeated, "reused_candidates": reused, "different_native_readbacks": differing,
+            "seconds_in_repeated_native_verification": seconds}
+
+
 def summarize(receipt):
-    out = {"checkpoint": receipt["checkpoint"], "attempted_pairs": len(receipt["results"])}
+    out = {"checkpoint": receipt["checkpoint"], "attempted_pairs": len(receipt["results"]),
+           "verification_reuse": repeated_decodes(receipt["results"])}
     measured = {name: [(row["entity"], row["measurements"][name]["candidates"])
                        for row in receipt["results"] if name in row.get("measurements", {})]
                 for name in ("shared", "distinct")}

@@ -144,11 +144,19 @@ def measure(exp, layers, case, basis, bases, norm_cap):
         proposals = {"reconstruction": {"coordinates": center.tolist()}, **fits}
         if label == "crossed":
             proposals["direct_transfer"] = {"coordinates": donor_coords.tolist()}
+        verified = {}
         for name, item in proposals.items():
-            coords = np.asarray(item["coordinates"])
-            reads, seconds = timed(exp.device, lambda: greedy_reads(exp, cache_for([coords]), case, case["new"]))
+            key = tuple(item["coordinates"])
+            reused = key in verified
+            coords = np.asarray(key)
+            if reused:
+                reads, seconds = verified[key], 0.
+            else:
+                reads, seconds = timed(exp.device, lambda: greedy_reads(exp, cache_for([coords]), case, case["new"]))
+                verified[key] = reads
             candidates[f"{label}_{name}"] = dict(item, exact=all(row["exact"] for row in reads.values()),
-                                                reads=reads, pre_cast_norm=float(norm_cap * np.linalg.norm(coords)))
+                                                reads=reads, pre_cast_norm=float(norm_cap * np.linalg.norm(coords)),
+                                                verification_reused=reused)
             times.setdefault("verify", {})[name] = seconds
         timing[label] = times
     return {"candidates": candidates, "seconds": timing}
@@ -183,6 +191,22 @@ def paired_alignment(cases):
     return True
 
 
+def fit_qualified(exp, layers, rows, fixtures):
+    for row, cases in zip(rows, fixtures, strict=True):
+        if not any(item.get("eligible", False) for item in row["controls"]):
+            continue
+        if not paired_alignment(cases):
+            row["exchange_excluded"] = "archive contexts do not preserve token positions"
+            continue
+        donor_info, basis_seconds = timed(exp.device, lambda: obtain_bases(exp, layers, cases))
+        bases, cap, scales = donor_info
+        row.update(norm_cap=cap, donor_norms=scales, basis_seconds=basis_seconds, measurements={})
+        for index, label in enumerate(("shared", "distinct")):
+            if row["controls"][index].get("eligible", False):
+                row["measurements"][label] = measure(exp, layers, cases[index], index, bases, cap)
+        print("edit", row["entity"], list(row["measurements"]), flush=True)
+
+
 @torch.inference_mode()
 def run(args):
     torch.set_num_threads(4)
@@ -204,19 +228,7 @@ def run(args):
         rows.append(dict(entity=entity, old=old, new=new, distinct_archive=archive, controls=controls))
         print("control", entity, [item.get("eligible", False) for item in controls], flush=True)
     qualification_seconds = perf_counter() - qualification_started
-    for row, cases in zip(rows, fixtures, strict=True):
-        if not any(item.get("eligible", False) for item in row["controls"]):
-            continue
-        if not paired_alignment(cases):
-            row["exchange_excluded"] = "archive contexts do not preserve token positions"
-            continue
-        donor_info, basis_seconds = timed(exp.device, lambda: obtain_bases(exp, layers, cases))
-        bases, cap, scales = donor_info
-        row.update(norm_cap=cap, donor_norms=scales, basis_seconds=basis_seconds, measurements={})
-        for index, label in enumerate(("shared", "distinct")):
-            if row["controls"][index].get("eligible", False):
-                row["measurements"][label] = measure(exp, layers, cases[index], index, bases, cap)
-        print("edit", row["entity"], list(row["measurements"]), flush=True)
+    fit_qualified(exp, layers, rows, fixtures)
     return {"checkpoint": args.checkpoint.name, "tokenizer_sha256": tokenizer,
             "runner_sha256": sha256(Path(__file__).read_bytes()).hexdigest(),
             "qualification_sha256": sha256(prior_bytes).hexdigest(), "wordings": wordings, "layers": layers,
