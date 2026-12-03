@@ -1,0 +1,58 @@
+"""Test same-key, different-scope retrieval under sensitivity interventions."""
+
+from collections import Counter
+from hashlib import sha256
+import json
+from pathlib import Path
+
+import torch
+from torch.nn import functional as F
+
+from train_hybrid_editable_memory import HybridMemory, SEEDS
+from train_tiny_fast_weights import KEYS, VALUES, WIDTH
+
+
+@torch.no_grad()
+def run(checkpoint):
+    torch.set_num_threads(1)
+    weights = torch.load(checkpoint, weights_only=True, map_location="cpu")
+    results = {name: Counter() for name in ("trained", "near_zero", "recall_sensitivity")}
+    for seed in SEEDS:
+        base = weights[f"{seed}:cross_context"]
+        recall = weights[f"{seed}:recall"]
+        models = {}
+        for name, state in (("trained", base),
+                            ("near_zero", {**base, "nuisance": torch.tensor(-20.)}),
+                            ("recall_sensitivity", {**base, "nuisance": recall["nuisance"]})):
+            model = HybridMemory().eval()
+            model.load_state_dict(state)
+            models[name] = model
+        g = torch.Generator().manual_seed(seed + 4317021)
+        for _ in range(256):
+            key = torch.randint(KEYS, (1, 1), generator=g).expand(1, 2)
+            first = torch.randint(VALUES, (1,), generator=g)
+            second = (first + torch.randint(1, VALUES, (1,), generator=g)) % VALUES
+            labels = torch.stack((first, second), dim=1)
+            direction = F.normalize(torch.randn(1, 1, WIDTH, generator=g), dim=-1)
+            chart = torch.cat((direction, -direction), dim=1)
+            for name, model in models.items():
+                source = model.prefill(key, labels, chart)
+                predicted = model.logits(source).argmax(-1)
+                counts = results[name]
+                counts["pairs"] += 1
+                counts["both_exact"] += int(predicted.eq(labels).all())
+                counts["fields_exact"] += int(predicted.eq(labels).sum())
+                counts["same_answer"] += int(predicted[0, 0] == predicted[0, 1])
+                counts["address_distance_sum"] += float((source.address[0, 0] - source.address[0, 1]).norm())
+    return {"checkpoint_sha256": sha256(checkpoint.read_bytes()).hexdigest(),
+            "source_sha256": sha256(Path(__file__).read_bytes()).hexdigest(), "results": results,
+            "scope": "two equal keys, distinct labels, opposing synthetic scope directions"}
+
+
+if __name__ == "__main__":
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("checkpoint", type=Path)
+    parser.add_argument("output", type=Path)
+    args = parser.parse_args()
+    args.output.write_text(json.dumps(run(args.checkpoint), indent=2) + "\n", encoding="utf8")
