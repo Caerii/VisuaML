@@ -126,6 +126,17 @@ improves held-out residue modestly at measurable proposal cost. For a
 learned mechanism, test whether it improves the target's access to the
 low-leakage subspace on fresh models before measuring search savings.
 
+The [piecewise discovery test](PIECEWISE_MOTIF_DISCOVERY.md) adds a
+condition for when to split a motif into regimes. Measure local model
+order and boundary position separately. Require a boundary-crossing
+intervention and distinguish a sharp derivative change from a smooth
+transition. A coarse dictionary missed moved surfaces that targeted
+refinement recovered. On an equal-query cohort, continuous refinement
+from random samples matched detection and incurred higher fitting cost.
+The one-plane, noiseless-intervention scope is recorded alongside the
+results. A composition study should measure how the preimages of those
+boundaries change with the rollout horizon and the available state probes.
+
 A confirmatory native trial should separate these five probe sets in its
 manifest. Only the first two may enter the editor or acceptance decision.
 

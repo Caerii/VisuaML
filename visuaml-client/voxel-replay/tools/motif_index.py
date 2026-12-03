@@ -40,6 +40,9 @@ RECURRENT_ROLLBACK_RECEIPT = "recurrent-rollback-motifs.json"
 GUARDED_ROLLBACK_RECEIPT = "guarded-recurrent-rollback.json"
 RECURRENT_ROLLBACK_SIGNATURE = ("f64[recurrent-state]", "edit:writable-port", "future:fixed-inputs",
                                 "->", "evidence:partial-reset-output-residue")
+PIECEWISE_TRANSITION_RECEIPT = "piecewise-motif-discovery.json"
+PIECEWISE_TRANSITION_SIGNATURE = ("f64[state:2]", "f64:control", "probe:boundary-normal",
+                                  "->", "evidence:local-transition-and-boundary")
 LATENT_GEOMETRY_RECEIPT = "latent-polar-geometry.json"
 LATENT_GEOMETRY_SIGNATURE = ("f64[latent:plane]", "probe:origin-jacobian",
                              "->", "evidence:validated-polar-chart")
@@ -782,6 +785,38 @@ def _recurrent_rollback_records(root, *, guarded):
                           RECURRENT_ROLLBACK_SIGNATURE, operations,
                           ("synthetic-trained-model", "finite-replay", *conditions, f"trials:{len(trials)}"),
                           f"{path}#models:{architecture}")
+
+
+def _piecewise_transition_records(root):
+    path = PIECEWISE_TRANSITION_RECEIPT
+    receipt = _read(root, path)
+    if receipt.get("format") != "visuaml-piecewise-discovery-v1":
+        raise ValueError(f"{path}: unsupported receipt format")
+    groups = defaultdict(set)
+    scopes = (("grid", "rows", [r for r in receipt["rows"] if not r["off_grid"]], None),
+              ("off-grid", "rows", [r for r in receipt["rows"] if r["off_grid"]], None),
+              ("refinement", "fresh_refinement", receipt["fresh_refinement"], "refined"),
+              ("budget-targeted", "equal_query_budget", receipt["equal_query_budget"], "refined"),
+              ("budget-random", "equal_query_budget", receipt["equal_query_budget"], "random_control"))
+    for scope, fragment, rows, arm in scopes:
+        for row in rows:
+            refined = row[arm] if arm is not None else None
+            chosen = refined["chosen"] if refined is not None else row["chosen"]
+            boundary = refined["boundary"] if chosen in ("refined-piecewise", "random-piecewise") else row["boundary"]
+            if chosen.endswith("piecewise") and (boundary is None or not boundary["confirmed"]):
+                raise ValueError(f"{path}: selected piecewise behavior without a confirmed boundary")
+            groups[scope, fragment, row["kind"], chosen, row["fits"][chosen]["order"]].add(row["seed"])
+    for (scope, fragment, reference, chosen, order), seeds in sorted(groups.items()):
+        operations = ("regime-fit", "two-scale-boundary-probe", "recurrent-rollout")
+        if chosen == "refined-piecewise":
+            operations += ("boundary-refinement",)
+        if chosen == "random-piecewise":
+            operations += ("random-sample-refinement",)
+        yield MotifRecord(f"piecewise-transition:{scope}:{reference}:{chosen}:{order}", "state-dependent-transition",
+                          PIECEWISE_TRANSITION_SIGNATURE, operations,
+                          ("synthetic-reference", f"scope:{scope}", f"selected:{chosen}", f"local-order:{order}",
+                           f"reference:{reference}", f"seeds:{len(seeds)}"),
+                          f"{path}#{fragment}")
 
 
 def _latent_geometry_records(root):
@@ -2080,6 +2115,9 @@ def load_catalog(evidence_root=None):
 
     if (root / GUARDED_ROLLBACK_RECEIPT).is_file():
         found.extend(_recurrent_rollback_records(root, guarded=True))
+
+    if (root / PIECEWISE_TRANSITION_RECEIPT).is_file():
+        found.extend(_piecewise_transition_records(root))
 
     if (root / LATENT_GEOMETRY_RECEIPT).is_file():
         found.extend(_latent_geometry_records(root))

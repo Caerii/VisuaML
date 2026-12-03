@@ -332,6 +332,17 @@ one planned path. The additional probes raise proposal time from
 9.09 to 37.02 ms on this host. Six indexed records retain the tested
 architectures and conditions. [Recurrent rollback and guarded follow-up](RECURRENT_ROLLBACK_MOTIFS.md)
 
+The piecewise discovery benchmark tests whether an indexed rule has an
+identifiable domain. The initial dictionary found 16/16 aligned switches
+and 0/16 moved ones. Local boundary scans recovered 12/16 on a fresh
+moved cohort. On a separate equal-query cohort, both targeted lines and
+random-query continuous refinement recovered 16/16 and rejected all 32
+global and smooth controls as switches. Targeted geometry improved
+rollout accuracy and took less fitting time than the tested coordinate
+search. The scope is a single planar surface with noiseless active
+probes, alongside explicit controls for a jump in slope versus a jump
+in curvature. [Piecewise motif discovery and known-boundary checks](PIECEWISE_MOTIF_DISCOVERY.md)
+
 [Scientist-guided protocol](FUNCTIONAL_DISCOVERY_NEXT_PHASE.md)
 
 The desired end state is a library whose entries earn reuse: a mechanism
