@@ -59,6 +59,7 @@ QWEN_DELTA_DOWNSTREAM_RECEIPTS = ("local-qwen-delta-downstream-guards-08b.json",
                                  "local-qwen-delta-downstream-guards-2b.json")
 QWEN_GUARD_REFINEMENT_RECEIPTS = ("local-qwen-guard-refinement-08b.json", "local-qwen-guard-refinement-2b.json")
 QWEN_GUARD_BANK_RECEIPTS = ("local-qwen-guard-bank-08b.json", "local-qwen-guard-bank-2b.json")
+QWEN_ONE_PASS_RECEIPTS = ("local-qwen-one-pass-guards-08b.json", "local-qwen-one-pass-guards-2b.json")
 DELTA_READ_PROGRAM_SIGNATURE = ("state:key-by-value", "writes:fixed-gated-delta",
                                 "queries:time-indexed", "->", "evidence:affine-read-map")
 RECURRENT_ATTRACTOR_SIGNATURE = ("state:full-dimensional-box", "control:periodic",
@@ -1188,6 +1189,43 @@ def _qwen_guard_bank_records(root, path):
                            f"rank:{receipt['rank']}", f"outcome:{outcome}", f"test-prompts:{count}",
                            f"longer-greedy-prefix:{longer}", f"shorter-greedy-prefix:{shorter}"),
                           f"{path}#basis")
+
+
+def _qwen_one_pass_records(root, path):
+    receipt = _read(root, path)
+    if receipt.get("format") != "visuaml-qwen-one-pass-guards-v1":
+        raise ValueError(f"{path}: unsupported one-pass guard receipt")
+    screened = sorted(receipt["screen"], key=lambda row: min(row["clean_margins"]))
+    expected = [(row["prompt"], "tight") for row in screened[:2]] + [
+        (row["prompt"], "wide") for row in screened[-2:]]
+    if [(row["prompt"], row["stratum"]) for row in receipt["rows"]] != expected:
+        raise ValueError(f"{path}: edit cases disagree with the clean screen")
+    groups = defaultdict(list)
+    for row in receipt["rows"]:
+        status = row["status"]
+        if status == "audited":
+            if not 0 <= row["timings"]["aggregate_linearity_error"] <= 1e-5:
+                raise ValueError(f"{path}: invalid weighted gradient audit")
+            for name, arm in row["arms"].items():
+                if (not 0 <= arm["max_read_error"] <= 5e-6
+                        or abs(arm["dose"] - row["planned_norm"]) > 1e-5
+                        or abs(arm["target_scalar"] - row["planned_target"]) > 5e-6
+                        or arm["passes_two_position_gate"] != all(arm["forced_same"][:2])):
+                    raise ValueError(f"{path}: inconsistent native guard comparison")
+                groups[name, row["stratum"]].append(arm)
+        elif status not in ("insufficient_target_gain", "short_clean_generation"):
+            raise ValueError(f"{path}: unsupported one-pass outcome")
+    for (name, stratum), arms in sorted(groups.items()):
+        full = sum(arm["greedy"]["first_divergence"] is None for arm in arms)
+        gate_passes = sum(arm["passes_two_position_gate"] for arm in arms)
+        later_divergences = sum(arm["passes_two_position_gate"] and arm["greedy"]["first_divergence"] is not None
+                                for arm in arms)
+        yield MotifRecord(f"qwen-one-pass:{receipt['revision']}:{name}:{stratum}", "qwen-one-pass-guard",
+                          DELTA_READ_PROGRAM_SIGNATURE, ("clean-margin-screen", "matched-value-projection",
+                                                         "native-greedy-verification"),
+                          (f"checkpoint:{receipt['checkpoint']}", f"policy:{name}", f"stratum:{stratum}",
+                           f"cases:{len(arms)}", f"full-greedy-matches:{full}", f"two-position-passes:{gate_passes}",
+                           f"later-divergences:{later_divergences}"), f"{path}#rows")
 
 
 def _recurrent_gate_learning_records(root):
@@ -2680,6 +2718,10 @@ def load_catalog(evidence_root=None):
     for path in QWEN_GUARD_BANK_RECEIPTS:
         if (root / path).is_file():
             found.extend(_qwen_guard_bank_records(root, path))
+
+    for path in QWEN_ONE_PASS_RECEIPTS:
+        if (root / path).is_file():
+            found.extend(_qwen_one_pass_records(root, path))
 
     if (root / RECURRENT_GATE_LEARNING_RECEIPT).is_file():
         found.extend(_recurrent_gate_learning_records(root))

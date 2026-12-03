@@ -477,6 +477,16 @@ The saved, checkpoint-bound value bases and the negative behavioral
 results are both indexed.
 [Frozen value guard banks and live greedy comparisons](QWEN_GUARD_BANK.md)
 
+On eight new cases selected by clean-margin extremes, one backward
+pass through a weighted combination of four margins preserved both
+initial greedy tokens in every case. Its total shared prefix was 31
+tokens versus 19 for local guarding and 26 for four fresh gradients,
+at matched edit dose and target gain. Planning took a median of
+2.72 seconds for the weighted pass and 6.86 for separate gradients.
+Six weighted edits diverged after passing the initial two-token
+check. This gives the inexpensive check an explicit measured scope.
+[One-pass native generation guard experiment](QWEN_ONE_PASS_GUARDS.md)
+
 [Scientist-guided protocol](FUNCTIONAL_DISCOVERY_NEXT_PHASE.md)
 
 The desired end state is a library whose entries earn reuse: a mechanism
