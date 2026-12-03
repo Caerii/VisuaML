@@ -52,6 +52,12 @@ The initial notebook-slot direction had a steeper predicted target-margin slope 
 
 The primary and secondary runs performed 173 serial checks across the 318 probe cells. Twelve had a token difference, and the published counts use the serial results in those cells. Untested batched failures retain the numerical limitations of the batched inference.
 
+### Original Chile continuations and component controls
+
+After the new continuations were scored, we refit the Chile pair again and checked its four original held-out continuations. At a realized dose of about 14, both placements missed the replacement on all four. At 20, the recent slots recovered the complete replacement on all four, whereas the notebook slots missed all four. The recent edit kept both old answers on one of those four. The previously reported patch at its natural norm of 19.88 kept both on two, so exact guard success was sensitive even to this small dose change. Rebuilding from the corrected text passed two of four jointly.
+
+For the recent edit at 20, we then copied only the changed key records, or only the changed value records, at their original BF16 values from the full patch. Neither component recovered the full code on any of the four reads. The key-only component had norm 11.84, and the value-only component had norm 16.12. This identifies joint key/value dependence at the realized component amplitudes on this case. The experiment does not compare independently reoptimized single-component edits at dose 20.
+
 ## Reproduce
 
 From the voxel replay directory, use a Python environment with VisuaML's backend on its import path and the same local Qwen3.5-0.8B Base checkpoint.
@@ -59,9 +65,10 @@ From the voxel replay directory, use a Python environment with VisuaML's backend
 ```powershell
 python tools/bench_hybrid_guarded_placement.py evidence/local-x6-hybrid.pt hybrid-placement.json
 python tools/bench_qwen_matched_cache_placement.py $qwen evidence/local-s-attention-code-edit.json qwen-placement.json
+python tools/bench_qwen_chile_dose_recheck.py $qwen evidence/local-s-attention-code-edit.json chile-recheck.json
 lean proofs/EditCompositionGuard.lean
 ```
 
 [Hybrid results and motif records](../../visuaml-client/voxel-replay/evidence/local-hybrid-guarded-placement.json)
 
-[Qwen matched-dose results](../../visuaml-client/voxel-replay/evidence/local-qwen-matched-cache-placement.json)
+[Qwen matched-dose results](../../visuaml-client/voxel-replay/evidence/local-qwen-matched-cache-placement.json) · [Chile dose and component recheck](../../visuaml-client/voxel-replay/evidence/local-qwen-chile-dose-recheck.json)
