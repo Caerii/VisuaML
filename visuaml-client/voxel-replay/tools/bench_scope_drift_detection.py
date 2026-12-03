@@ -20,7 +20,7 @@ def run():
     baseline_noise = F.normalize(torch.randn(trials, 16, 2, width, generator=g), dim=-1)
     update_noise = F.normalize(torch.randn(trials, 16, 2, width, generator=g), dim=-1)
     signs = torch.tensor([1., -1.])[None, None, :, None]
-    outcomes, calibrated = {}, {}
+    outcomes, calibrated, noise_shift = {}, {}, {}
     for pairs in (2, 4, 8, 16):
         old = F.normalize(((axis[:, None, None, :] * signs + .5 * baseline_noise) * signs)
                           [:, :pairs].mean((1, 2)), dim=-1)
@@ -33,11 +33,17 @@ def run():
             if angle == 0:
                 threshold = float(torch.quantile(similarities[:trials // 2], .05))
                 calibrated[f"{pairs}:threshold"] = threshold
+                for magnitude in (.25, .75, 1.0):
+                    noisy = F.normalize(((axis[:, None, None, :] * signs + magnitude * update_noise) * signs)
+                                        [:, :pairs].mean((1, 2)), dim=-1)
+                    noise_shift[f"{pairs}:{magnitude}"] = int(
+                        ((old * noisy).sum(-1)[trials // 2:] < threshold).sum())
             calibrated[f"{pairs}:{angle}"] = int((similarities[trials // 2:] < threshold).sum())
             detected = similarities < .95
             outcomes[f"{pairs}:{angle}"] = int(detected.sum())
     return {"seed": 7397201, "trials": trials, "dimension": width, "noise": .5,
             "cosine_threshold": .95, "detected": outcomes, "calibrated_heldout": calibrated,
+            "stable_noise_shift_false_alarms": noise_shift,
             "source_sha256": sha256(Path(__file__).read_bytes()).hexdigest()}
 
 
