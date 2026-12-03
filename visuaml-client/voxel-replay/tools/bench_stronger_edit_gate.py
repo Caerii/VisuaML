@@ -20,7 +20,9 @@ def run(checkpoint):
     stream.WRITES, stream.TOUCHED = 8, 8
     weights = torch.load(checkpoint, weights_only=True, map_location="cpu")
     results = {name: Counter() for name in ("one", "two", "rebuild")}
+    by_seed = {}
     for seed in SEEDS:
+        seed_results = {name: Counter() for name in results}
         model = HybridMemory().eval()
         model.load_state_dict(weights[f"{seed}:cross_context"])
         generator = torch.Generator().manual_seed(seed + 388427)
@@ -31,7 +33,7 @@ def run(checkpoint):
                                                     generator=generator), dim=-1) for _ in events]
             names = ("one", "two", "rebuild")
             for name in names[trial % 3:] + names[:trial % 3]:
-                counts = results[name]
+                counts = seed_results[name]
                 start = perf_counter()
                 anchor = model.prefill(item.keys, initial, item.chart_a)
                 offset = torch.zeros_like(anchor.recurrent)
@@ -57,8 +59,12 @@ def run(checkpoint):
                     counts["joint"] += int(correct.all(-1).sum())
                     counts["older_fail"] += int((~correct[:, :slot].all(-1)).sum())
                 counts["seconds"] += perf_counter() - start
+        by_seed[str(seed)] = seed_results
+        for name in results:
+            results[name].update(seed_results[name])
     return {"checkpoint_sha256": sha256(checkpoint.read_bytes()).hexdigest(),
-            "source_sha256": sha256(Path(__file__).read_bytes()).hexdigest(), "results": results}
+            "source_sha256": sha256(Path(__file__).read_bytes()).hexdigest(), "results": results,
+            "by_seed": by_seed}
 
 
 if __name__ == "__main__":

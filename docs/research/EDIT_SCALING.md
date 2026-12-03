@@ -42,3 +42,5 @@ On 72 fresh streams, a stricter gate adds an independently drawn calibration cha
 | Rebuild every write | 1,702/1,728 | 6 | 0 | 648 | 1.11 s |
 
 The additional gate reduced errors on earlier updates, at the cost of more checks and ten more rebuilds. Full reconstruction remained more accurate. The extra calibration charts are generated in advance and excluded from timings, while encoding them and checking candidate doses are included. These remain synthetic local timings. [Fresh-stream receipt](../../visuaml-client/voxel-replay/evidence/local-stronger-edit-gate.json)
+
+The three checkpoint seeds individually improved from 541 to 554, 514 to 534, and 530 to 543 complete reads out of 576. This is a replay of the same streams with per-checkpoint reporting, not an independent replication. [Per-checkpoint receipt](../../visuaml-client/voxel-replay/evidence/local-stronger-edit-gate-by-seed.json)
