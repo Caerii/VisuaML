@@ -14,6 +14,23 @@ Orthogonal addresses make the difference zero. Nonzero overlap permits interfere
 
 Norm clipping changes the write payload. With pₐ the clipped source residual for A and pᵦ the one for B, A changes B's residual by −(aᵀb)pₐ. Reapply the same clip to get the second payload. Do the symmetric calculation for A after B. The order difference is a times the change in A's payload plus b times the change in B's payload, using the corresponding signs. Orthogonality still suffices with clipping. These calculations fix the addresses, target values, and other readout parameters. The Lean file checks the scalar coordinate identities over integers, while the benchmark checks the complete floating-point calculation against executed writes.
 
+## What changes when each write also forgets
+
+Qwen3.5's gated delta update first multiplies memory by a token-dependent decay. Let `dₐ, dᵦ` be the decay factors for A and B, let `uₐ = aᵀS` and `uᵦ = bᵀS`, and keep the same fixed keys, values and strengths as above. For A then B minus B then A, direct expansion gives
+
+```text
+α (dᵦ − 1) a xᵀ + β (1 − dₐ) b yᵀ
++ αβ (aᵀb) [dₐ a (y − dᵦuᵦ)ᵀ − dᵦ b (x − dₐuₐ)ᵀ].
+```
+
+When both decays equal one, the expression reduces to the earlier no-decay law. When addresses are orthogonal, the overlap term vanishes but the first two decay terms can remain: the later update can forget part of the earlier write. A simple two-coordinate example with unit writes and decay factors 0.7 and 0.8 gives an order difference `(-0.2, 0.3)`; without decay it is zero. This does not say every orthogonal pair has a nonzero difference, only that orthogonality alone no longer guarantees commutation. [Lean](../../visuaml-client/voxel-replay/proofs/DecayedDeltaOrder.lean) checks the expanded scalar-coordinate polynomial identity over integers; the floating-point replay below tests the matrix expression, not a formal real-arithmetic or full-model proof.
+
+The [Qwen3.5 replay](../../visuaml-client/voxel-replay/tools/bench_qwen35_decayed_write_order.py) captures keys, values and gates from three short prompts in recurrent layers 0, 8 and 16, takes positions 2 and 3 in each of 16 heads, and replays those **fixed activations** from the preceding two-token state. Across 144 head/prompt/layer cases, the median norm of the fixed-write order difference was 0.1156; the maximum coordinate error of the float64 analytical prediction was 7.46e-16. Compared with two runs of the actual float32 recurrent kernel, the maximum coordinate error was 4.92e-7. A Gram–Schmidt counterfactual makes the two captured keys orthogonal while retaining their norms and other captured quantities. Its median decay-aware order-difference norm was 0.0282; direct float64 execution matched the predicted counterfactual to 8.43e-16 per coordinate. Setting both decays to one made the maximum executed orthogonal-control norm 1.48e-15.
+
+These are 144 correlated cases from one checkpoint, three prompts and two adjacent positions, not independent models or behavioral trials. The orthogonal keys are synthetic counterfactuals. The experiment holds each token's captured quantities fixed while swapping the update order; it does **not** reorder input words through the full model, where convolution, keys, values and gates would change. The result describes an internal state difference, not whether a generated answer changes or whether one order is better. [Receipt](../../visuaml-client/voxel-replay/evidence/local-qwen35-decayed-write-order.json)
+
+The reusable NumPy function `decayed_delta_write_commutator` in [delta_order.py](../../visuaml-client/backend/visuaml/fast_weights/delta_order.py) evaluates this fixed-operand prediction. Its tests compare it with direct updates, check that unit decay reduces to the existing no-decay function, and reject nonfinite inputs. It does not infer model operands or establish that swapping real input tokens leaves them fixed.
+
 For an attention-style slot map there is a complementary theorem. Two fixed replacements of disjoint slots commute. If a fitter recomputes each replacement from the current state, its two writes commute exactly when each proposed replacement would be the same before and after the other write. A physical footprint can be disjoint while the fitting objectives still couple the edits.
 
 ## Held-out charts
