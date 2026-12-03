@@ -76,6 +76,7 @@ def read_stream(model,item,initial,events,store,policy):
         offset = torch.zeros_like(anchor.recurrent)
         counts["prefills"] = 1
     for i,(slot,wanted,noise,rejected,version_tick) in enumerate(events):
+        action = "retrieval"
         counts["accepted_writes"] += 1
         counts["stale_rejected"] += rejected
         if policy == "retrieval":
@@ -89,17 +90,21 @@ def read_stream(model,item,initial,events,store,policy):
         else:
             readers = model.encode(item.keys.expand(len(noise),-1),noise)
             if policy == "rebuild":
+                action = "rebuild"
                 anchor = model.prefill(item.keys,wanted[None],item.chart_a)
                 offset = torch.zeros_like(offset)
                 counts["prefills"] += 1
             else:
                 candidate = patch(model,anchor,offset,slot,wanted,readers[:1],counts)
                 if candidate is not None:
+                    action = "patch"
                     offset = candidate
                     counts["committed_latent"] += 1
                 else:
+                    action = "retained"
                     counts["failed_patch"] += 1
                     if policy == "repair_rebuild":
+                        action = "rebuild"
                         anchor = model.prefill(item.keys,wanted[None],item.chart_a)
                         offset = torch.zeros_like(offset)
                         counts["prefills"] += 1
@@ -107,6 +112,8 @@ def read_stream(model,item,initial,events,store,policy):
         correct = result.eq(wanted)
         counts["queries"] += len(result)
         counts["joint"] += int(correct.all(-1).sum())
+        counts[f"{action}_queries"] += len(result)
+        counts[f"{action}_joint"] += int(correct.all(-1).sum())
         counts["untouched_exact"] += int(correct[:,TOUCHED:].all(-1).sum())
         counts["written_exact"] += int(correct[:,slot].sum())
         counts["late_joint"] += int(correct.all(-1).sum()) if i >= WRITES//2 else 0
