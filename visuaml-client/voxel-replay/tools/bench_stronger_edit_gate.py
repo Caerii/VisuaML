@@ -27,7 +27,7 @@ def run(checkpoint, seed_offset=388427, touched=8, holdout_scale=1.0):
     torch.set_num_threads(1)
     stream.WRITES, stream.TOUCHED = 8, touched
     weights = torch.load(checkpoint, weights_only=True, map_location="cpu")
-    results = {name: Counter() for name in ("one", "two", "late", "state", "rebuild")}
+    results = {name: Counter() for name in ("one", "two", "hard", "late", "state", "rebuild")}
     by_seed = {}
     for seed in SEEDS:
         seed_results = {name: Counter() for name in results}
@@ -41,8 +41,8 @@ def run(checkpoint, seed_offset=388427, touched=8, holdout_scale=1.0):
                       for slot, wanted, noise, rejected, tick in events]
             extra = [1.25 * F.normalize(torch.randn(1, stream.RECORDS, item.chart_a.shape[-1],
                                                     generator=generator), dim=-1) for _ in events]
-            names = ("one", "two", "late", "state", "rebuild")
-            for name in names[trial % 5:] + names[:trial % 5]:
+            names = ("one", "two", "hard", "late", "state", "rebuild")
+            for name in names[trial % 6:] + names[:trial % 6]:
                 counts = seed_results[name]
                 start = perf_counter()
                 anchor = model.prefill(item.keys, initial, item.chart_a)
@@ -55,9 +55,10 @@ def run(checkpoint, seed_offset=388427, touched=8, holdout_scale=1.0):
                         candidate = None
                     else:
                         calibration = readers[:1]
-                        if (name == "two" or (name == "late" and index >= 4)
+                        if (name in ("two", "hard") or (name == "late" and index >= 4)
                                 or (name == "state" and float(offset.norm()) >= 1.0)):
-                            calibration = torch.cat((calibration, model.encode(item.keys, extra_chart)))
+                            chart = extra_chart * 1.5 if name == "hard" else extra_chart
+                            calibration = torch.cat((calibration, model.encode(item.keys, chart)))
                             counts["extra_checks"] += 1
                         candidate = stream.patch(model, anchor, offset, slot, wanted, calibration, counts)
                     if candidate is None:
