@@ -21,7 +21,7 @@ def older_failures(correct, previously_written, current_slot):
 
 
 @torch.no_grad()
-def run(checkpoint, seed_offset=388427, touched=8, holdout_scale=1.0):
+def run(checkpoint, seed_offset=388427, touched=8, holdout_scale=1.0, objective="cross_context"):
     if not 0 < holdout_scale <= 4:
         raise ValueError("Holdout scale must be greater than zero and at most four.")
     torch.set_num_threads(1)
@@ -34,7 +34,7 @@ def run(checkpoint, seed_offset=388427, touched=8, holdout_scale=1.0):
     for seed in SEEDS:
         seed_results = {name: Counter() for name in results}
         model = HybridMemory().eval()
-        model.load_state_dict(weights[f"{seed}:cross_context"])
+        model.load_state_dict(weights[f"{seed}:{objective}"])
         generator = torch.Generator().manual_seed(seed + seed_offset)
         for trial in range(24):
             outcomes = {}
@@ -94,7 +94,7 @@ def run(checkpoint, seed_offset=388427, touched=8, holdout_scale=1.0):
     return {"checkpoint_sha256": sha256(checkpoint.read_bytes()).hexdigest(),
             "source_sha256": sha256(Path(__file__).read_bytes()).hexdigest(), "results": results,
             "by_seed": by_seed, "paired": paired, "stream_differences": stream_differences,
-            "seed_offset": seed_offset, "touched": touched, "holdout_scale": holdout_scale}
+            "seed_offset": seed_offset, "touched": touched, "holdout_scale": holdout_scale, "objective": objective}
 
 
 if __name__ == "__main__":
@@ -105,5 +105,6 @@ if __name__ == "__main__":
     parser.add_argument("--seed-offset", type=int, default=388427)
     parser.add_argument("--touched", type=int, choices=range(1, 9), default=8)
     parser.add_argument("--holdout-scale", type=float, default=1.0)
+    parser.add_argument("--objective", choices=("recall", "local", "cross_context"), default="cross_context")
     args = parser.parse_args()
-    args.output.write_text(json.dumps(run(args.checkpoint, args.seed_offset, args.touched, args.holdout_scale), indent=2) + "\n", encoding="utf8")
+    args.output.write_text(json.dumps(run(args.checkpoint, args.seed_offset, args.touched, args.holdout_scale, args.objective), indent=2) + "\n", encoding="utf8")
