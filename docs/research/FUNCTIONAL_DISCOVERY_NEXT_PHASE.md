@@ -67,9 +67,12 @@ much target gain is available before that local model changes the fitted
 guard. The [archive-identity and reader experiments](QWEN_ARCHIVE_IDENTITY.md)
 vary whether the archive and old notebook share a code and whether the
 two margins share a token pair. Separate answers improved reconstruction
-on the smaller checkpoint. The fitted edits still failed joint recall.
-The next test crosses donor bases and uses complete-answer objectives
-on independently qualified transcripts.
+on the smaller checkpoint. The fitted first-token edits still failed
+joint recall. The [crossed-basis study](QWEN_CROSSED_ANSWER.md)
+qualifies each transcript first and then compares direct transfer,
+recipient reconstruction, and local complete-answer fitting. It also
+measures geometric overlap and repairs a tokenizer-boundary assumption
+for a separate full-attention model.
 
 A confirmatory native trial should separate these five probe sets in its
 manifest. Only the first two may enter the editor or acceptance decision.

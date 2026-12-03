@@ -41,6 +41,7 @@ prefix agree with greedy decoding, and induction gives the remaining
 prefixes. Batched local checks can differ numerically from final native
 decoding. Final acceptance uses unforced, single-candidate generation
 on both wordings. Only the canonical cues enter the fit.
+[Lean greedy-path proof](../../visuaml-client/voxel-replay/proofs/GreedyAttentionPath.lean)
 
 ## Factorized overlap
 
@@ -61,6 +62,112 @@ under projection. The direction-specific retention can also be computed
 from the small coordinate matrix directly. These are geometric
 quantities. Recall depends on the receiver's readout of the surviving
 directions and is measured by native decoding.
+
+For aligned cache coordinates, the terms can be separated explicitly.
+Let $J_s$ and $J_t$ map local writes to the same response measurements in
+the two transcripts, let $P_t$ project onto the recipient write space,
+and take $w$ in the source space. Then
+
+$$
+\|J_tP_t w - J_s w\|
+\leq \|J_t\|\|(I-P_t)w\|+\|(J_t-J_s)w\|.
+$$
+
+The overlap spectrum bounds the first error. The second reflects a
+change in how the model reads the same write. Native finite edits
+also introduce a linearization error. This separates three measurements
+needed to turn overlap into a reliable transfer rule.
+
+The fixed-point square-energy bounds for diagonalized factors were
+checked in Lean. The Python overlap test separately constructs the
+matrix write spaces and compares their singular values with the
+factorized products.
+[Lean energy proof](../../visuaml-client/voxel-replay/proofs/WriteBasisEnergy.lean)
+
+## Architecture screening
+
+The same clean controls were run on local GPT-2 using the exact
+contextualized wording variant used for 0.8B. One shared-code case
+and zero distinct-code cases qualified out of twelve on CPU.
+The zero-shot assay therefore supplies no eligible paired GPT-2
+intervention case. Adding two examples of retrieving different codes
+yielded zero qualified cases in either archive condition.
+[Zero-shot GPT-2 receipt](../../visuaml-client/voxel-replay/evidence/local-gpt2-crossed-answer-controls-cpu.json) ·
+[Demonstrated GPT-2 receipt](../../visuaml-client/voxel-replay/evidence/local-gpt2-crossed-answer-demonstrated-cpu.json)
+
+Qwen2.5-0.5B failed the original token-alignment gate in every case.
+Appending a cue can replace the transcript's final punctuation token
+with a punctuation-plus-newline token. Full-prompt CPU generation
+qualified nine shared and seven distinct controls. The portable port
+therefore caches only the stable common prefix and replays a
+cue-specific tail. It ensures the edited window ends before that split
+and checks that shared and distinct prompts preserve token positions.
+The stable-tail replay moved the cache boundary back one token in
+each of the 24 transcript variants. It aligned all twelve pairs and
+reproduced the full-prompt token outputs and exactness on all
+**192** clean readbacks on CPU.
+[Strict-alignment receipt](../../visuaml-client/voxel-replay/evidence/local-qwen25-0.5B-crossed-answer-controls-cpu.json) ·
+[Full-prompt control receipt](../../visuaml-client/voxel-replay/evidence/local-qwen25-0.5B-crossed-answer-full-prompt-cpu.json) ·
+[Stable-tail control receipt](../../visuaml-client/voxel-replay/evidence/local-qwen25-0.5B-crossed-answer-stable-tail-cpu.json)
+
+## Qwen3.5-0.8B Base
+
+Eleven shared-code and nine distinct-code recipients met all clean
+controls. Nine paired records met controls and token alignment under
+both conditions.
+
+| Edit | Shared, all 11 | Shared, paired 9 | Distinct, paired 9 |
+| --- | ---: | ---: | ---: |
+| Own reconstruction | 4 | 3 | 9 |
+| Own basis, first-token fit | 4 | 3 | 9 |
+| Own basis, whole-answer fit | 4 | 3 | 9 |
+| Crossed reconstruction | 3 | 3 | 2 |
+| Crossed basis, whole-answer fit | 4 | 3 | 8 |
+| Direct transfer | 1 | 0 | 7 |
+
+Distinct-code recall supported transfer in one direction. Carrying the
+shared-context write directly into the distinct context passed seven
+cases. Copying the distinct-context direction back into the shared
+context passed none of the nine paired cases. This asymmetry occurs
+under the symmetric norm cap. Fitting the recipient donor difference
+in the other basis passed only two distinct cases. A bounded
+whole-answer refinement in that basis recovered six failures and lost
+no passes. The same refinement in the own basis preserved its original
+successes.
+
+In the crossed first-token ablation, the two fits started from identical
+coefficients, and their measured response rows and starting margins
+matched exactly. First-token fitting passed **7/9** distinct cases.
+Whole-answer fitting passed **8/9**. It gained Ghana and Senegal and
+lost Zambia. Most of the gain over crossed reconstruction therefore
+occurs even when fitting one notebook token, with the second token
+changing the result in three cases.
+
+The median position-axis cosines were **1.000** and **0.995**, while
+feature-axis medians were **0.893** and **0.746** across the eleven
+measured record pairs. Position geometry transfers almost unchanged
+in this fixture. More of the loss of geometric overlap occurs on the
+feature side. The direct transfers that passed and failed had overlapping
+retention magnitudes, so this overlap measure alone cannot separate them
+in this cohort.
+[Crossed objective ablation and overlap receipt](../../visuaml-client/voxel-replay/evidence/local-qwen-crossed-first-0.8B-cuda.json)
+
+The run also made 42 repeat native verifications at exactly identical
+coefficients in the same basis and recipient. Every readback matched.
+The individual timed duplicate calls summed to **229 of 658 seconds**
+of native verification. The updated runner reuses a verification only
+for identical coefficients within the same recipient and basis.
+[0.8B CUDA receipt](../../visuaml-client/voxel-replay/evidence/local-qwen-crossed-answer-0.8B-cuda.json)
+
+## Qwen3.5-2B Base
+
+All twelve pairs could be encoded. The canonical clean controls passed
+on seven shared-code and four distinct-code cases. The independent
+wording controls passed on zero, leaving no eligible edit recipients.
+The previously qualified wording did not carry to these new fact
+pairs under the stricter control requiring archive recall on both
+original and corrected text.
+[2B CUDA receipt](../../visuaml-client/voxel-replay/evidence/local-qwen-crossed-answer-2B-cuda.json)
 
 [Experiment](../../visuaml-client/voxel-replay/tools/bench_qwen_crossed_answer.py) ·
 [Overlap measurement](../../visuaml-client/voxel-replay/tools/measure_qwen_basis_overlap.py) ·
