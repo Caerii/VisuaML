@@ -21,7 +21,9 @@ def older_failures(correct, previously_written, current_slot):
 
 
 @torch.no_grad()
-def run(checkpoint, seed_offset=388427, touched=8):
+def run(checkpoint, seed_offset=388427, touched=8, holdout_scale=1.0):
+    if not 0 < holdout_scale <= 4:
+        raise ValueError("Holdout scale must be greater than zero and at most four.")
     torch.set_num_threads(1)
     stream.WRITES, stream.TOUCHED = 8, touched
     weights = torch.load(checkpoint, weights_only=True, map_location="cpu")
@@ -35,6 +37,8 @@ def run(checkpoint, seed_offset=388427, touched=8):
         for trial in range(24):
             item = episode(generator, stream.RECORDS, .65, batch=1)
             initial, events, _ = stream.fixture(item, generator)
+            events = [(slot, wanted, torch.cat((noise[:1], noise[1:] * holdout_scale)), rejected, tick)
+                      for slot, wanted, noise, rejected, tick in events]
             extra = [1.25 * F.normalize(torch.randn(1, stream.RECORDS, item.chart_a.shape[-1],
                                                     generator=generator), dim=-1) for _ in events]
             names = ("one", "two", "late", "state", "rebuild")
@@ -75,7 +79,7 @@ def run(checkpoint, seed_offset=388427, touched=8):
             results[name].update(seed_results[name])
     return {"checkpoint_sha256": sha256(checkpoint.read_bytes()).hexdigest(),
             "source_sha256": sha256(Path(__file__).read_bytes()).hexdigest(), "results": results,
-            "by_seed": by_seed, "seed_offset": seed_offset, "touched": touched}
+            "by_seed": by_seed, "seed_offset": seed_offset, "touched": touched, "holdout_scale": holdout_scale}
 
 
 if __name__ == "__main__":
@@ -85,5 +89,6 @@ if __name__ == "__main__":
     parser.add_argument("output", type=Path)
     parser.add_argument("--seed-offset", type=int, default=388427)
     parser.add_argument("--touched", type=int, choices=range(1, 9), default=8)
+    parser.add_argument("--holdout-scale", type=float, default=1.0)
     args = parser.parse_args()
-    args.output.write_text(json.dumps(run(args.checkpoint, args.seed_offset, args.touched), indent=2) + "\n", encoding="utf8")
+    args.output.write_text(json.dumps(run(args.checkpoint, args.seed_offset, args.touched, args.holdout_scale), indent=2) + "\n", encoding="utf8")
