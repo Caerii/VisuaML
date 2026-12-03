@@ -17,7 +17,9 @@ def run(checkpoint):
     stream.WRITES, stream.TOUCHED = 8, 3
     weights = torch.load(checkpoint, weights_only=True, map_location="cpu")
     results = {name: Counter() for name in ("native_recall", "recall_with_edit_gate",
-                                           "recall_with_context", "recall_with_both", "cross_context")}
+                                           "recall_with_context", "recall_with_both", "cross_context",
+                                           "cross_with_recall_gate", "cross_with_recall_context",
+                                           "cross_with_both")}
     for seed in SEEDS:
         recall = weights[f"{seed}:recall"]
         cross = weights[f"{seed}:cross_context"]
@@ -27,11 +29,15 @@ def run(checkpoint):
                             ("recall_with_context", {**recall, "nuisance": cross["nuisance"]}),
                             ("recall_with_both", {**recall, "attention_weight": cross["attention_weight"],
                                                   "nuisance": cross["nuisance"]}),
-                            ("cross_context", cross)):
+                            ("cross_context", cross),
+                            ("cross_with_recall_gate", {**cross, "attention_weight": recall["attention_weight"]}),
+                            ("cross_with_recall_context", {**cross, "nuisance": recall["nuisance"]}),
+                            ("cross_with_both", {**cross, "attention_weight": recall["attention_weight"],
+                                                 "nuisance": recall["nuisance"]})):
             model = HybridMemory().eval()
             model.load_state_dict(state)
             models[name] = model
-        generator = torch.Generator().manual_seed(seed + 3978211)
+        generator = torch.Generator().manual_seed(seed + 4169401)
         for trial in range(24):
             item = episode(generator, stream.RECORDS, .65, batch=1)
             initial, events, store = stream.fixture(item, generator)
