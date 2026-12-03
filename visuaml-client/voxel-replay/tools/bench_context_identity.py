@@ -37,6 +37,7 @@ def run(checkpoint):
             direction = F.normalize(torch.randn(1, 1, WIDTH, generator=g), dim=-1)
             chart = torch.cat((direction, -direction), dim=1)
             noise = F.normalize(torch.randn(1, 2, WIDTH, generator=g), dim=-1)
+            extra_noise = F.normalize(torch.randn(2, 2, WIDTH, generator=g), dim=-1)
             for name, model in models.items():
                 source = model.prefill(key, labels, chart)
                 predicted = model.logits(source).argmax(-1)
@@ -66,6 +67,14 @@ def run(checkpoint):
                     counts[f"normalized_{scale}_both_exact"] += int(normalized_read.eq(labels[0]).all())
                     counts[f"normalized_{scale}_fail_without_sign_flip"] += int(
                         not flipped and not normalized_read.eq(labels[0]).all())
+                    if scale == 4.0:
+                        samples = torch.cat((noise, extra_noise), dim=0)
+                        projections = ((chart + scale * samples) * direction).sum(-1)
+                        majority = projections.sign().sum(0).sign()[None, :, None] * direction
+                        majority_queries = model.encode(key, majority)
+                        majority_read = logits(model, source, majority_queries[0],
+                                               torch.zeros_like(source.recurrent[0])).argmax(-1)
+                        counts["three_observations_both_exact"] += int(majority_read.eq(labels[0]).all())
     return {"checkpoint_sha256": sha256(checkpoint.read_bytes()).hexdigest(),
             "source_sha256": sha256(Path(__file__).read_bytes()).hexdigest(), "results": results,
             "scope": "two equal keys, distinct labels, opposing synthetic scope directions"}
