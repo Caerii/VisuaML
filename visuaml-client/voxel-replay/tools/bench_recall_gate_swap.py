@@ -12,7 +12,9 @@ from train_hybrid_editable_memory import HybridMemory, SEEDS, episode
 
 
 @torch.no_grad()
-def run(checkpoint):
+def run(checkpoint, holdout_scale=1.0):
+    if not 0 < holdout_scale <= 4:
+        raise ValueError("Holdout scale must be greater than zero and at most four.")
     torch.set_num_threads(1)
     stream.WRITES, stream.TOUCHED = 8, 3
     weights = torch.load(checkpoint, weights_only=True, map_location="cpu")
@@ -43,6 +45,8 @@ def run(checkpoint):
         for trial in range(24):
             item = episode(generator, stream.RECORDS, .65, batch=1)
             initial, events, store = stream.fixture(item, generator)
+            events = [(slot, wanted, torch.cat((noise[:1], noise[1:] * holdout_scale)), rejected, tick)
+                      for slot, wanted, noise, rejected, tick in events]
             names = tuple(models)
             for name in names[trial % len(names):] + names[:trial % len(names)]:
                 row = stream.read_stream(models[name], item, initial, events, store, "repair_rebuild")
@@ -56,7 +60,8 @@ def run(checkpoint):
             results[name]["max_offset_norm"] = max(results[name]["max_offset_norm"], maximum)
             seed_results[name]["max_offset_norm"] = maximum
     return {"checkpoint_sha256": sha256(checkpoint.read_bytes()).hexdigest(),
-            "source_sha256": sha256(Path(__file__).read_bytes()).hexdigest(), "results": results, "by_seed": by_seed}
+            "source_sha256": sha256(Path(__file__).read_bytes()).hexdigest(), "results": results,
+            "by_seed": by_seed, "holdout_scale": holdout_scale}
 
 
 if __name__ == "__main__":
@@ -64,5 +69,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("checkpoint", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--holdout-scale", type=float, default=1.0)
     args = parser.parse_args()
-    args.output.write_text(json.dumps(run(args.checkpoint), indent=2) + "\n", encoding="utf8")
+    args.output.write_text(json.dumps(run(args.checkpoint, args.holdout_scale), indent=2) + "\n", encoding="utf8")
