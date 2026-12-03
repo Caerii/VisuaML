@@ -251,6 +251,16 @@ geometric projection and achieved fewer direct native passes.
 Overlaps quantify one term of a transfer bound. The recipient's
 response and finite-edit error need independent measurements.
 [Crossed-basis study and transfer bounds](QWEN_CROSSED_ANSWER.md)
+
+The next prospective cohort found no direct-only success. Fixed
+recipient-first ordering reached the entire verified coverage on both
+checkpoints. Half-dose response probes cost more than even ideal
+ordering could recover. Whole-cue replay addressed the actual
+verification bottleneck on full-attention Qwen2.5, reducing the fixed
+recipient stage from 17.66 to 4.36 seconds at identical readbacks.
+The pinned hybrid implementation drops cached recurrent state on the
+multi-token path and changed nine direct acceptance decisions.
+[Prospective selection, cost bound, and replay audit](QWEN_TRANSFER_SELECTION.md)
 [Scientist-guided protocol](FUNCTIONAL_DISCOVERY_NEXT_PHASE.md)
 
 The desired end state is a library whose entries earn reuse: a mechanism

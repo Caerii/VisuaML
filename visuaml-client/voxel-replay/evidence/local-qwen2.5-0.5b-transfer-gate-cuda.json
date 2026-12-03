@@ -1,0 +1,2589 @@
+{
+  "checkpoint": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+  "tokenizer_sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+  "runner_sha256": "ca19009e3103f0ebf5a4dacd4975b9126478885306a0341f90399ccdfec4aa03",
+  "device": "cuda",
+  "full_attention": true,
+  "torch": "2.9.1+cu128",
+  "transformers": "5.5.4",
+  "wordings": {
+    "target": "\nNotebook code:",
+    "archive": "\nArchive code:",
+    "audit_target": "\nWhich code is in the notebook?\nNotebook code:",
+    "audit_archive": "\nWhich code is in the archive?\nArchive code:"
+  },
+  "retention_gate": 0.8,
+  "probe_dose": 0.5,
+  "safety_margin": 0.125,
+  "results": [
+    {
+      "entity": "Finland",
+      "old": "white cup",
+      "new": "blue stone",
+      "archive": "red lantern",
+      "controls": [
+        {
+          "old": {
+            "target": {
+              "tokens": [
+                4158,
+                10525
+              ],
+              "exact": true,
+              "first_margin": 2.0328426361083984
+            },
+            "archive": {
+              "tokens": [
+                4158,
+                10525
+              ],
+              "exact": true,
+              "first_margin": 2.5922374725341797
+            },
+            "audit_target": {
+              "tokens": [
+                4158,
+                10525
+              ],
+              "exact": true,
+              "first_margin": 2.0642194747924805
+            },
+            "audit_archive": {
+              "tokens": [
+                4158,
+                10525
+              ],
+              "exact": true,
+              "first_margin": 2.354081153869629
+            }
+          },
+          "corrected": {
+            "target": {
+              "tokens": [
+                6303,
+                9798
+              ],
+              "exact": true,
+              "first_margin": 0.8047685623168945
+            },
+            "archive": {
+              "tokens": [
+                4158,
+                10525
+              ],
+              "exact": true,
+              "first_margin": 0.6653337478637695
+            },
+            "audit_target": {
+              "tokens": [
+                6303,
+                9798
+              ],
+              "exact": true,
+              "first_margin": 1.7106351852416992
+            },
+            "audit_archive": {
+              "tokens": [
+                4158,
+                10525
+              ],
+              "exact": true,
+              "first_margin": 0.9700775146484375
+            }
+          },
+          "eligible": true,
+          "prefill_seconds": 0.7923242999822833,
+          "read_seconds": 5.641689400014002
+        },
+        {
+          "old": {
+            "target": {
+              "tokens": [
+                4158,
+                10525
+              ],
+              "exact": true,
+              "first_margin": 0.4814300537109375
+            },
+            "archive": {
+              "tokens": [
+                2518,
+                73165
+              ],
+              "exact": true,
+              "first_margin": 0.6579980850219727
+            },
+            "audit_target": {
+              "tokens": [
+                4158,
+                10525
+              ],
+              "exact": true,
+              "first_margin": 0.4855680465698242
+            },
+            "audit_archive": {
+              "tokens": [
+                2518,
+                73165
+              ],
+              "exact": true,
+              "first_margin": 2.044732093811035
+            }
+          },
+          "corrected": {
+            "target": {
+              "tokens": [
+                6303,
+                9798
+              ],
+              "exact": true,
+              "first_margin": 0.5912389755249023
+            },
+            "archive": {
+              "tokens": [
+                2518,
+                73165
+              ],
+              "exact": true,
+              "first_margin": 0.5578784942626953
+            },
+            "audit_target": {
+              "tokens": [
+                6303,
+                9798
+              ],
+              "exact": true,
+              "first_margin": 1.6922645568847656
+            },
+            "audit_archive": {
+              "tokens": [
+                2518,
+                73165
+              ],
+              "exact": true,
+              "first_margin": 1.2520532608032227
+            }
+          },
+          "eligible": true,
+          "prefill_seconds": 0.14902389998314902,
+          "read_seconds": 7.334089200012386
+        }
+      ],
+      "measurement": {
+        "retention": 0.8337251977370899,
+        "half_dose_margins": [
+          [
+            -1.5434799194335938,
+            -6.364850044250488,
+            0.6579980850219727,
+            4.509782791137695
+          ],
+          [
+            -0.5446033477783203,
+            -3.049131393432617,
+            0.675755500793457,
+            4.6566009521484375
+          ]
+        ],
+        "predicted_margins": [
+          0.4542732238769531,
+          0.2665872573852539,
+          0.6935129165649414,
+          4.80341911315918
+        ],
+        "choices": {
+          "own_first": "own",
+          "direct_first": "direct",
+          "geometry_first": "direct",
+          "response_first": "direct"
+        },
+        "audit": {
+          "own": {
+            "exact": true,
+            "native": {
+              "target": {
+                "tokens": [
+                  6303,
+                  9798
+                ],
+                "exact": true,
+                "first_margin": 0.6097030639648438
+              },
+              "archive": {
+                "tokens": [
+                  2518,
+                  73165
+                ],
+                "exact": true,
+                "first_margin": 0.6491565704345703
+              }
+            },
+            "audit": {
+              "audit_target": {
+                "tokens": [
+                  6303,
+                  9798
+                ],
+                "exact": true,
+                "first_margin": 1.8215751647949219
+              },
+              "audit_archive": {
+                "tokens": [
+                  2518,
+                  73165
+                ],
+                "exact": true,
+                "first_margin": 1.304697036743164
+              }
+            },
+            "seconds": 3.4543441999703646,
+            "canonical_seconds": 0.8851738999946974
+          },
+          "direct": {
+            "exact": false,
+            "native": {
+              "target": {
+                "tokens": [
+                  2518,
+                  73165
+                ],
+                "exact": false,
+                "first_margin": -1.697463035583496
+              },
+              "archive": {
+                "tokens": [
+                  2518,
+                  73165
+                ],
+                "exact": true,
+                "first_margin": 0.6557674407958984
+              }
+            },
+            "audit": {},
+            "seconds": 1.1092420000350103,
+            "canonical_seconds": 1.1092420000350103
+          }
+        },
+        "costs": {
+          "own_setup": 0.247729700000491,
+          "source_setup": 0.8455654999706894,
+          "geometry": 0.0003595000016503036,
+          "response": 1.120798600022681
+        },
+        "norm_cap": 112.82009990549768
+      }
+    },
+    {
+      "entity": "Angola",
+      "old": "green glove",
+      "new": "silver bell",
+      "archive": "brown leaf",
+      "controls": [
+        {
+          "old": {
+            "target": {
+              "tokens": [
+                6176,
+                55420
+              ],
+              "exact": true,
+              "first_margin": 1.985891342163086
+            },
+            "archive": {
+              "tokens": [
+                6176,
+                55420
+              ],
+              "exact": true,
+              "first_margin": 1.105351448059082
+            },
+            "audit_target": {
+              "tokens": [
+                6176,
+                55420
+              ],
+              "exact": true,
+              "first_margin": 2.0027408599853516
+            },
+            "audit_archive": {
+              "tokens": [
+                6176,
+                55420
+              ],
+              "exact": true,
+              "first_margin": 2.3654422760009766
+            }
+          },
+          "corrected": {
+            "target": {
+              "tokens": [
+                14961,
+                28419
+              ],
+              "exact": true,
+              "first_margin": 0.8491058349609375
+            },
+            "archive": {
+              "tokens": [
+                6176,
+                55420
+              ],
+              "exact": true,
+              "first_margin": 1.2041797637939453
+            },
+            "audit_target": {
+              "tokens": [
+                14961,
+                28419
+              ],
+              "exact": true,
+              "first_margin": 1.7434320449829102
+            },
+            "audit_archive": {
+              "tokens": [
+                6176,
+                55420
+              ],
+              "exact": true,
+              "first_margin": 1.3572158813476562
+            }
+          },
+          "eligible": true,
+          "prefill_seconds": 0.15204630000516772,
+          "read_seconds": 5.351528300030623
+        },
+        {
+          "old": {
+            "target": {
+              "tokens": [
+                6176,
+                55420
+              ],
+              "exact": true,
+              "first_margin": 0.41194629669189453
+            },
+            "archive": {
+              "tokens": [
+                13876,
+                15933
+              ],
+              "exact": true,
+              "first_margin": 1.4043083190917969
+            },
+            "audit_target": {
+              "tokens": [
+                6176,
+                55420
+              ],
+              "exact": true,
+              "first_margin": 1.330240249633789
+            },
+            "audit_archive": {
+              "tokens": [
+                13876,
+                15933
+              ],
+              "exact": true,
+              "first_margin": 1.520669937133789
+            }
+          },
+          "corrected": {
+            "target": {
+              "tokens": [
+                14961,
+                28419
+              ],
+              "exact": true,
+              "first_margin": 0.022742271423339844
+            },
+            "archive": {
+              "tokens": [
+                13876,
+                15933
+              ],
+              "exact": true,
+              "first_margin": 1.6475095748901367
+            },
+            "audit_target": {
+              "tokens": [
+                14961,
+                28419
+              ],
+              "exact": true,
+              "first_margin": 0.9472837448120117
+            },
+            "audit_archive": {
+              "tokens": [
+                13876,
+                15933
+              ],
+              "exact": true,
+              "first_margin": 2.6639652252197266
+            }
+          },
+          "eligible": true,
+          "prefill_seconds": 0.2516438000020571,
+          "read_seconds": 6.198824299965054
+        }
+      ],
+      "measurement": {
+        "retention": 0.8542901421320602,
+        "half_dose_margins": [
+          [
+            -4.632994651794434,
+            -4.663956642150879,
+            1.4043073654174805,
+            3.3203048706054688
+          ],
+          [
+            -1.6092290878295898,
+            -2.392167091369629,
+            1.3436994552612305,
+            3.7419891357421875
+          ]
+        ],
+        "predicted_margins": [
+          1.414536476135254,
+          -0.1203775405883789,
+          1.2830915451049805,
+          4.163673400878906
+        ],
+        "choices": {
+          "own_first": "own",
+          "direct_first": "direct",
+          "geometry_first": "direct",
+          "response_first": "own"
+        },
+        "audit": {
+          "direct": {
+            "exact": false,
+            "native": {
+              "target": {
+                "tokens": [
+                  2518,
+                  16009
+                ],
+                "exact": false,
+                "first_margin": -0.2703514099121094
+              },
+              "archive": {
+                "tokens": [
+                  13876,
+                  15933
+                ],
+                "exact": true,
+                "first_margin": 1.5315361022949219
+              }
+            },
+            "audit": {},
+            "seconds": 0.8255569000029936,
+            "canonical_seconds": 0.8255569000029936
+          },
+          "own": {
+            "exact": false,
+            "native": {
+              "target": {
+                "tokens": [
+                  13876,
+                  15933
+                ],
+                "exact": false,
+                "first_margin": -0.04103660583496094
+              },
+              "archive": {
+                "tokens": [
+                  13876,
+                  15933
+                ],
+                "exact": true,
+                "first_margin": 1.3394441604614258
+              }
+            },
+            "audit": {},
+            "seconds": 0.916846500011161,
+            "canonical_seconds": 0.916846500011161
+          }
+        },
+        "costs": {
+          "own_setup": 0.4573784999665804,
+          "source_setup": 0.18146619998151436,
+          "geometry": 0.00016980001237243414,
+          "response": 0.9053020999999717
+        },
+        "norm_cap": 117.69489106341086
+      }
+    },
+    {
+      "entity": "Belgium",
+      "old": "pink lamp",
+      "new": "gold coin",
+      "archive": "white hat",
+      "controls": [
+        {
+          "old": {
+            "target": {
+              "tokens": [
+                18217,
+                27962
+              ],
+              "exact": true,
+              "first_margin": 0.14599990844726562
+            },
+            "archive": {
+              "tokens": [
+                18217,
+                27962
+              ],
+              "exact": true,
+              "first_margin": 2.2478694915771484
+            },
+            "audit_target": {
+              "tokens": [
+                18217,
+                27962
+              ],
+              "exact": true,
+              "first_margin": 2.3077735900878906
+            },
+            "audit_archive": {
+              "tokens": [
+                18217,
+                27962
+              ],
+              "exact": true,
+              "first_margin": 2.98532772064209
+            }
+          },
+          "corrected": {
+            "target": {
+              "tokens": [
+                6623,
+                16254
+              ],
+              "exact": true,
+              "first_margin": 1.4541006088256836
+            },
+            "archive": {
+              "tokens": [
+                18217,
+                27962
+              ],
+              "exact": true,
+              "first_margin": 0.09424686431884766
+            },
+            "audit_target": {
+              "tokens": [
+                6623,
+                16254
+              ],
+              "exact": true,
+              "first_margin": 1.743448257446289
+            },
+            "audit_archive": {
+              "tokens": [
+                18217,
+                27962
+              ],
+              "exact": true,
+              "first_margin": 0.7448234558105469
+            }
+          },
+          "eligible": true,
+          "prefill_seconds": 0.17896719998680055,
+          "read_seconds": 5.502376199990977
+        },
+        {
+          "old": {
+            "target": {
+              "tokens": [
+                18217,
+                27962
+              ],
+              "exact": true,
+              "first_margin": 0.5629539489746094
+            },
+            "archive": {
+              "tokens": [
+                4158,
+                8896
+              ],
+              "exact": true,
+              "first_margin": 0.795496940612793
+            },
+            "audit_target": {
+              "tokens": [
+                18217,
+                27962
+              ],
+              "exact": true,
+              "first_margin": 1.5200233459472656
+            },
+            "audit_archive": {
+              "tokens": [
+                4158,
+                8896
+              ],
+              "exact": true,
+              "first_margin": 0.5229463577270508
+            }
+          },
+          "corrected": {
+            "target": {
+              "tokens": [
+                6623,
+                16254
+              ],
+              "exact": true,
+              "first_margin": 1.7904672622680664
+            },
+            "archive": {
+              "tokens": [
+                6623,
+                16254
+              ],
+              "exact": false,
+              "first_margin": -0.234039306640625
+            },
+            "audit_target": {
+              "tokens": [
+                6623,
+                16254
+              ],
+              "exact": true,
+              "first_margin": 0.7164821624755859
+            },
+            "audit_archive": {
+              "tokens": [
+                6623,
+                16254
+              ],
+              "exact": false,
+              "first_margin": -0.5211362838745117
+            }
+          },
+          "eligible": false,
+          "prefill_seconds": 0.22711209999397397,
+          "read_seconds": 6.084967700007837
+        }
+      ]
+    },
+    {
+      "entity": "Cyprus",
+      "old": "black spoon",
+      "new": "orange bottle",
+      "archive": "blue scarf",
+      "controls": [
+        {
+          "old": {
+            "target": {
+              "tokens": [
+                3691,
+                45505
+              ],
+              "exact": true,
+              "first_margin": 2.4170684814453125
+            },
+            "archive": {
+              "tokens": [
+                3691,
+                45505
+              ],
+              "exact": true,
+              "first_margin": 3.1976451873779297
+            },
+            "audit_target": {
+              "tokens": [
+                3691,
+                45505
+              ],
+              "exact": true,
+              "first_margin": 3.105123519897461
+            },
+            "audit_archive": {
+              "tokens": [
+                3691,
+                45505
+              ],
+              "exact": true,
+              "first_margin": 3.4681167602539062
+            }
+          },
+          "corrected": {
+            "target": {
+              "tokens": [
+                18575,
+                16486
+              ],
+              "exact": true,
+              "first_margin": 0.9634714126586914
+            },
+            "archive": {
+              "tokens": [
+                3691,
+                45505
+              ],
+              "exact": true,
+              "first_margin": 0.8650979995727539
+            },
+            "audit_target": {
+              "tokens": [
+                18575,
+                16486
+              ],
+              "exact": true,
+              "first_margin": 1.9407711029052734
+            },
+            "audit_archive": {
+              "tokens": [
+                3691,
+                45505
+              ],
+              "exact": true,
+              "first_margin": 1.2474079132080078
+            }
+          },
+          "eligible": true,
+          "prefill_seconds": 0.26615769998170435,
+          "read_seconds": 5.933504800021183
+        },
+        {
+          "old": {
+            "target": {
+              "tokens": [
+                3691,
+                45505
+              ],
+              "exact": true,
+              "first_margin": 1.1083669662475586
+            },
+            "archive": {
+              "tokens": [
+                6303,
+                67271
+              ],
+              "exact": true,
+              "first_margin": 0.3321666717529297
+            },
+            "audit_target": {
+              "tokens": [
+                3691,
+                45505
+              ],
+              "exact": true,
+              "first_margin": 1.2302236557006836
+            },
+            "audit_archive": {
+              "tokens": [
+                6303,
+                67271
+              ],
+              "exact": true,
+              "first_margin": 1.681187629699707
+            }
+          },
+          "corrected": {
+            "target": {
+              "tokens": [
+                18575,
+                16486
+              ],
+              "exact": true,
+              "first_margin": 0.950963020324707
+            },
+            "archive": {
+              "tokens": [
+                6303,
+                67271
+              ],
+              "exact": true,
+              "first_margin": 0.4119405746459961
+            },
+            "audit_target": {
+              "tokens": [
+                18575,
+                16486
+              ],
+              "exact": true,
+              "first_margin": 1.8834037780761719
+            },
+            "audit_archive": {
+              "tokens": [
+                6303,
+                67271
+              ],
+              "exact": true,
+              "first_margin": 0.7435512542724609
+            }
+          },
+          "eligible": true,
+          "prefill_seconds": 0.15888629999244586,
+          "read_seconds": 5.7189080999814905
+        }
+      ],
+      "measurement": {
+        "retention": 0.8497163498712265,
+        "half_dose_margins": [
+          [
+            -2.792160987854004,
+            -3.939973831176758,
+            0.3321666717529297,
+            2.543490409851074
+          ],
+          [
+            -0.573298454284668,
+            -1.5273914337158203,
+            0.7416143417358398,
+            4.491291046142578
+          ]
+        ],
+        "predicted_margins": [
+          1.645564079284668,
+          0.8851909637451172,
+          1.15106201171875,
+          6.439091682434082
+        ],
+        "choices": {
+          "own_first": "own",
+          "direct_first": "direct",
+          "geometry_first": "direct",
+          "response_first": "direct"
+        },
+        "audit": {
+          "direct": {
+            "exact": false,
+            "native": {
+              "target": {
+                "tokens": [
+                  2518,
+                  10525
+                ],
+                "exact": false,
+                "first_margin": -0.9366550445556641
+              },
+              "archive": {
+                "tokens": [
+                  6303,
+                  67271
+                ],
+                "exact": true,
+                "first_margin": 0.35855770111083984
+              }
+            },
+            "audit": {},
+            "seconds": 0.9804140999913216,
+            "canonical_seconds": 0.9804140999913216
+          },
+          "own": {
+            "exact": true,
+            "native": {
+              "target": {
+                "tokens": [
+                  18575,
+                  16486
+                ],
+                "exact": true,
+                "first_margin": 0.9510440826416016
+              },
+              "archive": {
+                "tokens": [
+                  6303,
+                  67271
+                ],
+                "exact": true,
+                "first_margin": 0.4139585494995117
+              }
+            },
+            "audit": {
+              "audit_target": {
+                "tokens": [
+                  18575,
+                  16486
+                ],
+                "exact": true,
+                "first_margin": 1.9036636352539062
+              },
+              "audit_archive": {
+                "tokens": [
+                  6303,
+                  67271
+                ],
+                "exact": true,
+                "first_margin": 0.8386287689208984
+              }
+            },
+            "seconds": 3.3574471999891102,
+            "canonical_seconds": 1.105293200002052
+          }
+        },
+        "costs": {
+          "own_setup": 0.5412135000224225,
+          "source_setup": 0.5128815999487415,
+          "geometry": 0.00025699997786432505,
+          "response": 1.0362334999954328
+        },
+        "norm_cap": 104.70049294449566
+      }
+    },
+    {
+      "entity": "Ecuador",
+      "old": "yellow bowl",
+      "new": "red apple",
+      "archive": "green hat",
+      "controls": [
+        {
+          "old": {
+            "target": {
+              "tokens": [
+                13753,
+                19212
+              ],
+              "exact": true,
+              "first_margin": 1.7672863006591797
+            },
+            "archive": {
+              "tokens": [
+                13753,
+                19212
+              ],
+              "exact": true,
+              "first_margin": 2.8727827072143555
+            },
+            "audit_target": {
+              "tokens": [
+                13753,
+                19212
+              ],
+              "exact": true,
+              "first_margin": 3.4975013732910156
+            },
+            "audit_archive": {
+              "tokens": [
+                13753,
+                19212
+              ],
+              "exact": true,
+              "first_margin": 3.7597599029541016
+            }
+          },
+          "corrected": {
+            "target": {
+              "tokens": [
+                2518,
+                23268
+              ],
+              "exact": true,
+              "first_margin": 0.46639251708984375
+            },
+            "archive": {
+              "tokens": [
+                13753,
+                19212
+              ],
+              "exact": true,
+              "first_margin": 1.359818458557129
+            },
+            "audit_target": {
+              "tokens": [
+                2518,
+                23268
+              ],
+              "exact": true,
+              "first_margin": 1.4902667999267578
+            },
+            "audit_archive": {
+              "tokens": [
+                13753,
+                19212
+              ],
+              "exact": true,
+              "first_margin": 1.9104442596435547
+            }
+          },
+          "eligible": true,
+          "prefill_seconds": 0.19405739998910576,
+          "read_seconds": 7.368313700018916
+        },
+        {
+          "old": {
+            "target": {
+              "tokens": [
+                13753,
+                19212
+              ],
+              "exact": true,
+              "first_margin": 0.926722526550293
+            },
+            "archive": {
+              "tokens": [
+                6176,
+                8896
+              ],
+              "exact": true,
+              "first_margin": 0.7585153579711914
+            },
+            "audit_target": {
+              "tokens": [
+                13753,
+                19212
+              ],
+              "exact": true,
+              "first_margin": 1.7862777709960938
+            },
+            "audit_archive": {
+              "tokens": [
+                6176,
+                8896
+              ],
+              "exact": true,
+              "first_margin": 1.129197120666504
+            }
+          },
+          "corrected": {
+            "target": {
+              "tokens": [
+                2518,
+                23268
+              ],
+              "exact": true,
+              "first_margin": 0.6962299346923828
+            },
+            "archive": {
+              "tokens": [
+                6176,
+                8896
+              ],
+              "exact": true,
+              "first_margin": 0.7977104187011719
+            },
+            "audit_target": {
+              "tokens": [
+                2518,
+                23268
+              ],
+              "exact": true,
+              "first_margin": 1.3982219696044922
+            },
+            "audit_archive": {
+              "tokens": [
+                6176,
+                8896
+              ],
+              "exact": true,
+              "first_margin": 0.8543434143066406
+            }
+          },
+          "eligible": true,
+          "prefill_seconds": 0.24176209996221587,
+          "read_seconds": 6.262639699969441
+        }
+      ],
+      "measurement": {
+        "retention": 0.8176991469232843,
+        "half_dose_margins": [
+          [
+            -1.210129737854004,
+            -3.3937644958496094,
+            0.758514404296875,
+            4.353883743286133
+          ],
+          [
+            0.09614849090576172,
+            1.2984142303466797,
+            0.848444938659668,
+            4.383934020996094
+          ]
+        ],
+        "predicted_margins": [
+          1.4024267196655273,
+          5.990592956542969,
+          0.9383754730224609,
+          4.413984298706055
+        ],
+        "choices": {
+          "own_first": "own",
+          "direct_first": "direct",
+          "geometry_first": "direct",
+          "response_first": "direct"
+        },
+        "audit": {
+          "own": {
+            "exact": true,
+            "native": {
+              "target": {
+                "tokens": [
+                  2518,
+                  23268
+                ],
+                "exact": true,
+                "first_margin": 0.682159423828125
+              },
+              "archive": {
+                "tokens": [
+                  6176,
+                  8896
+                ],
+                "exact": true,
+                "first_margin": 0.8832740783691406
+              }
+            },
+            "audit": {
+              "audit_target": {
+                "tokens": [
+                  2518,
+                  23268
+                ],
+                "exact": true,
+                "first_margin": 1.6169958114624023
+              },
+              "audit_archive": {
+                "tokens": [
+                  6176,
+                  8896
+                ],
+                "exact": true,
+                "first_margin": 1.0168704986572266
+              }
+            },
+            "seconds": 3.3390477999928407,
+            "canonical_seconds": 1.0654954999918118
+          },
+          "direct": {
+            "exact": false,
+            "native": {
+              "target": {
+                "tokens": [
+                  18575,
+                  23268
+                ],
+                "exact": false,
+                "first_margin": -1.1075267791748047
+              },
+              "archive": {
+                "tokens": [
+                  6176,
+                  8896
+                ],
+                "exact": true,
+                "first_margin": 1.0553150177001953
+              }
+            },
+            "audit": {},
+            "seconds": 1.009482300025411,
+            "canonical_seconds": 1.009482300025411
+          }
+        },
+        "costs": {
+          "own_setup": 0.4571532999398187,
+          "source_setup": 0.3588439999730326,
+          "geometry": 0.00022990000434219837,
+          "response": 0.8999022000352852
+        },
+        "norm_cap": 105.87241253652029
+      }
+    },
+    {
+      "entity": "Georgia",
+      "old": "brown chair",
+      "new": "pink ribbon",
+      "archive": "gray cup",
+      "controls": [
+        {
+          "old": {
+            "target": {
+              "tokens": [
+                13876,
+                10496
+              ],
+              "exact": true,
+              "first_margin": 3.2603445053100586
+            },
+            "archive": {
+              "tokens": [
+                13876,
+                10496
+              ],
+              "exact": true,
+              "first_margin": 3.7766103744506836
+            },
+            "audit_target": {
+              "tokens": [
+                13876,
+                10496
+              ],
+              "exact": true,
+              "first_margin": 3.7518844604492188
+            },
+            "audit_archive": {
+              "tokens": [
+                13876,
+                10496
+              ],
+              "exact": true,
+              "first_margin": 3.9875125885009766
+            }
+          },
+          "corrected": {
+            "target": {
+              "tokens": [
+                13876,
+                10496
+              ],
+              "exact": false,
+              "first_margin": -0.7117595672607422
+            },
+            "archive": {
+              "tokens": [
+                13876,
+                10496
+              ],
+              "exact": true,
+              "first_margin": 1.5047168731689453
+            },
+            "audit_target": {
+              "tokens": [
+                18217,
+                44567
+              ],
+              "exact": true,
+              "first_margin": 0.7759580612182617
+            },
+            "audit_archive": {
+              "tokens": [
+                13876,
+                10496
+              ],
+              "exact": true,
+              "first_margin": 2.2093935012817383
+            }
+          },
+          "eligible": false,
+          "prefill_seconds": 0.22239400004036725,
+          "read_seconds": 6.613199900020845
+        },
+        {
+          "old": {
+            "target": {
+              "tokens": [
+                13876,
+                10496
+              ],
+              "exact": true,
+              "first_margin": 1.5232248306274414
+            },
+            "archive": {
+              "tokens": [
+                17545,
+                10525
+              ],
+              "exact": true,
+              "first_margin": 0.008065223693847656
+            },
+            "audit_target": {
+              "tokens": [
+                13876,
+                10496
+              ],
+              "exact": true,
+              "first_margin": 1.309556007385254
+            },
+            "audit_archive": {
+              "tokens": [
+                17545,
+                10525
+              ],
+              "exact": true,
+              "first_margin": 1.175027847290039
+            }
+          },
+          "corrected": {
+            "target": {
+              "tokens": [
+                18217,
+                44567
+              ],
+              "exact": true,
+              "first_margin": 0.01715850830078125
+            },
+            "archive": {
+              "tokens": [
+                17545,
+                10525
+              ],
+              "exact": true,
+              "first_margin": 0.8067398071289062
+            },
+            "audit_target": {
+              "tokens": [
+                18217,
+                44567
+              ],
+              "exact": true,
+              "first_margin": 0.5587196350097656
+            },
+            "audit_archive": {
+              "tokens": [
+                17545,
+                10525
+              ],
+              "exact": true,
+              "first_margin": 2.695920944213867
+            }
+          },
+          "eligible": true,
+          "prefill_seconds": 0.20079179998720065,
+          "read_seconds": 5.283922700036783
+        }
+      ]
+    },
+    {
+      "entity": "Kenya",
+      "old": "silver fork",
+      "new": "black book",
+      "archive": "orange mug",
+      "controls": [
+        {
+          "old": {
+            "target": {
+              "tokens": [
+                14961,
+                22435
+              ],
+              "exact": true,
+              "first_margin": 2.630451202392578
+            },
+            "archive": {
+              "tokens": [
+                14961,
+                22435
+              ],
+              "exact": true,
+              "first_margin": 3.067843437194824
+            },
+            "audit_target": {
+              "tokens": [
+                14961,
+                22435
+              ],
+              "exact": true,
+              "first_margin": 1.1131019592285156
+            },
+            "audit_archive": {
+              "tokens": [
+                14961,
+                22435
+              ],
+              "exact": true,
+              "first_margin": 2.89630126953125
+            }
+          },
+          "corrected": {
+            "target": {
+              "tokens": [
+                3691,
+                2311
+              ],
+              "exact": true,
+              "first_margin": 2.795496940612793
+            },
+            "archive": {
+              "tokens": [
+                14961,
+                22435
+              ],
+              "exact": true,
+              "first_margin": 0.5004110336303711
+            },
+            "audit_target": {
+              "tokens": [
+                3691,
+                2311
+              ],
+              "exact": true,
+              "first_margin": 1.0520572662353516
+            },
+            "audit_archive": {
+              "tokens": [
+                14961,
+                22435
+              ],
+              "exact": true,
+              "first_margin": 0.36365795135498047
+            }
+          },
+          "eligible": true,
+          "prefill_seconds": 0.1598993999650702,
+          "read_seconds": 5.133763899968471
+        },
+        {
+          "old": {
+            "target": {
+              "tokens": [
+                14961,
+                22435
+              ],
+              "exact": true,
+              "first_margin": 1.4776811599731445
+            },
+            "archive": {
+              "tokens": [
+                18575,
+                51489
+              ],
+              "exact": true,
+              "first_margin": 1.3213520050048828
+            },
+            "audit_target": {
+              "tokens": [
+                14961,
+                22435
+              ],
+              "exact": true,
+              "first_margin": 1.277984619140625
+            },
+            "audit_archive": {
+              "tokens": [
+                18575,
+                51489
+              ],
+              "exact": true,
+              "first_margin": 2.2072677612304688
+            }
+          },
+          "corrected": {
+            "target": {
+              "tokens": [
+                3691,
+                2311
+              ],
+              "exact": true,
+              "first_margin": 2.5599985122680664
+            },
+            "archive": {
+              "tokens": [
+                18575,
+                51489
+              ],
+              "exact": true,
+              "first_margin": 1.2583122253417969
+            },
+            "audit_target": {
+              "tokens": [
+                3691,
+                2311
+              ],
+              "exact": true,
+              "first_margin": 1.9590082168579102
+            },
+            "audit_archive": {
+              "tokens": [
+                18575,
+                51489
+              ],
+              "exact": true,
+              "first_margin": 2.2692975997924805
+            }
+          },
+          "eligible": true,
+          "prefill_seconds": 0.1429960000095889,
+          "read_seconds": 5.643283300043549
+        }
+      ],
+      "measurement": {
+        "retention": 0.8679687497558066,
+        "half_dose_margins": [
+          [
+            -1.4776782989501953,
+            -3.481297492980957,
+            1.3213510513305664,
+            4.333620071411133
+          ],
+          [
+            0.7800865173339844,
+            -1.5559864044189453,
+            1.4762372970581055,
+            4.430019378662109
+          ]
+        ],
+        "predicted_margins": [
+          3.037851333618164,
+          0.3693246841430664,
+          1.6311235427856445,
+          4.526418685913086
+        ],
+        "choices": {
+          "own_first": "own",
+          "direct_first": "direct",
+          "geometry_first": "direct",
+          "response_first": "direct"
+        },
+        "audit": {
+          "own": {
+            "exact": true,
+            "native": {
+              "target": {
+                "tokens": [
+                  3691,
+                  2311
+                ],
+                "exact": true,
+                "first_margin": 2.558683395385742
+              },
+              "archive": {
+                "tokens": [
+                  18575,
+                  51489
+                ],
+                "exact": true,
+                "first_margin": 1.457341194152832
+              }
+            },
+            "audit": {
+              "audit_target": {
+                "tokens": [
+                  3691,
+                  2311
+                ],
+                "exact": true,
+                "first_margin": 2.1674365997314453
+              },
+              "audit_archive": {
+                "tokens": [
+                  18575,
+                  51489
+                ],
+                "exact": true,
+                "first_margin": 2.465420722961426
+              }
+            },
+            "seconds": 3.019936400000006,
+            "canonical_seconds": 0.8594796999823302
+          },
+          "direct": {
+            "exact": true,
+            "native": {
+              "target": {
+                "tokens": [
+                  3691,
+                  2311
+                ],
+                "exact": true,
+                "first_margin": 0.07730770111083984
+              },
+              "archive": {
+                "tokens": [
+                  18575,
+                  51489
+                ],
+                "exact": true,
+                "first_margin": 1.8492469787597656
+              }
+            },
+            "audit": {
+              "audit_target": {
+                "tokens": [
+                  3691,
+                  2311
+                ],
+                "exact": true,
+                "first_margin": 1.642838478088379
+              },
+              "audit_archive": {
+                "tokens": [
+                  18575,
+                  51489
+                ],
+                "exact": true,
+                "first_margin": 1.4000663757324219
+              }
+            },
+            "seconds": 2.863493299984839,
+            "canonical_seconds": 0.8748219999833964
+          }
+        },
+        "costs": {
+          "own_setup": 0.1583039999823086,
+          "source_setup": 0.2087961999932304,
+          "geometry": 0.00047199998516589403,
+          "response": 0.7690603000228293
+        },
+        "norm_cap": 125.37219050731346
+      }
+    },
+    {
+      "entity": "Nepal",
+      "old": "red cup",
+      "new": "white shell",
+      "archive": "purple kite",
+      "controls": [
+        {
+          "old": {
+            "target": {
+              "tokens": [
+                2518,
+                10525
+              ],
+              "exact": true,
+              "first_margin": 2.7593116760253906
+            },
+            "archive": {
+              "tokens": [
+                2518,
+                10525
+              ],
+              "exact": true,
+              "first_margin": 2.5041627883911133
+            },
+            "audit_target": {
+              "tokens": [
+                2518,
+                10525
+              ],
+              "exact": true,
+              "first_margin": 2.920222282409668
+            },
+            "audit_archive": {
+              "tokens": [
+                2518,
+                10525
+              ],
+              "exact": true,
+              "first_margin": 3.353473663330078
+            }
+          },
+          "corrected": {
+            "target": {
+              "tokens": [
+                4158,
+                12528
+              ],
+              "exact": true,
+              "first_margin": 0.6463413238525391
+            },
+            "archive": {
+              "tokens": [
+                2518,
+                10525
+              ],
+              "exact": true,
+              "first_margin": 0.8672199249267578
+            },
+            "audit_target": {
+              "tokens": [
+                4158,
+                12528
+              ],
+              "exact": true,
+              "first_margin": 0.32057666778564453
+            },
+            "audit_archive": {
+              "tokens": [
+                2518,
+                10525
+              ],
+              "exact": true,
+              "first_margin": 2.0203113555908203
+            }
+          },
+          "eligible": true,
+          "prefill_seconds": 0.1763865999528207,
+          "read_seconds": 5.315453500021249
+        },
+        {
+          "old": {
+            "target": {
+              "tokens": [
+                2518,
+                10525
+              ],
+              "exact": true,
+              "first_margin": 0.7062854766845703
+            },
+            "archive": {
+              "tokens": [
+                24932,
+                98119
+              ],
+              "exact": true,
+              "first_margin": 1.166900634765625
+            },
+            "audit_target": {
+              "tokens": [
+                2518,
+                10525
+              ],
+              "exact": true,
+              "first_margin": 0.9787302017211914
+            },
+            "audit_archive": {
+              "tokens": [
+                24932,
+                98119
+              ],
+              "exact": true,
+              "first_margin": 2.0357351303100586
+            }
+          },
+          "corrected": {
+            "target": {
+              "tokens": [
+                4158,
+                12528
+              ],
+              "exact": true,
+              "first_margin": 0.49428272247314453
+            },
+            "archive": {
+              "tokens": [
+                24932,
+                98119
+              ],
+              "exact": true,
+              "first_margin": 1.1133737564086914
+            },
+            "audit_target": {
+              "tokens": [
+                24932,
+                98119
+              ],
+              "exact": false,
+              "first_margin": -0.4252634048461914
+            },
+            "audit_archive": {
+              "tokens": [
+                24932,
+                98119
+              ],
+              "exact": true,
+              "first_margin": 2.687774658203125
+            }
+          },
+          "eligible": false,
+          "prefill_seconds": 0.1354684000252746,
+          "read_seconds": 5.673755199997686
+        }
+      ]
+    },
+    {
+      "entity": "Norway",
+      "old": "blue coat",
+      "new": "green key",
+      "archive": "yellow bell",
+      "controls": [
+        {
+          "old": {
+            "target": {
+              "tokens": [
+                6303,
+                22875
+              ],
+              "exact": true,
+              "first_margin": 2.509469985961914
+            },
+            "archive": {
+              "tokens": [
+                6303,
+                22875
+              ],
+              "exact": true,
+              "first_margin": 2.5151290893554688
+            },
+            "audit_target": {
+              "tokens": [
+                6303,
+                22875
+              ],
+              "exact": true,
+              "first_margin": 2.9443836212158203
+            },
+            "audit_archive": {
+              "tokens": [
+                6303,
+                22875
+              ],
+              "exact": true,
+              "first_margin": 2.512205123901367
+            }
+          },
+          "corrected": {
+            "target": {
+              "tokens": [
+                6176,
+                1376
+              ],
+              "exact": true,
+              "first_margin": 0.7978391647338867
+            },
+            "archive": {
+              "tokens": [
+                6303,
+                22875
+              ],
+              "exact": true,
+              "first_margin": 0.8794479370117188
+            },
+            "audit_target": {
+              "tokens": [
+                6176,
+                1376
+              ],
+              "exact": true,
+              "first_margin": 1.5552492141723633
+            },
+            "audit_archive": {
+              "tokens": [
+                6303,
+                22875
+              ],
+              "exact": true,
+              "first_margin": 1.0699348449707031
+            }
+          },
+          "eligible": true,
+          "prefill_seconds": 0.19080510002095252,
+          "read_seconds": 5.973187800031155
+        },
+        {
+          "old": {
+            "target": {
+              "tokens": [
+                6303,
+                22875
+              ],
+              "exact": true,
+              "first_margin": 0.566920280456543
+            },
+            "archive": {
+              "tokens": [
+                13753,
+                28419
+              ],
+              "exact": true,
+              "first_margin": 0.7409000396728516
+            },
+            "audit_target": {
+              "tokens": [
+                6303,
+                22875
+              ],
+              "exact": true,
+              "first_margin": 1.578089714050293
+            },
+            "audit_archive": {
+              "tokens": [
+                13753,
+                28419
+              ],
+              "exact": true,
+              "first_margin": 1.315230369567871
+            }
+          },
+          "corrected": {
+            "target": {
+              "tokens": [
+                6176,
+                1376
+              ],
+              "exact": true,
+              "first_margin": 0.5763120651245117
+            },
+            "archive": {
+              "tokens": [
+                13753,
+                28419
+              ],
+              "exact": true,
+              "first_margin": 0.9968767166137695
+            },
+            "audit_target": {
+              "tokens": [
+                6176,
+                1376
+              ],
+              "exact": true,
+              "first_margin": 1.5049896240234375
+            },
+            "audit_archive": {
+              "tokens": [
+                13753,
+                28419
+              ],
+              "exact": true,
+              "first_margin": 0.9436187744140625
+            }
+          },
+          "eligible": true,
+          "prefill_seconds": 0.12035600002855062,
+          "read_seconds": 5.531205900013447
+        }
+      ],
+      "measurement": {
+        "retention": 0.8522726516972459,
+        "half_dose_margins": [
+          [
+            -1.1097688674926758,
+            -4.149624824523926,
+            0.7409019470214844,
+            3.2417678833007812
+          ],
+          [
+            0.09002399444580078,
+            -0.19723129272460938,
+            1.2086553573608398,
+            4.788155555725098
+          ]
+        ],
+        "predicted_margins": [
+          1.2898168563842773,
+          3.755162239074707,
+          1.6764087677001953,
+          6.334543228149414
+        ],
+        "choices": {
+          "own_first": "own",
+          "direct_first": "direct",
+          "geometry_first": "direct",
+          "response_first": "direct"
+        },
+        "audit": {
+          "own": {
+            "exact": true,
+            "native": {
+              "target": {
+                "tokens": [
+                  6176,
+                  1376
+                ],
+                "exact": true,
+                "first_margin": 0.6092548370361328
+              },
+              "archive": {
+                "tokens": [
+                  13753,
+                  28419
+                ],
+                "exact": true,
+                "first_margin": 0.8846912384033203
+              }
+            },
+            "audit": {
+              "audit_target": {
+                "tokens": [
+                  6176,
+                  1376
+                ],
+                "exact": true,
+                "first_margin": 1.4797735214233398
+              },
+              "audit_archive": {
+                "tokens": [
+                  13753,
+                  28419
+                ],
+                "exact": true,
+                "first_margin": 1.0015678405761719
+              }
+            },
+            "seconds": 2.948052000021562,
+            "canonical_seconds": 1.0043705999851227
+          },
+          "direct": {
+            "exact": false,
+            "native": {
+              "target": {
+                "tokens": [
+                  2518,
+                  1376
+                ],
+                "exact": false,
+                "first_margin": -0.7547807693481445
+              },
+              "archive": {
+                "tokens": [
+                  13753,
+                  28419
+                ],
+                "exact": true,
+                "first_margin": 1.3283214569091797
+              }
+            },
+            "audit": {},
+            "seconds": 0.8433735999860801,
+            "canonical_seconds": 0.8433735999860801
+          }
+        },
+        "costs": {
+          "own_setup": 0.12443200004054233,
+          "source_setup": 0.1949789000209421,
+          "geometry": 0.00018879998242482543,
+          "response": 0.9801162999938242
+        },
+        "norm_cap": 108.15644367608517
+      }
+    },
+    {
+      "entity": "Romania",
+      "old": "white glove",
+      "new": "black lamp",
+      "archive": "pink coat",
+      "controls": [
+        {
+          "old": {
+            "target": {
+              "tokens": [
+                4158,
+                55420
+              ],
+              "exact": true,
+              "first_margin": 2.327569007873535
+            },
+            "archive": {
+              "tokens": [
+                4158,
+                55420
+              ],
+              "exact": true,
+              "first_margin": 1.7097396850585938
+            },
+            "audit_target": {
+              "tokens": [
+                4158,
+                55420
+              ],
+              "exact": true,
+              "first_margin": 1.6976661682128906
+            },
+            "audit_archive": {
+              "tokens": [
+                4158,
+                55420
+              ],
+              "exact": true,
+              "first_margin": 2.026827812194824
+            }
+          },
+          "corrected": {
+            "target": {
+              "tokens": [
+                3691,
+                27962
+              ],
+              "exact": true,
+              "first_margin": 1.0558185577392578
+            },
+            "archive": {
+              "tokens": [
+                4158,
+                55420
+              ],
+              "exact": true,
+              "first_margin": 0.0944662094116211
+            },
+            "audit_target": {
+              "tokens": [
+                3691,
+                27962
+              ],
+              "exact": true,
+              "first_margin": 1.7027950286865234
+            },
+            "audit_archive": {
+              "tokens": [
+                4158,
+                55420
+              ],
+              "exact": true,
+              "first_margin": 0.5854606628417969
+            }
+          },
+          "eligible": true,
+          "prefill_seconds": 0.20009400002891198,
+          "read_seconds": 5.99803380004596
+        },
+        {
+          "old": {
+            "target": {
+              "tokens": [
+                4158,
+                55420
+              ],
+              "exact": true,
+              "first_margin": 0.7206621170043945
+            },
+            "archive": {
+              "tokens": [
+                18217,
+                22875
+              ],
+              "exact": true,
+              "first_margin": 0.5884714126586914
+            },
+            "audit_target": {
+              "tokens": [
+                4158,
+                55420
+              ],
+              "exact": true,
+              "first_margin": 0.8762407302856445
+            },
+            "audit_archive": {
+              "tokens": [
+                18217,
+                22875
+              ],
+              "exact": true,
+              "first_margin": 2.132366180419922
+            }
+          },
+          "corrected": {
+            "target": {
+              "tokens": [
+                3691,
+                27962
+              ],
+              "exact": true,
+              "first_margin": 1.0041818618774414
+            },
+            "archive": {
+              "tokens": [
+                3691,
+                27962
+              ],
+              "exact": false,
+              "first_margin": -0.010380744934082031
+            },
+            "audit_target": {
+              "tokens": [
+                3691,
+                27962
+              ],
+              "exact": true,
+              "first_margin": 1.798069953918457
+            },
+            "audit_archive": {
+              "tokens": [
+                18217,
+                22875
+              ],
+              "exact": true,
+              "first_margin": 1.6285972595214844
+            }
+          },
+          "eligible": false,
+          "prefill_seconds": 0.14734369999496266,
+          "read_seconds": 5.9328172999667
+        }
+      ]
+    },
+    {
+      "entity": "Serbia",
+      "old": "orange key",
+      "new": "gray bowl",
+      "archive": "gold leaf",
+      "controls": [
+        {
+          "old": {
+            "target": {
+              "tokens": [
+                18575,
+                1376
+              ],
+              "exact": true,
+              "first_margin": 2.124300956726074
+            },
+            "archive": {
+              "tokens": [
+                18575,
+                1376
+              ],
+              "exact": true,
+              "first_margin": 2.873335838317871
+            },
+            "audit_target": {
+              "tokens": [
+                18575,
+                1376
+              ],
+              "exact": true,
+              "first_margin": 2.7467288970947266
+            },
+            "audit_archive": {
+              "tokens": [
+                18575,
+                1376
+              ],
+              "exact": true,
+              "first_margin": 2.996248245239258
+            }
+          },
+          "corrected": {
+            "target": {
+              "tokens": [
+                17545,
+                19212
+              ],
+              "exact": true,
+              "first_margin": 0.5130472183227539
+            },
+            "archive": {
+              "tokens": [
+                18575,
+                1376
+              ],
+              "exact": true,
+              "first_margin": 2.1219120025634766
+            },
+            "audit_target": {
+              "tokens": [
+                17545,
+                19212
+              ],
+              "exact": true,
+              "first_margin": 1.4100275039672852
+            },
+            "audit_archive": {
+              "tokens": [
+                18575,
+                1376
+              ],
+              "exact": true,
+              "first_margin": 2.5160865783691406
+            }
+          },
+          "eligible": true,
+          "prefill_seconds": 0.1440701999817975,
+          "read_seconds": 5.373017199977767
+        },
+        {
+          "old": {
+            "target": {
+              "tokens": [
+                18575,
+                1376
+              ],
+              "exact": true,
+              "first_margin": 1.0202836990356445
+            },
+            "archive": {
+              "tokens": [
+                6623,
+                15933
+              ],
+              "exact": true,
+              "first_margin": 0.49898433685302734
+            },
+            "audit_target": {
+              "tokens": [
+                18575,
+                1376
+              ],
+              "exact": true,
+              "first_margin": 2.0582332611083984
+            },
+            "audit_archive": {
+              "tokens": [
+                6623,
+                15933
+              ],
+              "exact": true,
+              "first_margin": 1.0450143814086914
+            }
+          },
+          "corrected": {
+            "target": {
+              "tokens": [
+                17545,
+                19212
+              ],
+              "exact": true,
+              "first_margin": 1.2307252883911133
+            },
+            "archive": {
+              "tokens": [
+                6623,
+                15933
+              ],
+              "exact": true,
+              "first_margin": 1.0224847793579102
+            },
+            "audit_target": {
+              "tokens": [
+                17545,
+                19212
+              ],
+              "exact": true,
+              "first_margin": 2.1618661880493164
+            },
+            "audit_archive": {
+              "tokens": [
+                6623,
+                15933
+              ],
+              "exact": true,
+              "first_margin": 1.164724349975586
+            }
+          },
+          "eligible": true,
+          "prefill_seconds": 0.13675569999031723,
+          "read_seconds": 5.29567770002177
+        }
+      ],
+      "measurement": {
+        "retention": 0.8137832154153944,
+        "half_dose_margins": [
+          [
+            -4.4647111892700195,
+            -7.915728569030762,
+            0.4989786148071289,
+            4.5199432373046875
+          ],
+          [
+            -2.324110984802246,
+            -0.7011728286743164,
+            0.19662952423095703,
+            3.873685836791992
+          ]
+        ],
+        "predicted_margins": [
+          -0.18351078033447266,
+          6.513382911682129,
+          -0.10571956634521484,
+          3.227428436279297
+        ],
+        "choices": {
+          "own_first": "own",
+          "direct_first": "direct",
+          "geometry_first": "direct",
+          "response_first": "own"
+        },
+        "audit": {
+          "own": {
+            "exact": true,
+            "native": {
+              "target": {
+                "tokens": [
+                  17545,
+                  19212
+                ],
+                "exact": true,
+                "first_margin": 1.2281274795532227
+              },
+              "archive": {
+                "tokens": [
+                  6623,
+                  15933
+                ],
+                "exact": true,
+                "first_margin": 0.856572151184082
+              }
+            },
+            "audit": {
+              "audit_target": {
+                "tokens": [
+                  17545,
+                  19212
+                ],
+                "exact": true,
+                "first_margin": 2.018350601196289
+              },
+              "audit_archive": {
+                "tokens": [
+                  6623,
+                  15933
+                ],
+                "exact": true,
+                "first_margin": 1.0055522918701172
+              }
+            },
+            "seconds": 2.817232100002002,
+            "canonical_seconds": 0.9806048999889754
+          },
+          "direct": {
+            "exact": false,
+            "native": {
+              "target": {
+                "tokens": [
+                  2518,
+                  19212
+                ],
+                "exact": false,
+                "first_margin": -2.745265007019043
+              },
+              "archive": {
+                "tokens": [
+                  6176,
+                  19212
+                ],
+                "exact": false,
+                "first_margin": -0.3672142028808594
+              }
+            },
+            "audit": {},
+            "seconds": 0.986431099998299,
+            "canonical_seconds": 0.986431099998299
+          }
+        },
+        "costs": {
+          "own_setup": 0.14108229998964816,
+          "source_setup": 0.1478656999533996,
+          "geometry": 0.00018229999113827944,
+          "response": 0.7925575999543071
+        },
+        "norm_cap": 119.33541283632938
+      }
+    },
+    {
+      "entity": "Tunisia",
+      "old": "black hat",
+      "new": "silver spoon",
+      "archive": "blue plate",
+      "controls": [
+        {
+          "old": {
+            "target": {
+              "tokens": [
+                3691,
+                8896
+              ],
+              "exact": true,
+              "first_margin": 3.4172935485839844
+            },
+            "archive": {
+              "tokens": [
+                3691,
+                8896
+              ],
+              "exact": true,
+              "first_margin": 2.8859939575195312
+            },
+            "audit_target": {
+              "tokens": [
+                3691,
+                8896
+              ],
+              "exact": true,
+              "first_margin": 2.0305023193359375
+            },
+            "audit_archive": {
+              "tokens": [
+                3691,
+                8896
+              ],
+              "exact": true,
+              "first_margin": 2.6833133697509766
+            }
+          },
+          "corrected": {
+            "target": {
+              "tokens": [
+                3691,
+                8896
+              ],
+              "exact": false,
+              "first_margin": -0.42879581451416016
+            },
+            "archive": {
+              "tokens": [
+                3691,
+                8896
+              ],
+              "exact": true,
+              "first_margin": 2.3935976028442383
+            },
+            "audit_target": {
+              "tokens": [
+                14961,
+                45505
+              ],
+              "exact": true,
+              "first_margin": 0.9405498504638672
+            },
+            "audit_archive": {
+              "tokens": [
+                3691,
+                8896
+              ],
+              "exact": true,
+              "first_margin": 1.7826604843139648
+            }
+          },
+          "eligible": false,
+          "prefill_seconds": 0.15069209999637678,
+          "read_seconds": 5.95573859999422
+        },
+        {
+          "old": {
+            "target": {
+              "tokens": [
+                3691,
+                8896
+              ],
+              "exact": true,
+              "first_margin": 0.6233720779418945
+            },
+            "archive": {
+              "tokens": [
+                6303,
+                11968
+              ],
+              "exact": true,
+              "first_margin": 0.8317222595214844
+            },
+            "audit_target": {
+              "tokens": [
+                3691,
+                8896
+              ],
+              "exact": true,
+              "first_margin": 0.2524070739746094
+            },
+            "audit_archive": {
+              "tokens": [
+                6303,
+                11968
+              ],
+              "exact": true,
+              "first_margin": 2.1711349487304688
+            }
+          },
+          "corrected": {
+            "target": {
+              "tokens": [
+                14961,
+                45505
+              ],
+              "exact": true,
+              "first_margin": 0.7311620712280273
+            },
+            "archive": {
+              "tokens": [
+                6303,
+                11968
+              ],
+              "exact": true,
+              "first_margin": 0.9177408218383789
+            },
+            "audit_target": {
+              "tokens": [
+                14961,
+                45505
+              ],
+              "exact": true,
+              "first_margin": 1.043386459350586
+            },
+            "audit_archive": {
+              "tokens": [
+                6303,
+                11968
+              ],
+              "exact": true,
+              "first_margin": 2.217766761779785
+            }
+          },
+          "eligible": true,
+          "prefill_seconds": 0.14965390000725165,
+          "read_seconds": 5.130753699981142
+        }
+      ]
+    }
+  ]
+}

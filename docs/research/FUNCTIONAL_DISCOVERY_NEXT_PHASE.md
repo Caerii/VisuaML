@@ -74,6 +74,15 @@ recipient reconstruction, and local complete-answer fitting. It also
 measures geometric overlap and repairs a tokenizer-boundary assumption
 for a separate full-attention model.
 
+The [prospective selector study](QWEN_TRANSFER_SELECTION.md) charges
+geometry and half-dose response probes against a fixed recipient
+route with equal verified coverage. Neither diagnostic earned back
+its cost. Chunking the cue cut verification time on the tested
+full-attention route. The same intervention changed the pinned
+hybrid recurrent path, so recovering that speed there requires a
+state-preserving chunk implementation and an independent native
+readback comparison.
+
 A confirmatory native trial should separate these five probe sets in its
 manifest. Only the first two may enter the editor or acceptance decision.
 
