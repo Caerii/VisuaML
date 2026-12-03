@@ -13,6 +13,45 @@ class MonotoneBoundary:
         return tuple(sorted((*self.minimal_true, *self.maximal_false)))
 
 
+def compose_boundaries(left: MonotoneBoundary, right: MonotoneBoundary,
+                       width: int, operation: str, negative: int = 0) -> MonotoneBoundary:
+    """Compose complete signed boundaries that share one polarity contract."""
+    if type(width) is not int or width < 1:
+        raise ValueError("Width must be positive.")
+    limit = 1 << width
+    if type(negative) is not int or not 0 <= negative < limit:
+        raise ValueError("Negative polarity mask must fit the row width.")
+    if operation not in ("and", "or"):
+        raise ValueError("Operation must be 'and' or 'or'.")
+    for boundary in (left, right):
+        if not isinstance(boundary, MonotoneBoundary) or any(
+                type(row) is not int or not 0 <= row < limit for row in boundary.rows):
+            raise ValueError("Boundary rows must fit the row width.")
+
+    def normalized(rows):
+        return tuple(row ^ negative for row in rows)
+
+    def minimize(rows, smallest):
+        ordered = sorted(set(rows), key=lambda row: (row.bit_count(), row), reverse=not smallest)
+        result = []
+        for row in ordered:
+            if not any((other & row == other) if smallest else (other & row == row)
+                       for other in result):
+                result.append(row)
+        return result
+
+    lt, lf = normalized(left.minimal_true), normalized(left.maximal_false)
+    rt, rf = normalized(right.minimal_true), normalized(right.maximal_false)
+    if operation == "and":
+        positives = minimize((a | b for a in lt for b in rt), True)
+        negatives = minimize((*lf, *rf), False)
+    else:
+        positives = minimize((*lt, *rt), True)
+        negatives = minimize((a & b for a in lf for b in rf), False)
+    return MonotoneBoundary(tuple(sorted(row ^ negative for row in positives)),
+                            tuple(sorted(row ^ negative for row in negatives)))
+
+
 def conjunction_boundary(width: int, required: int, negative: int = 0) -> MonotoneBoundary:
     """Construct the boundary of a signed conjunction without enumerating rows.
 

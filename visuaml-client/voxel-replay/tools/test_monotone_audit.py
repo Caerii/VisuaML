@@ -3,10 +3,36 @@
 import unittest
 
 from visuaml.fast_weights.boolean_rule import compile_boolean_mask, compile_infix_mask, compile_logic_aliases
-from visuaml.fast_weights.monotone_audit import conjunction_boundary, monotone_boundary
+from visuaml.fast_weights.monotone_audit import compose_boundaries, conjunction_boundary, monotone_boundary
 
 
 class MonotoneAuditTests(unittest.TestCase):
+    def test_composition_matches_every_three_input_monotone_function_pair(self):
+        for negative in range(8):
+            functions = []
+            for mask in range(256):
+                try:
+                    functions.append((mask, monotone_boundary(mask, 3, negative)))
+                except ValueError:
+                    continue
+            for left_mask, left in functions:
+                for right_mask, right in functions:
+                    for operation, expected in (("and", left_mask & right_mask),
+                                                ("or", left_mask | right_mask)):
+                        self.assertEqual(compose_boundaries(left, right, 3, operation, negative),
+                                         monotone_boundary(expected, 3, negative))
+
+    def test_overlapping_large_rules(self):
+        width = 100
+        first = conjunction_boundary(width, (1 << 50) - 1)
+        second = conjunction_boundary(width, ((1 << 50) - 1) << 25)
+        both = compose_boundaries(first, second, width, "and")
+        either = compose_boundaries(first, second, width, "or")
+        self.assertEqual(len(both.minimal_true), 1)
+        self.assertEqual(len(both.maximal_false), 75)
+        self.assertEqual(len(either.minimal_true), 2)
+        self.assertEqual(len(either.maximal_false), 25 + 25 * 25)
+
     def test_symbolic_conjunction_matches_exhaustive_with_signed_irrelevant_inputs(self):
         for width in range(1, 6):
             size = 1 << width

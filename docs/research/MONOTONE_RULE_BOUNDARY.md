@@ -39,6 +39,8 @@ Every count is checked against the implementation. Larger audits will need symbo
 
 The library now constructs signed conjunction boundaries directly from the required-input mask. A 100-input conjunction yields 101 boundary rows without enumerating its 2¹⁰⁰ inputs. Exhaustive comparisons cover every conjunction and polarity assignment through five inputs, including irrelevant inputs and the empty conjunction. This routine assumes the candidate really is the supplied conjunction and the target satisfies the independently established direction contract.
 
+Complete boundaries can also be composed for AND and OR when both operands use the same input directions. The operation combines input sets and removes redundant rows. This works with overlapping inputs and constant functions. All pairs of the 20 monotone three-input functions were checked under every polarity against exhaustive enumeration. In a 100-input example, two 50-condition conjunctions sharing 25 conditions produce 76 boundary rows when combined with AND and 652 with OR. The size difference illustrates how a composed rule's structure can dominate its audit cost. Boundary composition can itself generate a large intermediate product, and its inputs must be complete boundaries under the shared polarity contract.
+
 ## Reproduce
 
 From `visuaml-client/voxel-replay`, load the required local model into LM Studio and put the backend on the Python path.
