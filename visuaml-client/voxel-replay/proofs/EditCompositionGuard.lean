@@ -60,4 +60,22 @@ theorem paired_read_difference (clean changed cleanQuery changedQuery : Int) :
   simp only [Int.mul_sub, Int.sub_mul]
   omega
 
+/-- A later action can attain any earlier guarded gain when transport preserves
+    the read, carries the guards, and stays inside the same budget. -/
+theorem transport_budgeted_margin {Early Late : Type}
+    (transport : Early → Late)
+    (earlyCost : Early → Int) (lateCost : Late → Int)
+    (earlyMargin : Early → Int) (lateMargin : Late → Int)
+    (earlyGuard : Early → Prop) (lateGuard : Late → Prop)
+    (nonexpansive : ∀ edit, lateCost (transport edit) ≤ earlyCost edit)
+    (sameRead : ∀ edit, lateMargin (transport edit) = earlyMargin edit)
+    (carryGuards : ∀ edit, earlyGuard edit → lateGuard (transport edit))
+    (budget goalMargin : Int)
+    (feasible : ∃ edit, earlyCost edit ≤ budget ∧ earlyGuard edit ∧ goalMargin ≤ earlyMargin edit) :
+    ∃ edit, lateCost edit ≤ budget ∧ lateGuard edit ∧ goalMargin ≤ lateMargin edit := by
+  obtain ⟨edit, dose, guard, achieves⟩ := feasible
+  refine ⟨transport edit, Int.le_trans (nonexpansive edit) dose, carryGuards edit guard, ?_⟩
+  rw [sameRead edit]
+  exact achieves
+
 end VisuaML
