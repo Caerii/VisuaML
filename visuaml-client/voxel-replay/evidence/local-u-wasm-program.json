@@ -1,0 +1,193 @@
+{
+  "model": "visuaml-wasm-qwen",
+  "setup_seconds": 1.0059289000055287,
+  "attempts": [
+    {
+      "raw": "{\n  \"authority\": \"(eq binding 1)\",\n  \"scope\": \"(ne scope 0)\",\n  \"started\": \"(le start asof)\",\n  \"unexpired\": \"(lt asof expiry)\",\n  \"score\": \"(if (eq scope 2) (add start boost) start)\"\n}",
+      "usage": {
+        "prompt_tokens": 174,
+        "completion_tokens": 67,
+        "total_tokens": 241,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "seconds": 0.926256899983855,
+      "prompt_sha256": "f9a51de5525fb997a1f36cf26023412e9c425ca3b8850058c4302011e58fcf1b",
+      "compile_seconds": 0.006038699997588992,
+      "validation_cases": 648,
+      "validation_seconds": 0.07298910000827163
+    }
+  ],
+  "source": {
+    "authority": "(eq binding 1)",
+    "scope": "(ne scope 0)",
+    "started": "(le start asof)",
+    "unexpired": "(lt asof expiry)",
+    "score": "(if (eq scope 2) (add start boost) start)"
+  },
+  "expression": "(select (select (i32.add (local.get $start) (local.get $boost)) (local.get $start) (i32.eq (local.get $scope) (i32.const 2))) (i32.const -1) (i32.and (i32.and (i32.and (i32.eq (local.get $binding) (i32.const 1)) (i32.ne (local.get $scope) (i32.const 0))) (i32.le_s (local.get $start) (local.get $asof))) (i32.lt_s (local.get $asof) (local.get $expiry))))",
+  "wat_sha256": "46554e8a3576bfa2d08199dd4ed20408ddb1eccf28acd1d41d700dd782a1f73d",
+  "rejected_authoring_formats": {
+    "linear": {
+      "model": "visuaml-wasm-qwen",
+      "setup_seconds": 5.732346999982838,
+      "attempts": [
+        {
+          "raw": "{\n  \"instructions\": [\n    \"local.get $binding\",\n    \"i32.const 1\",\n    \"i32.eq\",\n    \"select\",\n    \"local.get $scope\",\n    \"i32.const 0\",\n    \"i32.ne\",\n    \"select\",\n    \"local.get $start\",\n    \"local.get $asof\",\n    \"i32.lt_s\",\n    \"select\",\n    \"local.get $asof\",\n    \"local.get $expiry\",\n    \"i32.gt_s\",\n    \"select\",\n    \"i32.const -1\",\n    \"local.get $start\",\n    \"local.get $boost\",\n    \"i32.add\",\n    \"local.get $scope\",\n    \"i32.const 2\",\n    \"i32.eq\",\n    \"select\",\n    \"local.get $start\",\n    \"local.get $boost\",\n    \"i32.add\"\n  ]\n}",
+          "usage": {
+            "prompt_tokens": 211,
+            "completion_tokens": 196,
+            "total_tokens": 407,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "seconds": 2.069092899997486,
+          "prompt_sha256": "2cb73bda655708fccc76763c1060e183ea78261cae609ccc49533fc7ec672f0c",
+          "error": "failed to compile: wasm[0]::function[0]\n\nCaused by:\n    0: WebAssembly translation error\n    1: Invalid input WebAssembly code at offset 45: type mismatch: expected a type but nothing on stack\n"
+        },
+        {
+          "raw": "{\n  \"instructions\": [\n    \"local.get 0\",\n    \"local.get 1\",\n    \"i32.const 1\",\n    \"i32.eq\",\n    \"select\",\n    \"local.get 4\",\n    \"i32.const 0\",\n    \"i32.ne\",\n    \"select\",\n    \"local.get 2\",\n    \"local.get 3\",\n    \"i32.lt\",\n    \"select\",\n    \"local.get 5\",\n    \"i32.const 0\",\n    \"i32.gt\",\n    \"select\",\n    \"local.get 4\",\n    \"i32.const 1\",\n    \"i32.eq\",\n    \"select\",\n    \"local.get 0\",\n    \"local.get 5\",\n    \"i32.add\"\n  ]\n}",
+          "usage": {
+            "prompt_tokens": 272,
+            "completion_tokens": 175,
+            "total_tokens": 447,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "seconds": 1.335973200009903,
+          "prompt_sha256": "cbba68ae65d3d0924c67272cc000371d8509d9623d324a47e2baa2d42c92dc25",
+          "error": "Unsupported instruction 'local.get 0'"
+        },
+        {
+          "raw": "{\n  \"instructions\": [\n    \"local.get 1\",\n    \"i32.const 1\",\n    \"i32.eq\",\n    \"select\",\n    \"local.get 4\",\n    \"i32.const 0\",\n    \"i32.ne\",\n    \"select\",\n    \"local.get 3\",\n    \"i32.const 0\",\n    \"i32.lt\",\n    \"select\",\n    \"local.get 5\",\n    \"i32.const 0\",\n    \"i32.gt\",\n    \"select\",\n    \"local.get 0\",\n    \"local.get 2\",\n    \"i32.lt\",\n    \"select\",\n    \"local.get 0\",\n    \"local.get 2\",\n    \"i32.ge\",\n    \"select\",\n    \"local.get 5\",\n    \"i32.const 1\",\n    \"i32.eq\",\n    \"select\",\n    \"local.get 0\",\n    \"local.get 2\",\n    \"i32.lt\",\n    \"select\",\n    \"local.get 0\",\n    \"local.get 2\",\n    \"i32.ge\",\n    \"select\",\n    \"local.get 0\",\n    \"local.get 2\",\n    \"i32.lt\",\n    \"select\"\n  ]\n}",
+          "usage": {
+            "prompt_tokens": 227,
+            "completion_tokens": 270,
+            "total_tokens": 497,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "seconds": 2.291913499997463,
+          "prompt_sha256": "1762aca418f76842f85b90cac30460d89b846cf15fc66c31a61fc55e21e79a3c",
+          "error": "Unsupported instruction 'local.get 1'"
+        }
+      ],
+      "instructions": null
+    },
+    "folded": {
+      "model": "visuaml-wasm-qwen",
+      "setup_seconds": 3.2321256000141148,
+      "attempts": [
+        {
+          "raw": "{\n  \"expression\": \"(select (i32.select (i32.and (i32.const 1) (local.get $binding)) (i32.select (i32.gt_s (local.get $asof) (local.get $start)) (i32.select (i32.lt_s (local.get $asof) (local.get $expiry)) (i32.const -1)) (i32.const 0)) (i32.add (local.get $start) (local.get $boost)) (i32.const -1))\"\n}",
+          "usage": {
+            "prompt_tokens": 251,
+            "completion_tokens": 122,
+            "total_tokens": 373,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "seconds": 1.1937563999963459,
+          "prompt_sha256": "6018ca39a965e9ddb5b17c3f77408cc03052b09646846891ef5d143a644c17dc",
+          "error": "Unsupported instruction 'i32.select'."
+        },
+        {
+          "raw": "{\n  \"expression\": \"(select (select (select (i32.const -1) (local.get $start) (i32.eq (local.get $binding) (i32.const 1))) (i32.const -1) (i32.ne (local.get $scope) (i32.const 0))) (select (local.get $start) (local.get $start) (i32.eq (local.get $scope) (i32.const 2))) (i32.lt_s (local.get $asof) (local.get $expiry)))\"\n}",
+          "usage": {
+            "prompt_tokens": 268,
+            "completion_tokens": 126,
+            "total_tokens": 394,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "seconds": 0.9694320000126027,
+          "prompt_sha256": "92165bde2bdaf66392608d3e67b7130771a454b2f0cd56bdb7ea53a197a89263",
+          "compile_seconds": 0.008223500015446916,
+          "error": "Input (738000, 738000, 737999, 1, 0, 0): got 738000, expected -1."
+        },
+        {
+          "raw": "{\n  \"expression\": \"(select (i32.const -1) (select (local.get $start) (local.get $start) (i32.gt_s (local.get $asof) (local.get $expiry))) (select (i32.const -1) (select (local.get $start) (i32.add (local.get $start) (local.get $boost)) (i32.eq (local.get $scope) (i32.const 2))) (i32.and (i32.const 1) (local.get $binding))))\"\n}",
+          "usage": {
+            "prompt_tokens": 306,
+            "completion_tokens": 124,
+            "total_tokens": 430,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "seconds": 1.0402316999970935,
+          "prompt_sha256": "fe402390f8c0d398b8e683b166ed55145f6c7e5c1872e410ed8fd48f758ab8f3",
+          "compile_seconds": 0.0021841999841853976,
+          "error": "Input (738000, 738041, 738000, 1, 1, 0): got -1, expected 738000."
+        }
+      ],
+      "expression": null
+    },
+    "parts": {
+      "model": "visuaml-wasm-qwen",
+      "setup_seconds": 4.5585932999965735,
+      "attempts": [
+        {
+          "raw": "{\"authority\": \"(i32.eq (local.get $binding) (i32.const 1))\", \"scope\": \"(i32.gt (local.get $scope) (i32.const 0))\", \"started\": \"(select (i32.gt (local.get $start) (local.get $asof)) (i32.eq (local.get $start) (local.get $asof)) (i32.lt (local.get $start) (local.get $asof)))\", \"unexpired\": \"(i32.lt (local.get $start) (local.get $expiry))\", \"score\": \"(select (i32.add (local.get $start) (local.get $boost)) (local.get $start) (i32.eq (local.get $scope) (i32.const 2)))\"}",
+          "usage": {
+            "prompt_tokens": 245,
+            "completion_tokens": 177,
+            "total_tokens": 422,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "seconds": 1.678813899983652,
+          "prompt_sha256": "9b0658f9ecced08e197079f5cffcb3815fd10dccd9ed82cb8ac5eb920cae0420",
+          "error": "Unsupported instruction 'i32.gt'."
+        },
+        {
+          "raw": "{\n  \"authority\": \"(i32.eq (local.get $binding) (i32.const 1))\",\n  \"scope\": \"(i32.gt (local.get $scope) (i32.const 0))\",\n  \"started\": \"(select (i32.gt (local.get $start) (local.get $asof)) (i32.eq (local.get $start) (local.get $asof)) (i32.lt (local.get $start) (local.get $asof)))\",\n  \"unexpired\": \"(i32.lt (local.get $start) (local.get $expiry))\",\n  \"score\": \"(select (i32.add (local.get $start) (local.get $boost)) (local.get $start) (i32.eq (local.get $scope) (i32.const 2)))\"\n}",
+          "usage": {
+            "prompt_tokens": 262,
+            "completion_tokens": 184,
+            "total_tokens": 446,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "seconds": 1.5346462999877986,
+          "prompt_sha256": "dd014340e6d8e4e7d78a12b0b6007c9054ddc7d27edc45292575ba2facb8a818",
+          "error": "Unsupported instruction 'i32.gt'."
+        },
+        {
+          "raw": "{\n\"authority\": \"(i32.eq (local.get $binding) (i32.const 1))\",\n\"scope\": \"(i32.gt (local.get $scope) (i32.const 0))\",\n\"started\": \"(select (i32.gt (local.get $start) (local.get $asof)) (i32.eq (local.get $start) (local.get $asof)) (i32.const 0))\",\n\"unexpired\": \"(i32.lt (local.get $start) (local.get $expiry))\",\n\"score\": \"(select (i32.add (local.get $start) (local.get $boost)) (local.get $start) (i32.eq (local.get $scope) (i32.const 2)))\"\n}",
+          "usage": {
+            "prompt_tokens": 262,
+            "completion_tokens": 169,
+            "total_tokens": 431,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "seconds": 1.3440391999902204,
+          "prompt_sha256": "dd014340e6d8e4e7d78a12b0b6007c9054ddc7d27edc45292575ba2facb8a818",
+          "error": "Unsupported instruction 'i32.gt'."
+        }
+      ],
+      "expression": null
+    }
+  },
+  "model_identity": {
+    "publisher": "bartowski",
+    "file": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_S.gguf",
+    "sha256": "952af947c6aabf7b72f7d8e279e76f7bf4b0d12431eb3abb588ef312865622d8",
+    "bytes": 2383309536,
+    "context": 4096,
+    "parallel": 1,
+    "gpu_offload": "max",
+    "lms_cli_commit": "ff50809",
+    "cpu_wasmtime": "51.0.0"
+  }
+}
