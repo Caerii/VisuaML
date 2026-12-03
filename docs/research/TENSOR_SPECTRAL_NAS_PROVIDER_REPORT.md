@@ -413,6 +413,16 @@ closure on the tested line. A direct formula for the exact folding
 control ran 13.05× faster than generic block reuse.
 [Closed recurrent blocks and stronger baselines](CLOSED_RECURRENT_BLOCKS.md)
 
+For unconstrained cells, exact gate inequalities and a weighted
+contraction test found full-dimensional invariant boxes in 34 of 40
+model-and-schedule cases. A guarded matrix-power readout was 1.59× faster
+on median for fresh unit-square states and 53.91× for states presented
+after burn-in. The six failures were the wider folding cells. A separate
+64-step Jacobian audit showed positive sensitivity and frequent gate
+changes even on their bounded trajectories. This connects the runtime
+admission boundary to an observed difference in learned dynamics.
+[Affine attractor certificates and sensitivity audit](RECURRENT_ATTRACTOR_BOXES.md)
+
 [Scientist-guided protocol](FUNCTIONAL_DISCOVERY_NEXT_PHASE.md)
 
 The desired end state is a library whose entries earn reuse: a mechanism

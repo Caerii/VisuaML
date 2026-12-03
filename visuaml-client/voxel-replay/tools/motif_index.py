@@ -51,6 +51,10 @@ RECURRENT_LINE_RECEIPT = "recurrent-line-regions.json"
 RECURRENT_LINE_READOUT_RECEIPT = "recurrent-line-readout.json"
 CLOSED_RECURRENT_BLOCK_RECEIPT = "closed-recurrent-blocks.json"
 CLOSED_RECURRENT_BASELINE_RECEIPT = "closed-recurrent-baselines.json"
+RECURRENT_ATTRACTOR_RECEIPT = "recurrent-attractors.json"
+RECURRENT_ATTRACTOR_SENSITIVITY_RECEIPT = "recurrent-attractor-sensitivity.json"
+RECURRENT_ATTRACTOR_SIGNATURE = ("state:full-dimensional-box", "control:periodic",
+                                 "->", "evidence:affine-return-map")
 RECURRENT_GATE_LEARNING_RECEIPT = "recurrent-gate-learning.json"
 RECURRENT_FEATURE_SOLVE_RECEIPT = "recurrent-feature-solve.json"
 RECURRENT_BOUNDARY_TRANSFER_RECEIPT = "recurrent-boundary-transfer.json"
@@ -971,6 +975,50 @@ def _closed_recurrent_baseline_records(root):
     yield MotifRecord("closed-recurrent-block:contracting:whole-readout-baseline", "closed-recurrent-block",
                       RECURRENT_LINE_SIGNATURE, ("whole-schedule-readout", "compile-cost-amortization"),
                       (f"cases:{len(receipt['contracting'])}", f"batch:{receipt['batch']}"), f"{path}#contracting")
+
+
+def _recurrent_attractor_records(root):
+    path = RECURRENT_ATTRACTOR_RECEIPT
+    receipt = _read(root, path)
+    if receipt.get("format") != "visuaml-recurrent-attractors-v1":
+        raise ValueError(f"{path}: unsupported receipt format")
+    groups = defaultdict(list)
+    for row in receipt["rows"]:
+        status = row["status"]
+        if status == "certified":
+            if not 0 <= row["short_exact_error"] <= receipt["tolerance"]:
+                raise ValueError(f"{path}: invalid exact audit")
+            for result in row["results"]:
+                if (not 0 <= result["accepted"] <= result["states"]
+                        or bool(result["timing"]) != (result["max_difference"] <= receipt["tolerance"])):
+                    raise ValueError(f"{path}: invalid fallback audit")
+        elif status != "no_certificate":
+            raise ValueError(f"{path}: unsupported attractor outcome")
+        groups[row["training"], row["family"], status].append(row)
+    for (training, family, status), rows in sorted(groups.items()):
+        yield MotifRecord(f"recurrent-attractor:{training}:{family}:{status}", "recurrent-attractor",
+                          RECURRENT_ATTRACTOR_SIGNATURE, ("fixed-gate-region", "weighted-box-contraction", "matrix-power"),
+                          (f"training:{training}", f"family:{family}", f"outcome:{status}", f"cases:{len(rows)}"),
+                          f"{path}#rows")
+
+
+def _recurrent_attractor_sensitivity_records(root):
+    path = RECURRENT_ATTRACTOR_SENSITIVITY_RECEIPT
+    receipt = _read(root, path)
+    if receipt.get("format") != "visuaml-recurrent-attractor-sensitivity-v1":
+        raise ValueError(f"{path}: unsupported receipt format")
+    groups = defaultdict(int)
+    for row in receipt["rows"]:
+        if (not 0 <= row["derivative_crosscheck_error"] <= 1e-6
+                or not 0 <= row["bounded_probes"] <= receipt["probes"]
+                or not 0 <= row["positive_gain_share"] <= 1 or not 0 <= row["median_switch_share"] <= 1):
+            raise ValueError(f"{path}: invalid sensitivity audit")
+        groups[row["family"], row["certificate"] or "teacher"] += 1
+    for (family, outcome), count in sorted(groups.items()):
+        yield MotifRecord(f"recurrent-attractor-sensitivity:{family}:{outcome}", "recurrent-attractor-sensitivity",
+                          RECURRENT_ATTRACTOR_SIGNATURE, ("gate-switch-trace", "finite-time-jacobian-product"),
+                          (f"family:{family}", f"certificate:{outcome}", f"cases:{count}", f"steps:{receipt['steps']}"),
+                          f"{path}#rows")
 
 
 def _recurrent_gate_learning_records(root):
@@ -2438,6 +2486,12 @@ def load_catalog(evidence_root=None):
 
     if (root / CLOSED_RECURRENT_BASELINE_RECEIPT).is_file():
         found.extend(_closed_recurrent_baseline_records(root))
+
+    if (root / RECURRENT_ATTRACTOR_RECEIPT).is_file():
+        found.extend(_recurrent_attractor_records(root))
+
+    if (root / RECURRENT_ATTRACTOR_SENSITIVITY_RECEIPT).is_file():
+        found.extend(_recurrent_attractor_sensitivity_records(root))
 
     if (root / RECURRENT_GATE_LEARNING_RECEIPT).is_file():
         found.extend(_recurrent_gate_learning_records(root))
