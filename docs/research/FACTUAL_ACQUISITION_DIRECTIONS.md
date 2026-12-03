@@ -21,6 +21,12 @@ Four of the six contexts passed clean eligibility, including two of the four new
 
 The frozen row span had rank five on every eligible case. The fast method still used 32–46 proposed native readouts per case and failed every direct target. The fallback incurred each failed attempt and saved no serial solves. Its native scope preserved the requested guard behavior by retaining the original cache on failure.
 
+### Refresh the native directions in batches
+
+A follow-up refreshes the native Jacobian on each step and scores the line search in one batch. It uses the same four eligible cases, write sites, cap, direct checks, and held-out continuations. This method admitted **3/4** seeds in **80.9 s**, with **6/12** joint held-out reads. The full serial solve admitted **4/4** in **104.4 s**, also with **6/12** joint held-out reads. The methods selected different edits. Batched relinearization passed all three held-out reads on Portugal while the serial result passed one. It did not admit Canada.
+
+After the first accepted move, **70% to 92%** of the new Jacobian's Frobenius norm was outside the initial row span, across the four cases. This is a direct diagnostic of why a correct initial linearization can become a poor restriction later in fitting. An accounting replay that charges the previously measured serial retry for Canada, sharing the clean prefill, totals **105.0 s** for four admitted seeds and **7/12** held-out successes. The retry sequence is reconstructed from the paired receipts. This small comparison does not establish a speed win at matched direct accuracy.
+
 ## Controlled address shifts in trained hybrids
 
 The same geometric distinction can be tested with a known fixed-state readout. In nine previously trained hybrid checkpoints, the experiment replaces one value while protecting the entire score vector at three other reads. At the source, the reusable basis is the span of the four relevant addresses. For a new query chart, compare the original write, a new solve restricted to that old basis, a solve after appending just the new target address, and a solve with an unrestricted direction. All four have a norm cap of .65. The fixed-basis and expanded-basis solves protect the current guard addresses.
@@ -42,7 +48,8 @@ From the voxel replay directory, use the local Qwen3.5-0.8B Base checkpoint and 
 
 ```powershell
 python tools/bench_factual_acquisition.py $qwen evidence/local-s-attention-code-edit.json acquisition.json
+python tools/bench_batched_factual_relinearization.py $qwen evidence/local-s-attention-code-edit.json acquisition.json relinearized.json
 python tools/bench_hybrid_frozen_edit_basis.py evidence/local-x6-hybrid.pt frozen-basis.json
 ```
 
-[Native acquisition trials and motif index](../../visuaml-client/voxel-replay/evidence/local-factual-acquisition.json) · [Hybrid geometry and motif index](../../visuaml-client/voxel-replay/evidence/local-hybrid-frozen-edit-basis.json)
+[Native acquisition trials and motif index](../../visuaml-client/voxel-replay/evidence/local-factual-acquisition.json) · [Batched relinearization receipt](../../visuaml-client/voxel-replay/evidence/local-batched-factual-relinearization.json) · [Hybrid geometry and motif index](../../visuaml-client/voxel-replay/evidence/local-hybrid-frozen-edit-basis.json)
