@@ -9,6 +9,8 @@ import numpy as np
 
 import evaluate_nonlinear_boundary_alignment as alignment
 import evaluate_recurrent_boundary_transfer as fixed
+from visuaml.fast_weights.gate_calibration import conformal_gate_cutoff, wrong_branch_margin
+from visuaml.fast_weights import gate_calibration
 
 
 FAMILIES = ("affine", "quadratic", "cubic", "unrelated")
@@ -17,12 +19,6 @@ BUDGETS = (32, 128)
 HORIZON = 8
 EPISODES = 256
 REPETITIONS = 5
-
-
-def cutoff(scores):
-    """Finite-sample split-conformal quantile for a 10% error budget."""
-    rank = ((len(scores)+1)*9+9)//10
-    return float(np.partition(scores, rank-1)[rank-1]) if rank <= len(scores) else np.inf
 
 
 def signed_fit(raw, labels):
@@ -87,13 +83,12 @@ def reference(episode, approximate, target, threshold, weights, order):
 
 def score_policies(calibrated, rng):
     actual, predicted, _ = calibrated
-    wrong = (actual > 0) != (predicted > 0)
     point_slot = rng.integers(HORIZON, size=len(actual))
     residual = abs(actual-predicted)
     return {"fixed_margin": .07,
-            "point_residual": cutoff(residual[np.arange(len(actual)), point_slot]),
-            "episode_residual": cutoff(residual.max(1)),
-            "episode_wrong_margin": cutoff(np.where(wrong, abs(predicted), 0.).max(1))}
+            "point_residual": conformal_gate_cutoff(residual[np.arange(len(actual)), point_slot]),
+            "episode_residual": conformal_gate_cutoff(residual.max(1)),
+            "episode_wrong_margin": conformal_gate_cutoff(wrong_branch_margin(predicted, actual > 0).max(1))}
 
 
 def selective_rollout(episode, expected, threshold_value, approximate, target, threshold, weights, order):
@@ -159,6 +154,7 @@ def run(prior):
     return {"format": "visuaml-calibrated-gate-rollouts-v1", "error_budget": .10, "horizon": HORIZON,
             "rows": rows, "source_sha256": sha256(prior).hexdigest(),
             "chart_runner_sha256": sha256(Path(alignment.__file__).read_bytes()).hexdigest(),
+            "calibration_module_sha256": sha256(Path(gate_calibration.__file__).read_bytes()).hexdigest(),
             "runner_sha256": sha256(Path(__file__).read_bytes()).hexdigest()}
 
 

@@ -9,6 +9,8 @@ import numpy as np
 
 import evaluate_calibrated_gate_rollouts as gates
 import evaluate_recurrent_boundary_transfer as fixed
+from visuaml.fast_weights.gate_calibration import conformal_gate_cutoff, wrong_branch_margin
+from visuaml.fast_weights import gate_calibration
 
 
 SEEDS = (2309, 2347, 2381, 2417, 2473, 2503, 2539, 2591)
@@ -58,7 +60,7 @@ def trajectory(episode, model, change, offset, cut=None, expected=None):
         score = target(points)-threshold+ (change(points) if revised else 0.)
         guessed = estimate(points) - (offset if revised else 0.)
         truth = score > 0
-        wrong_margin = np.where(truth != (guessed > 0), abs(guessed), 0.)
+        wrong_margin = wrong_branch_margin(guessed, truth)
         trace.append(wrong_margin)
         if cut is None:
             choice = truth
@@ -112,7 +114,7 @@ def trial(family, condition, seed, order, source):
             count = CAL+1 if arm == "recalibrate_only" else CAL
             seeds = (calibration[0][:count], calibration[1][:count], calibration[2])
             calibration_scores, _ = trajectory(seeds, model, change, offset)
-            cut = gates.cutoff(calibration_scores.max(1))
+            cut = conformal_gate_cutoff(calibration_scores.max(1))
             reference = trajectory(evaluation, model, change, offset)
             measured = trajectory(evaluation, model, change, offset, cut, reference)
             results[arm] = {**measured, "offset": offset, "margin": cut, "calibration_episodes": count,
@@ -135,6 +137,7 @@ def run(prior):
     return {"format": "visuaml-gate-revision-repair-v1", "rows": rows,
             "source_sha256": sha256(prior).hexdigest(),
             "calibration_runner_sha256": sha256(Path(gates.__file__).read_bytes()).hexdigest(),
+            "calibration_module_sha256": sha256(Path(gate_calibration.__file__).read_bytes()).hexdigest(),
             "runner_sha256": sha256(Path(__file__).read_bytes()).hexdigest()}
 
 
