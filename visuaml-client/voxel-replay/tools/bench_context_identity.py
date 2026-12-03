@@ -46,10 +46,15 @@ def run(checkpoint):
                 counts["fields_exact"] += int(predicted.eq(labels).sum())
                 counts["same_answer"] += int(predicted[0, 0] == predicted[0, 1])
                 counts["address_distance_sum"] += float((source.address[0, 0] - source.address[0, 1]).norm())
-                for scale in (.25, .5, 1.0):
-                    queries = model.encode(key, chart + scale * noise)
+                for scale in (.25, .5, 1.0, 2.0, 4.0):
+                    noisy_chart = chart + scale * noise
+                    queries = model.encode(key, noisy_chart)
                     shifted = logits(model, source, queries[0], torch.zeros_like(source.recurrent[0])).argmax(-1)
                     counts[f"noise_{scale}_both_exact"] += int(shifted.eq(labels[0]).all())
+                    projected = (noisy_chart * direction).sum(-1, keepdim=True) * direction
+                    queries = model.encode(key, projected)
+                    corrected = logits(model, source, queries[0], torch.zeros_like(source.recurrent[0])).argmax(-1)
+                    counts[f"oracle_projection_{scale}_both_exact"] += int(corrected.eq(labels[0]).all())
     return {"checkpoint_sha256": sha256(checkpoint.read_bytes()).hexdigest(),
             "source_sha256": sha256(Path(__file__).read_bytes()).hexdigest(), "results": results,
             "scope": "two equal keys, distinct labels, opposing synthetic scope directions"}
