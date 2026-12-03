@@ -46,6 +46,10 @@ class MultiBoundaryPrefill:
             snapshots[i] = snap
         self._snapshots = snapshots
 
+    def _retain_cache(self, cache, valid):
+        """Extension point for alternative snapshot storage policies."""
+        del cache, valid
+
     @torch.no_grad()
     def rebuild(self):
         if self._model.training:
@@ -72,5 +76,6 @@ class MultiBoundaryPrefill:
             snap._versions = snap._signature()
             refreshed[i] = snap
         self._snapshots.update(refreshed)
+        self._retain_cache(cache, valid)
         # Callers may advance the returned cache; retain a separate snapshot.
         return 'partial', boundary, deepcopy(cache)
