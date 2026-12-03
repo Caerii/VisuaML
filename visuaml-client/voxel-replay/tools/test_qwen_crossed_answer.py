@@ -5,6 +5,7 @@ import numpy as np
 import torch
 
 from bench_qwen_crossed_answer import paired_alignment, token_margins
+from measure_qwen_basis_overlap import overlap
 
 
 class CrossedAnswerTests(unittest.TestCase):
@@ -32,3 +33,18 @@ class CrossedAnswerTests(unittest.TestCase):
         self.assertTrue(paired_alignment((shared, distinct)))
         distinct["prefixes"][1][-1] = 0
         self.assertFalse(paired_alignment((shared, distinct)))
+
+    def test_product_cosines_match_explicit_matrix_write_spaces(self):
+        rng = torch.Generator().manual_seed(17)
+
+        def orthonormal(rows):
+            return torch.linalg.qr(torch.randn(rows, 2, generator=rng, dtype=torch.float64)).Q
+
+        left_a, left_b, right_a, right_b = orthonormal(5), orthonormal(5), orthonormal(8).T, orthonormal(8).T
+        source = np.array([.8, 0., 0., .6])
+        report = overlap((left_a, right_a, source), (left_b, right_b, source))
+        axes_a = torch.stack([torch.outer(u, v).flatten() for u in left_a.T for v in right_a])
+        axes_b = torch.stack([torch.outer(u, v).flatten() for u in left_b.T for v in right_b])
+        explicit = axes_b @ axes_a.T
+        np.testing.assert_allclose(report["write_cosines"], torch.linalg.svdvals(explicit).numpy(), atol=1e-14)
+        self.assertAlmostEqual(report["direct_shared_retention"], float((explicit @ torch.tensor(source)).norm()))
