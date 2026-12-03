@@ -67,3 +67,20 @@ At 1%, the gradient-selected edit lowered the measured winner–runner-up margin
 The cache normally writes recurrent states in place, which interferes with autograd. For the **single gradient forward pass only**, this experiment bypasses recurrent cache writeback; it does not use that cache for later generation. A separate [central finite-difference check](../../visuaml-client/voxel-replay/tools/check_qwen35_cache_gradient_fd.py) on two prompts and three layers found the same sign for all six gradient-selected directional slopes, with relative error at most 8.14%. Float32 finite differences were noisy for near-zero random slopes: the maximum absolute error among those six checks was 0.0417. This check supports the selected slopes at the tested step size; it is not a proof of all gradients or a guarantee of nonlinear edits. [Gradient comparison receipt](../../visuaml-client/voxel-replay/evidence/local-qwen35-gradient-vs-random.json) · [Finite-difference receipt](../../visuaml-client/voxel-replay/evidence/local-qwen35-cache-gradient-fd.json)
 
 These 12 prompt/layer cases are correlated and use one checkpoint, one selected head, one random direction per case and the model's own top-two-token objective. The gradient-selected arm uses a backward pass and an SVD, unlike the random control; costs were not measured. Changing a greedy token is not evidence of improved accuracy or a useful edit. The result shows why apparent stability under sampled random edits does not establish stability against deliberately selected directions.
+
+### Does a sensitive direction transfer to another prompt?
+
+A [follow-up](../../visuaml-client/voxel-replay/tools/bench_qwen35_gradient_transfer.py) specifies four related source/target text pairs before running. For each pair and layers 0, 8 and 16, it computes the source prompt's negative leading rank-one gradient direction for its own winner–runner-up margin, then applies that direction unchanged to the target prompt's head-0 recurrent state. It compares an independently sampled random rank-one direction and a **local-gradient reference** computed from the target prompt's margin. The local reference uses privileged target information and is only first-order optimal among unit rank-one directions; it is not a nonlinear or multi-step oracle. All arms use the same target-relative norm, 1% or 5%, and generate for up to eight greedy steps after a shared initial token. Target gradients are calculated for comparison but do not select or alter the transferred direction.
+
+| Dose | Arm | First measured token changed | Any divergence | Median target margin change |
+| --- | --- | ---: | ---: | ---: |
+| 1% | Transferred | 0/12 | 1/12 | +0.00017 |
+| 1% | Local gradient | 2/12 | 3/12 | −0.284 |
+| 1% | Random | 0/12 | 0/12 | −0.000018 |
+| 5% | Transferred | 1/12 | 7/12 | +0.00015 |
+| 5% | Local gradient | 3/12 | 6/12 | −0.461 |
+| 5% | Random | 0/12 | 1/12 | −0.000082 |
+
+The transferred direction lowered the target margin in only 4 of 12 cases at 1% and 5 of 12 at 5%; it lowered that margin more than the matched random direction in 4 of 12 at either dose. Its signed cosine with the target-local rank-one direction ranged from −0.200 to 0.630, median −0.018. Thus the **intended local margin-reduction effect did not reliably transfer** in this sample. The 5% transferred arm nevertheless changed some later generated tokens: disruption of a continuation is not the same as transferring the intended effect or improving an answer. No-edit replays and the special source and target gradient forward passes matched ordinary inference exactly at recorded precision.
+
+The 12 cases share four hand-written text pairs and one checkpoint; related wording does not make them independent tasks or establish transfer to unseen models. The comparison uses one random draw per pair/layer, selected head 0, two doses and a short horizon. The source and target objectives can refer to different tokens, and the method does not measure task correctness or the cost of computing and storing directions. [Transfer receipt](../../visuaml-client/voxel-replay/evidence/local-qwen35-gradient-transfer.json)
