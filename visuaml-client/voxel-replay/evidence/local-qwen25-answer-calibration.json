@@ -1,0 +1,454 @@
+{
+  "checkpoint": "C:\\Users\\locke\\.cache\\huggingface\\hub\\models--Qwen--Qwen2.5-0.5B\\snapshots\\060db6499f32faf8b98477b0a26969ef7d8b9987",
+  "device": "cpu",
+  "torch": "2.9.1+cu128",
+  "reference_countries": [
+    "Switzerland",
+    "Denmark"
+  ],
+  "calibration_countries": [
+    "Belgium",
+    "Turkey"
+  ],
+  "heldout_countries": [
+    "Canada",
+    "Mexico",
+    "Australia",
+    "Netherlands"
+  ],
+  "answers": {
+    "Belgium": " Brussels",
+    "Turkey": " Ankara",
+    "Canada": " Ottawa",
+    "Mexico": " Mexico",
+    "Australia": " Canberra",
+    "Netherlands": " Amsterdam"
+  },
+  "templates": [
+    "Question: What is the capital of {}? Answer:",
+    "Please respond. Question: What is the capital of {}? Answer:",
+    "Geography test. Question: What is the capital of {}? Answer:",
+    "For a school quiz: Question: What is the capital of {}? Answer:"
+  ],
+  "dose_grid": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "results": [
+    {
+      "template_index": 1,
+      "calibration": {
+        "0.0": {
+          "kl": 0.08090773969888687,
+          "answer_nll": 3.7415921688079834
+        },
+        "0.25": {
+          "kl": 0.04657028056681156,
+          "answer_nll": 3.5901836156845093
+        },
+        "0.5": {
+          "kl": 0.029853899963200092,
+          "answer_nll": 3.456392526626587
+        },
+        "0.75": {
+          "kl": 0.02689665276557207,
+          "answer_nll": 3.3363627195358276
+        },
+        "1.0": {
+          "kl": 0.03525556018576026,
+          "answer_nll": 3.2276480197906494
+        }
+      },
+      "kl_dose": 0.75,
+      "answer_dose": 1.0,
+      "heldout": {
+        "Canada": {
+          "0.0": {
+            "kl": 0.06965071707963943,
+            "answer_nll": 3.2608718872070312,
+            "correct_greedy": false
+          },
+          "0.25": {
+            "kl": 0.047129616141319275,
+            "answer_nll": 3.1429176330566406,
+            "correct_greedy": false
+          },
+          "0.5": {
+            "kl": 0.03433861583471298,
+            "answer_nll": 3.034700393676758,
+            "correct_greedy": false
+          },
+          "0.75": {
+            "kl": 0.029801901429891586,
+            "answer_nll": 2.9347314834594727,
+            "correct_greedy": false
+          },
+          "1.0": {
+            "kl": 0.03276420757174492,
+            "answer_nll": 2.84226393699646,
+            "correct_greedy": false
+          }
+        },
+        "Mexico": {
+          "0.0": {
+            "kl": 0.09734683483839035,
+            "answer_nll": 0.6287142634391785,
+            "correct_greedy": true
+          },
+          "0.25": {
+            "kl": 0.06735887378454208,
+            "answer_nll": 0.5904800295829773,
+            "correct_greedy": true
+          },
+          "0.5": {
+            "kl": 0.04935160651803017,
+            "answer_nll": 0.5642251372337341,
+            "correct_greedy": true
+          },
+          "0.75": {
+            "kl": 0.04016935080289841,
+            "answer_nll": 0.5467947125434875,
+            "correct_greedy": true
+          },
+          "1.0": {
+            "kl": 0.03796139732003212,
+            "answer_nll": 0.5363390445709229,
+            "correct_greedy": true
+          }
+        },
+        "Australia": {
+          "0.0": {
+            "kl": 0.0664081946015358,
+            "answer_nll": 3.012495279312134,
+            "correct_greedy": false
+          },
+          "0.25": {
+            "kl": 0.04975051060318947,
+            "answer_nll": 2.8756814002990723,
+            "correct_greedy": false
+          },
+          "0.5": {
+            "kl": 0.04413184896111488,
+            "answer_nll": 2.749904155731201,
+            "correct_greedy": false
+          },
+          "0.75": {
+            "kl": 0.04796205833554268,
+            "answer_nll": 2.633578300476074,
+            "correct_greedy": false
+          },
+          "1.0": {
+            "kl": 0.06038074940443039,
+            "answer_nll": 2.52583646774292,
+            "correct_greedy": false
+          }
+        },
+        "Netherlands": {
+          "0.0": {
+            "kl": 0.08134576678276062,
+            "answer_nll": 2.1369268894195557,
+            "correct_greedy": false
+          },
+          "0.25": {
+            "kl": 0.05290756747126579,
+            "answer_nll": 2.093600034713745,
+            "correct_greedy": false
+          },
+          "0.5": {
+            "kl": 0.03611823543906212,
+            "answer_nll": 2.0619218349456787,
+            "correct_greedy": false
+          },
+          "0.75": {
+            "kl": 0.028740277513861656,
+            "answer_nll": 2.0396528244018555,
+            "correct_greedy": false
+          },
+          "1.0": {
+            "kl": 0.029699280858039856,
+            "answer_nll": 2.0257227420806885,
+            "correct_greedy": false
+          }
+        }
+      }
+    },
+    {
+      "template_index": 2,
+      "calibration": {
+        "0.0": {
+          "kl": 0.13229716941714287,
+          "answer_nll": 3.4439003467559814
+        },
+        "0.25": {
+          "kl": 0.07758575305342674,
+          "answer_nll": 3.3553508520126343
+        },
+        "0.5": {
+          "kl": 0.05321751348674297,
+          "answer_nll": 3.297142744064331
+        },
+        "0.75": {
+          "kl": 0.05251121520996094,
+          "answer_nll": 3.262594223022461
+        },
+        "1.0": {
+          "kl": 0.07121868059039116,
+          "answer_nll": 3.2474591732025146
+        }
+      },
+      "kl_dose": 0.75,
+      "answer_dose": 1.0,
+      "heldout": {
+        "Canada": {
+          "0.0": {
+            "kl": 0.11484324932098389,
+            "answer_nll": 3.1668009757995605,
+            "correct_greedy": false
+          },
+          "0.25": {
+            "kl": 0.07263162732124329,
+            "answer_nll": 2.984926462173462,
+            "correct_greedy": false
+          },
+          "0.5": {
+            "kl": 0.052291277796030045,
+            "answer_nll": 2.8249216079711914,
+            "correct_greedy": false
+          },
+          "0.75": {
+            "kl": 0.04826086014509201,
+            "answer_nll": 2.6812286376953125,
+            "correct_greedy": false
+          },
+          "1.0": {
+            "kl": 0.0576435886323452,
+            "answer_nll": 2.5509448051452637,
+            "correct_greedy": false
+          }
+        },
+        "Mexico": {
+          "0.0": {
+            "kl": 0.1385778784751892,
+            "answer_nll": 0.6295041441917419,
+            "correct_greedy": true
+          },
+          "0.25": {
+            "kl": 0.104588583111763,
+            "answer_nll": 0.5263767838478088,
+            "correct_greedy": true
+          },
+          "0.5": {
+            "kl": 0.09710287302732468,
+            "answer_nll": 0.44974851608276367,
+            "correct_greedy": true
+          },
+          "0.75": {
+            "kl": 0.10915570706129074,
+            "answer_nll": 0.3926578462123871,
+            "correct_greedy": true
+          },
+          "1.0": {
+            "kl": 0.13644635677337646,
+            "answer_nll": 0.35080039501190186,
+            "correct_greedy": true
+          }
+        },
+        "Australia": {
+          "0.0": {
+            "kl": 0.1086430475115776,
+            "answer_nll": 3.1380178928375244,
+            "correct_greedy": false
+          },
+          "0.25": {
+            "kl": 0.06473682075738907,
+            "answer_nll": 2.987119436264038,
+            "correct_greedy": false
+          },
+          "0.5": {
+            "kl": 0.04830949753522873,
+            "answer_nll": 2.8637008666992188,
+            "correct_greedy": false
+          },
+          "0.75": {
+            "kl": 0.052805736660957336,
+            "answer_nll": 2.761202812194824,
+            "correct_greedy": false
+          },
+          "1.0": {
+            "kl": 0.07413297146558762,
+            "answer_nll": 2.6755356788635254,
+            "correct_greedy": false
+          }
+        },
+        "Netherlands": {
+          "0.0": {
+            "kl": 0.1527574062347412,
+            "answer_nll": 2.2189383506774902,
+            "correct_greedy": false
+          },
+          "0.25": {
+            "kl": 0.10011830925941467,
+            "answer_nll": 2.1319491863250732,
+            "correct_greedy": false
+          },
+          "0.5": {
+            "kl": 0.06646718829870224,
+            "answer_nll": 2.0639445781707764,
+            "correct_greedy": false
+          },
+          "0.75": {
+            "kl": 0.04650123417377472,
+            "answer_nll": 2.0096240043640137,
+            "correct_greedy": false
+          },
+          "1.0": {
+            "kl": 0.03733045607805252,
+            "answer_nll": 1.966099500656128,
+            "correct_greedy": false
+          }
+        }
+      }
+    },
+    {
+      "template_index": 3,
+      "calibration": {
+        "0.0": {
+          "kl": 0.23470709472894669,
+          "answer_nll": 5.573421478271484
+        },
+        "0.25": {
+          "kl": 0.1399656943976879,
+          "answer_nll": 5.087756395339966
+        },
+        "0.5": {
+          "kl": 0.07335001789033413,
+          "answer_nll": 4.630215883255005
+        },
+        "0.75": {
+          "kl": 0.03194213379174471,
+          "answer_nll": 4.197882652282715
+        },
+        "1.0": {
+          "kl": 0.016393951140344143,
+          "answer_nll": 3.7914068698883057
+        }
+      },
+      "kl_dose": 1.0,
+      "answer_dose": 1.0,
+      "heldout": {
+        "Canada": {
+          "0.0": {
+            "kl": 0.17534618079662323,
+            "answer_nll": 4.180455207824707,
+            "correct_greedy": false
+          },
+          "0.25": {
+            "kl": 0.09604126960039139,
+            "answer_nll": 3.87009334564209,
+            "correct_greedy": false
+          },
+          "0.5": {
+            "kl": 0.04600750282406807,
+            "answer_nll": 3.5889976024627686,
+            "correct_greedy": false
+          },
+          "0.75": {
+            "kl": 0.022010499611496925,
+            "answer_nll": 3.333939790725708,
+            "correct_greedy": false
+          },
+          "1.0": {
+            "kl": 0.02366372011601925,
+            "answer_nll": 3.1045262813568115,
+            "correct_greedy": false
+          }
+        },
+        "Mexico": {
+          "0.0": {
+            "kl": 0.1909153163433075,
+            "answer_nll": 0.9219071269035339,
+            "correct_greedy": true
+          },
+          "0.25": {
+            "kl": 0.11016912013292313,
+            "answer_nll": 0.8021225333213806,
+            "correct_greedy": true
+          },
+          "0.5": {
+            "kl": 0.06066235899925232,
+            "answer_nll": 0.7135773301124573,
+            "correct_greedy": true
+          },
+          "0.75": {
+            "kl": 0.03575463593006134,
+            "answer_nll": 0.6496249437332153,
+            "correct_greedy": true
+          },
+          "1.0": {
+            "kl": 0.03154241666197777,
+            "answer_nll": 0.6063709855079651,
+            "correct_greedy": true
+          }
+        },
+        "Australia": {
+          "0.0": {
+            "kl": 0.2255784571170807,
+            "answer_nll": 4.301718235015869,
+            "correct_greedy": false
+          },
+          "0.25": {
+            "kl": 0.14416426420211792,
+            "answer_nll": 4.020174503326416,
+            "correct_greedy": false
+          },
+          "0.5": {
+            "kl": 0.08832362294197083,
+            "answer_nll": 3.764204502105713,
+            "correct_greedy": false
+          },
+          "0.75": {
+            "kl": 0.05545947700738907,
+            "answer_nll": 3.5312089920043945,
+            "correct_greedy": false
+          },
+          "1.0": {
+            "kl": 0.04562697187066078,
+            "answer_nll": 3.3212432861328125,
+            "correct_greedy": false
+          }
+        },
+        "Netherlands": {
+          "0.0": {
+            "kl": 0.2670392394065857,
+            "answer_nll": 3.6410207748413086,
+            "correct_greedy": false
+          },
+          "0.25": {
+            "kl": 0.17464731633663177,
+            "answer_nll": 3.3099727630615234,
+            "correct_greedy": false
+          },
+          "0.5": {
+            "kl": 0.10585489124059677,
+            "answer_nll": 3.002519130706787,
+            "correct_greedy": false
+          },
+          "0.75": {
+            "kl": 0.058151304721832275,
+            "answer_nll": 2.7161526679992676,
+            "correct_greedy": false
+          },
+          "1.0": {
+            "kl": 0.031603846698999405,
+            "answer_nll": 2.4509432315826416,
+            "correct_greedy": false
+          }
+        }
+      }
+    }
+  ],
+  "source_sha256": "664a20fd4e67ecb1f061a6ccd086ad6b6c87be3ff10df5e068bbd4cfe3484304"
+}
