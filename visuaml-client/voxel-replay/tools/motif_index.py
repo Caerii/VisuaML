@@ -57,6 +57,7 @@ ATTRACTOR_DISPATCH_RECEIPT = "attractor-dispatch.json"
 QWEN_DELTA_READ_PROGRAM_RECEIPTS = ("local-qwen-delta-read-program-08b.json", "local-qwen-delta-read-program-2b.json")
 QWEN_DELTA_DOWNSTREAM_RECEIPTS = ("local-qwen-delta-downstream-guards-08b.json",
                                  "local-qwen-delta-downstream-guards-2b.json")
+QWEN_GUARD_REFINEMENT_RECEIPTS = ("local-qwen-guard-refinement-08b.json", "local-qwen-guard-refinement-2b.json")
 DELTA_READ_PROGRAM_SIGNATURE = ("state:key-by-value", "writes:fixed-gated-delta",
                                 "queries:time-indexed", "->", "evidence:affine-read-map")
 RECURRENT_ATTRACTOR_SIGNATURE = ("state:full-dimensional-box", "control:periodic",
@@ -1111,6 +1112,43 @@ def _qwen_delta_downstream_records(root, path):
         yield MotifRecord(f"delta-downstream-guard:{receipt['revision']}:{status}", "qwen-delta-downstream-guard",
                           DELTA_READ_PROGRAM_SIGNATURE, ("factor-adjoint", "live-logit-guard", "gain-matched-control"),
                           (f"checkpoint:{receipt['checkpoint']}", f"outcome:{status}", f"prompts:{count}"),
+                          f"{path}#rows")
+
+
+def _qwen_guard_refinement_records(root, path):
+    receipt = _read(root, path)
+    if receipt.get("format") != "visuaml-qwen-guard-refinement-v1":
+        raise ValueError(f"{path}: unsupported guard refinement receipt")
+    totals = defaultdict(int)
+    for row in receipt["rows"]:
+        status = row["status"]
+        if status == "audited":
+            arms = row["arms"]
+            incumbent = arms["multi_static"]["fitted_margin_rms"]
+            for stage in ("stale", "fresh"):
+                scale = row[f"{stage}_scale"]
+                options = row[f"{stage}_candidates"]
+                scales = receipt["line_search_scales"]
+                if len(scales) != len(options):
+                    raise ValueError(f"{path}: one candidate is required for each line-search scale")
+                best = min(range(len(options)), key=lambda i: options[i]["fitted_margin_rms"])
+                improved = options[best]["fitted_margin_rms"] + 1e-6 < incumbent
+                expected = options[best] if improved else arms["multi_static"]
+                if arms[f"{stage}_correction"] != expected or scale != (scales[best] if improved else 0.):
+                    raise ValueError(f"{path}: selected candidate disagrees with the fitted line-search rule")
+            for item in (*arms.values(), *row["stale_candidates"], *row["fresh_candidates"]):
+                if (abs(item["dose"] - receipt["dose"]) > 1e-5
+                        or abs(item["target_scalar"] - row["planned_target"]) > 5e-6
+                        or not 0 <= item["max_read_error"] <= 5e-6):
+                    raise ValueError(f"{path}: candidate failed its matched native read audit")
+        elif status != "insufficient_target_gain":
+            raise ValueError(f"{path}: unsupported guard refinement outcome")
+        totals[status] += 1
+    for outcome, count in sorted(totals.items()):
+        yield MotifRecord(f"qwen-guard-refinement:{receipt['revision']}:{outcome}", "qwen-guard-refinement",
+                          DELTA_READ_PROGRAM_SIGNATURE, ("matched-norm-and-gain", "native-line-search",
+                                                         "held-out-continuation"),
+                          (f"checkpoint:{receipt['checkpoint']}", f"outcome:{outcome}", f"cases:{count}"),
                           f"{path}#rows")
 
 
@@ -2596,6 +2634,10 @@ def load_catalog(evidence_root=None):
     for path in QWEN_DELTA_DOWNSTREAM_RECEIPTS:
         if (root / path).is_file():
             found.extend(_qwen_delta_downstream_records(root, path))
+
+    for path in QWEN_GUARD_REFINEMENT_RECEIPTS:
+        if (root / path).is_file():
+            found.extend(_qwen_guard_refinement_records(root, path))
 
     if (root / RECURRENT_GATE_LEARNING_RECEIPT).is_file():
         found.extend(_recurrent_gate_learning_records(root))

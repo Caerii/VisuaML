@@ -457,6 +457,16 @@ therefore a local planning tool whose finite-dose and continuation
 behavior must be measured separately.
 [Downstream Qwen guard experiments and matched controls](QWEN_DELTA_DOWNSTREAM_GUARDS.md)
 
+At matched norm and local target gain, adding three-position guards alone
+reduced fitted logit-margin RMS modestly. A native residual correction
+with clean gradients cut the median to 0.219, and refreshing gradients
+at the finite edit lowered it to 0.084 across six new cases on the two
+Qwen checkpoints. The held-out median fell from 0.585 under static
+three-position guarding to 0.524 after refresh, with one case worsening.
+The benefit of observing the edited-state derivative is larger on
+the margins it directly constrains than on later forced positions.
+[Continuation correction and held-out results](QWEN_GUARD_REFINEMENT.md)
+
 [Scientist-guided protocol](FUNCTIONAL_DISCOVERY_NEXT_PHASE.md)
 
 The desired end state is a library whose entries earn reuse: a mechanism
