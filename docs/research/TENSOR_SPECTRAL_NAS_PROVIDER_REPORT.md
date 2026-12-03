@@ -296,6 +296,18 @@ the entire own-reconstruction cohort at 3.50× the verification
 speed. The remaining direct failure was a BF16 tie. Fresh tests on
 0.8B and 2B also measured retained state and greedy continuations
 across chunk partitions. [Warm-state repair and transport proof](QWEN_WARM_CHUNK.md)
+
+A second edit after fresh text preserved exact notebook and archive
+recall on three dual-wording 0.8B cases and one canonical 2B case at
+the stronger combined dose. At the weaker dose the late band added
+one complete 0.8B pass. Exact restoration of the write locations
+recovered the old answers while leaving measurable differences in
+untouched cache regions. This distinguishes rolling back a tested
+behavior from rolling back the entire live state. Warm replay of the
+second distractor took 0.89 s versus 7.70 s across the qualifying 0.8B
+cases and 0.41 s versus 2.83 s on the 2B case, with identical checked
+readout tokens. [Sequential edits and matched endpoint controls](QWEN_SEQUENTIAL_BOUNDARY.md)
+
 [Scientist-guided protocol](FUNCTIONAL_DISCOVERY_NEXT_PHASE.md)
 
 The desired end state is a library whose entries earn reuse: a mechanism
