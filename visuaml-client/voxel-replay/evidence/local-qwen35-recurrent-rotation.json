@@ -1,0 +1,51 @@
+{
+  "checkpoint": "C:\\Users\\locke\\.cache\\huggingface\\hub\\models--Qwen--Qwen3.5-0.8B-Base\\snapshots\\dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68",
+  "layer": 0,
+  "dtype": "float32",
+  "device": "cpu",
+  "torch": "2.11.0+cpu",
+  "transformers": "5.5.4",
+  "rotation": "45 degrees on the first two key coordinates of every head after convolution and SiLU",
+  "cases": [
+    {
+      "prefix": "The botanist opened the greenhouse at sunrise.",
+      "suffix": " She noticed",
+      "observations": 3,
+      "paired_logit_gap": 1.33514404296875e-05,
+      "paired_state_rotation_gap": 2.384185791015625e-07,
+      "paired_conv_gap": 0.0,
+      "query_only_logit_gap": 0.4170863628387451
+    },
+    {
+      "prefix": "A mechanic checked the aircraft before takeoff.",
+      "suffix": " The engine",
+      "observations": 3,
+      "paired_logit_gap": 1.0251998901367188e-05,
+      "paired_state_rotation_gap": 1.4901161193847656e-07,
+      "paired_conv_gap": 0.0,
+      "query_only_logit_gap": 0.23656749725341797
+    }
+  ],
+  "silu_witness_float64": {
+    "input": [
+      [
+        1.0,
+        -1.0
+      ]
+    ],
+    "silu_after_rotation": [
+      [
+        1.1376353669768213,
+        0.0
+      ]
+    ],
+    "rotation_after_silu": [
+      [
+        0.7071067811865475,
+        0.3267661756012031
+      ]
+    ],
+    "max_gap": 0.43052858579027387
+  },
+  "source_sha256": "3de11aecf06c8643996311592478326b80997a79380c0e94eca77eb10269d2bd"
+}
