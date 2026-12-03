@@ -1,5 +1,7 @@
 # Predicting interference between two memory writes
 
+For how a *fixed sequence* of gated writes propagates an existing memory difference, including an exact directional norm identity and pretrained-model replay, see [gated memory stability](DELTA_MEMORY_STABILITY.md).
+
 A memory edit can change what a later edit has left to correct. We derived the difference between applying two updates in opposite orders and tested whether it could predict old answers and help choose an order before reading a new context.
 
 ## The two-write law
