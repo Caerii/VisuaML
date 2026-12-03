@@ -1,0 +1,70 @@
+"""Compare one versus two calibration contexts on fresh version streams."""
+
+from collections import Counter
+from hashlib import sha256
+import json
+from pathlib import Path
+from time import perf_counter
+
+import torch
+from torch.nn import functional as F
+
+import bench_hybrid_long_version_stream as stream
+from bench_hybrid_refinement_gate import logits
+from train_hybrid_editable_memory import HybridMemory, SEEDS, episode
+
+
+@torch.no_grad()
+def run(checkpoint):
+    torch.set_num_threads(1)
+    stream.WRITES, stream.TOUCHED = 8, 8
+    weights = torch.load(checkpoint, weights_only=True, map_location="cpu")
+    results = {name: Counter() for name in ("one", "two", "rebuild")}
+    for seed in SEEDS:
+        model = HybridMemory().eval()
+        model.load_state_dict(weights[f"{seed}:cross_context"])
+        generator = torch.Generator().manual_seed(seed + 388427)
+        for trial in range(24):
+            item = episode(generator, stream.RECORDS, .65, batch=1)
+            initial, events, _ = stream.fixture(item, generator)
+            extra = [1.25 * F.normalize(torch.randn(1, stream.RECORDS, item.chart_a.shape[-1],
+                                                    generator=generator), dim=-1) for _ in events]
+            names = ("one", "two", "rebuild")
+            for name in names[trial % 3:] + names[:trial % 3]:
+                counts = results[name]
+                start = perf_counter()
+                anchor = model.prefill(item.keys, initial, item.chart_a)
+                offset = torch.zeros_like(anchor.recurrent)
+                counts["prefills"] += 1
+                for (slot, wanted, noise, _, _), extra_chart in zip(events, extra, strict=True):
+                    readers = model.encode(item.keys.expand(len(noise), -1), noise)
+                    if name == "rebuild":
+                        candidate = None
+                    else:
+                        calibration = readers[:1]
+                        if name == "two":
+                            calibration = torch.cat((calibration, model.encode(item.keys, extra_chart)))
+                        candidate = stream.patch(model, anchor, offset, slot, wanted, calibration, counts)
+                    if candidate is None:
+                        anchor = model.prefill(item.keys, wanted[None], item.chart_a)
+                        offset = torch.zeros_like(offset)
+                        counts["prefills"] += 1
+                    else:
+                        offset = candidate
+                        counts["patches"] += 1
+                    correct = logits(model, anchor, readers[1:], offset[0]).argmax(-1).eq(wanted)
+                    counts["reads"] += len(correct)
+                    counts["joint"] += int(correct.all(-1).sum())
+                    counts["older_fail"] += int((~correct[:, :slot].all(-1)).sum())
+                counts["seconds"] += perf_counter() - start
+    return {"checkpoint_sha256": sha256(checkpoint.read_bytes()).hexdigest(),
+            "source_sha256": sha256(Path(__file__).read_bytes()).hexdigest(), "results": results}
+
+
+if __name__ == "__main__":
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("checkpoint", type=Path)
+    parser.add_argument("output", type=Path)
+    args = parser.parse_args()
+    args.output.write_text(json.dumps(run(args.checkpoint), indent=2) + "\n", encoding="utf8")

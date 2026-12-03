@@ -30,3 +30,15 @@ Fallback reduced prefills but left 98 more complete-read failures than rebuildin
 Run `python tools/bench_eight_edit_repair.py evidence/local-x6-hybrid.pt repair.json`. [Repair receipt](../../visuaml-client/voxel-replay/evidence/local-eight-edit-repair.json)
 
 Replaying the same streams separates the 110 fallback-policy failures by record. The newest write was wrong on 39 reads, an earlier written record on 60, and an untouched record on 22. Eleven reads failed in multiple groups. On 51 reads, earlier writes were the only failing group. Of the 110 failures, 107 followed an admitted patch and three followed reconstruction. These are diagnostic associations from the same synthetic streams, and motivate checking previously updated records across more varied contexts. [Failure breakdown](../../visuaml-client/voxel-replay/evidence/local-eight-edit-diagnosis.json)
+
+## A second calibration context
+
+On 72 fresh streams, a stricter gate adds an independently drawn calibration chart at distortion 1.25 to the source and original calibration checks. All policies are scored on the same three separate held-out charts after each write.
+
+| Policy | Complete reads | Reads with an older update wrong | Verification field reads | Prefills | Timed work |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| One calibration chart | 1,585/1,728 | 77 | 33,152 | 130 | 0.86 s |
+| Two calibration charts | 1,631/1,728 | 39 | 50,442 | 140 | 0.92 s |
+| Rebuild every write | 1,702/1,728 | 6 | 0 | 648 | 1.11 s |
+
+The additional gate reduced errors on earlier updates, at the cost of more checks and ten more rebuilds. Full reconstruction remained more accurate. The extra calibration charts are generated in advance and excluded from timings, while encoding them and checking candidate doses are included. These remain synthetic local timings. [Fresh-stream receipt](../../visuaml-client/voxel-replay/evidence/local-stronger-edit-gate.json)
