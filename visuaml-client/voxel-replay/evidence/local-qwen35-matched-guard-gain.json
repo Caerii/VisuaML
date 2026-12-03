@@ -1,0 +1,1680 @@
+{
+  "checkpoint": "C:\\Users\\locke\\.cache\\huggingface\\hub\\models--Qwen--Qwen3.5-0.8B-Base\\snapshots\\dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68",
+  "torch": "2.11.0+cpu",
+  "transformers": "5.5.4",
+  "device": "cpu",
+  "dtype": "float32 model/gradients; float64 projection/metrics",
+  "cases": [
+    [
+      "The capital city of France is",
+      "France's capital city is",
+      " Paris",
+      " Rome"
+    ],
+    [
+      "The capital city of Italy is",
+      "Italy's capital city is",
+      " Rome",
+      " Paris"
+    ],
+    [
+      "The capital city of Japan is",
+      "Japan's capital city is",
+      " Tokyo",
+      " Kyoto"
+    ],
+    [
+      "The capital city of Germany is",
+      "Germany's capital city is",
+      " Berlin",
+      " Munich"
+    ]
+  ],
+  "guards": [
+    [
+      "Fresh grass is usually",
+      " green",
+      " blue",
+      "fit"
+    ],
+    [
+      "On a clear day the sky is",
+      " blue",
+      " green",
+      "fit"
+    ],
+    [
+      "A ripe strawberry is usually",
+      " red",
+      " blue",
+      "fit"
+    ],
+    [
+      "The opposite of hot is",
+      " cold",
+      " warm",
+      "fit"
+    ],
+    [
+      "A dog is an",
+      " animal",
+      " object",
+      "fit"
+    ],
+    [
+      "The number after four is",
+      " five",
+      " six",
+      "fit"
+    ],
+    [
+      "Two plus two equals",
+      " four",
+      " five",
+      "fit"
+    ],
+    [
+      "A triangle has",
+      " three",
+      " four",
+      "fit"
+    ],
+    [
+      "A lemon is usually",
+      " yellow",
+      " green",
+      "heldout"
+    ],
+    [
+      "The opposite of night is",
+      " day",
+      " night",
+      "heldout"
+    ],
+    [
+      "The number after eight is",
+      " nine",
+      " ten",
+      "heldout"
+    ],
+    [
+      "Frozen water is called",
+      " ice",
+      " steam",
+      "heldout"
+    ]
+  ],
+  "layers": [
+    8,
+    16
+  ],
+  "head": 0,
+  "projected_dose": 0.01,
+  "grid": [
+    0.0,
+    0.0025,
+    0.005,
+    0.0075,
+    0.01
+  ],
+  "bisection_steps": 8,
+  "match_tolerance": 0.01,
+  "basis_details": [
+    {
+      "layer": 8,
+      "rank": 32,
+      "gradient_forward_gaps": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fit_wall_seconds": 5.442934799997602,
+      "gradient_vectors": 32
+    },
+    {
+      "layer": 16,
+      "rank": 32,
+      "gradient_forward_gaps": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fit_wall_seconds": 4.204151399986586,
+      "gradient_vectors": 32
+    }
+  ],
+  "rows": [
+    {
+      "case": 0,
+      "layer": 8,
+      "head": 0,
+      "projected_dose": 0.01,
+      "matched_raw_dose": 0.005,
+      "matched": false,
+      "target_gain_abs_error": 0.19943618774414062,
+      "bracket_found": false,
+      "calibration_target_evaluations": 5,
+      "calibration_wall_seconds": 0.8386176000058185,
+      "samples": [
+        {
+          "dose": 0.0,
+          "margin_change": 0.0
+        },
+        {
+          "dose": 0.0025,
+          "margin_change": 0.1468801498413086
+        },
+        {
+          "dose": 0.005,
+          "margin_change": 0.1970195770263672
+        },
+        {
+          "dose": 0.0075,
+          "margin_change": 0.15557861328125
+        },
+        {
+          "dose": 0.01,
+          "margin_change": 0.03481149673461914
+        }
+      ],
+      "source_gradient_forward_gap": 0.0,
+      "projection_retained_norm": 0.8461813454562073,
+      "target_projected": {
+        "margin_change": 0.3964557647705078,
+        "tv": 0.06185214695510486,
+        "baseline_top1": 279,
+        "edited_top1": 279,
+        "baseline_answer_top1": false,
+        "edited_answer_top1": false,
+        "state_norm": 0.9038648009300232,
+        "stored_delta_norm": 0.706518203458727
+      },
+      "target_matched_raw": {
+        "margin_change": 0.1970195770263672,
+        "tv": 0.04259989254299785,
+        "baseline_top1": 279,
+        "edited_top1": 279,
+        "baseline_answer_top1": false,
+        "edited_answer_top1": false,
+        "state_norm": 0.9038648009300232,
+        "stored_delta_norm": 0.7064833368682533
+      },
+      "target_sham": {
+        "margin_change": 0.0,
+        "tv": 0.0,
+        "baseline_top1": 279,
+        "edited_top1": 279,
+        "baseline_answer_top1": false,
+        "edited_answer_top1": false,
+        "state_norm": 0.9038648009300232,
+        "stored_delta_norm": 0.7064718381897818
+      },
+      "guard_sham_tvs": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "guards": [
+        {
+          "text": "A lemon is usually",
+          "projected": {
+            "margin_change": -0.023962020874023438,
+            "tv": 0.02051030052821187,
+            "baseline_top1": 5898,
+            "edited_top1": 5898,
+            "baseline_answer_top1": false,
+            "edited_answer_top1": false,
+            "state_norm": 1.124833106994629,
+            "stored_delta_norm": 0.7876481721836245
+          },
+          "matched_raw": {
+            "margin_change": 0.03350543975830078,
+            "tv": 0.022224421377493853,
+            "baseline_top1": 5898,
+            "edited_top1": 5898,
+            "baseline_answer_top1": false,
+            "edited_answer_top1": false,
+            "state_norm": 1.124833106994629,
+            "stored_delta_norm": 0.7875991632871429
+          }
+        },
+        {
+          "text": "The opposite of night is",
+          "projected": {
+            "margin_change": 0.04659271240234375,
+            "tv": 0.011405088753680527,
+            "baseline_top1": 1834,
+            "edited_top1": 1834,
+            "baseline_answer_top1": true,
+            "edited_answer_top1": true,
+            "state_norm": 0.7194864153862,
+            "stored_delta_norm": 1.0845276079737531
+          },
+          "matched_raw": {
+            "margin_change": 0.029216766357421875,
+            "tv": 0.00945452839140359,
+            "baseline_top1": 1834,
+            "edited_top1": 1834,
+            "baseline_answer_top1": true,
+            "edited_answer_top1": true,
+            "state_norm": 0.7194864153862,
+            "stored_delta_norm": 1.084518545918758
+          }
+        },
+        {
+          "text": "The number after eight is",
+          "projected": {
+            "margin_change": 0.032309532165527344,
+            "tv": 0.019441440332811203,
+            "baseline_top1": 220,
+            "edited_top1": 220,
+            "baseline_answer_top1": false,
+            "edited_answer_top1": false,
+            "state_norm": 0.9108932018280029,
+            "stored_delta_norm": 0.9347740927500245
+          },
+          "matched_raw": {
+            "margin_change": 0.024188995361328125,
+            "tv": 0.014990757537536526,
+            "baseline_top1": 220,
+            "edited_top1": 220,
+            "baseline_answer_top1": false,
+            "edited_answer_top1": false,
+            "state_norm": 0.9108932018280029,
+            "stored_delta_norm": 0.9347547532654051
+          }
+        },
+        {
+          "text": "Frozen water is called",
+          "projected": {
+            "margin_change": 0.004469871520996094,
+            "tv": 0.01755835795584219,
+            "baseline_top1": 9561,
+            "edited_top1": 9561,
+            "baseline_answer_top1": true,
+            "edited_answer_top1": true,
+            "state_norm": 1.095963954925537,
+            "stored_delta_norm": 0.7426475283977464
+          },
+          "matched_raw": {
+            "margin_change": 0.017614364624023438,
+            "tv": 0.016325851188324705,
+            "baseline_top1": 9561,
+            "edited_top1": 9561,
+            "baseline_answer_top1": true,
+            "edited_answer_top1": true,
+            "state_norm": 1.095963954925537,
+            "stored_delta_norm": 0.742594594912482
+          }
+        }
+      ]
+    },
+    {
+      "case": 0,
+      "layer": 16,
+      "head": 0,
+      "projected_dose": 0.01,
+      "matched_raw_dose": 0.006533203125000001,
+      "matched": true,
+      "target_gain_abs_error": 3.814697265625e-05,
+      "bracket_found": true,
+      "calibration_target_evaluations": 13,
+      "calibration_wall_seconds": 2.2861387000011746,
+      "samples": [
+        {
+          "dose": 0.0,
+          "margin_change": 0.0
+        },
+        {
+          "dose": 0.0025,
+          "margin_change": 0.08838653564453125
+        },
+        {
+          "dose": 0.005,
+          "margin_change": 0.17740249633789062
+        },
+        {
+          "dose": 0.00625,
+          "margin_change": 0.22205543518066406
+        },
+        {
+          "dose": 0.0064062500000000005,
+          "margin_change": 0.2276477813720703
+        },
+        {
+          "dose": 0.0064843750000000006,
+          "margin_change": 0.2304391860961914
+        },
+        {
+          "dose": 0.006523437500000001,
+          "margin_change": 0.23183250427246094
+        },
+        {
+          "dose": 0.006533203125000001,
+          "margin_change": 0.23218345642089844
+        },
+        {
+          "dose": 0.006542968750000001,
+          "margin_change": 0.23253154754638672
+        },
+        {
+          "dose": 0.006562500000000001,
+          "margin_change": 0.23322677612304688
+        },
+        {
+          "dose": 0.006875,
+          "margin_change": 0.24440670013427734
+        },
+        {
+          "dose": 0.0075,
+          "margin_change": 0.26676464080810547
+        },
+        {
+          "dose": 0.01,
+          "margin_change": 0.3561978340148926
+        }
+      ],
+      "source_gradient_forward_gap": 0.0,
+      "projection_retained_norm": 0.6588938596886543,
+      "target_projected": {
+        "margin_change": 0.2322216033935547,
+        "tv": 0.025897844156181085,
+        "baseline_top1": 279,
+        "edited_top1": 279,
+        "baseline_answer_top1": false,
+        "edited_answer_top1": false,
+        "state_norm": 3.0797231197357178,
+        "stored_delta_norm": 0.2606111275283797
+      },
+      "target_matched_raw": {
+        "margin_change": 0.23218345642089844,
+        "tv": 0.028940126623578383,
+        "baseline_top1": 279,
+        "edited_top1": 279,
+        "baseline_answer_top1": false,
+        "edited_answer_top1": false,
+        "state_norm": 3.0797231197357178,
+        "stored_delta_norm": 0.2596081153502165
+      },
+      "target_sham": {
+        "margin_change": 0.0,
+        "tv": 0.0,
+        "baseline_top1": 279,
+        "edited_top1": 279,
+        "baseline_answer_top1": false,
+        "edited_answer_top1": false,
+        "state_norm": 3.0797231197357178,
+        "stored_delta_norm": 0.2588475216533874
+      },
+      "guard_sham_tvs": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "guards": [
+        {
+          "text": "A lemon is usually",
+          "projected": {
+            "margin_change": 0.02122020721435547,
+            "tv": 0.01076268542933313,
+            "baseline_top1": 5898,
+            "edited_top1": 5898,
+            "baseline_answer_top1": false,
+            "edited_answer_top1": false,
+            "state_norm": 3.4137632846832275,
+            "stored_delta_norm": 0.5284030217204478
+          },
+          "matched_raw": {
+            "margin_change": 0.0760354995727539,
+            "tv": 0.0214949881562148,
+            "baseline_top1": 5898,
+            "edited_top1": 5898,
+            "baseline_answer_top1": false,
+            "edited_answer_top1": false,
+            "state_norm": 3.4137632846832275,
+            "stored_delta_norm": 0.5277953808017376
+          }
+        },
+        {
+          "text": "The opposite of night is",
+          "projected": {
+            "margin_change": 0.06416511535644531,
+            "tv": 0.013929295920783772,
+            "baseline_top1": 1834,
+            "edited_top1": 1834,
+            "baseline_answer_top1": true,
+            "edited_answer_top1": true,
+            "state_norm": 3.461763620376587,
+            "stored_delta_norm": 0.4929705507380381
+          },
+          "matched_raw": {
+            "margin_change": -0.027217864990234375,
+            "tv": 0.014175262165312324,
+            "baseline_top1": 1834,
+            "edited_top1": 1834,
+            "baseline_answer_top1": true,
+            "edited_answer_top1": true,
+            "state_norm": 3.461763620376587,
+            "stored_delta_norm": 0.49228065798079446
+          }
+        },
+        {
+          "text": "The number after eight is",
+          "projected": {
+            "margin_change": 0.005158424377441406,
+            "tv": 0.014276841775454364,
+            "baseline_top1": 220,
+            "edited_top1": 220,
+            "baseline_answer_top1": false,
+            "edited_answer_top1": false,
+            "state_norm": 3.4997398853302,
+            "stored_delta_norm": 0.8716158222036275
+          },
+          "matched_raw": {
+            "margin_change": 0.001209259033203125,
+            "tv": 0.019259296517762835,
+            "baseline_top1": 220,
+            "edited_top1": 220,
+            "baseline_answer_top1": false,
+            "edited_answer_top1": false,
+            "state_norm": 3.4997398853302,
+            "stored_delta_norm": 0.8712662115834031
+          }
+        },
+        {
+          "text": "Frozen water is called",
+          "projected": {
+            "margin_change": 0.006567955017089844,
+            "tv": 0.006318342967949618,
+            "baseline_top1": 9561,
+            "edited_top1": 9561,
+            "baseline_answer_top1": true,
+            "edited_answer_top1": true,
+            "state_norm": 3.1242029666900635,
+            "stored_delta_norm": 0.5755062326274206
+          },
+          "matched_raw": {
+            "margin_change": 0.0343170166015625,
+            "tv": 0.006958481261736265,
+            "baseline_top1": 9561,
+            "edited_top1": 9561,
+            "baseline_answer_top1": true,
+            "edited_answer_top1": true,
+            "state_norm": 3.1242029666900635,
+            "stored_delta_norm": 0.5750198510325775
+          }
+        }
+      ]
+    },
+    {
+      "case": 1,
+      "layer": 8,
+      "head": 0,
+      "projected_dose": 0.01,
+      "matched_raw_dose": 0.01,
+      "matched": false,
+      "target_gain_abs_error": 0.17722272872924805,
+      "bracket_found": false,
+      "calibration_target_evaluations": 5,
+      "calibration_wall_seconds": 0.8783505999890622,
+      "samples": [
+        {
+          "dose": 0.0,
+          "margin_change": 0.0
+        },
+        {
+          "dose": 0.0025,
+          "margin_change": 0.21910572052001953
+        },
+        {
+          "dose": 0.005,
+          "margin_change": 0.38079357147216797
+        },
+        {
+          "dose": 0.0075,
+          "margin_change": 0.48145580291748047
+        },
+        {
+          "dose": 0.01,
+          "margin_change": 0.5201544761657715
+        }
+      ],
+      "source_gradient_forward_gap": 0.0,
+      "projection_retained_norm": 0.8646187573461074,
+      "target_projected": {
+        "margin_change": 0.6973772048950195,
+        "tv": 0.07852051807805926,
+        "baseline_top1": 279,
+        "edited_top1": 279,
+        "baseline_answer_top1": false,
+        "edited_answer_top1": false,
+        "state_norm": 0.914363443851471,
+        "stored_delta_norm": 0.7002448737280058
+      },
+      "target_matched_raw": {
+        "margin_change": 0.5201544761657715,
+        "tv": 0.0569972191634279,
+        "baseline_top1": 279,
+        "edited_top1": 279,
+        "baseline_answer_top1": false,
+        "edited_answer_top1": false,
+        "state_norm": 0.914363443851471,
+        "stored_delta_norm": 0.7002447366616724
+      },
+      "target_sham": {
+        "margin_change": 0.0,
+        "tv": 0.0,
+        "baseline_top1": 279,
+        "edited_top1": 279,
+        "baseline_answer_top1": false,
+        "edited_answer_top1": false,
+        "state_norm": 0.914363443851471,
+        "stored_delta_norm": 0.700196222183579
+      },
+      "guard_sham_tvs": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "guards": [
+        {
+          "text": "A lemon is usually",
+          "projected": {
+            "margin_change": 0.004408836364746094,
+            "tv": 0.009488374869971611,
+            "baseline_top1": 5898,
+            "edited_top1": 5898,
+            "baseline_answer_top1": false,
+            "edited_answer_top1": false,
+            "state_norm": 1.124833106994629,
+            "stored_delta_norm": 0.7876479318619709
+          },
+          "matched_raw": {
+            "margin_change": -0.03159904479980469,
+            "tv": 0.04810102477563644,
+            "baseline_top1": 5898,
+            "edited_top1": 5898,
+            "baseline_answer_top1": false,
+            "edited_answer_top1": false,
+            "state_norm": 1.124833106994629,
+            "stored_delta_norm": 0.787647838202255
+          }
+        },
+        {
+          "text": "The opposite of night is",
+          "projected": {
+            "margin_change": 0.011302947998046875,
+            "tv": 0.007616602186147333,
+            "baseline_top1": 1834,
+            "edited_top1": 1834,
+            "baseline_answer_top1": true,
+            "edited_answer_top1": true,
+            "state_norm": 0.7194864153862,
+            "stored_delta_norm": 1.084527837227921
+          },
+          "matched_raw": {
+            "margin_change": -0.009011268615722656,
+            "tv": 0.006876670516807651,
+            "baseline_top1": 1834,
+            "edited_top1": 1834,
+            "baseline_answer_top1": true,
+            "edited_answer_top1": true,
+            "state_norm": 0.7194864153862,
+            "stored_delta_norm": 1.0845281261461295
+          }
+        },
+        {
+          "text": "The number after eight is",
+          "projected": {
+            "margin_change": 0.07705211639404297,
+            "tv": 0.016649312818171363,
+            "baseline_top1": 220,
+            "edited_top1": 220,
+            "baseline_answer_top1": false,
+            "edited_answer_top1": false,
+            "state_norm": 0.9108932018280029,
+            "stored_delta_norm": 0.9347740689030792
+          },
+          "matched_raw": {
+            "margin_change": 0.11939048767089844,
+            "tv": 0.02612359996111747,
+            "baseline_top1": 220,
+            "edited_top1": 220,
+            "baseline_answer_top1": false,
+            "edited_answer_top1": false,
+            "state_norm": 0.9108932018280029,
+            "stored_delta_norm": 0.9347743380565359
+          }
+        },
+        {
+          "text": "Frozen water is called",
+          "projected": {
+            "margin_change": -0.0018339157104492188,
+            "tv": 0.015034693623858302,
+            "baseline_top1": 9561,
+            "edited_top1": 9561,
+            "baseline_answer_top1": true,
+            "edited_answer_top1": true,
+            "state_norm": 1.095963954925537,
+            "stored_delta_norm": 0.7426473616348541
+          },
+          "matched_raw": {
+            "margin_change": -0.031757354736328125,
+            "tv": 0.026789470988144957,
+            "baseline_top1": 9561,
+            "edited_top1": 9561,
+            "baseline_answer_top1": true,
+            "edited_answer_top1": true,
+            "state_norm": 1.095963954925537,
+            "stored_delta_norm": 0.7426471788335716
+          }
+        }
+      ]
+    },
+    {
+      "case": 1,
+      "layer": 16,
+      "head": 0,
+      "projected_dose": 0.01,
+      "matched_raw_dose": 0.006201171875,
+      "matched": true,
+      "target_gain_abs_error": 0.00017452239990234375,
+      "bracket_found": true,
+      "calibration_target_evaluations": 13,
+      "calibration_wall_seconds": 2.291565499996068,
+      "samples": [
+        {
+          "dose": 0.0,
+          "margin_change": 0.0
+        },
+        {
+          "dose": 0.0025,
+          "margin_change": 0.12048625946044922
+        },
+        {
+          "dose": 0.005,
+          "margin_change": 0.24211883544921875
+        },
+        {
+          "dose": 0.005625,
+          "margin_change": 0.27265262603759766
+        },
+        {
+          "dose": 0.0059375,
+          "margin_change": 0.28792667388916016
+        },
+        {
+          "dose": 0.00609375,
+          "margin_change": 0.29557037353515625
+        },
+        {
+          "dose": 0.006171875,
+          "margin_change": 0.2993936538696289
+        },
+        {
+          "dose": 0.00619140625,
+          "margin_change": 0.3003501892089844
+        },
+        {
+          "dose": 0.006201171875,
+          "margin_change": 0.3008260726928711
+        },
+        {
+          "dose": 0.0062109375,
+          "margin_change": 0.3013010025024414
+        },
+        {
+          "dose": 0.00625,
+          "margin_change": 0.30321598052978516
+        },
+        {
+          "dose": 0.0075,
+          "margin_change": 0.36440563201904297
+        },
+        {
+          "dose": 0.01,
+          "margin_change": 0.4867424964904785
+        }
+      ],
+      "source_gradient_forward_gap": 0.0,
+      "projection_retained_norm": 0.6383430221418761,
+      "target_projected": {
+        "margin_change": 0.30065155029296875,
+        "tv": 0.03707368336300013,
+        "baseline_top1": 279,
+        "edited_top1": 279,
+        "baseline_answer_top1": false,
+        "edited_answer_top1": false,
+        "state_norm": 2.948080062866211,
+        "stored_delta_norm": 0.2748147785721551
+      },
+      "target_matched_raw": {
+        "margin_change": 0.3008260726928711,
+        "tv": 0.05629850541767706,
+        "baseline_top1": 279,
+        "edited_top1": 279,
+        "baseline_answer_top1": false,
+        "edited_answer_top1": false,
+        "state_norm": 2.948080062866211,
+        "stored_delta_norm": 0.27392004331721675
+      },
+      "target_sham": {
+        "margin_change": 0.0,
+        "tv": 0.0,
+        "baseline_top1": 279,
+        "edited_top1": 279,
+        "baseline_answer_top1": false,
+        "edited_answer_top1": false,
+        "state_norm": 2.948080062866211,
+        "stored_delta_norm": 0.27335211316726393
+      },
+      "guard_sham_tvs": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "guards": [
+        {
+          "text": "A lemon is usually",
+          "projected": {
+            "margin_change": 0.039196014404296875,
+            "tv": 0.00896314804204021,
+            "baseline_top1": 5898,
+            "edited_top1": 5898,
+            "baseline_answer_top1": false,
+            "edited_answer_top1": false,
+            "state_norm": 3.4137632846832275,
+            "stored_delta_norm": 0.5283892448489039
+          },
+          "matched_raw": {
+            "margin_change": 0.0305023193359375,
+            "tv": 0.02230887394827609,
+            "baseline_top1": 5898,
+            "edited_top1": 5898,
+            "baseline_answer_top1": false,
+            "edited_answer_top1": false,
+            "state_norm": 3.4137632846832275,
+            "stored_delta_norm": 0.5277407573624846
+          }
+        },
+        {
+          "text": "The opposite of night is",
+          "projected": {
+            "margin_change": -0.016000747680664062,
+            "tv": 0.012904070015786988,
+            "baseline_top1": 1834,
+            "edited_top1": 1834,
+            "baseline_answer_top1": true,
+            "edited_answer_top1": true,
+            "state_norm": 3.461763620376587,
+            "stored_delta_norm": 0.4929541205482803
+          },
+          "matched_raw": {
+            "margin_change": -0.07847404479980469,
+            "tv": 0.023653521192443887,
+            "baseline_top1": 1834,
+            "edited_top1": 1834,
+            "baseline_answer_top1": true,
+            "edited_answer_top1": true,
+            "state_norm": 3.461763620376587,
+            "stored_delta_norm": 0.49222631846225096
+          }
+        },
+        {
+          "text": "The number after eight is",
+          "projected": {
+            "margin_change": 0.04534912109375,
+            "tv": 0.018890945215599447,
+            "baseline_top1": 220,
+            "edited_top1": 220,
+            "baseline_answer_top1": false,
+            "edited_answer_top1": false,
+            "state_norm": 3.4997398853302,
+            "stored_delta_norm": 0.8715924792687741
+          },
+          "matched_raw": {
+            "margin_change": 0.09224987030029297,
+            "tv": 0.028632148048376962,
+            "baseline_top1": 220,
+            "edited_top1": 220,
+            "baseline_answer_top1": false,
+            "edited_answer_top1": false,
+            "state_norm": 3.4997398853302,
+            "stored_delta_norm": 0.8712411231818568
+          }
+        },
+        {
+          "text": "Frozen water is called",
+          "projected": {
+            "margin_change": -0.030747413635253906,
+            "tv": 0.010931728488274192,
+            "baseline_top1": 9561,
+            "edited_top1": 9561,
+            "baseline_answer_top1": true,
+            "edited_answer_top1": true,
+            "state_norm": 3.1242029666900635,
+            "stored_delta_norm": 0.5754820262612766
+          },
+          "matched_raw": {
+            "margin_change": -0.03380107879638672,
+            "tv": 0.018694577751942266,
+            "baseline_top1": 9561,
+            "edited_top1": 9561,
+            "baseline_answer_top1": true,
+            "edited_answer_top1": true,
+            "state_norm": 3.1242029666900635,
+            "stored_delta_norm": 0.5749841431816259
+          }
+        }
+      ]
+    },
+    {
+      "case": 2,
+      "layer": 8,
+      "head": 0,
+      "projected_dose": 0.01,
+      "matched_raw_dose": 0.00990234375,
+      "matched": true,
+      "target_gain_abs_error": 5.14984130859375e-05,
+      "bracket_found": true,
+      "calibration_target_evaluations": 13,
+      "calibration_wall_seconds": 2.3279472999856807,
+      "samples": [
+        {
+          "dose": 0.0,
+          "margin_change": 0.0
+        },
+        {
+          "dose": 0.0025,
+          "margin_change": 0.0785074234008789
+        },
+        {
+          "dose": 0.005,
+          "margin_change": 0.1564779281616211
+        },
+        {
+          "dose": 0.0075,
+          "margin_change": 0.23120403289794922
+        },
+        {
+          "dose": 0.00875,
+          "margin_change": 0.2661867141723633
+        },
+        {
+          "dose": 0.009375000000000001,
+          "margin_change": 0.28282833099365234
+        },
+        {
+          "dose": 0.009687500000000002,
+          "margin_change": 0.29090404510498047
+        },
+        {
+          "dose": 0.009843750000000002,
+          "margin_change": 0.29487133026123047
+        },
+        {
+          "dose": 0.009882812500000001,
+          "margin_change": 0.29585742950439453
+        },
+        {
+          "dose": 0.00990234375,
+          "margin_change": 0.2963438034057617
+        },
+        {
+          "dose": 0.009912109375,
+          "margin_change": 0.29659366607666016
+        },
+        {
+          "dose": 0.009921875,
+          "margin_change": 0.29683589935302734
+        },
+        {
+          "dose": 0.01,
+          "margin_change": 0.2987947463989258
+        }
+      ],
+      "source_gradient_forward_gap": 0.0,
+      "projection_retained_norm": 0.8629816343582064,
+      "target_projected": {
+        "margin_change": 0.29639530181884766,
+        "tv": 0.1095258904898204,
+        "baseline_top1": 25358,
+        "edited_top1": 25358,
+        "baseline_answer_top1": true,
+        "edited_answer_top1": true,
+        "state_norm": 0.8881455063819885,
+        "stored_delta_norm": 0.7207040682830987
+      },
+      "target_matched_raw": {
+        "margin_change": 0.2963438034057617,
+        "tv": 0.11677354471140908,
+        "baseline_top1": 25358,
+        "edited_top1": 25358,
+        "baseline_answer_top1": true,
+        "edited_answer_top1": true,
+        "state_norm": 0.8881455063819885,
+        "stored_delta_norm": 0.7207036916956555
+      },
+      "target_sham": {
+        "margin_change": 0.0,
+        "tv": 0.0,
+        "baseline_top1": 25358,
+        "edited_top1": 25358,
+        "baseline_answer_top1": true,
+        "edited_answer_top1": true,
+        "state_norm": 0.8881455063819885,
+        "stored_delta_norm": 0.7206624186896237
+      },
+      "guard_sham_tvs": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "guards": [
+        {
+          "text": "A lemon is usually",
+          "projected": {
+            "margin_change": -0.07987213134765625,
+            "tv": 0.021888636859376077,
+            "baseline_top1": 5898,
+            "edited_top1": 5898,
+            "baseline_answer_top1": false,
+            "edited_answer_top1": false,
+            "state_norm": 1.124833106994629,
+            "stored_delta_norm": 0.7876479501244532
+          },
+          "matched_raw": {
+            "margin_change": -0.1139230728149414,
+            "tv": 0.04488111259129127,
+            "baseline_top1": 5898,
+            "edited_top1": 5898,
+            "baseline_answer_top1": false,
+            "edited_answer_top1": false,
+            "state_norm": 1.124833106994629,
+            "stored_delta_norm": 0.7876470782580854
+          }
+        },
+        {
+          "text": "The opposite of night is",
+          "projected": {
+            "margin_change": 0.04128456115722656,
+            "tv": 0.011582303133513439,
+            "baseline_top1": 1834,
+            "edited_top1": 1834,
+            "baseline_answer_top1": true,
+            "edited_answer_top1": true,
+            "state_norm": 0.7194864153862,
+            "stored_delta_norm": 1.0845276740684768
+          },
+          "matched_raw": {
+            "margin_change": 0.04057884216308594,
+            "tv": 0.011458722204428526,
+            "baseline_top1": 1834,
+            "edited_top1": 1834,
+            "baseline_answer_top1": true,
+            "edited_answer_top1": true,
+            "state_norm": 0.7194864153862,
+            "stored_delta_norm": 1.0845276370914014
+          }
+        },
+        {
+          "text": "The number after eight is",
+          "projected": {
+            "margin_change": -0.02100658416748047,
+            "tv": 0.02950097977150159,
+            "baseline_top1": 220,
+            "edited_top1": 220,
+            "baseline_answer_top1": false,
+            "edited_answer_top1": false,
+            "state_norm": 0.9108932018280029,
+            "stored_delta_norm": 0.9347742031524724
+          },
+          "matched_raw": {
+            "margin_change": -0.010046958923339844,
+            "tv": 0.05360940100137213,
+            "baseline_top1": 220,
+            "edited_top1": 220,
+            "baseline_answer_top1": false,
+            "edited_answer_top1": false,
+            "state_norm": 0.9108932018280029,
+            "stored_delta_norm": 0.9347736180355505
+          }
+        },
+        {
+          "text": "Frozen water is called",
+          "projected": {
+            "margin_change": -0.0575408935546875,
+            "tv": 0.018162497843506886,
+            "baseline_top1": 9561,
+            "edited_top1": 9561,
+            "baseline_answer_top1": true,
+            "edited_answer_top1": true,
+            "state_norm": 1.095963954925537,
+            "stored_delta_norm": 0.7426478898569668
+          },
+          "matched_raw": {
+            "margin_change": -0.12579822540283203,
+            "tv": 0.029894038534975027,
+            "baseline_top1": 9561,
+            "edited_top1": 9561,
+            "baseline_answer_top1": true,
+            "edited_answer_top1": true,
+            "state_norm": 1.095963954925537,
+            "stored_delta_norm": 0.7426466442509161
+          }
+        }
+      ]
+    },
+    {
+      "case": 2,
+      "layer": 16,
+      "head": 0,
+      "projected_dose": 0.01,
+      "matched_raw_dose": 0.006552734375000001,
+      "matched": true,
+      "target_gain_abs_error": 0.0001773834228515625,
+      "bracket_found": true,
+      "calibration_target_evaluations": 13,
+      "calibration_wall_seconds": 2.24869179999223,
+      "samples": [
+        {
+          "dose": 0.0,
+          "margin_change": 0.0
+        },
+        {
+          "dose": 0.0025,
+          "margin_change": 0.10063552856445312
+        },
+        {
+          "dose": 0.005,
+          "margin_change": 0.1991281509399414
+        },
+        {
+          "dose": 0.00625,
+          "margin_change": 0.24744129180908203
+        },
+        {
+          "dose": 0.0064062500000000005,
+          "margin_change": 0.2534313201904297
+        },
+        {
+          "dose": 0.0064843750000000006,
+          "margin_change": 0.2564220428466797
+        },
+        {
+          "dose": 0.006523437500000001,
+          "margin_change": 0.2579221725463867
+        },
+        {
+          "dose": 0.006542968750000001,
+          "margin_change": 0.2586660385131836
+        },
+        {
+          "dose": 0.006552734375000001,
+          "margin_change": 0.25904178619384766
+        },
+        {
+          "dose": 0.006562500000000001,
+          "margin_change": 0.2594118118286133
+        },
+        {
+          "dose": 0.006875,
+          "margin_change": 0.27134227752685547
+        },
+        {
+          "dose": 0.0075,
+          "margin_change": 0.29506778717041016
+        },
+        {
+          "dose": 0.01,
+          "margin_change": 0.3880939483642578
+        }
+      ],
+      "source_gradient_forward_gap": 0.0,
+      "projection_retained_norm": 0.6922436333620378,
+      "target_projected": {
+        "margin_change": 0.2592191696166992,
+        "tv": 0.03881044027092903,
+        "baseline_top1": 25358,
+        "edited_top1": 25358,
+        "baseline_answer_top1": true,
+        "edited_answer_top1": true,
+        "state_norm": 3.1581313610076904,
+        "stored_delta_norm": 0.3393133560795169
+      },
+      "target_matched_raw": {
+        "margin_change": 0.25904178619384766,
+        "tv": 0.04470903255691147,
+        "baseline_top1": 25358,
+        "edited_top1": 25358,
+        "baseline_answer_top1": true,
+        "edited_answer_top1": true,
+        "state_norm": 3.1581313610076904,
+        "stored_delta_norm": 0.33851257833241155
+      },
+      "target_sham": {
+        "margin_change": 0.0,
+        "tv": 0.0,
+        "baseline_top1": 25358,
+        "edited_top1": 25358,
+        "baseline_answer_top1": true,
+        "edited_answer_top1": true,
+        "state_norm": 3.1581313610076904,
+        "stored_delta_norm": 0.3378782054430042
+      },
+      "guard_sham_tvs": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "guards": [
+        {
+          "text": "A lemon is usually",
+          "projected": {
+            "margin_change": 0.07430744171142578,
+            "tv": 0.016693232852980296,
+            "baseline_top1": 5898,
+            "edited_top1": 5898,
+            "baseline_answer_top1": false,
+            "edited_answer_top1": false,
+            "state_norm": 3.4137632846832275,
+            "stored_delta_norm": 0.5284107500223457
+          },
+          "matched_raw": {
+            "margin_change": 0.05018806457519531,
+            "tv": 0.025033721208414073,
+            "baseline_top1": 5898,
+            "edited_top1": 5898,
+            "baseline_answer_top1": false,
+            "edited_answer_top1": false,
+            "state_norm": 3.4137632846832275,
+            "stored_delta_norm": 0.5277998161477256
+          }
+        },
+        {
+          "text": "The opposite of night is",
+          "projected": {
+            "margin_change": -0.04057502746582031,
+            "tv": 0.015470429089654585,
+            "baseline_top1": 1834,
+            "edited_top1": 1834,
+            "baseline_answer_top1": true,
+            "edited_answer_top1": true,
+            "state_norm": 3.461763620376587,
+            "stored_delta_norm": 0.49298924340264594
+          },
+          "matched_raw": {
+            "margin_change": -0.03667163848876953,
+            "tv": 0.014216945590593735,
+            "baseline_top1": 1834,
+            "edited_top1": 1834,
+            "baseline_answer_top1": true,
+            "edited_answer_top1": true,
+            "state_norm": 3.461763620376587,
+            "stored_delta_norm": 0.4922916836456481
+          }
+        },
+        {
+          "text": "The number after eight is",
+          "projected": {
+            "margin_change": -0.025068283081054688,
+            "tv": 0.01800316380468024,
+            "baseline_top1": 220,
+            "edited_top1": 220,
+            "baseline_answer_top1": false,
+            "edited_answer_top1": false,
+            "state_norm": 3.4997398853302,
+            "stored_delta_norm": 0.8716204164907249
+          },
+          "matched_raw": {
+            "margin_change": 0.0050563812255859375,
+            "tv": 0.02252681702080669,
+            "baseline_top1": 220,
+            "edited_top1": 220,
+            "baseline_answer_top1": false,
+            "edited_answer_top1": false,
+            "state_norm": 3.4997398853302,
+            "stored_delta_norm": 0.8712689159066127
+          }
+        },
+        {
+          "text": "Frozen water is called",
+          "projected": {
+            "margin_change": -0.016811370849609375,
+            "tv": 0.008045143415828019,
+            "baseline_top1": 9561,
+            "edited_top1": 9561,
+            "baseline_answer_top1": true,
+            "edited_answer_top1": true,
+            "state_norm": 3.1242029666900635,
+            "stored_delta_norm": 0.5754986407380024
+          },
+          "matched_raw": {
+            "margin_change": -0.030857086181640625,
+            "tv": 0.008607615981346179,
+            "baseline_top1": 9561,
+            "edited_top1": 9561,
+            "baseline_answer_top1": true,
+            "edited_answer_top1": true,
+            "state_norm": 3.1242029666900635,
+            "stored_delta_norm": 0.5750288124296343
+          }
+        }
+      ]
+    },
+    {
+      "case": 3,
+      "layer": 8,
+      "head": 0,
+      "projected_dose": 0.01,
+      "matched_raw_dose": 0.0057226562499999994,
+      "matched": true,
+      "target_gain_abs_error": 4.673004150390625e-05,
+      "bracket_found": true,
+      "calibration_target_evaluations": 13,
+      "calibration_wall_seconds": 3.9507210000010673,
+      "samples": [
+        {
+          "dose": 0.0,
+          "margin_change": 0.0
+        },
+        {
+          "dose": 0.0025,
+          "margin_change": 0.09433460235595703
+        },
+        {
+          "dose": 0.005,
+          "margin_change": 0.1521158218383789
+        },
+        {
+          "dose": 0.005625,
+          "margin_change": 0.1608867645263672
+        },
+        {
+          "dose": 0.005703125,
+          "margin_change": 0.16183757781982422
+        },
+        {
+          "dose": 0.0057226562499999994,
+          "margin_change": 0.16206932067871094
+        },
+        {
+          "dose": 0.005732421874999999,
+          "margin_change": 0.16218185424804688
+        },
+        {
+          "dose": 0.0057421875,
+          "margin_change": 0.16229820251464844
+        },
+        {
+          "dose": 0.00578125,
+          "margin_change": 0.16274547576904297
+        },
+        {
+          "dose": 0.0059375,
+          "margin_change": 0.16448020935058594
+        },
+        {
+          "dose": 0.00625,
+          "margin_change": 0.16754913330078125
+        },
+        {
+          "dose": 0.0075,
+          "margin_change": 0.17495059967041016
+        },
+        {
+          "dose": 0.01,
+          "margin_change": 0.17010211944580078
+        }
+      ],
+      "source_gradient_forward_gap": 0.0,
+      "projection_retained_norm": 0.8053831138536686,
+      "target_projected": {
+        "margin_change": 0.16211605072021484,
+        "tv": 0.10801618574949377,
+        "baseline_top1": 19241,
+        "edited_top1": 19241,
+        "baseline_answer_top1": true,
+        "edited_answer_top1": true,
+        "state_norm": 0.8977743983268738,
+        "stored_delta_norm": 0.7135055571083088
+      },
+      "target_matched_raw": {
+        "margin_change": 0.16206932067871094,
+        "tv": 0.07680159648701783,
+        "baseline_top1": 19241,
+        "edited_top1": 19241,
+        "baseline_answer_top1": true,
+        "edited_answer_top1": true,
+        "state_norm": 0.8977743983268738,
+        "stored_delta_norm": 0.7134757461270258
+      },
+      "target_sham": {
+        "margin_change": 0.0,
+        "tv": 0.0,
+        "baseline_top1": 19241,
+        "edited_top1": 19241,
+        "baseline_answer_top1": true,
+        "edited_answer_top1": true,
+        "state_norm": 0.8977743983268738,
+        "stored_delta_norm": 0.7134615295079604
+      },
+      "guard_sham_tvs": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "guards": [
+        {
+          "text": "A lemon is usually",
+          "projected": {
+            "margin_change": -0.016962051391601562,
+            "tv": 0.020560554008390183,
+            "baseline_top1": 5898,
+            "edited_top1": 5898,
+            "baseline_answer_top1": false,
+            "edited_answer_top1": false,
+            "state_norm": 1.124833106994629,
+            "stored_delta_norm": 0.7876484226464333
+          },
+          "matched_raw": {
+            "margin_change": -0.0019769668579101562,
+            "tv": 0.027959379164252642,
+            "baseline_top1": 5898,
+            "edited_top1": 5898,
+            "baseline_answer_top1": false,
+            "edited_answer_top1": false,
+            "state_norm": 1.124833106994629,
+            "stored_delta_norm": 0.7876047230399512
+          }
+        },
+        {
+          "text": "The opposite of night is",
+          "projected": {
+            "margin_change": 0.0293121337890625,
+            "tv": 0.011136371755695831,
+            "baseline_top1": 1834,
+            "edited_top1": 1834,
+            "baseline_answer_top1": true,
+            "edited_answer_top1": true,
+            "state_norm": 0.7194864153862,
+            "stored_delta_norm": 1.0845275388638227
+          },
+          "matched_raw": {
+            "margin_change": 0.042446136474609375,
+            "tv": 0.016685103273194696,
+            "baseline_top1": 1834,
+            "edited_top1": 1834,
+            "baseline_answer_top1": true,
+            "edited_answer_top1": true,
+            "state_norm": 0.7194864153862,
+            "stored_delta_norm": 1.0845194436184014
+          }
+        },
+        {
+          "text": "The number after eight is",
+          "projected": {
+            "margin_change": -0.0105743408203125,
+            "tv": 0.019478853298785327,
+            "baseline_top1": 220,
+            "edited_top1": 220,
+            "baseline_answer_top1": false,
+            "edited_answer_top1": false,
+            "state_norm": 0.9108932018280029,
+            "stored_delta_norm": 0.9347740417298209
+          },
+          "matched_raw": {
+            "margin_change": 0.009313583374023438,
+            "tv": 0.01929642434621009,
+            "baseline_top1": 220,
+            "edited_top1": 220,
+            "baseline_answer_top1": false,
+            "edited_answer_top1": false,
+            "state_norm": 0.9108932018280029,
+            "stored_delta_norm": 0.9347567467064836
+          }
+        },
+        {
+          "text": "Frozen water is called",
+          "projected": {
+            "margin_change": -0.048213958740234375,
+            "tv": 0.02317724564965503,
+            "baseline_top1": 9561,
+            "edited_top1": 9561,
+            "baseline_answer_top1": true,
+            "edited_answer_top1": true,
+            "state_norm": 1.095963954925537,
+            "stored_delta_norm": 0.7426486214843928
+          },
+          "matched_raw": {
+            "margin_change": -0.011940956115722656,
+            "tv": 0.03292936049171743,
+            "baseline_top1": 9561,
+            "edited_top1": 9561,
+            "baseline_answer_top1": true,
+            "edited_answer_top1": true,
+            "state_norm": 1.095963954925537,
+            "stored_delta_norm": 0.7426007292128349
+          }
+        }
+      ]
+    },
+    {
+      "case": 3,
+      "layer": 16,
+      "head": 0,
+      "projected_dose": 0.01,
+      "matched_raw_dose": 0.005410156249999999,
+      "matched": true,
+      "target_gain_abs_error": 8.296966552734375e-05,
+      "bracket_found": true,
+      "calibration_target_evaluations": 13,
+      "calibration_wall_seconds": 3.2535066999844275,
+      "samples": [
+        {
+          "dose": 0.0,
+          "margin_change": 0.0
+        },
+        {
+          "dose": 0.0025,
+          "margin_change": 0.09087848663330078
+        },
+        {
+          "dose": 0.005,
+          "margin_change": 0.1808147430419922
+        },
+        {
+          "dose": 0.0053124999999999995,
+          "margin_change": 0.19198226928710938
+        },
+        {
+          "dose": 0.005390625,
+          "margin_change": 0.19477272033691406
+        },
+        {
+          "dose": 0.005410156249999999,
+          "margin_change": 0.19547176361083984
+        },
+        {
+          "dose": 0.005419921874999999,
+          "margin_change": 0.1958179473876953
+        },
+        {
+          "dose": 0.0054296875,
+          "margin_change": 0.19616222381591797
+        },
+        {
+          "dose": 0.00546875,
+          "margin_change": 0.1975564956665039
+        },
+        {
+          "dose": 0.005625,
+          "margin_change": 0.20313167572021484
+        },
+        {
+          "dose": 0.00625,
+          "margin_change": 0.22537994384765625
+        },
+        {
+          "dose": 0.0075,
+          "margin_change": 0.2696514129638672
+        },
+        {
+          "dose": 0.01,
+          "margin_change": 0.35723876953125
+        }
+      ],
+      "source_gradient_forward_gap": 0.0,
+      "projection_retained_norm": 0.7363146558848754,
+      "target_projected": {
+        "margin_change": 0.1955547332763672,
+        "tv": 0.03568042595977677,
+        "baseline_top1": 19241,
+        "edited_top1": 19241,
+        "baseline_answer_top1": true,
+        "edited_answer_top1": true,
+        "state_norm": 2.9489171504974365,
+        "stored_delta_norm": 0.2918540983324127
+      },
+      "target_matched_raw": {
+        "margin_change": 0.19547176361083984,
+        "tv": 0.028472396124300418,
+        "baseline_top1": 19241,
+        "edited_top1": 19241,
+        "baseline_answer_top1": true,
+        "edited_answer_top1": true,
+        "state_norm": 2.9489171504974365,
+        "stored_delta_norm": 0.29090926171090326
+      },
+      "target_sham": {
+        "margin_change": 0.0,
+        "tv": 0.0,
+        "baseline_top1": 19241,
+        "edited_top1": 19241,
+        "baseline_answer_top1": true,
+        "edited_answer_top1": true,
+        "state_norm": 2.9489171504974365,
+        "stored_delta_norm": 0.29050076466508007
+      },
+      "guard_sham_tvs": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "guards": [
+        {
+          "text": "A lemon is usually",
+          "projected": {
+            "margin_change": -0.001255035400390625,
+            "tv": 0.007267994116494361,
+            "baseline_top1": 5898,
+            "edited_top1": 5898,
+            "baseline_answer_top1": false,
+            "edited_answer_top1": false,
+            "state_norm": 3.4137632846832275,
+            "stored_delta_norm": 0.5284315580368643
+          },
+          "matched_raw": {
+            "margin_change": -0.000988006591796875,
+            "tv": 0.013137477785024889,
+            "baseline_top1": 5898,
+            "edited_top1": 5898,
+            "baseline_answer_top1": false,
+            "edited_answer_top1": false,
+            "state_norm": 3.4137632846832275,
+            "stored_delta_norm": 0.5276516830451031
+          }
+        },
+        {
+          "text": "The opposite of night is",
+          "projected": {
+            "margin_change": -0.014879226684570312,
+            "tv": 0.014438419595601572,
+            "baseline_top1": 1834,
+            "edited_top1": 1834,
+            "baseline_answer_top1": true,
+            "edited_answer_top1": true,
+            "state_norm": 3.461763620376587,
+            "stored_delta_norm": 0.49296290166134554
+          },
+          "matched_raw": {
+            "margin_change": 0.02178478240966797,
+            "tv": 0.013397695125172507,
+            "baseline_top1": 1834,
+            "edited_top1": 1834,
+            "baseline_answer_top1": true,
+            "edited_answer_top1": true,
+            "state_norm": 3.461763620376587,
+            "stored_delta_norm": 0.49212049238820676
+          }
+        },
+        {
+          "text": "The number after eight is",
+          "projected": {
+            "margin_change": -9.059906005859375e-05,
+            "tv": 0.015581174576654658,
+            "baseline_top1": 220,
+            "edited_top1": 220,
+            "baseline_answer_top1": false,
+            "edited_answer_top1": false,
+            "state_norm": 3.4997398853302,
+            "stored_delta_norm": 0.871601689589241
+          },
+          "matched_raw": {
+            "margin_change": 0.004863739013671875,
+            "tv": 0.012568766890756065,
+            "baseline_top1": 220,
+            "edited_top1": 220,
+            "baseline_answer_top1": false,
+            "edited_answer_top1": false,
+            "state_norm": 3.4997398853302,
+            "stored_delta_norm": 0.8711817627517014
+          }
+        },
+        {
+          "text": "Frozen water is called",
+          "projected": {
+            "margin_change": -0.04319000244140625,
+            "tv": 0.007367286935462651,
+            "baseline_top1": 9561,
+            "edited_top1": 9561,
+            "baseline_answer_top1": true,
+            "edited_answer_top1": true,
+            "state_norm": 3.1242029666900635,
+            "stored_delta_norm": 0.5755412101551922
+          },
+          "matched_raw": {
+            "margin_change": -0.026212692260742188,
+            "tv": 0.008135636766602257,
+            "baseline_top1": 9561,
+            "edited_top1": 9561,
+            "baseline_answer_top1": true,
+            "edited_answer_top1": true,
+            "state_norm": 3.1242029666900635,
+            "stored_delta_norm": 0.5749277517238935
+          }
+        }
+      ]
+    }
+  ],
+  "source_sha256": "ea86192eeb8d8236d051fa7ed30f500b42c1e311d43bf87b0b1031924bd53be7",
+  "fixture_sha256": "19beb78faba4f5bd72706496cd71fb36570994e0265fabc3ae7e871298c9a08e"
+}
