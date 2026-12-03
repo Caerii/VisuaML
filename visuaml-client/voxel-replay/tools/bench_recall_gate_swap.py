@@ -20,7 +20,9 @@ def run(checkpoint):
                                            "recall_with_context", "recall_with_both", "cross_context",
                                            "cross_with_recall_gate", "cross_with_recall_context",
                                            "cross_with_both")}
+    by_seed = {}
     for seed in SEEDS:
+        seed_results = {name: Counter() for name in results}
         recall = weights[f"{seed}:recall"]
         cross = weights[f"{seed}:cross_context"]
         models = {}
@@ -45,10 +47,16 @@ def run(checkpoint):
             for name in names[trial % len(names):] + names[:trial % len(names)]:
                 row = stream.read_stream(models[name], item, initial, events, store, "repair_rebuild")
                 maximum = row.pop("max_offset_norm")
-                results[name].update(row)
-                results[name]["max_offset_norm"] = max(results[name]["max_offset_norm"], maximum)
+                seed_results[name].update(row)
+                seed_results[name]["max_offset_norm"] = max(seed_results[name]["max_offset_norm"], maximum)
+        by_seed[str(seed)] = seed_results
+        for name in results:
+            maximum = seed_results[name].pop("max_offset_norm", 0.)
+            results[name].update(seed_results[name])
+            results[name]["max_offset_norm"] = max(results[name]["max_offset_norm"], maximum)
+            seed_results[name]["max_offset_norm"] = maximum
     return {"checkpoint_sha256": sha256(checkpoint.read_bytes()).hexdigest(),
-            "source_sha256": sha256(Path(__file__).read_bytes()).hexdigest(), "results": results}
+            "source_sha256": sha256(Path(__file__).read_bytes()).hexdigest(), "results": results, "by_seed": by_seed}
 
 
 if __name__ == "__main__":
