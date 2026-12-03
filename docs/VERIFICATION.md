@@ -65,40 +65,6 @@ PYTHONPATH=backend python backend/examples/native_fx_codegen_demo_v32.py --outpu
 
 Do not update the roadmap's verified native-family acceptance criterion until real independently pinned architecture-family witnesses exist.
 
-## v36: fresh independent pretrained C++ numerical replay
-
-The [v36 protocol](V36_PRETRAINED_REPLAY.md) recovers the three exact v28 C++/Python source files from **different verified Git commits** because no single historical commit contains their archived combination. The [dedicated pinned replay workflow](../.github/workflows/pretrained-replay-v36.yml) executes a newly reconstructed, hash-verified source bundle against the pinned Tiny Llama checkpoint and independent Hugging Face PyTorch plus NumPy Semantic IR references. A passing CI run [44193012326](https://github.com/Caerii/VisuaML/actions/runs/44193012326) recorded max absolute errors of `1.52e-6` (HF) and `1.19e-6` (NumPy) on two pinned witnesses, full chunked KV/greedy parity and a 35.429 ms warm native median. The [complete new record](../benchmarks/pretrained_llama_independent_replay_v36.json) and [exact origin](../benchmarks/pretrained_llama_independent_replay_v36.origin.json) are checked byte-for-byte in separate lightweight CI. The [v36 graph](../visuaml-client/public/evidence/knowledge-v36.json) preserves all old v35 study IDs and its preflight-only plan, adding one distinct new experiment on the **same model family**. No formal proof, authenticated signer or dedicated-server throughput is claimed.
-
-## v35: pinned-checkpoint provenance and conservative replay admission
-
-The [v35 protocol](V35_REPLAYABLE_KNOWLEDGE_GRAPH.md) validates the checked-in historical v28 pretrained Llama witness against exact model revision, checkpoint/configuration hashes, semantic IR/native binary/source hashes, finite numerical tolerances and original CI provenance. A deterministic knowledge graph overlays v34 without changing prior IDs; its exact checkpoint edge links v28 to the pinned v31 attention observations. A separate standard-library-only preflight checks historical code hashes against the checkout and optionally verifies local safetensors/config bytes, reporting explicit blockers rather than executing a model. Historical CI evidence is **not** a freshly rerun numerical certificate.
-
-## v34: historical research evidence indexing
-
-The [v34 compounding library](V34_COMPOUNDING_EVIDENCE_LIBRARY.md) uses a lightweight standard-library Python package to derive a deterministic, hash-bound catalog from three reviewed historical JSON artifacts. It verifies the complete v33 original CI bytes and nested rewrite records, preserves separate direct-certification and optimization-time receipts, and exposes exact search/lineage APIs without inferring untested correctness. The [dedicated v34 CI workflow](../.github/workflows/evidence-library-v34.yml) tests tampering, unknown schemas, proposals, catalog reproduction and immutable historical source identity. The read-only browser route `/research/library` structurally validates the published catalog and presents negative observations; its link to an artifact is not a fresh numerical replay.
-
-## v33: exported graph and reusable transformation evidence
-
-The [v33 protocol](V33_EXPORT_AND_EVIDENCE.md) adds fail-closed static `torch.export` admission to the bounded generated native compiler. The [dedicated CI workflow](../.github/workflows/native-evidence-v33.yml) checks synthetic MLP/Conv2D exported graphs against eager PyTorch on multiple inputs, with strict parameter digests and shape guards. A ReLU-idempotence rewrite records independent NumPy/PyTorch finite witnesses and bounded concrete counterexamples on failure. The record SHA-256 is an integrity checksum, **not** an authenticated signer or formal proof. The public research percentage is unchanged.
-
-## v32: executable Semantic IR-to-native research
-
-The [permanent v32 numerical observation](../benchmarks/native_semantic_codegen_observation_v32.json) pins the synthetic graph and trusted-FX witness, generated C++ and executable hashes, compiler measurements and independent CI run. The full temporary CI artifact contains raw timings and generated source. Reproduction code and acceptance scope are documented below.
-
-The [v32 graph-generated CPU report](V32_NATIVE_SEMANTIC_CODEGEN.md) documents the first bounded **SemanticProgram → generated C++17** execution path, distinct from the fixed native Llama decoder. The [native codegen workflow](../.github/workflows/native-semantic-v32.yml) verifies generated residual MLP and convolution programs against both NumPy and eager PyTorch, checks negative/fail-closed admission cases, and publishes source/binary/IR fingerprints and warm execution samples. A separate **restricted trusted FX** import path derives the same graph dialect from local eval-mode PyTorch modules, including explicit frozen parameter hashes.
-
-These are *synthetic* graph and FX witnesses, **not two independently verified pretrained model families**. The trusted FX importer executes Python for tracing and shape propagation; it must never handle untrusted uploads. Compiler-generated source is allowed only from the closed-world validated operator subset and is not a native sandbox.
-
-From `visuaml-client`:
-
-```bash
-python -m pytest -q backend/tests/test_native_semantic_codegen_v32.py backend/tests/test_native_fx_frontend_v32.py
-PYTHONPATH=backend python backend/examples/native_semantic_codegen_demo_v32.py --output /tmp/native-semantic-v32.json
-PYTHONPATH=backend python backend/examples/native_fx_codegen_demo_v32.py --output /tmp/native-fx-v32.json
-```
-
-Do not update the roadmap's verified native-family acceptance criterion until real independently pinned architecture-family witnesses exist.
-
 ## Pinned Tiny Llama model
 
 The research reference is **manojredhat/tiny-llama**, source revision:
