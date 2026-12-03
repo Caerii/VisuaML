@@ -28,6 +28,18 @@ class LinearGuardLimitTests(unittest.TestCase):
         self.assertAlmostEqual(linear_guard_limit([3., 0.], [3., 0.], radius=2.)[0], 0.)
         self.assertAlmostEqual(linear_guard_limit([3., 4.], [1., 1.], radius=0.)[0], 0.)
 
+    def test_rotation_and_guard_units_preserve_physical_witness(self):
+        rng = np.random.default_rng(380)
+        target = rng.normal(size=8)
+        guard = target + 0.25 * rng.normal(size=8)
+        basis = np.linalg.qr(rng.normal(size=(8, 8)))[0]
+        value, edit = linear_guard_limit(target, guard, radius=2., guard_tolerance=.1)
+        rotated_value, rotated_edit = linear_guard_limit(
+            basis.T @ target, 100. * (basis.T @ guard), radius=2., guard_tolerance=10.
+        )
+        self.assertAlmostEqual(value, rotated_value)
+        np.testing.assert_allclose(edit, basis @ rotated_edit, atol=1e-14)
+
 
 class ResponseWeightedStepTests(unittest.TestCase):
     def test_response_space_agrees_with_dense_reference(self):

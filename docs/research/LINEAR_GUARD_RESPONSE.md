@@ -25,6 +25,12 @@ coordinates and still conflict if the permitted edit directions make their
 responses nearly parallel. The expression is invariant under an orthogonal
 change of edit coordinates.
 
+An exactly zero guard row places no restriction on the edit. A tiny but
+nonzero row still defines a hyperplane when the permitted drift is zero,
+so a noisy estimate near zero can make the strict nullspace diagnostic
+unstable. With a fixed positive tolerance, the guard becomes inactive
+once its maximum possible drift is below that tolerance.
+
 For many linear target and guard rows, let $P$ project onto the guard
 nullspace. The norm-constrained reachable target changes form the
 ellipsoid given by the image of the radius-$r$ ball under $TP$.
