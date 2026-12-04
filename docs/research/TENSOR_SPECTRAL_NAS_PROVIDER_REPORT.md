@@ -506,6 +506,16 @@ larger CPU latency gain across repeated edits, while the selective
 fork chiefly reduced the cost of creating each branch.
 [Cache fork ownership, isolation checks, and measurements](QWEN_CACHE_FORKS.md)
 
+The shared prefix also enabled batched counterfactual verification.
+At 512 prompt tokens and eight edits, the borrowed batch allocated
+21.5 MiB initially versus 252 MiB for a dense batch. It was 1.89×
+and 2.78× faster than serial verification on the two checkpoints,
+respectively. All 96 candidate executions matched both serial greedy
+decisions. Native append materialized 253.69 MiB for the full
+eight-candidate cache by the end of verification, which bounds the
+memory benefit to the initial fork under this kernel.
+[Batched cache forks and matched serial verification](QWEN_BATCHED_CACHE_FORKS.md)
+
 [Scientist-guided protocol](FUNCTIONAL_DISCOVERY_NEXT_PHASE.md)
 
 The desired end state is a library whose entries earn reuse: a mechanism

@@ -62,6 +62,7 @@ QWEN_GUARD_BANK_RECEIPTS = ("local-qwen-guard-bank-08b.json", "local-qwen-guard-
 QWEN_ONE_PASS_RECEIPTS = ("local-qwen-one-pass-guards-08b.json", "local-qwen-one-pass-guards-2b.json")
 QWEN_GUARD_CASCADE_RECEIPTS = ("local-qwen-guard-cascade-08b.json", "local-qwen-guard-cascade-2b.json")
 QWEN_CACHE_FORK_RECEIPTS = ("local-qwen-cache-forks-08b.json", "local-qwen-cache-forks-2b.json")
+QWEN_BATCHED_CACHE_FORK_RECEIPTS = ("local-qwen-batched-cache-forks-08b.json", "local-qwen-batched-cache-forks-2b.json")
 DELTA_READ_PROGRAM_SIGNATURE = ("state:key-by-value", "writes:fixed-gated-delta",
                                 "queries:time-indexed", "->", "evidence:affine-read-map")
 RECURRENT_ATTRACTOR_SIGNATURE = ("state:full-dimensional-box", "control:periodic",
@@ -1300,6 +1301,37 @@ def _qwen_cache_fork_records(root, path):
                               ("cache-ownership", "native-suffix-replay", "timed-decode"),
                               (f"checkpoint:{receipt['checkpoint']}", f"prompt-tokens:{row['length']}",
                                f"route:{name}", f"runs:{len(trials)}", f"copied-bytes:{trials[0]['owned_bytes']}"),
+                              f"{path}#rows")
+
+
+def _qwen_batched_cache_fork_records(root, path):
+    receipt = _read(root, path)
+    if receipt.get("format") != "visuaml-qwen-batched-cache-forks-v1":
+        raise ValueError(f"{path}: unsupported batched Qwen cache fork receipt")
+    for row in receipt["rows"]:
+        if row["source_max_error"] != 0.:
+            raise ValueError(f"{path}: a batched branch changed the saved prefix")
+        groups = defaultdict(list)
+        for run in row["runs"]:
+            width = run["batch_size"]
+            parity = run["shared_vs_dense"]
+            serial = run["shared_vs_serial"]
+            if (parity["same_two_tokens"] != width
+                    or any(parity[k] != 0. for k in ("first_logit_gap", "shared_second_logit_gap", "shared_cache_gap"))
+                    or not 0 <= serial["same_two_tokens"] <= serial["same_first_tokens"] <= width):
+                raise ValueError(f"{path}: invalid cache comparison counts")
+            for method in ("serial", "dense", "shared"):
+                if run[method]["seconds"] <= 0 or run[method]["initial_owned_bytes"] <= 0:
+                    raise ValueError(f"{path}: invalid measured branch cost")
+            groups[width].append(run)
+        for width, runs in sorted(groups.items()):
+            matches = sum(run["shared_vs_serial"]["same_two_tokens"] for run in runs)
+            yield MotifRecord(f"qwen-batched-cache-fork:{receipt['revision']}:{row['length']}:{width}",
+                              "qwen-batched-cache-fork",
+                              ("state:hybrid-prefix-cache", "edit:batched-recurrent-head", "->", "evidence:isolated-replay"),
+                              ("borrowed-batch-view", "native-batched-verification", "serial-token-audit"),
+                              (f"checkpoint:{receipt['checkpoint']}", f"prompt-tokens:{row['length']}",
+                               f"branches:{width}", f"runs:{len(runs)}", f"serial-two-token-matches:{matches}"),
                               f"{path}#rows")
 
 
@@ -2805,6 +2837,10 @@ def load_catalog(evidence_root=None):
     for path in QWEN_CACHE_FORK_RECEIPTS:
         if (root / path).is_file():
             found.extend(_qwen_cache_fork_records(root, path))
+
+    for path in QWEN_BATCHED_CACHE_FORK_RECEIPTS:
+        if (root / path).is_file():
+            found.extend(_qwen_batched_cache_fork_records(root, path))
 
     if (root / RECURRENT_GATE_LEARNING_RECEIPT).is_file():
         found.extend(_recurrent_gate_learning_records(root))
