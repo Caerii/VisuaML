@@ -65,6 +65,7 @@ QWEN_CACHE_FORK_RECEIPTS = ("local-qwen-cache-forks-08b.json", "local-qwen-cache
 QWEN_BATCHED_CACHE_FORK_RECEIPTS = ("local-qwen-batched-cache-forks-08b.json", "local-qwen-batched-cache-forks-2b.json")
 QWEN_SEGMENTED_ATTENTION_RECEIPTS = ("local-qwen-segmented-attention-08b.json", "local-qwen-segmented-attention-2b.json")
 QWEN_SHARED_TRUNK_RECEIPTS = ("local-qwen-shared-trunk-08b.json", "local-qwen-shared-trunk-2b.json")
+QWEN_GROUPED_TRUNK_RECEIPTS = ("local-qwen-grouped-trunk-08b.json", "local-qwen-grouped-trunk-2b.json")
 DELTA_READ_PROGRAM_SIGNATURE = ("state:key-by-value", "writes:fixed-gated-delta",
                                 "queries:time-indexed", "->", "evidence:affine-read-map")
 RECURRENT_ATTRACTOR_SIGNATURE = ("state:full-dimensional-box", "control:periodic",
@@ -1407,6 +1408,33 @@ def _qwen_shared_trunk_records(root, path):
                            f"branches:{width}", f"runs:{len(runs)}", f"min-cue-bytes-saved:{cue_savings}",
                            f"min-continuation-bytes-saved:{final_savings}"),
                           f"{path}#rows")
+
+
+def _qwen_grouped_trunk_records(root, path):
+    receipt = _read(root, path)
+    if receipt.get("format") != "visuaml-qwen-grouped-trunk-v1" or receipt["source_max_error"] != 0.:
+        raise ValueError(f"{path}: invalid grouped trunk receipt")
+    width, expected, runs = receipt["batch_size"], receipt["expected_group_counts"], receipt["runs"]
+    if not runs or not expected or expected != sorted(expected) or expected[0] != 1 or expected[-1] != width:
+        raise ValueError(f"{path}: invalid history schedule")
+    savings = []
+    for run in runs:
+        baseline, grouped, comparisons = run["baseline"]["steps"], run["grouped"]["steps"], run["equivalence"]
+        for target, a, b, comparison in zip(expected, baseline, grouped, comparisons, strict=True):
+            if (b["histories"] != target or not 0 < b["cache_bytes"] <= a["cache_bytes"]
+                    or not all(step["seconds"] > 0 for step in (a, b))
+                    or comparison["top_token_matches"] != width
+                    or not all(0 <= comparison[k] <= receipt["tolerance"]
+                               for k in ("max_logit_gap", "max_cache_gap"))):
+                raise ValueError(f"{path}: invalid grouped cache audit")
+            savings.append(a["cache_bytes"] - b["cache_bytes"])
+    yield MotifRecord(f"qwen-grouped-trunk:{receipt['revision']}:{receipt['edit_layer']}",
+                      "qwen-grouped-trunk",
+                      ("state:parent-history", "input:token-chunk", "->", "state:partitioned-layer-cache"),
+                      ("history-refinement", "shared-upstream-execution", "full-width-cache-audit"),
+                      (f"checkpoint:{receipt['checkpoint']}", f"branches:{width}", f"runs:{len(runs)}",
+                       f"steps:{len(expected)}", f"max-cache-bytes-saved:{max(savings)}"),
+                      f"{path}#runs")
 
 
 def _recurrent_gate_learning_records(root):
@@ -2923,6 +2951,10 @@ def load_catalog(evidence_root=None):
     for path in QWEN_SHARED_TRUNK_RECEIPTS:
         if (root / path).is_file():
             found.extend(_qwen_shared_trunk_records(root, path))
+
+    for path in QWEN_GROUPED_TRUNK_RECEIPTS:
+        if (root / path).is_file():
+            found.extend(_qwen_grouped_trunk_records(root, path))
 
     if (root / RECURRENT_GATE_LEARNING_RECEIPT).is_file():
         found.extend(_recurrent_gate_learning_records(root))

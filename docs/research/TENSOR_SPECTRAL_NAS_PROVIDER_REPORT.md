@@ -530,6 +530,13 @@ All 96 paired candidate replays matched the top token at each audited
 step, including forced divergence that expanded the earlier state.
 [Shared decoder layers and cache expansion on divergence](QWEN_SHARED_TRUNK.md)
 
+Grouped replay extended that sharing to partial divergence. Two token
+histories in an eight-candidate batch used 59.70 MiB instead of
+159.19 MiB after the first split. Groups stayed distinct when they
+subsequently consumed the same token. All 160 candidate-step
+comparisons matched the top token across both checkpoints.
+[Groupwise sharing and repeated split audit](QWEN_GROUPED_TRUNK.md)
+
 [Scientist-guided protocol](FUNCTIONAL_DISCOVERY_NEXT_PHASE.md)
 
 The desired end state is a library whose entries earn reuse: a mechanism
