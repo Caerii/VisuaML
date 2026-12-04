@@ -63,6 +63,7 @@ QWEN_ONE_PASS_RECEIPTS = ("local-qwen-one-pass-guards-08b.json", "local-qwen-one
 QWEN_GUARD_CASCADE_RECEIPTS = ("local-qwen-guard-cascade-08b.json", "local-qwen-guard-cascade-2b.json")
 QWEN_CACHE_FORK_RECEIPTS = ("local-qwen-cache-forks-08b.json", "local-qwen-cache-forks-2b.json")
 QWEN_BATCHED_CACHE_FORK_RECEIPTS = ("local-qwen-batched-cache-forks-08b.json", "local-qwen-batched-cache-forks-2b.json")
+QWEN_SEGMENTED_ATTENTION_RECEIPTS = ("local-qwen-segmented-attention-08b.json", "local-qwen-segmented-attention-2b.json")
 DELTA_READ_PROGRAM_SIGNATURE = ("state:key-by-value", "writes:fixed-gated-delta",
                                 "queries:time-indexed", "->", "evidence:affine-read-map")
 RECURRENT_ATTRACTOR_SIGNATURE = ("state:full-dimensional-box", "control:periodic",
@@ -1333,6 +1334,42 @@ def _qwen_batched_cache_fork_records(root, path):
                               (f"checkpoint:{receipt['checkpoint']}", f"prompt-tokens:{row['length']}",
                                f"branches:{width}", f"runs:{len(runs)}", f"serial-two-token-matches:{matches}"),
                               f"{path}#rows")
+
+
+def _qwen_segmented_attention_records(root, path):
+    receipt = _read(root, path)
+    if receipt.get("format") != "visuaml-qwen-segmented-attention-v1":
+        raise ValueError(f"{path}: unsupported segmented attention receipt")
+    width, tolerance = receipt["batch_size"], receipt["tolerance"]
+    for row in receipt["rows"]:
+        if row["source_max_error"] != 0. or not row["runs"]:
+            raise ValueError(f"{path}: expected paired runs with an unchanged source cache")
+        for run in row["runs"]:
+            evidence = run["equivalence"]
+            if not 0 <= evidence["same_two_tokens"] <= evidence["same_first_tokens"] <= width:
+                raise ValueError(f"{path}: invalid matched token counts")
+            gaps = (evidence["first_logit_gap"], evidence["shared_second_logit_gap"], evidence["shared_cache_gap"])
+            eligible = evidence["same_two_tokens"] == width and all(g is not None and 0 <= g <= tolerance for g in gaps)
+            if run["eligible"] != eligible:
+                raise ValueError(f"{path}: eligibility disagrees with equivalence measurements")
+            for arm in ("native", "segmented"):
+                measured = run[arm]
+                kv = measured["after_two_decisions_owned_kv_bytes"]
+                total = measured["after_two_decisions_bytes"]
+                if measured["seconds"] <= 0 or not 0 < kv <= total:
+                    raise ValueError(f"{path}: invalid measured branch cost")
+        matches = sum(run["equivalence"]["same_two_tokens"] for run in row["runs"])
+        eligible_runs = sum(run["eligible"] for run in row["runs"])
+        kv_savings = min(run["native"]["after_two_decisions_owned_kv_bytes"]
+                         - run["segmented"]["after_two_decisions_owned_kv_bytes"] for run in row["runs"])
+        yield MotifRecord(f"qwen-segmented-attention:{receipt['revision']}:{row['length']}:{width}",
+                          "qwen-segmented-attention",
+                          ("state:shared-prefix", "state:private-tail", "->", "read:causal-attention"),
+                          ("shared-prefix-attention", "stable-partition-merge", "native-cache-audit"),
+                          (f"checkpoint:{receipt['checkpoint']}", f"prompt-tokens:{row['length']}", f"branches:{width}",
+                           f"runs:{len(row['runs'])}", f"eligible-runs:{eligible_runs}", f"two-token-matches:{matches}",
+                           f"min-owned-kv-bytes-saved:{kv_savings}"),
+                          f"{path}#rows")
 
 
 def _recurrent_gate_learning_records(root):
@@ -2841,6 +2878,10 @@ def load_catalog(evidence_root=None):
     for path in QWEN_BATCHED_CACHE_FORK_RECEIPTS:
         if (root / path).is_file():
             found.extend(_qwen_batched_cache_fork_records(root, path))
+
+    for path in QWEN_SEGMENTED_ATTENTION_RECEIPTS:
+        if (root / path).is_file():
+            found.extend(_qwen_segmented_attention_records(root, path))
 
     if (root / RECURRENT_GATE_LEARNING_RECEIPT).is_file():
         found.extend(_recurrent_gate_learning_records(root))

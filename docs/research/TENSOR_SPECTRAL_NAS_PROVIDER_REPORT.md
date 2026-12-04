@@ -516,6 +516,13 @@ eight-candidate cache by the end of verification, which bounds the
 memory benefit to the initial fork under this kernel.
 [Batched cache forks and matched serial verification](QWEN_BATCHED_CACHE_FORKS.md)
 
+Segmented attention kept the old keys and values shared after both
+verification forwards. At 512 prompt tokens it reduced private cache
+from 253.69 MiB to 159.19 MiB on both checkpoints. All 64 candidate
+comparisons across both lengths matched both greedy decisions. CPU
+timings did not establish a speedup.
+[Shared-prefix attention and native cache comparison](QWEN_SEGMENTED_ATTENTION.md)
+
 [Scientist-guided protocol](FUNCTIONAL_DISCOVERY_NEXT_PHASE.md)
 
 The desired end state is a library whose entries earn reuse: a mechanism
