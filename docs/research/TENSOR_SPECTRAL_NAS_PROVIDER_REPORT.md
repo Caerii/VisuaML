@@ -497,6 +497,15 @@ time to 6.84 seconds. A four-token check retained four full matches
 with five accepted edits and a median of 8.18 seconds.
 [Measured verification cascade and cache-route comparison](QWEN_GUARD_CASCADE.md)
 
+Selective cache ownership cut the initial copy for a 512-token
+counterfactual branch from 31.50 MiB to 2.69 MiB on both Qwen
+checkpoints. The median fork took about 1.5 ms instead of 13.6–14.7 ms.
+Same-kernel selective replay matched the deep-copy reference bit for
+bit in 36 trials, with no source mutation. Suffix reuse provided the
+larger CPU latency gain across repeated edits, while the selective
+fork chiefly reduced the cost of creating each branch.
+[Cache fork ownership, isolation checks, and measurements](QWEN_CACHE_FORKS.md)
+
 [Scientist-guided protocol](FUNCTIONAL_DISCOVERY_NEXT_PHASE.md)
 
 The desired end state is a library whose entries earn reuse: a mechanism

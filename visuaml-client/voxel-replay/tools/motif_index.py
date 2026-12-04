@@ -61,6 +61,7 @@ QWEN_GUARD_REFINEMENT_RECEIPTS = ("local-qwen-guard-refinement-08b.json", "local
 QWEN_GUARD_BANK_RECEIPTS = ("local-qwen-guard-bank-08b.json", "local-qwen-guard-bank-2b.json")
 QWEN_ONE_PASS_RECEIPTS = ("local-qwen-one-pass-guards-08b.json", "local-qwen-one-pass-guards-2b.json")
 QWEN_GUARD_CASCADE_RECEIPTS = ("local-qwen-guard-cascade-08b.json", "local-qwen-guard-cascade-2b.json")
+QWEN_CACHE_FORK_RECEIPTS = ("local-qwen-cache-forks-08b.json", "local-qwen-cache-forks-2b.json")
 DELTA_READ_PROGRAM_SIGNATURE = ("state:key-by-value", "writes:fixed-gated-delta",
                                 "queries:time-indexed", "->", "evidence:affine-read-map")
 RECURRENT_ATTRACTOR_SIGNATURE = ("state:full-dimensional-box", "control:periodic",
@@ -1271,6 +1272,35 @@ def _qwen_guard_cascade_records(root, path):
                           (f"checkpoint:{receipt['checkpoint']}", f"policy:{name}", f"cases:{len(plans)}",
                            f"edited:{len(edited)}", f"edited-full-matches:{sum(p['full_match'] for p in edited)}"),
                           f"{path}#rows")
+
+
+def _qwen_cache_fork_records(root, path):
+    receipt = _read(root, path)
+    if receipt.get("format") != "visuaml-qwen-cache-forks-v1":
+        raise ValueError(f"{path}: unsupported Qwen cache fork receipt")
+    for row in receipt["rows"]:
+        if row["source_max_error"] != 0.:
+            raise ValueError(f"{path}: a fork changed the saved prefix")
+        groups = defaultdict(list)
+        for edit in row["edits"]:
+            for name, trials in edit["routes"].items():
+                for trial in trials:
+                    if not 0 < trial["owned_bytes"] <= row["base_bytes"] or trial["total_seconds"] <= 0.:
+                        raise ValueError(f"{path}: inconsistent cache cost measurement")
+                    max_gap = max(trial["max_logit_gap"], trial["max_state_gap"])
+                    if name == "share_state_block":
+                        if not 0 <= max_gap <= receipt["tolerance"]:
+                            raise ValueError(f"{path}: block warm replay exceeded its tolerance")
+                    elif max_gap != 0. or not trial["same_greedy"]:
+                        raise ValueError(f"{path}: same-kernel cache reuse changed native execution")
+                groups[name].extend(trials)
+        for name, trials in sorted(groups.items()):
+            yield MotifRecord(f"qwen-cache-fork:{receipt['revision']}:{row['length']}:{name}", "qwen-cache-fork",
+                              ("state:hybrid-prefix-cache", "edit:recurrent-head", "->", "evidence:isolated-replay"),
+                              ("cache-ownership", "native-suffix-replay", "timed-decode"),
+                              (f"checkpoint:{receipt['checkpoint']}", f"prompt-tokens:{row['length']}",
+                               f"route:{name}", f"runs:{len(trials)}", f"copied-bytes:{trials[0]['owned_bytes']}"),
+                              f"{path}#rows")
 
 
 def _recurrent_gate_learning_records(root):
@@ -2771,6 +2801,10 @@ def load_catalog(evidence_root=None):
     for path in QWEN_GUARD_CASCADE_RECEIPTS:
         if (root / path).is_file():
             found.extend(_qwen_guard_cascade_records(root, path))
+
+    for path in QWEN_CACHE_FORK_RECEIPTS:
+        if (root / path).is_file():
+            found.extend(_qwen_cache_fork_records(root, path))
 
     if (root / RECURRENT_GATE_LEARNING_RECEIPT).is_file():
         found.extend(_recurrent_gate_learning_records(root))
