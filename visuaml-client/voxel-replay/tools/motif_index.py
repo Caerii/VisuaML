@@ -64,6 +64,7 @@ QWEN_GUARD_CASCADE_RECEIPTS = ("local-qwen-guard-cascade-08b.json", "local-qwen-
 QWEN_CACHE_FORK_RECEIPTS = ("local-qwen-cache-forks-08b.json", "local-qwen-cache-forks-2b.json")
 QWEN_BATCHED_CACHE_FORK_RECEIPTS = ("local-qwen-batched-cache-forks-08b.json", "local-qwen-batched-cache-forks-2b.json")
 QWEN_SEGMENTED_ATTENTION_RECEIPTS = ("local-qwen-segmented-attention-08b.json", "local-qwen-segmented-attention-2b.json")
+QWEN_SHARED_TRUNK_RECEIPTS = ("local-qwen-shared-trunk-08b.json", "local-qwen-shared-trunk-2b.json")
 DELTA_READ_PROGRAM_SIGNATURE = ("state:key-by-value", "writes:fixed-gated-delta",
                                 "queries:time-indexed", "->", "evidence:affine-read-map")
 RECURRENT_ATTRACTOR_SIGNATURE = ("state:full-dimensional-box", "control:periodic",
@@ -1369,6 +1370,42 @@ def _qwen_segmented_attention_records(root, path):
                           (f"checkpoint:{receipt['checkpoint']}", f"prompt-tokens:{row['length']}", f"branches:{width}",
                            f"runs:{len(row['runs'])}", f"eligible-runs:{eligible_runs}", f"two-token-matches:{matches}",
                            f"min-owned-kv-bytes-saved:{kv_savings}"),
+                          f"{path}#rows")
+
+
+def _qwen_shared_trunk_records(root, path):
+    receipt = _read(root, path)
+    if receipt.get("format") != "visuaml-qwen-shared-trunk-v1" or receipt["source_max_error"] != 0.:
+        raise ValueError(f"{path}: invalid shared trunk receipt")
+    width, tolerance = receipt["batch_size"], receipt["tolerance"]
+    for row in receipt["rows"]:
+        layer, forced, runs = row["edit_layer"], row["forced_divergence"], row["runs"]
+        if layer <= 0 or not runs:
+            raise ValueError(f"{path}: expected an edit after a shared decoder layer and paired runs")
+        for run in runs:
+            baseline, shared, audit = run["baseline"], run["shared"], run["equivalence"]
+            distinct = audit["distinct_continuation_tokens"]
+            if (audit["token_matches"] != [width, width] or not 1 <= distinct <= width
+                    or forced and distinct != width
+                    or not all(0 <= audit[k] <= tolerance for k in ("max_logit_gap", "max_cache_gap"))
+                    or shared["shared_layers_after_continuation"] != (layer if distinct == 1 else 0)):
+                raise ValueError(f"{path}: invalid common trunk comparison")
+            if not (0 < shared["cue_bytes"] < baseline["cue_bytes"]
+                    and 0 < shared["continuation_bytes"] <= baseline["continuation_bytes"]
+                    and 0 < shared["cue_seconds"] <= shared["total_seconds"]
+                    and 0 < baseline["cue_seconds"] <= baseline["total_seconds"]):
+                raise ValueError(f"{path}: invalid measured shared trunk cost")
+        cue_savings = min(run["baseline"]["cue_bytes"] - run["shared"]["cue_bytes"] for run in runs)
+        final_savings = min(run["baseline"]["continuation_bytes"] -
+                            run["shared"]["continuation_bytes"] for run in runs)
+        kind = "forced-divergence" if forced else "greedy"
+        yield MotifRecord(f"qwen-shared-trunk:{receipt['revision']}:{layer}:{kind}",
+                          "qwen-shared-trunk",
+                          ("state:same-layer-prefix", "edit:single-recurrent-layer", "->", "state:candidate-tail"),
+                          ("shared-upstream-execution", "fork-on-token-divergence", "full-width-cache-audit"),
+                          (f"checkpoint:{receipt['checkpoint']}", f"edit-layer:{layer}", f"continuation:{kind}",
+                           f"branches:{width}", f"runs:{len(runs)}", f"min-cue-bytes-saved:{cue_savings}",
+                           f"min-continuation-bytes-saved:{final_savings}"),
                           f"{path}#rows")
 
 
@@ -2882,6 +2919,10 @@ def load_catalog(evidence_root=None):
     for path in QWEN_SEGMENTED_ATTENTION_RECEIPTS:
         if (root / path).is_file():
             found.extend(_qwen_segmented_attention_records(root, path))
+
+    for path in QWEN_SHARED_TRUNK_RECEIPTS:
+        if (root / path).is_file():
+            found.extend(_qwen_shared_trunk_records(root, path))
 
     if (root / RECURRENT_GATE_LEARNING_RECEIPT).is_file():
         found.extend(_recurrent_gate_learning_records(root))

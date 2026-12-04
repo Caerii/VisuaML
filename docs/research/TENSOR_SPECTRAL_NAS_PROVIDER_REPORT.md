@@ -523,6 +523,13 @@ comparisons across both lengths matched both greedy decisions. CPU
 timings did not establish a speedup.
 [Shared-prefix attention and native cache comparison](QWEN_SEGMENTED_ATTENTION.md)
 
+With an edit at layer 20, both checkpoints also ran the earlier
+decoder layers once for the batch. When all candidates used the same
+continuation token, private cache fell from 159.19 MiB to 43.11 MiB.
+All 96 paired candidate replays matched the top token at each audited
+step, including forced divergence that expanded the earlier state.
+[Shared decoder layers and cache expansion on divergence](QWEN_SHARED_TRUNK.md)
+
 [Scientist-guided protocol](FUNCTIONAL_DISCOVERY_NEXT_PHASE.md)
 
 The desired end state is a library whose entries earn reuse: a mechanism
